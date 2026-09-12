@@ -111,10 +111,31 @@ const FindingCard = ({ finding, navigate }) => {
     <div
       className={`rounded-lg border border-ds-card-border bg-ds-card-bg overflow-hidden transition-all ${CARD_ACENTO} ${CARD_ACENTO_TONS[tom]} ${CARD_INTERATIVO}`}
     >
-      {/* Cabeçalho do finding */}
-      <button
-        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/30"
+      {/* Cabeçalho do finding.
+
+          `div` com papel de botão, e não `<button>`: o cabeçalho inteiro
+          alterna a expansão, mas contém o botão "Corrigir" — e um botão
+          dentro de outro é HTML inválido. O React avisava a cada render
+          (`validateDOMNesting`), e o navegador resolvia a ambiguidade por
+          conta própria: o parser fecha o primeiro botão ao encontrar o
+          segundo, então a árvore renderizada nunca foi a que o JSX descreve.
+
+          `role`, `tabIndex` e o tratamento de Enter/Espaço devolvem à mão o
+          que o elemento nativo dava de graça; sem eles a troca corrigiria a
+          marcação e quebraria o teclado. `aria-expanded` passa a existir —
+          o `<button>` original também não o tinha. */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-expanded={expanded}
+        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/30 cursor-pointer"
         onClick={() => setExpanded(v => !v)}
+        onKeyDown={e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setExpanded(v => !v);
+          }
+        }}
       >
         <Icon className={`h-4 w-4 shrink-0 ${CARD_TINT_TONS[tom].fg}`} />
         <div className="flex-1 min-w-0">
@@ -145,7 +166,7 @@ const FindingCard = ({ finding, navigate }) => {
             : <ChevronDown className="h-4 w-4 text-muted-foreground" />
           }
         </div>
-      </button>
+      </div>
 
       {/* Lista de registros afetados (expandível) */}
       {expanded && finding.items?.length > 0 && (
