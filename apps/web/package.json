@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 3001",
     "build": "node tools/build.mjs",
-    "start": "vite preview --outDir ../../dist/apps/web --host :: --port 3001",
+    "start": "vite preview --outDir ../../dist/apps/web --host 127.0.0.1 --port 3001",
     "lint": "eslint . --quiet",
     "lint:warn": "eslint .",
     "ds:api": "node scripts/gerar-api-manifest.mjs"
@@ -68,7 +68,7 @@
     "react-helmet-async": "^2.0.5",
     "react-hook-form": "7.72.0",
     "react-resizable-panels": "^4.7.2",
-    "react-router-dom": "7.17.0",
+    "react-router-dom": "^7.18.3",
     "recharts": "^2.15.4",
     "sonner": "^2.0.7",
     "tailwind-merge": "^2.6.0",

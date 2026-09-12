@@ -79,7 +79,7 @@
     {
       "id": "web",
       "name": "Salutis Web",
-      "description": "Frontend React/Vite do ERP (mesmo comando do script npm `dev --prefix apps/web`: vite --host :: --port 3001).",
+      "description": "Frontend React/Vite do ERP (mesmo comando do script npm `dev --prefix apps/web`: vite --host 127.0.0.1 --port 3001).",
       "type": "frontend",
       "enabled": true,
       "startupOrder": 2,
@@ -99,7 +99,7 @@
       },
       "arguments": [
         "--host",
-        "::",
+        "127.0.0.1",
         "--port",
         "3001",
         "--strictPort"

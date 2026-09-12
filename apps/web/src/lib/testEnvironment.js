@@ -6,7 +6,7 @@ export function isTestEnvironment(env = import.meta.env) {
 }
 
 export function resolvePocketBaseUrl(env = import.meta.env) {
-  if (!isTestEnvironment(env)) return env.VITE_POCKETBASE_URL || 'http://localhost:8091';
+  if (!isTestEnvironment(env)) return env.VITE_POCKETBASE_URL || 'http://127.0.0.1:8091';
   if (env.MODE !== 'test' || env.VITE_APP_ENV !== 'test') {
     throw new Error('Ambiente TESTE bloqueado: MODE=test e VITE_APP_ENV=test são obrigatórios.');
   }
