@@ -50,7 +50,7 @@ Implementação
 
 ↓
 
-Testes
+Verificação
 
 ↓
 
@@ -199,7 +199,7 @@ Funcionalidade implementada.
 
 ---
 
-# Etapa 7 — Testes
+# Etapa 7 — Verificação
 
 ## Objetivo
 
@@ -211,8 +211,8 @@ Implementação concluída.
 
 ## Atividades
 
-* Executar testes funcionais.
-* Executar testes de integração.
+* Passar o portão de validação da raiz (`npm run verificar`, ou `npm run validar` para o ciclo completo).
+* Exercitar a funcionalidade no sistema em execução, incluindo os caminhos de erro.
 * Validar regras de negócio.
 * Corrigir inconsistências.
 
@@ -230,7 +230,7 @@ Validar que a funcionalidade atende às necessidades operacionais.
 
 ## Entrada
 
-Testes concluídos.
+Verificação concluída.
 
 ## Atividades
 
@@ -303,7 +303,7 @@ Uma etapa somente poderá iniciar quando:
 O fluxo oficial de desenvolvimento será considerado concluído quando:
 
 * A funcionalidade estiver implementada.
-* Os testes estiverem aprovados.
+* A verificação estiver aprovada.
 * A homologação estiver concluída.
 * O CHANGELOG estiver atualizado.
 * A RELEASE correspondente estiver registrada.

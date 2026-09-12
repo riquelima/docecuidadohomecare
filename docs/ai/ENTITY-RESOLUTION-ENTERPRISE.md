@@ -1,4 +1,4 @@
-# ENTITY-RESOLUTION-ENTERPRISE.md — Missão 037C
+# Entity Resolution Enterprise
 
 > **EXTENSÃO, não substituição.** `ENTITY-RESOLUTION-ARCHITECTURE.md` (Missão 034) já define o
 > modelo/mecanismo (`RESOLVEDORES`, `ESTADOS_RESOLUCAO`, extração lexical determinística, zero

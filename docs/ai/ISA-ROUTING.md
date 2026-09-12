@@ -1,7 +1,6 @@
-# ISA-ROUTING.md — Routing determinístico (Missão 011)
+# Routing determinístico
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaRouting.js`. Testes:
-> (6 testes). Implementa o enunciado seção 6.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaRouting.js`. Implementa o enunciado seção 6.
 
 ## 1. Desenho: determinístico, por palavra-chave, sem regra de negócio
 

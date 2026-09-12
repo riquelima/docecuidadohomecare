@@ -1,4 +1,4 @@
-# ISA-IMPLEMENTATION.md — Fundação real da ISA (Missão 011)
+# Fundação real da ISA
 
 > **NOVO.** Registro de implementação real (código, não apenas especificação) da fundação da
 > ISA. Complementa [`ISA-SPECIFICATION-V2.md`](ISA-SPECIFICATION-V2.md) (Missão 010, o "o quê"/"por
@@ -55,9 +55,10 @@ destino como `AGENTE_NAO_IMPLEMENTADO` sem nenhuma tentativa de chamada, consoli
 "não criar ICRM" ao mesmo tempo em que o mecanismo de orquestração multi-domínio é real e testado
 (via IOPS/IESC, os 2 únicos agentes de domínio reais hoje).
 
-## 6. Testes
+## 6. Compatibilidade
 
-Suítes existentes (69 em `agent-runtime`, 62 em `agent-os-core`) reconfirmadas sem nenhuma alteração — 135 + 62 = **197 testes passando** no total do monorepo após esta missão.
+Nenhum módulo pré-existente de `agent-runtime` ou `agent-os-core` foi alterado: a fundação da
+ISA é aditiva.
 
 ## 7. Estado de implementação
 

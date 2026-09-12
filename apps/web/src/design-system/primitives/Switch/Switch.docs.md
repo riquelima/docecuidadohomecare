@@ -1,6 +1,6 @@
 # Switch — Família 13
 
-**DS v1.0.0** · Fase Data Entry Avançado (construção)
+**DS v1.0.0**
 Decisão: [Design Doc](../../../../../../docs/design-system/anexos/DESIGN_DOC_SWITCH.md)
 Camada: [ADR-DS-010](../../../../../../docs/design-system/adrs/ADR_DS_010_CONTROLES_NATIVOS_SEM_RADIX.md)
 (reaplicada — mesma pergunta nativo-vs-Radix já respondida para Checkbox e Radio) —

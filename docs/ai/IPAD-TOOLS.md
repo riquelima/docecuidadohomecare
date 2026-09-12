@@ -1,15 +1,14 @@
-# IPAD-TOOLS.md — Tools do IPAD (Missão 018)
+# Tools do IPAD
 
-> Enunciado, seções 5/6: "Criar somente tools necessárias... Antes de
-> criar qualquer tool: verificar se já existe Service/Tool equivalente.
-> Não duplicar regras... Toda tool deve utilizar: AGENT → POLICY →
-> PERMISSION → TOOL → SERVICE → RESULT → AUDIT. Sem bypass."
+> Regra do domínio: criar somente as tools necessárias, sem duplicar
+> Service ou Tool equivalente e sem duplicar regra de negócio. Toda tool
+> atravessa AGENT → POLICY → PERMISSION → TOOL → SERVICE → RESULT →
+> AUDIT, sem bypass.
 
-## 0. Tool equivalente já existente? (verificação prévia)
+## 0. Ausência de duplicação
 
-Nenhuma tool de domínio PATIENTS existia antes desta missão — as tools
-registradas até a Missão 017 cobriam OPERATIONS/SCALE (IOPS/IESC),
-CONTRACTS (ICON) e o canal (IWA). Nenhuma duplicação.
+As 5 tools abaixo são as únicas do domínio PATIENTS; não se sobrepõem às
+de OPERATIONS/SCALE (IOPS/IESC), CONTRACTS (ICON) nem às do canal (IWA).
 
 ## 1. `consultarPaciente`
 
@@ -54,12 +53,11 @@ CONTRACTS (ICON) e o canal (IWA). Nenhuma duplicação.
 - **Serviço real**: `documentoVinculosService.listarPorEntidade('pacientes', pacienteId)` (Service já existente, não reimplementado)
 - **Saída**: `{ ok, estado, pacienteId, totalDocumentosVinculados }`
 - **Estados possíveis**: `SEM_VINCULOS`, `VINCULOS_ENCONTRADOS`, `ERRO`, mais os de autorização
-- DISCOVERY (CONFIRMADO): `pacientes` não tem um conceito formal de
- "pendência" (checklist) como o Documento Vivo/SDP do ICON — o dado real
- mais próximo confirmado é o vínculo genérico de documentos, reutilizado
- sem reimplementação. Um conceito de "pendência" mais rico (ex.:
- checklist obrigatório por tipo de atendimento) é **PENDENTE** — não
- inventado nesta missão.
+- CONFIRMADO: `pacientes` não tem um conceito formal de "pendência"
+ (checklist) como o Documento Vivo/SDP do ICON — o dado real mais próximo
+ é o vínculo genérico de documentos, reutilizado sem reimplementação. Um
+ conceito de "pendência" mais rico (ex.: checklist obrigatório por tipo
+ de atendimento) é **PENDENTE**, e o IPAD não o inventa.
 
 ## 6. Cadeia de governança (AGENT → POLICY → PERMISSION → TOOL → SERVICE → RESULT → AUDIT)
 
@@ -78,10 +76,10 @@ ISA (isaOrchestration.invocarAgentes OU isa/isaPatientScaleFlow.js)
 
 Nenhuma tool chama `pb.collection(...)` diretamente — `ipadFoundation.js`
 expõe `protegerClienteIpad` (Client Guard) apenas para o caso hipotético de
-uma consulta direta futura; nenhuma tool desta missão o utiliza.
+uma consulta direta futura; nenhuma das 5 tools o utiliza.
 
 ## 7. Preparação para futuras tools (sem habilitá-las)
 
-O Domain Contract já acomoda uma futura tool que precise de mais campos
-autorizados — mas nenhuma tool de escrita, nem clínica/financeira, foi
-criada nesta missão, nem como stub inerte (NÃO FAZER, enunciado seção 14).
+O Domain Contract acomoda uma futura tool que precise de mais campos
+autorizados — mas não existe nenhuma tool de escrita, clínica ou
+financeira, nem como stub inerte.

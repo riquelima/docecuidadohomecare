@@ -1,4 +1,4 @@
-# REUSABLE_FORMS.md — Convenção de Formulários Reutilizáveis
+# Convenção de Formulários Reutilizáveis
 
 > Criada durante a Fase A de, a
 > partir da extração de `EscalaPadraoForm` e `PlanoForm`. Aplica-se a

@@ -1,6 +1,6 @@
 # ADR-012 — Biblioteca Documental Premium (DDS v1.1): reaproveitamento antes de criação
 
-> 2026-07-17 · Status: **Aceito** (sprint "DDS 2.0 — Biblioteca Documental Premium", homologado nesta sessão). Cláusulas: SC-CMP-01..06, SC-DS-02..04, SC-VER-02 · Testes: CT-02, CT-05, CT-06, CT-11 · Especificações: `05_COMPONENT_LIBRARY.md`, `06_DESIGN_TOKENS.md`, `SDP_CHANGELOG.md` (entrada DDS v1.1).
+> 2026-07-17 · Status: **Aceito**. Cláusulas: SC-CMP-01..06, SC-DS-02..04, SC-VER-02 · Contratos: CT-02, CT-05, CT-06, CT-11 · Especificações: `05_COMPONENT_LIBRARY.md`, `06_DESIGN_TOKENS.md`.
 
 ## Contexto
 
@@ -8,7 +8,7 @@ O PO solicitou a evolução do DDS para um padrão de "Document Design System" d
 
 ## Decisão
 
-Toda solicitação de componente nesta sprint passa primeiro por uma checagem de reaproveitamento (`DDS2_COMPONENT_GAP_ANALYSIS.md`) antes de qualquer criação. Resultado da checagem:
+Toda solicitação de componente nesta sprint passa primeiro por uma checagem de reaproveitamento antes de qualquer criação. Resultado da checagem:
 
 1. **10 nomes reaproveitados** sem alteração de contrato — o nome do brief mapeia 1:1 (ou por composição de propriedades) a um componente v1.0 já existente: DocumentHeader→`DocHeader`, DocumentTitle/SectionHeader→`Section`, InfoGrid/InfoCard→`FieldGroup`/`Field`, Alert→`Callout`, StatusBadge→`Badge`, Footer→`DocFooter`, PageBreak→`PageBreak`, Table→`Table`.
 2. **1 refinamento aditivo** (não nova versão de contrato, apenas aparência estendida): `Section` ganha um selo numerado circular (extraído do Golden Layout) para títulos de nível 1 — SC-CMP-06 tratou como MINOR por ser puramente aditivo e opcional (`numerada: true` + `nivel: 1`).

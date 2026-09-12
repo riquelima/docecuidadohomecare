@@ -2,7 +2,7 @@
 
 > Herda de [`DOMAINS`](README.md). Agente responsável: [IPAD](../AGENTS/IPAD.md).
 
-## Escopo real (CONFIRMADO — `DISCOVERY-SALUTIS.md` §3-4)
+## Escopo real (CONFIRMADO)
 
 Pacientes, Plano Assistencial (`planos_assistenciais`/`plano_itens`), Eventos Assistenciais.
 
@@ -22,5 +22,6 @@ leitura estrita, nunca escrita, e nunca expõe esse dado por canal externo sem a
 
 ## Estado de automação
 
-Nenhuma automação de agente implementada neste domínio nesta missão — apenas especificação
-(`IPAD.md`).
+[IPAD](../AGENTS/IPAD.md) está implementado em `apps/agent-runtime/src/ipad*.js` com escopo
+**somente leitura** sobre `pacientes` e `documento_vinculos`, e devolve apenas o subconjunto
+não-sensível do registro. Nenhuma escrita automatizada existe neste domínio.

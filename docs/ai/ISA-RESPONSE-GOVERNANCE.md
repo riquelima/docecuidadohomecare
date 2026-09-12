@@ -1,4 +1,4 @@
-# ISA-RESPONSE-GOVERNANCE.md — Missão 026 (Response Integrity + Business Outcome Semantics)
+# ISA Response Governance
 
 Governança do pipeline de RESPOSTA da ISA após PD-56/PD-57: quem decide
 o quê, em qual camada, e como a auditoria registra as quatro camadas do

@@ -4,10 +4,9 @@
 > (`apps/pocketbase/pb_migrations/*.js`, services, hooks, engines). Nenhum arquivo de
 > código, schema ou documentação existente foi alterado para produzir este documento.**
 >
-> **Origem:** TASK-KNOWLEDGE-001. **Data:** 2026-07-03.
 > **Como manter:** sempre que uma migration criar/alterar uma collection, atualizar a
 > seção correspondente aqui. Este documento descreve o estado do código no momento em
-> que foi escrito — puede ficar desatualizado se não for revisado a cada sprint.
+> que foi escrito — pode ficar desatualizado se não for revisado junto com o schema.
 
 Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 **Relacionamentos**, **Migrations relacionadas**, **Quem escreve**, **Quem lê**,
@@ -42,7 +41,7 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 - **Migrations relacionadas:** `001_created_pacientes`, `004_add_contract_fields_pacientes`, `005_add_modalidade_e_contrato_pacientes`, `009_add_imposto_paciente`, `014_expand_pacientes`, `017_pacientes_campos_opcionais`, `018_migrate_legacy_fields` (consolidação `forma_cobranca→tipo_cobranca`, `modalidade_atendimento→tipo_atendimento`).
 - **Quem escreve:** `pacientesService.js`; `PacienteFormModal.jsx`; `AssistenteImplantacaoPage.jsx`; `ImportacaoModal.jsx`; `workflowExecutor.js` (`CRIACAO_PACIENTE`, `REAJUSTE_CONTRATUAL`); `useReajustes.js`.
 - **Quem lê:** praticamente todos os motores financeiros/escala (`financialEngine`, `escalaShared.js`, `escalaEngine/generator.js`, `businessRulesEngine/registry.js`) e a maioria das telas/relatórios.
-- **Fonte única da verdade de:** dados cadastrais/clínicos básicos. **Não deveria ser** (mas hoje ainda é, na prática) a fonte de cálculo financeiro — ver `config_faturamento` e `ARQUITETURA_COMERCIAL.md`.
+- **Fonte única da verdade de:** dados cadastrais/clínicos básicos. **Não deveria ser** (mas hoje ainda é, na prática) a fonte de cálculo financeiro — o lugar correto desses dados é `config_faturamento`.
 - **Observações:** contém o maior volume de dívida técnica do sistema — campos financeiros duplicados com `contratos`/`config_faturamento` (ver seção 8 e `TD-006`, `IMPACT-001`). `tipo_cobranca` mistura periodicidade e método de apuração (`DEC-007`).
 
 ### `cuidadoras`
@@ -97,10 +96,10 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 - **Fonte única da verdade de:** o padrão recorrente de escala — não representa plantões reais, apenas o template.
 
 ### `turnos`, `tipos_atendimento`, `tipos_escala`, `regras_escala` (Motor de Escalas — catálogo)
-- **Finalidade:** catálogo administrável do motor de escalas (Sprint 024) — substitui valores fixos no código por dados configuráveis: turnos (`hora_inicio`/`hora_fim`/`duracao_horas`), tipos de atendimento, tipos de escala e regras de geração (`min_profissionais`, `max_profissionais`, `permite_fracionamento`, `cobertura_obrigatoria`).
+- **Finalidade:** catálogo administrável do motor de escalas — substitui valores fixos no código por dados configuráveis: turnos (`hora_inicio`/`hora_fim`/`duracao_horas`), tipos de atendimento, tipos de escala e regras de geração (`min_profissionais`, `max_profissionais`, `permite_fracionamento`, `cobertura_obrigatoria`).
 - **Migrations relacionadas:** `024_motor_escalas_collections` (cria as 4 de uma vez).
 - **Quem escreve:** `MotorEscalasAdmin.jsx` (tela administrativa dedicada).
-- **Quem lê:** `escalasService.js`, `useEscalaCatalogos.js` (fonte única de catálogo usada tanto em `PacienteFormModal` quanto em `AtendimentoFormModal`, corrigindo a duplicação de catálogo do BUG-001 desta sprint).
+- **Quem lê:** `escalasService.js`, `useEscalaCatalogos.js` (fonte única de catálogo usada tanto em `PacienteFormModal` quanto em `AtendimentoFormModal`, eliminando a duplicação de catálogo que existia entre as duas telas).
 - **Fonte única da verdade de:** nomenclatura e regras de turnos/tipos usados em toda a interface de escala.
 
 ### `pendencias_operacionais`
@@ -124,23 +123,23 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 
 ### `contratos`
 - **Finalidade:** âncora jurídica/temporal do relacionamento comercial. Um paciente pode ter múltiplos contratos ao longo do tempo.
-- **Campos principais:** `paciente_id` (obrigatório), `cliente_pagador`, `numero`, `vigencia_inicio`/`vigencia_fim`, `status` (**enum fechado**: `ativo`/`suspenso`/`encerrado` — sem valor para "cancelado"/"distratado"), `centro_custo_id`. Sprint 9 adicionou campos de **snapshot de exibição para documentos** (nunca fonte de cálculo): `valor_mensal`, `valor_diario`, `forma_cobranca`, `dia_vencimento`, `tipo_servico`, `carga_horaria`, `plantoes_mes`, `profissional_responsavel`, `cpf_responsavel_financeiro`.
+- **Campos principais:** `paciente_id` (obrigatório), `cliente_pagador`, `numero`, `vigencia_inicio`/`vigencia_fim`, `status` (**enum fechado**: `ativo`/`suspenso`/`encerrado` — sem valor para "cancelado"/"distratado"), `centro_custo_id`. O schema traz ainda campos de **snapshot de exibição para documentos** (nunca fonte de cálculo): `valor_mensal`, `valor_diario`, `forma_cobranca`, `dia_vencimento`, `tipo_servico`, `carga_horaria`, `plantoes_mes`, `profissional_responsavel`, `cpf_responsavel_financeiro`.
 - **Relacionamentos:** `pacientes`, `config_faturamento` (1:N por vigência), `planos_assistenciais`, `reajustes_contratos` (indiretamente, ver observação), `documentos_gerados`, `propostas` (origem opcional).
 - **Migrations relacionadas:** `006_created_contratos`, `022_add_contrato_financeiro`.
 - **Quem escreve:** `contratosService.js`, `ConfigFinanceiraPage.jsx`, `PropostaConverterModal.jsx`, `GerarContratoModal.jsx` (leitura, não escrita), `workflowExecutor.js` (`renovarContrato`, `encerrarContrato`).
-- **Quem lê:** praticamente todo o domínio comercial/financeiro; `GerarContratoModal.jsx`/`documentContextBuilder.js` (snapshot Sprint 9 para PDF).
+- **Quem lê:** praticamente todo o domínio comercial/financeiro; `GerarContratoModal.jsx`/`documentContextBuilder.js` (snapshot para PDF).
 - **Fonte única da verdade de:** vigência formal, status do relacionamento comercial, número do contrato.
-- **Observações:** **não tem campo `versao`** (Fase D do `PLANO_MIGRACAO_COMERCIAL.md` ainda pendente); dois handlers de workflow (`renovarContrato`, `encerrarContrato`) gravam um campo `data_fim` **que não existe neste schema** (o campo correto é `vigencia_fim`) — bug ativo confirmado, ver `ARQUITETURA_CONTRATOS.md` §4.
+- **Observações:** **não tem campo `versao`** — o versionamento do contrato continua pendente; dois handlers de workflow (`renovarContrato`, `encerrarContrato`) gravam um campo `data_fim` **que não existe neste schema** (o campo correto é `vigencia_fim`), de modo que a vigência real não é atualizada.
 
 ### `config_faturamento`
 - **Finalidade:** regra de faturamento do cliente, ancorada no Contrato (não no Paciente), versionada por vigência.
 - **Campos principais:** `contrato_id` (obrigatório), `base_calculo` (método de apuração: valor_fixo/por_plantao/por_hora/por_diaria/por_pacote_fechado), `ciclo` (periodicidade: mensal/quinzenal/semanal/personalizado/anual — `por_plantao` presente no enum mas **não deve ser usado**, contaminação conceitual identificada em `DEC-007`), `gatilho_data`, `valor_fixo`, `dia_emissao`/`dia_vencimento`, `regime` (antecipado/vencido), `vigencia_inicio`/`vigencia_fim`, `ativo`, `centro_custo_id`.
 - **Relacionamentos:** `contratos`, `centros_custo`.
 - **Migrations relacionadas:** `006_created_config_faturamento`.
-- **Quem escreve:** `financeiroService.js` (DAL), `ConfigFinanceiraPage.jsx`, `PropostaConverterModal.jsx`, migration de backfill `026_backfill_config_faturamento_fase1` (TASK-101, Fase 1 aprovada).
-- **Quem lê:** `financialEngine/resolver.js` (função pronta, **zero chamadores** até a Fase 2 do plano de migração conectar o motor de cálculo).
+- **Quem escreve:** `financeiroService.js` (DAL), `ConfigFinanceiraPage.jsx`, `PropostaConverterModal.jsx`, migration de backfill `026_backfill_config_faturamento_fase1`.
+- **Quem lê:** `financialEngine/resolver.js` (função pronta, **zero chamadores** enquanto o motor de cálculo não for ligado a esta coleção).
 - **Fonte única da verdade de:** regra de cobrança vigente de um contrato — ainda **não é** a fonte real usada pelo motor de cálculo (ver seção 8, dívida técnica).
-- **Observações:** collection "pronta mas órfã" — schema maduro, sem consumidor funcional até a Fase 2 do `PLANO_MIGRACAO_COMERCIAL.md`.
+- **Observações:** collection "pronta mas órfã" — schema maduro, ainda sem consumidor funcional; o motor de cálculo não a consulta.
 
 ### `centros_custo`
 - **Finalidade:** centro de custo transversal (cliente, profissional, despesa).
@@ -171,7 +170,7 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 - **Migrations relacionadas:** `008_created_planos_assistenciais`, `008_created_plano_itens`, `008_add_proposta_plano`, `008_add_origem_plano_atendimentos`, `008_add_espera_turnos_atendimentos`, `009_cascade_plano_contrato`, `008_add_personalizado_plano_itens`.
 - **Quem escreve:** `contratosService.js`; `PlanoFormModal.jsx`; `workflowExecutor.js` (passo `nova_versao_plano`/`substituir_plano_anterior` do workflow `RENOVACAO_CONTRATUAL`).
 - **Quem lê:** `usePlanoAssistencial.js`, `escalaEngine/generator.js` (geração de escala a partir do plano).
-- **Fonte única da verdade de:** o padrão de versionamento (`contrato_id`+`versao`+`status`+vigência) que `contratos` ainda não replica — referenciado como precedente em `ARQUITETURA_COMERCIAL.md` e `ARQUITETURA_CONTRATOS.md`.
+- **Fonte única da verdade de:** o padrão de versionamento (`contrato_id`+`versao`+`status`+vigência) que `contratos` ainda não replica — é o precedente a seguir quando o contrato for versionado.
 
 ### `reajustes_contratos`
 - **Finalidade:** histórico de reajustes de valor.
@@ -179,7 +178,7 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 - **Migrations relacionadas:** `004_created_reajustes_contratos`.
 - **Quem escreve:** `useReajustes.js`, `workflowExecutor.js` (`salvarReajuste`, dentro do workflow `RENOVACAO_CONTRATUAL`).
 - **Quem lê:** telas de histórico de reajuste.
-- **Observações:** vinculado a `paciente_id`, não a `contrato_id` — inconsistência com o resto do domínio comercial (que ancora tudo em `contrato_id`), identificada em `ARQUITETURA_COMERCIAL.md` como pendência da Fase C.
+- **Observações:** vinculado a `paciente_id`, não a `contrato_id` — inconsistência conhecida com o resto do domínio comercial, que ancora tudo em `contrato_id`.
 
 ---
 
@@ -198,7 +197,7 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 - **Campos principais atuais:** `paciente_id`, `mes`, `valor_receber`, `total_recebido`, `saldo_receber`, `status`. Campos legados `valor_faturado`/`valor_recebido` foram removidos por saneamento (`006_saneamento_recebimentos`) — **usar sempre `valor_receber`/`total_recebido`** (ver memória `recebimentos-colunas-duplicadas`).
 - **Migrations relacionadas:** `002_created_recebimentos_clientes`, `006_saneamento_recebimentos`, `018_add_campos_recebimentos`.
 - **Quem escreve/lê:** `financeiroService.js`; `useRecebimentos.js` (`consolidarMes`); `RecebimentosPage.jsx`.
-- **Observações:** apesar da migration de saneamento afirmar "nenhum código de produção lê os campos legados", `apps/pocketbase/pb_hooks/alerta-recebimento-vencido.pb.js` ainda referencia `valor_faturado` como fallback morto (achado de sessão anterior, `AUD-002`). Sem vínculo com `contrato_id`/`competencia_id` hoje (Fase E do plano de migração comercial, ainda pendente).
+- **Observações:** apesar da migration de saneamento afirmar "nenhum código de produção lê os campos legados", `apps/pocketbase/pb_hooks/alerta-recebimento-vencido.pb.js` ainda referencia `valor_faturado` como fallback morto. Sem vínculo com `contrato_id`/`competencia_id` hoje — vínculo ainda pendente.
 
 ### `adiantamentos`
 - **Finalidade:** adiantamento salarial ao profissional, descontado no fechamento.
@@ -217,7 +216,7 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 - **Campos principais:** espelha `config_faturamento` do lado do profissional — `profissional_id`, `base_calculo`, `ciclo`, `gatilho_data`, `valor_fixo`, `forma_calculo`, `vigencia_inicio`/`vigencia_fim`, `ativo`, `centro_custo_id`.
 - **Migrations relacionadas:** `006_created_config_pagamento`.
 - **Quem escreve/lê:** `cuidadorasService.js`.
-- **Observações:** mesmo padrão e mesmo risco de "schema pronto, consumidor a confirmar" que `config_faturamento` — não verificado nesta rodada se `usePagamentos.js` já lê esta coleção ou se ainda depende só de `profissional_clientes`/`cuidadoras` (candidato a investigação futura).
+- **Observações:** mesmo padrão e mesmo risco de "schema pronto, consumidor a confirmar" que `config_faturamento` — está em aberto se `usePagamentos.js` lê esta coleção ou se ainda depende só de `profissional_clientes`/`cuidadoras`.
 
 ---
 
@@ -263,18 +262,15 @@ Convenção usada em cada entrada: **Finalidade**, **Campos principais**,
 
 ## 7. Observações gerais sobre o padrão de schema
 
-Praticamente todas as coleções criadas a partir da Sprint "FASE 1" do domínio comercial (`contratos`, `config_faturamento`, `config_pagamento`, `centros_custo`, `competencias`, `planos_assistenciais`, `plano_itens`) seguem um padrão consistente de campos de auditoria (`origem`, `criado_por`, `observacoes`, `created`, `updated`) e regra de acesso uniforme (`@request.auth.id != ''` para todas as operações) — não há regras de acesso por papel (`role`) a nível de coleção, o controle de acesso por papel é feito na camada de aplicação (`RoleGuard`, `permissions.js`), não no PocketBase.
+Praticamente todas as coleções do núcleo comercial (`contratos`, `config_faturamento`, `config_pagamento`, `centros_custo`, `competencias`, `planos_assistenciais`, `plano_itens`) seguem um padrão consistente de campos de auditoria (`origem`, `criado_por`, `observacoes`, `created`, `updated`) e regra de acesso uniforme (`@request.auth.id != ''` para todas as operações) — não há regras de acesso por papel (`role`) a nível de coleção, o controle de acesso por papel é feito na camada de aplicação (`RoleGuard`, `permissions.js`), não no PocketBase.
 
 ---
 
 ## Apêndice — Inventário de Coleções
 
-> **Conteúdo consolidado a partir de:** `INVENTARIO_COLECOES.md` (Sprint H2, 26/06/2026 — anterior a este documento). Traz uma visão complementar por criticidade/módulo e uma lista de campos depreciados e oportunidades de simplificação não repetidas acima.
+> Visão complementar por criticidade/módulo, com a lista de campos depreciados e as oportunidades de simplificação não repetidas acima.
 
-# INVENTÁRIO DE COLEÇÕES POCKETBASE — SALUTIS CARE OS
-
-> **Sprint H2 — Auditoria Arquitetural**
-> Data: 26/06/2026 | Tipo: Diagnóstico — sem alterações de código
+## Inventário de coleções PocketBase — Salutis Care OS
 
 ---
 

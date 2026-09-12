@@ -31,10 +31,10 @@ O conteúdo de hoje, montado a partir da auditoria de treinamento
 | Trilhas (currículo por perfil) | 9 | `apps/web/src/lib/academy/catalog/trilhas.js` |
 | Cursos | 32 | `apps/web/src/lib/academy/catalog/cursos/` (9 arquivos) |
 | Aulas | 102 | dentro dos cursos, em módulos |
-| Avaliações (quiz por área) | 9 (82 questões) | `apps/web/src/lib/academy/catalog/avaliacoes.js` |
+| Avaliações (quiz por área) | 9 (84 questões) | `apps/web/src/lib/academy/catalog/avaliacoes.js` |
 | Exercícios práticos | 26 | `apps/web/src/lib/academy/catalog/exercicios.js` |
 | Feature IDs do produto | 38 | `apps/web/src/lib/academy/featureRegistry.js` |
-| Coleções PocketBase | 6 | migrations 212 e 213 |
+| Coleções PocketBase | 6 | migrations 228 e 229 |
 
 ### O que a Academia é
 
@@ -76,7 +76,7 @@ O conteúdo de hoje, montado a partir da auditoria de treinamento
 ### ADR-ACAD-001 — Catálogo em código, dado do aluno no banco
 
 **Status:** aceita · 21/08/2026 · implementada em `lib/academy/catalog/` e nas
-migrations 212/213.
+migrations 228/229.
 
 #### Contexto
 
@@ -94,7 +94,7 @@ Tratar as duas coisas do mesmo jeito seria confortável e errado.
 
 | # | Alternativa | Por que foi descartada |
 |---|---|---|
-| (a) | **Tudo em PocketBase**, com CRUD de conteúdo na UI: coleções de trilha, curso, aula, bloco de conteúdo, questão; administração edita tudo por formulário. | O conteúdo perde revisão de código. Uma aula que ensina o ciclo da Competência descreve procedimento financeiro com consequência real; alterá-la por formulário, sem diff, sem revisor e sem histórico de PR, dá a um material de treinamento menos rastreabilidade do que o produto que ele ensina. Além disso, o gabarito das avaliações e a integridade referencial (trilha → curso → aula → exercício) passariam a ser validados em runtime, contra um banco, em vez de na carga e no CI. |
+| (a) | **Tudo em PocketBase**, com CRUD de conteúdo na UI: coleções de trilha, curso, aula, bloco de conteúdo, questão; administração edita tudo por formulário. | O conteúdo perde revisão de código. Uma aula que ensina o ciclo da Competência descreve procedimento financeiro com consequência real; alterá-la por formulário, sem diff, sem revisor e sem histórico de PR, dá a um material de treinamento menos rastreabilidade do que o produto que ele ensina. Além disso, o gabarito das avaliações e a integridade referencial (trilha → curso → aula → exercício) passariam a ser validados em runtime, contra um banco, em vez de na construção de cada nó e na carga do módulo. |
 | (b) | **Tudo em Markdown estático**, como `docs/treinamento/`. | Funciona para ler, não para medir. Markdown não tem como registrar que o colaborador X concluiu a aula Y, tirou 90 na avaliação da trilha financeira e tem certificado vigente até tal data. Sem persistência por usuário não existe progresso, não existe certificação e não existe painel de progresso da equipe. Também não há como aplicar RBAC a um arquivo estático. |
 | (c) | **Híbrido** — catálogo em código, dado do aluno no banco. | **Adotada.** |
 
@@ -108,15 +108,12 @@ request, com IDs estáveis.
 
 O **dado por usuário** (matrícula, progresso, tentativa, certificado) e o **estado
 editorial** (status de publicação, fila de revisão, metadados de vídeo) vivem no
-PocketBase — 6 coleções, migrations 212 e 213.
+PocketBase — 6 coleções, migrations 228 e 229.
 
 A fronteira exata, campo a campo, está em [DATA_MODEL.md](DATA_MODEL.md).
 
 > **Nota de referência.** O cabeçalho da migration 228 remete o leitor a
-> `docs/academia/ARQUITETURA.md` para o registro desta ADR. Esse
-> caminho **não existe** na árvore de trabalho: o documento é este
-> (`docs/academia/ARQUITETURA.md`). A referência da migration ficou defasada
-> quando a documentação do módulo foi consolidada em `docs/academia/`.
+> `docs/academia/ARQUITETURA.md` para o registro desta ADR — este documento.
 
 #### Por que o híbrido
 
@@ -211,9 +208,9 @@ com Feature ID inexistente ou com typo.
 - A mudança de uma rota exige **uma** edição — o campo `rotas` da feature — e
  nenhum conteúdo é tocado.
 - Uma feature sem aula seria conteúdo faltando; uma aula sem Feature ID válido
- seria conteúdo órfão. A cobertura atual é **38 de 38 (100%)**, conforme
- [MATRIZ_RASTREABILIDADE.md](MATRIZ_RASTREABILIDADE.md), gerada a partir do
- código por.
+ seria conteúdo órfão. As 38 features do registro têm conteúdo vinculado; o
+ cruzamento feature ↔ aula está em
+ [MATRIZ_RASTREABILIDADE.md](MATRIZ_RASTREABILIDADE.md).
 - Aula puramente conceitual (glossário, governança) pode não declarar feature:
  o campo é opcional. Quando presente, é validado.
 
@@ -308,16 +305,17 @@ por avaliação:
 | Avaliação | Código | Questões | Nota mínima | Tentativas |
 |---|---|---|---|---|
 | Onboarding | `AVAL-ONB` | 10 | 80 | 3 |
-| Comercial | `AVAL-COM` | 10 | 80 | 3 |
+| Comercial | `AVAL-COM` | 11 | 80 | 3 |
 | Operação | `AVAL-OPS` | 10 | 80 | 3 |
 | Assistencial | `AVAL-ASS` | 8 | 75 | 3 |
-| Financeiro | `AVAL-FIN` | 10 | **90** | 3 |
+| Financeiro | `AVAL-FIN` | 11 | **90** | 3 |
 | Documentos | `AVAL-DOC` | 8 | 75 | 3 |
 | RH | `AVAL-RH` | 8 | 75 | 3 |
 | Gestão | `AVAL-GES` | 8 | 75 | 3 |
 | Administração | `AVAL-ADM` | 10 | 80 | 3 |
 
-Total: **82 questões**. O financeiro é o único módulo crítico com corte 9/10.
+Total: **84 questões**. O financeiro é o único módulo crítico: corte de 90%, ou
+10 acertos em 11.
 
 #### Limitação reconhecida
 
@@ -437,14 +435,14 @@ Enquanto isso não for exigido, a limitação é aceita e declarada.
 └──────────────────────────────────────┘ │
  │
 ┌─────────────────────────────────────────────────────▼────────────────────┐
-│ POCKETBASE — 6 coleções (migrations 212 e 213) │
+│ POCKETBASE — 6 coleções (migrations 228 e 229) │
 │ │
-│ 212 academia_matriculas dono ou admin · append por dono │
+│ 228 academia_matriculas dono ou admin · append por dono │
 │ academia_progresso dono ou admin · upsert por dono │
 │ academia_avaliacao_tentativas dono ou admin · APPEND-ONLY │
 │ academia_certificados dono ou admin · APPEND-ONLY │
 │ │
-│ 213 academia_assets leitura autenticado · escrita admin│
+│ 229 academia_assets leitura autenticado · escrita admin│
 │ academia_conteudo_status leitura autenticado · escrita admin│
 │ │
 │ Binário de vídeo → pb_data/storage (campo `file`), NUNCA em coluna. │
@@ -583,19 +581,7 @@ leva a `/academia/aula/:id` e fecha o painel na navegação, já que ele é
 
 ---
 
-## 6. Testes
-
-| Arquivo | O que garante |
-|---|---|
-
-Fora de `lib/academy/`, o módulo tem mais dois arquivos de teste:
-
-| Arquivo | O que garante |
-|---|---|
-| | orquestração do hook: carga em uma viagem, escrita otimista e reversão, idempotência de `matricular`, bloqueio por limite de tentativas, emissão de certificado |
-| | contrato da DAL: filtros, upsert de progresso, corrida de índice único, retornos nulos sem usuário autenticado |
-
-## 7. Achados registrados durante a implementação
+## 6. Achados registrados
 
 Documentados aqui porque explicam decisões visíveis no código:
 

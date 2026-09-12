@@ -1,8 +1,6 @@
 # Design Doc — Radio (Família 12)
 
 **Status:** Construído · 2026-07-29
-**Fase:** Data Entry Avançado (construção) — quarta das cinco peças
-(DatePicker ✅, CurrencyInput ✅, Checkbox ✅, **Radio**, Switch)
 **Decisão de arquitetura:** [ADR-DS-010](../adrs/ADR_DS_010_CONTROLES_NATIVOS_SEM_RADIX.md)
 (reaplicada, não uma nova ADR — ver seção 2)
 
@@ -86,27 +84,9 @@ só o import — inclusive para os 2 arquivos com o achado de `onChange`
 incorreto, que precisarão de uma correção pequena e específica (trocar o
 nome da prop), não uma reescrita.
 
-## 6. Testes adicionados
+## 6. Pendências
 
-Ver seção 3.
-
-## 7. Validação
-
-- **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
- históricas + 4 artefato do sandbox), zero regressão — ver resultado
- detalhado no relatório de entrega;
-- **Build:** sucesso;
-- `Radio` não tem `__browser__` spec própria — mesmo status de `Empty`/`Skeleton`/`Alert`/`DatePicker`/`CurrencyInput`/`Checkbox`.
-
-## 8. Pendências
-
-- Migração dos 4 arquivos legados — adiada para a fase consolidada já
- combinada; os 2 arquivos com `onChange` incorreto (`LeadFormModal.jsx`,
- `VisitaTecnicaWizard.jsx`) precisarão da correção de nome de prop descrita
- na seção 5, documentada em `Radio.docs.md` para quem for migrar;
-- `Switch` (última peça da Fase Data Entry Avançado) enfrenta a mesma
- pergunta Radix-vs-nativo que ADR-DS-010 já respondeu para Checkbox e
- Radio — decide no seu próprio Design Doc, aplicando o mesmo
- raciocínio-padrão, sem necessariamente precisar de uma ADR nova (mesmo
- caso desta peça).
+- Migração dos 4 arquivos que ainda usam `components/ui/radio-group.jsx`; os
+ 2 com `onChange` incorreto (`LeadFormModal.jsx`, `VisitaTecnicaWizard.jsx`)
+ precisam da correção de nome de prop descrita na seção 5, também registrada
+ em `Radio.docs.md`.

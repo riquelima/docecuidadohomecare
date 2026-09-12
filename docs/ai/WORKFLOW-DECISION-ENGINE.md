@@ -1,4 +1,4 @@
-# WORKFLOW-DECISION-ENGINE.md — Missão 022 (Workflow Decision Engine, PD-50)
+# Workflow Decision Engine
 
 > Resolve a pendência PD-50 (Missão 021, `ISA-WORKFLOW-ORCHESTRATION.md` §2,
 > `DECISIONS.md` D-125): a fundação de workflow multi-agente (Missão 021)

@@ -1,7 +1,8 @@
+# Pacientes
 
 ## Objetivo
 
-Jornada do paciente, matriz assistencial e documentação clínica.
+Jornada do paciente, agregado Paciente, Workspace do Paciente e documentação clínica.
 
 ## Arquitetura
 
@@ -17,7 +18,7 @@ Jornada do paciente, matriz assistencial e documentação clínica.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
-**Anexos — especificações funcionais de documentos clínicos/cadastrais** (conteúdo original preservado sem alteração; cada um define um tipo de registro distinto gerado pelo sistema, referenciados por `ARCHITECTURE.md`):
+**Anexos — especificações funcionais de documentos clínicos/cadastrais.** Cada um define um tipo de registro gerado pelo sistema e é referenciado por `ARCHITECTURE.md`:
 
 - [anexos/FICHA_CADASTRO_PACIENTE.md](anexos/FICHA_CADASTRO_PACIENTE.md)
 - [anexos/FICHA_CADASTRO_CLIENTE.md](anexos/FICHA_CADASTRO_CLIENTE.md)

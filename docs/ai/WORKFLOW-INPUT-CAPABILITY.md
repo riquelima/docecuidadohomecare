@@ -1,4 +1,4 @@
-# WORKFLOW-INPUT-CAPABILITY.md — Missão 035 (Workflow Preconditions + Business Absence Semantics)
+# Workflow Input Capability
 
 ## 1. O campo `requiredInputs`
 

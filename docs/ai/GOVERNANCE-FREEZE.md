@@ -1,4 +1,4 @@
-# GOVERNANCE-FREEZE.md — Congelamento Oficial da Governança do Salutis Agent OS (Missão 010)
+# Congelamento Oficial da Governança do Salutis Agent OS
 
 > **CONGELADO.** Este documento é, a partir da Missão 010, **a fonte única de consulta** para toda
 > regra de governança de agente (autonomia, permissões, policy, aprovação humana, auditoria, kill

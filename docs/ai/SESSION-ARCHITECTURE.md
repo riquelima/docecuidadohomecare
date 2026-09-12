@@ -1,4 +1,4 @@
-# SESSION-ARCHITECTURE.md — Conversation Context vs. Transactional State (Missão 014)
+# Conversation Context vs. Transactional State
 
 > Enunciado, seção 5. Módulo: `apps/agent-runtime/src/isa/channel/whatsapp/
 > iwaSession.js`, sobre `channelSession.js` (Missão 012, reutilizado sem

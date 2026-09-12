@@ -1,4 +1,4 @@
-# ISA-WORKFLOW-ORCHESTRATION.md — Missão 021 (Multi-Agent Workflow Foundation)
+# ISA Workflow Orchestration
 
 > Cobre o enunciado seção 11: "a ISA deve conseguir gerar um plano de execução multiagente
 > estruturado... não criar planejamento probabilístico, a estrutura deve ser determinística e

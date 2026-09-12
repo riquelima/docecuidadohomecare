@@ -1,6 +1,6 @@
 # Skeleton — Família 8
 
-**DS v1.0.0** · Especificação: `API_REFERENCE.md` §8 · Cap. 12 · Fase Feedback (construção)
+**DS v1.0.0** · Cap. 12
 Decisão: [Design Doc](../../../../../../docs/design-system/anexos/DESIGN_DOC_SKELETON.md)
 
 ## Objetivo
@@ -21,7 +21,7 @@ Tamanho e forma vêm do `className` do chamador (altura, largura, raio) — o
 convenção do legado (`@/components/ui/skeleton`): quem sabe o tamanho do
 dado que vai chegar é quem chama, não o componente.
 
-## O delay de 200ms (BUG-024)
+## O delay de 200ms
 
 ```jsx
 <Skeleton /> {/* delay=200 por padrão */}
@@ -31,12 +31,11 @@ dado que vai chegar é quem chama, não o componente.
 Por padrão, o `Skeleton` não aparece nos primeiros 200ms. Se o dado chegar
 antes disso — comum em fetch local (PocketBase) —, o skeleton nunca chega a
 ser visível: elimina o "véu" cinza de navegações rápidas. Este comportamento
-existia no legado (BUG-024) e foi preservado aqui, byte a byte na lógica.
+existia no legado e foi preservado aqui, byte a byte na lógica.
 
 Use `delay={0}` quando o `Skeleton` já está atrás de um `if (loading)` que o
 próprio chamador decidiu — não faz sentido debouncar duas vezes. É o padrão
-que `BaseKPICardSkeleton`, `WidgetLoadingState` e `ChartLoadingState` (Fase
-Feedback, migração futura) já usam.
+que `BaseKPICardSkeleton`, `WidgetLoadingState` e `ChartLoadingState` já usam.
 
 ## Regras duras
 
@@ -52,13 +51,12 @@ Feedback, migração futura) já usam.
 
 - `aria-hidden="true"` por padrão — decorativo, nunca a fonte da mensagem de
  carregamento;
-- `prefers-reduced-motion` remove a animação, mantendo a forma estática;
-- verificado com jest-axe sozinho e na matriz.
+- `prefers-reduced-motion` remove a animação, mantendo a forma estática.
 
 ## Personalização (Theme Global)
 
 Camada 3: `--ds-skeleton-bg`, `--ds-skeleton-radius` — os MESMOS tokens que o
-`CardSkeleton` já usava desde a Fase 5; nenhum token novo nesta construção.
+`CardSkeleton` usa; nenhum token novo.
 Trocar `--ds-skeleton-bg` repinta os dois de uma vez.
 
 ## Impacto UX

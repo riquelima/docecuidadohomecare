@@ -1,49 +1,46 @@
-# ENGINE_BOUNDARIES.md — Fronteiras oficiais dos motores do Salutis Care OS
+# Fronteiras oficiais dos motores do Salutis Care OS
 
-> ✅ **ESTADO VERIFICADO — Fase 7, 11/09/2026 (HEAD `228556a`).**
-> A tabela abaixo nomeia **24 motores** e cobre os 21 nomes reais de
-> `apps/web/src/lib/` **sem nenhuma lacuna** — isso foi confirmado motor a
-> motor. O inventário completo da Fase 7 encontrou **39 unidades com forma de
-> motor**, porque conta também os motores internos que este documento não
-> endereça: `sdp/engine/*`, `sdp/platform/*`, `smartHeader/{SmartHeader,Priority,Rotation}Engine`,
-> `academy/{assessment,certification,progress}Engine` e `globalSearch/GlobalSearchEngine`.
->
-> **Correção de estado 1:** a dívida **R4.1 item 2** ainda descrita aqui como
-> pendente — "escreve estado de atendimento no banco" — **já foi paga**.
-> Confirmado linha a linha por verificação adversarial independente.
->
-> **Correção de estado 2:** a nota "Preservado deliberadamente […] os efeitos de
-> evento em `operationalStateEngine/validator.js:38`" está errada nas duas
-> pontas. No HEAD atual, `:38` é comentário, e **os efeitos de evento não existem
-> mais nesse arquivo**: sobrou um import morto em `:41`
-> (`eventBus`, `atendimentoFinalizado`, `escalaCancelada`), cujos três símbolos
-> aparecem **uma única vez cada um no arquivo inteiro — na própria linha de
-> import**. Os comentários C25 em `:38-40` registram a aposentadoria de
-> `alterarEstadoPaciente` que levou os eventos embora.
->
-> **Sete motores existem sem linha nesta tabela**, contra a regra escrita acima:
-> `academy/{assessment,certification,progress}Engine`,
-> `smartHeader/{SmartHeader,Priority,Rotation}Engine`, `sdp/platform/smart-layout`
-> (que se autodenomina "SDP · Smart Layout Engine" e tem família de erro própria)
-> e `sdp/platform/template-registry`.
->
-> **O `businessRulesEngine` tem 11 referências em teste e nenhuma o exercita** —
-> todas são `vi.mock` que o substituem, comentário ou string. Seu caminho real
-> existe (`escalaEngine/validator.js:592,632,647` e
-> `operationalStateEngine/validator.js:114` chamam `bre.avaliar`), mas nenhum
-> teste o percorre.
->
-> Sobre R4.1 em geral: das 39 unidades, **10 tocam IO**, e **7 delas são
-> arquivos `resolver.js`** — ou seja, a convenção `<engine>/resolver.js` já
-> É a fronteira R4.1 implementada, não uma violação dela. As exceções reais
-> são `workflowEngine/workflowExecutor.js` (264 KB, 134 chamadas
-> `pb.collection(`, 76 de escrita) e `configurationEngine.js` (3 sítios de
-> `localStorage`, incluindo `:884`).
->
-> Medição completa: REESTRUTURACAO_FASE7_2026-09.md §G.
+> **Regra-mãe (R4.1):** Engine = só regra pura, predicados, máquinas de
+> estado e payloads. Service = só orquestração, IO, timeline e auditoria.
+> Nenhum engine novo nasce sem linha nesta tabela.
 
-> 2026-07-13 · Criado na consolidação pré-E2 (EPIC CRM-002) por diretriz do product owner.
-> Regra-mãe: **R4.1** (`DECISOES_ARQUITETURAIS_CENARIOS.md`) — Engine = só regra pura/predicados/máquinas de estado/payloads; Service = só orquestração/IO/timeline/auditoria. Nenhum engine novo nasce sem linha nesta tabela.
+## O que a tabela cobre, e o que fica de fora
+
+A tabela abaixo nomeia **24 motores** e cobre, sem lacuna, os 21 nomes reais
+de `apps/web/src/lib/`. O repositório tem, ao todo, **39 unidades com forma
+de motor**: a diferença são os motores internos que este documento não
+endereça — `sdp/engine/*`, `sdp/platform/*`,
+`smartHeader/{SmartHeader,Priority,Rotation}Engine`,
+`academy/{assessment,certification,progress}Engine` e
+`globalSearch/GlobalSearchEngine`.
+
+**Oito motores existem sem linha nesta tabela**, contra a regra acima:
+`academy/{assessment,certification,progress}Engine`,
+`smartHeader/{SmartHeader,Priority,Rotation}Engine`, `sdp/platform/smart-layout`
+(que se autodenomina "SDP · Smart Layout Engine" e tem família de erro
+própria) e `sdp/platform/template-registry`.
+
+## Onde a fronteira R4.1 realmente se apoia
+
+Das 39 unidades, **10 tocam IO**, e **7 delas são arquivos `resolver.js`** —
+ou seja, a convenção `<engine>/resolver.js` É a fronteira R4.1
+implementada, não uma violação dela. As exceções reais são
+`workflowEngine/workflowExecutor.js` (264 KB, 134 chamadas `pb.collection(`,
+76 de escrita) e `configurationEngine.js` (3 sítios de `localStorage`,
+incluindo `:884`).
+
+O `operationalStateEngine` não emite mais efeitos de evento. Em
+`operationalStateEngine/validator.js` sobrou um import morto em `:41`
+(`eventBus`, `atendimentoFinalizado`, `escalaCancelada`): os três símbolos
+aparecem uma única vez cada um no arquivo inteiro, na própria linha de
+import. Os comentários em `:38-40` registram a aposentadoria de
+`alterarEstadoPaciente`, que levou os eventos embora.
+
+O `businessRulesEngine` é chamado de verdade: `escalaEngine/validator.js`
+(`:592`, `:632`, `:647`) e `operationalStateEngine/validator.js` (`:114`)
+invocam `bre.avaliar`.
+
+## Tabela de fronteiras
 
 | Engine | Responsabilidade ÚNICA | Nunca faz |
 |---|---|---|
@@ -77,74 +74,48 @@ Existem por decisão, e existem **fora** do contrato de pureza:
 | Providers do Smart Header | `lib/smartHeader/providers/` | Buscam o dado bruto (services + `pb`) que o `SmartHeaderEngine` consome já pronto |
 | Providers da Busca Global | `lib/globalSearch/providers/` | Idem, por domínio, para o `GlobalSearchEngine` |
 
-> **Sincronização 2026-09 — segunda passagem (Fase 2).** A primeira passagem
-> desta reestruturação adicionou três engines à tabela e **errou ao justificar
-> um deles**. A correção vem antes do resto, porque a afirmação errada está
-> commitada:
+> **Precisões sobre linhas da tabela que costumam ser mal lidas:**
 >
-> - **ERRO CORRIGIDO.** A nota anterior dizia que `alertEngine` tinha "6
-> consumidores reais, entre eles `SmartHeaderEngine`, `AlertProvider` e
-> `AlertWidget`". **`SmartHeaderEngine` e `AlertWidget` NÃO o importam** — só o
-> citam em comentário (`SmartHeaderEngine.js:91`, `AlertWidget.jsx:11`). A
-> contagem saiu de um `grep` por arquivos que MENCIONAM o nome, incluindo
-> comentários e testes — a mesma falha de método que esta reestruturação
-> apontou em auditorias anteriores. Os importadores de produção são **três**:
+> - Os importadores de produção do `alertEngine` são **três**:
 > `pages/AlertasPage.jsx:20`, `lib/dashboardGL003/filaAcao.js:17-18` e
-> `lib/smartHeader/providers/AlertProvider.js:124-125` (mais dois arquivos de
-> teste). A conclusão — o engine existe e está em uso — continua válida; a
-> prova é que estava errada.
-> - `GlobalSearchEngine` era a **quarta** violação da regra-mãe e passou batido
-> na primeira passagem: existe, é consumido por `hooks/useGlobalSearch.js:38` e
-> não tinha linha. Agora tem.
-> - A linha do `SmartHeaderEngine` apontava para o diretório
-> `lib/smartHeader/` inteiro e declarava "nunca faz IO". O ARQUIVO é puro, mas
-> `providers/` dentro dele faz IO pesado (`CoverageProvider.js:91-96`,
-> `AlertProvider.js:127-129`) — lido ao pé da letra, o contrato declarava falsa
-> uma parte do disco. A linha foi reescopada ao arquivo, e `providers/` passa a
-> estar registrado acima como a camada de IO que é.
-> - `documentEngine` continuava na tabela, mas **não existe módulo com esse nome**
-> desde a migração para a SDP; a linha aponta para onde a responsabilidade mora.
+> `lib/smartHeader/providers/AlertProvider.js:124-125`. `SmartHeaderEngine` e
+> `AlertWidget` **não o importam** — apenas o citam em comentário
+> (`SmartHeaderEngine.js:91`, `AlertWidget.jsx:11`). Contar por `grep` de
+> menções ao nome, e não por import real, infla essa lista.
+> - `GlobalSearchEngine` existe, é consumido por `hooks/useGlobalSearch.js:38`
+> e tem linha própria na tabela.
+> - A linha do `SmartHeaderEngine` descreve **o arquivo**, não o diretório:
+> `lib/smartHeader/SmartHeaderEngine.js` é puro, mas `providers/` dentro dele
+> faz IO pesado (`CoverageProvider.js:91-96`, `AlertProvider.js:127-129`) e
+> está registrado acima como a camada de IO que é.
+> - `documentEngine` **não é um módulo com esse nome**: a responsabilidade vive
+> na SDP, e a linha da tabela aponta para onde ela mora.
 >
-> **A exceção do `workflowEngine`, agora nomeada.** A linha 12 autoriza
+> **A exceção do `workflowEngine` é explícita.** A linha dele autoriza
 > "orquestrar jornadas multi-collection", o que na prática são 134 chamadas
-> `pb.collection(...)` em `workflowExecutor.js` (create/update/delete inclusos).
-> Isso contradiz textualmente a regra-mãe. O código está certo — um orquestrador
-> com rollback precisa de IO —, o texto é que concedia a exceção sem nomeá-la,
-> enfraquecendo a regra para todos os outros ("se o workflowEngine pode…").
-> **É exceção explícita e única**, justificada pelo rollback transacional.
->
-> As travas automáticas abaixo verificam ESPELHAMENTO e valores comerciais, não
-> a completude desta tabela nem a pureza R4.1 — por isso a deriva passou
-> despercebida duas vezes. Ver `BACKLOG` de dívidas de pureza logo abaixo.
+> `pb.collection(...)` em `workflowExecutor.js` (create/update/delete inclusos),
+> o que contradiz textualmente a regra-mãe. O código está certo — um
+> orquestrador com rollback precisa de IO — e por isso a exceção é nomeada:
+> deixá-la implícita enfraqueceria a regra para todos os outros motores
+> ("se o workflowEngine pode…"). **É exceção única**, justificada pelo
+> rollback transacional.
 
 ---
 
-## Dívida de pureza R4.1 — inventário verificado (2026-09-11)
+## Dívida de pureza R4.1 — inventário
 
-Auditoria dos 26 módulos da camada contra a regra-mãe. **Nenhum destes é
+Os 26 módulos da camada, conferidos contra a regra-mãe. **Nenhum destes é
 código morto ou erro de quem escreveu** — são endereços errados, não lógica
-errada. Registrados aqui para que a régua deixe de ser aspiracional.
+errada. Estão registrados aqui para que a régua deixe de ser aspiracional.
 
-> **CORREÇÃO DE EVIDÊNCIA (Fase 3, 2026-09-11) — o mesmo erro, pela segunda
-> vez.** A linha do item 2 citava `validator.js:39,264,275-277,339,374` e
-> afirmava um `pacientes.update`. Conferido contra o arquivo: **as seis linhas
-> citadas são comentário ou JSDoc**, e `pacientes.update` **não existe** no
-> arquivo. O IO real são três linhas — `:42` (o import), `:356` e `:391` —
-> todas sobre `atendimentos`, todas dentro de uma única função.
+> **Régua de evidência para quem for conferir esta tabela:** um `grep` por
+> nome produz CANDIDATOS, não evidência. Evidência é a linha de código lida,
+> com a chamada visível. Contar linhas que MENCIONAM um símbolo em vez de
+> linhas que o EXECUTAM já produziu duas contagens erradas neste documento.
 >
-> A causa é a mesma que a nota da seção anterior já registrava sobre o
-> `alertEngine`: **contar linhas que MENCIONAM um símbolo em vez de linhas que
-> o EXECUTAM.** Errar assim uma vez é descuido; errar duas, no mesmo documento,
-> é método. Fica a régua, que vale para a próxima auditoria: um `grep` por nome
-> produz CANDIDATOS; evidência é a linha de código lida, com a chamada visível.
->
-> `alterarEstadoPaciente` foi aposentada no CICLO 25 e hoje só devolve
+> `alterarEstadoPaciente` está aposentada e hoje só devolve
 > `resultadoBloqueado` (`validator.js:270-318`) — não tem IO para mover nem
-> call site de produção. Não entra em refatoração nenhuma.
->
-> Acrescentado ao item 4 o `operationalStateEngine/resolver.js`, que tem
-> exatamente a mesma forma dos outros dois (o próprio arquivo admite a cópia
-> em `:11`) e não estava na tabela.
+> call site de produção, e por isso não entra em refatoração nenhuma.
 
 | # | Módulo | Violação | Evidência |
 |---|---|---|---|
@@ -169,24 +140,24 @@ services/escalaEngineService.js:19 → export * from '@/lib/escalaEngine'
 ```
 
 Os cabeçalhos declaram a intenção: *"criado exclusivamente para eliminar os
-imports diretos `@/lib/<engine>`"*. A TASK-ARCH-002 resolveu o eixo de
-**camada** (UI não importa `lib/`) e não o eixo **R4.1** (IO não mora no
-engine). O sistema tem o nome da separação sem a separação.
+imports diretos `@/lib/<engine>`"*. Ou seja: o eixo de **camada** (UI não
+importa `lib/`) está resolvido, e o eixo **R4.1** (IO não mora no engine)
+não. O sistema tem o nome da separação sem a separação.
 
 **Ordem de correção, se e quando for priorizado:** dar corpo a um Service
 primeiro (ex.: `operationalStateService`, o menor), mover o IO do `validator.js`
 para lá mantendo `rules.js` puro, e só então repetir para o `financialEngine`.
 Trocar a ordem — mexer no engine antes de haver destino — só move o problema.
 
-> Preservado deliberadamente: `workflowEngine` (exceção nomeada acima) e os
-> efeitos de evento em `@/lib/domainEvents` (`coverageEngine/index.js:295`,
-> `financialEngine/events.js`, `operationalStateEngine/validator.js:38`) — que
-> são publicação de evento de domínio, classe distinta de IO de persistência e
-> tolerada pelo contrato.
+> Fora deste inventário, por decisão: o `workflowEngine` (exceção nomeada
+> acima) e a publicação de eventos de domínio via `@/lib/domainEvents`
+> (`coverageEngine/index.js:295`, `financialEngine/events.js`) — publicar
+> evento de domínio é classe distinta de IO de persistência, e o contrato a
+> tolera.
 
 ---
 
-## ⭐ Cadeia central de projeção da plataforma (homologação E2.3, 2026-07-13)
+## ⭐ Cadeia central de projeção da plataforma
 
 O **CommercialProjectionEngine** é formalmente um **CORE ENGINE** — não um helper do Comercial: ele é o transporte oficial de dados comerciais por toda a plataforma.
 
@@ -194,17 +165,17 @@ O **CommercialProjectionEngine** é formalmente um **CORE ENGINE** — não um h
 PricingEngine → CommercialProjectionEngine → Proposta → Contrato → Financeiro → PAD → Escalas → Documento Vivo
 ```
 
-### REGRA PROIBITIVA (executável — ADT + arquitetura-espelhamento)
+### REGRA PROIBITIVA
 
-> **É PROIBIDO copiar manualmente qualquer campo comercial** entre Cenário → Proposta → Contrato → Financeiro → PAD → Documento. **Sempre pelo Projection Engine** (`buildScenarioProjection` / `espelharCenarioNaProposta` / `buildNegotiationSnapshot` / `espelharPropostaNoContrato` / extensões futuras). Montagem manual de payload comercial = violação arquitetural — o ADT (campo-sonda) e o teste de arquitetura quebram o build.
+> **É PROIBIDO copiar manualmente qualquer campo comercial** entre Cenário → Proposta → Contrato → Financeiro → PAD → Documento. **Sempre pelo Projection Engine** (`buildScenarioProjection` / `espelharCenarioNaProposta` / `buildNegotiationSnapshot` / `espelharPropostaNoContrato` / extensões futuras). Montagem manual de payload comercial é violação arquitetural.
 
-Contrato oficial da cadeia: **`ScenarioProjection`** `{ campos, itens, origem, pricingAtivo }` (congelado pelo Projection Contract Test) — o mesmo contrato que a ISA consumirá.
+Contrato oficial da cadeia: **`ScenarioProjection`** `{ campos, itens, origem, pricingAtivo }` — o mesmo contrato que a ISA consumirá.
 
-### Projection Schema Version (nomenclatura oficial — homologação E2.4)
+### Projection Schema Version (nomenclatura oficial)
 
-O campo persistido `projection_version` versiona o **SCHEMA da projeção**, não a projeção em si. Documentar/comunicar sempre como **"Projection Schema Version = 1"** para nunca confundir com a versão da Proposta (DEC-005), a versão do Cenário (`versao`) ou a fotografia da negociação (o snapshot). Incrementa apenas com mudança real de shape/semântica + revisão do Projection Contract Test.
+O campo persistido `projection_version` versiona o **SCHEMA da projeção**, não a projeção em si. Documentar/comunicar sempre como **"Projection Schema Version = 1"** para nunca confundir com a versão da Proposta (DEC-005), a versão do Cenário (`versao`) ou a fotografia da negociação (o snapshot). Incrementa apenas com mudança real de shape ou de semântica.
 
-### Padrão oficial de nomenclatura da cadeia (homologação E2.4)
+### Padrão oficial de nomenclatura da cadeia
 
 Toda função de espelhamento nasce como **`espelharOrigemNoDestino()`**: `espelharCenarioNaProposta` · `espelharPropostaNoContrato` · (futuras) `espelharContratoNoFinanceiro` · `espelharContratoNoPAD` · `espelharContratoNoDocumento` · `espelharContratoNaEscala`. Nome fora do padrão em code review = recusar.
 
@@ -218,4 +189,4 @@ O `decision_id` identifica UMA decisão comercial do cliente e **nunca muda depo
 2. Nenhum módulo operacional importa/consulta Cenário diretamente (Princípio do Espelhamento).
 3. Função de espelhamento nova segue `espelharOrigemNoDestino()` e recebe linha na tabela deste documento.
 4. `decision_id` jamais reatribuído/sobrescrito; aditivo = novo `decision_id`.
-5. Mudança de shape na projeção ⇒ incrementar Projection Schema Version + atualizar Projection Contract Test + teste de serialização.
+5. Mudança de shape na projeção ⇒ incrementar a Projection Schema Version e revisar o contrato `ScenarioProjection` descrito acima.

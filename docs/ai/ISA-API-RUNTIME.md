@@ -1,4 +1,4 @@
-# ISA-API-RUNTIME.md — Missão 033 (ISA Real Pilot / API Bootstrap)
+# ISA API Runtime
 
 ## Composição (seção 4 do enunciado)
 
@@ -36,7 +36,7 @@ confirmado por construção (o arquivo só importa e chama, nunca reimplementa).
  só registra o `aliasLoader.mjs` (resolução de `@/`), sem nenhum papel em variáveis de ambiente. A
  falha real só apareceu ao rodar no Windows nativo (Node 24) fora de `npm start`/`npm run
  start:real-api` sem exportar as variáveis manualmente. 14 variáveis, todas já confirmadas presentes
- nesta missão (ver `ISA-PILOT-RESULTS.md` §PRE-FLIGHT).
+ nesta missão.
 
 ## Health Check (seção 6)
 

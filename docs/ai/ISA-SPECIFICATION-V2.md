@@ -1,4 +1,4 @@
-# ISA-SPECIFICATION-V2.md — Especificação Técnica Formal da ISA (Missão 010, fundação implementada na 011)
+# Especificação Técnica Formal da ISA
 
 > **DOCUMENTO AUTORITATIVO PARA ISA — supersede a Parte 3 de `IRMA-ISA-ARCHITECTURE.md` e o histórico
 > `ISA-SPECIFICATION.md` (Missão 005).** Nenhum dos dois documentos anteriores é apagado — ambos
@@ -129,7 +129,7 @@ usuário", §4) — nunca por decidir a aprovação ela mesma.
 
 Toda decisão de roteamento gera registro em `timeline_events` com `correlationId`, gerado pelo Policy
 Layer centralizado — mesmo padrão já usado por IOPS/IESC desde as Missões 004/006, comprovado contra
-dado real na Missão 008 (`REAL-RUNTIME-VALIDATION.md` §10).
+dado real na Missão 008.
 
 ## 15. Observabilidade
 
@@ -169,7 +169,7 @@ explícita do enunciado daquela missão.
 
 **Atualização Missão 011 (ISA FOUNDATION):** a **fundação real em código** dos 8 estágios do
 pipeline (INGRESS/IDENTITY/INTENT/CONTEXT/ROUTING/AGENT INVOCATION/RESULT/RESPONSE/AUDIT) foi
-implementada e testada (66 testes novos) em `apps/agent-runtime/src/isa/` — ver
+implementada em `apps/agent-runtime/src/isa/` — ver
 [`ISA-IMPLEMENTATION.md`](ISA-IMPLEMENTATION.md) para o detalhe completo por módulo, e
 [`ISA-INGRESS-CONTRACT.md`](ISA-INGRESS-CONTRACT.md)/[`ISA-IDENTITY.md`](ISA-IDENTITY.md)/
 [`ISA-INTENT.md`](ISA-INTENT.md)/[`ISA-CONTEXT.md`](ISA-CONTEXT.md)/

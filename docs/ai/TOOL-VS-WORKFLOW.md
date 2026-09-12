@@ -1,4 +1,4 @@
-# TOOL-VS-WORKFLOW.md — Missão 022 (Workflow Decision Engine, PD-50)
+# Tool VS Workflow
 
 > Enunciado secão 5: "definir uma regra objetiva... não criar heurísticas
 > arbitrárias, registrar a regra." Este documento É o registro dessa

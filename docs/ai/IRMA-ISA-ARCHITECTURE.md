@@ -1,31 +1,28 @@
-# IRMA-ISA-ARCHITECTURE.md — Arquitetura Oficial Consolidada (Missão 009, atualizada na Missão 010)
+# Arquitetura IRMA ↔ ISA — Topologia Consolidada
 
 > **DOCUMENTO AUTORITATIVO PARA TOPOLOGIA/INTEGRAÇÃO.** Consolida, sem duplicar,
-> `ARCHITECTURE-IRMA-ISA.md` (Missão 002 — proposta original) e `ISA-SPECIFICATION.md` (Missão 005 —
-> especificação técnica da ISA v1), somando o estado real de implementação confirmado pelas Missões
-> 006-008. Os dois documentos originais são mantidos no repositório por valor histórico (cada um leva,
-> no topo, um ponteiro para este arquivo). **Revisão Missão 010**: o detalhe específico de IRMA foi
-> aprofundado em [`IRMA-SPECIFICATION.md`](IRMA-SPECIFICATION.md) e o de ISA em
-> [`ISA-SPECIFICATION-V2.md`](ISA-SPECIFICATION-V2.md) — este documento continua sendo a referência de
-> **topologia e integração com o Salutis Core** (§1-8 abaixo), mas para missão/responsabilidades/
-> limites/contexto/memória/tools detalhados de cada camada, ver os dois documentos de Missão 010.
-> Nenhuma linha de código foi alterada para produzir esta consolidação; convenção
-> CONFIRMADO/INFERIDO/PENDENTE idêntica a `MAPA.md` desde a Missão 002.
+> `ARCHITECTURE-IRMA-ISA.md` (proposta original) e `ISA-SPECIFICATION.md` (especificação técnica da
+> ISA v1). Os dois documentos originais são mantidos no repositório por valor histórico (cada um
+> leva, no topo, um ponteiro para este arquivo). O detalhe específico de IRMA está em
+> [`IRMA-SPECIFICATION.md`](IRMA-SPECIFICATION.md) e o de ISA em
+> [`ISA-SPECIFICATION-V2.md`](ISA-SPECIFICATION-V2.md) — este documento é a referência de
+> **topologia e integração com o Salutis Core** (§1-8 abaixo); para
+> propósito/responsabilidades/limites/contexto/memória/tools detalhados de cada camada, ver aqueles
+> dois. Convenção CONFIRMADO/INFERIDO/PENDENTE usada em todo o documento.
 
 ## 1. Princípio central
 
 **Reaproveitar a visão já registrada no roadmap do produto, formalizar a hierarquia que faltava.**
-O nome e significado de **ISA** (já em v2.0.0) não mudam — o que
-a Missão 002 formalizou foi a camada acima dela, **IRMA**, responsável por engenharia, governança,
-arquitetura, segurança, QA, automação e evolução do próprio Agent OS, nunca pela operação do negócio
-em si.
+O nome e significado de **ISA** (já em v2.0.0) não mudam — o que se formaliza é a camada acima
+dela, **IRMA**, responsável por engenharia, governança, arquitetura, segurança, QA, automação e
+evolução do próprio Agent OS, nunca pela operação do negócio em si.
 
 ```
 IRMA (Intelligence Resource Master)
  │ estratégia · engenharia · arquitetura · governança · segurança · QA · automação · Agent Factory
  │ NÃO executa operação do negócio — é meta-nível
  │
- ├── Frentes corporativas diretas (Missão 005/009, ver AGENT-TAXONOMY.md §4):
+ ├── Frentes corporativas diretas (ver AGENT-TAXONOMY.md §4):
  │ IEN · IOP · IQA · IMG · IRH · IJUR · IDAT · ISEC · IADM — nenhuma é AGENT
  ▼
 ISA (Intelligence Service Assistencial)
@@ -33,7 +30,7 @@ ISA (Intelligence Service Assistencial)
  │ operacional (canal principal hoje: WhatsApp, decisão já registrada no roadmap)
  ▼
 Agentes de Domínio (ICRM · IPAD · ICON · IDOC · IESC · IOPS · IFIN)
- │ um por domínio de negócio mapeado em DISCOVERY-SALUTIS.md §10
+ │ um por domínio de negócio do Salutis
  ▼
 Agentes Especialistas (SUB-AGENT) — nascem quando um domínio/ISA precisa de canal/contexto/tools
  │ próprios, nunca antes do Service subjacente existir em código real
@@ -44,37 +41,36 @@ Workflows / Eventos / Tools
  │ (agent-os-core, tools sempre referência a Service já existente, nunca reimplementação)
  ▼
 Salutis Core
- (PocketBase + Engines + Services + Collections — sistema real descrito em DISCOVERY-SALUTIS.md)
+ (PocketBase + Engines + Services + Collections)
 ```
 
 ## 2. IRMA — Responsabilidades e Fronteiras
 
-> Ver [`IRMA-SPECIFICATION.md`](IRMA-SPECIFICATION.md) (Missão 010) para o detalhe completo de
-> missão/competências/limites/Agent Factory/governança/priorização/escalada/auditoria — esta seção
-> permanece como resumo de topologia.
+> Ver [`IRMA-SPECIFICATION.md`](IRMA-SPECIFICATION.md) para o detalhe completo de
+> propósito/competências/limites/Agent Factory/governança/priorização/escalada/auditoria — esta
+> seção é o resumo de topologia.
 
-**DESIGN — nenhum código de IRMA implementado até a Missão 008.** IRMA não tem estado operacional de
-negócio — sua unidade de trabalho é o **sistema de agentes em si**:
+**DESIGN — IRMA não tem código próprio.** IRMA também não tem estado operacional de negócio: sua
+unidade de trabalho é o **sistema de agentes em si**:
 
 - **Estratégia/Arquitetura**: mantém a topologia de agentes (`AGENT-TOPOLOGY.md`) atualizada; única
  autoridade que aprova a criação de um novo agente de domínio ou especialista.
 - **Agent Factory**: processo formal e repetível para nascer um novo agente — template de
- responsabilidade, fronteiras, tools permitidas, autonomia inicial sempre **LOW**, plano de teste
- antes de produção. Ver `AGENT-LIFECYCLE.md` (Missão 009) para a formalização completa dos estágios.
+ responsabilidade, fronteiras, tools permitidas, autonomia inicial sempre **LOW**, verificação
+ antes de produção. Ver `AGENT-LIFECYCLE.md` para a formalização completa dos estágios.
 - **Segurança**: dona da política de quais Services cada agente pode chamar e dos limites de RBAC que
  um agente herda (nunca mais privilégio que o papel humano equivalente) — **implementada em código**
- desde a Missão 005 via Permission Model + Policy Layer + Client Guard (`apps/agent-os-core`), e
- reforçada na Missão 007 com o papel formal `agente_sistema` (`AGENT-RBAC.md`).
+ via Permission Model + Policy Layer + Client Guard (`apps/agent-os-core`), com o papel formal
+ `agente_sistema` (`AGENT-RBAC.md`).
 - **QA**: dona do requisito de shadow mode obrigatório com métricas de precisão antes de qualquer
- autonomia real — critérios numéricos definidos em `SHADOW-EXIT-CRITERIA.md` (Missão 007), ainda
- **não avaliados** com volume estatístico real (Missão 008 produziu apenas uma execução pontual —
- ver `SHADOW-METRICS.md`).
-- **Governança**: mantém `AGENT-OPPORTUNITIES.md`/`GAPS-DEPENDENCIES-RISKS.md` vivos, arbitra
+ autonomia real — critérios numéricos definidos em `SHADOW-EXIT-CRITERIA.md`, ainda **não
+ avaliados** com volume estatístico real.
+- **Governança**: mantém vivo o registro de oportunidades, gaps e riscos de agentes, e arbitra
  conflitos de fronteira entre agentes de domínio (`AGENT-TOPOLOGY.md` §5).
 - **Automação/Evolução do Agent OS**: dona do backlog técnico de infraestrutura de agentes (TD-001/
  TD-002 como pré-requisito de autonomia acima de LOW).
-- **Frentes corporativas diretas** (Missão 005, formalizadas com código de 4 letras na Missão 009):
- IEN, IOP, IQA, IMG, IRH, IJUR, IDAT, ISEC, IADM — nenhuma é um AGENT (ver `AGENT-TAXONOMY.md` §4).
+- **Frentes corporativas diretas**: IEN, IOP, IQA, IMG, IRH, IJUR, IDAT, ISEC, IADM — nenhuma é um
+ AGENT (ver `AGENT-TAXONOMY.md` §4).
 
 **O que IRMA nunca faz**: não chama Services de negócio diretamente; não toma decisão operacional
 sobre um caso concreto (isso é ISA/agentes de domínio); não é um segundo canal de atendimento;
@@ -82,16 +78,16 @@ não se auto-modifica sem passar pela própria disciplina de governança que imp
 
 ## 3. ISA — Responsabilidades e Fronteiras
 
-> **Supersedido pela especificação técnica formal**: [`ISA-SPECIFICATION-V2.md`](ISA-SPECIFICATION-V2.md)
-> (Missão 010) é agora o documento autoritativo de ISA (identidade/domínio/contexto/memória/tools/
-> events/workflows/permissões/autonomia/HITL/auditoria/observabilidade/canais). Esta seção permanece
-> como resumo de topologia/integração.
+> **Documento autoritativo de ISA**: [`ISA-SPECIFICATION-V2.md`](ISA-SPECIFICATION-V2.md)
+> (identidade/domínio/contexto/memória/tools/events/workflows/permissões/autonomia/HITL/auditoria/
+> observabilidade/canais). Esta seção é o resumo de topologia/integração.
 
-**DESIGN + especificação técnica completa — não implementada em código até a Missão 008.** ISA é a
-agente-mãe operacional: único ponto de coordenação dos agentes de domínio, único canal externo
-(hoje: WhatsApp; e-mail/SMS/outros como secundários, ver `OMNICHANNEL-ARCHITECTURE.md`).
+**IMPLEMENTADA** — a fundação da ISA existe em código (`apps/agent-runtime/src/isa/`, ver
+`ISA-IMPLEMENTATION.md`). ISA é a agente-mãe operacional: único ponto de coordenação dos agentes de
+domínio, único canal externo (hoje: WhatsApp; e-mail/SMS/outros como secundários, ver
+`OMNICHANNEL-ARCHITECTURE.md`).
 
-### 3.1 Missão
+### 3.1 Propósito
 
 Todo evento/intenção operacional do Salutis passa por ISA antes de chegar a um agente de domínio,
 exceto onde um Workflow humano já resolve o caso sem necessidade de agente (a maioria dos casos hoje).
@@ -147,20 +143,19 @@ silenciosamente por dois agentes "negociando" entre si.
 
 ### 3.9 Auditoria e observabilidade
 
-Toda decisão de roteamento gera registro em `timeline_events` com `correlationId` — mesmo padrão já
-usado por IOPS/IESC desde as Missões 004/006, agora **comprovado contra dado real** na Missão 008
-(`REAL-RUNTIME-VALIDATION.md` §10), gerado pelo Policy Layer centralizado.
+Toda decisão de roteamento gera registro em `timeline_events` com `correlationId`, gerado pelo
+Policy Layer centralizado — mesmo padrão usado por IOPS/IESC.
 
 ## 4. Integração com a Camada Real (Salutis Core)
 
-**Regra de integração, aplicada em código desde a Missão 005**: agentes conversam com o Salutis Core
+**Regra de integração, aplicada em código**: agentes conversam com o Salutis Core
 **exclusivamente via Services**, nunca via Engine diretamente. Um "tool" de agente é uma função de
 Service já existente exposta através do Tool Registry (`agent-os-core/src/toolRegistry.js`) — o
 agente não reimplementa nada, apenas decide **quando** chamar e **o que fazer** com o resultado.
 
 ```
 Agente de Domínio
- │ (via Tool Registry — chamarTool(agentId, nome,...args), Missão 007)
+ │ (via Tool Registry — chamarTool(agentId, nome,...args))
  ▼
 Service (mesma camada que Hooks/Pages humanos já usam — services/*.js)
  │
@@ -168,81 +163,75 @@ Service (mesma camada que Hooks/Pages humanos já usam — services/*.js)
 Engine (puro) ──► PocketBase
 ```
 
-### 4.1 Lacuna de infraestrutura — resolvida (histórico da decisão)
+### 4.1 Onde os agentes executam
 
-A Missão 002 registrou a ausência de um processo backend capaz de executar agentes fora do navegador
-e propôs 3 opções (A: serviço backend dedicado; B: `pb_hooks`/JSVM; C: híbrido). **Decisão tomada na
-Missão 003** (`RUNTIME-DECISION.md`, `DECISIONS.md`): **Opção C Híbrido** — `pb_hooks` para
-gatilhos/triagem de baixo risco (LOW), processo Node dedicado (`apps/agent-runtime`) para a
-orquestração real. **Confirmado em produção-piloto real pela Missão 008**: o processo Node real
-inicializa, autentica, consome fila real (`agent_fila_analise`/`agent_gatilho_iesc`), processa via
-`coverageEngine`/`escalaEngine` reais, e encerra graciosamente — ver `REAL-RUNTIME-VALIDATION.md`.
+Executar agentes fora do navegador exige um processo backend próprio. Das três opções avaliadas
+(A: serviço backend dedicado; B: `pb_hooks`/JSVM; C: híbrido), a decisão registrada em
+`RUNTIME-DECISION.md` é a **Opção C, Híbrido** — `pb_hooks` para gatilhos/triagem de baixo risco
+(LOW) e um processo Node dedicado (`apps/agent-runtime`) para a orquestração real. O processo Node
+inicializa, autentica, consome a fila real (`agent_fila_analise`/`agent_gatilho_iesc`), processa via
+`coverageEngine`/`escalaEngine` reais e encerra graciosamente.
 
-### 4.2 Runtime-base (OpenClaw) — não substitui esta topologia
+### 4.2 Runtime-base externo — não substitui esta topologia
 
-A Missão 006 adotou **OpenClaw** como harness/gateway externo de runtime dos agentes
-(`OPENCLAW-ARCHITECTURE.md`). Achado central preservado: "agente OpenClaw" (persona conversacional,
-workspace de arquivos próprio) e "agente Salutis" (unidade de domínio, registrada no Agent Registry)
-são conceitos estruturalmente diferentes e **nunca devem ser fundidos**. A topologia lógica
-IRMA→ISA→domínio→especialista descrita neste documento não muda em nada por causa do OpenClaw — ele é
-camada de execução/canal, nunca modela domínio de negócio. Shim de tradução real permanece
-**PENDENTE** (`OPENCLAW-INTEGRATION.md`).
+Se um harness/gateway externo de runtime for adotado para os agentes, vale a distinção central:
+"agente do harness" (persona conversacional, workspace de arquivos próprio) e "agente Salutis"
+(unidade de domínio, registrada no Agent Registry) são conceitos estruturalmente diferentes e
+**nunca devem ser fundidos**. A topologia lógica IRMA→ISA→domínio→especialista descrita neste
+documento não muda por causa dele — é camada de execução/canal, nunca modela domínio de negócio. O
+shim de tradução permanece **PENDENTE**.
 
 ## 5. Segurança e RBAC para Agentes
 
-**Implementado desde a Missão 005, reforçado na Missão 007.** Nenhum agente tem papel mais
-privilegiado que `admin` implícito. Papel funcional dedicado **`agente_sistema`** (formalizado como
-campo literal em `agentes_tecnicos`, migration 226, Missão 007 — `AGENT-IDENTITY.md`/`AGENT-RBAC.md`)
-— nunca reutiliza conta/senha de usuário humano nem o superusuário do PocketBase. Cada agente de
-domínio herda um subconjunto desse papel via `<agente>Scope.js`, nunca o superconjunto (ex.: IFIN
-nunca teria permissão de escrita em `pacientes`), verificado em código pelo Permission Model
-(`permissionModel.js`) e pelo Client Guard (`clientGuard.js`, proxy fail-closed sobre o cliente
-PocketBase real). **Confirmado empiricamente pela Missão 008** que o kill switch
-(`agentes_tecnicos.ativo=false`) é aplicado numa camada ainda mais forte que a esperada: o próprio
-PocketBase recusa a autenticação do agente, não apenas o processamento aplicativo
-(`ENVIRONMENT-VALIDATION.md` §9).
+**IMPLEMENTADO.** Nenhum agente tem papel mais privilegiado que `admin` implícito. Papel funcional
+dedicado **`agente_sistema`** (campo literal em `agentes_tecnicos`, migration 226 —
+`AGENT-IDENTITY.md`/`AGENT-RBAC.md`) — nunca reutiliza conta/senha de usuário humano nem o
+superusuário do PocketBase. Cada agente de domínio herda um subconjunto desse papel via
+`<agente>Scope.js`, nunca o superconjunto (ex.: IFIN nunca teria permissão de escrita em
+`pacientes`), verificado em código pelo Permission Model (`permissionModel.js`) e pelo Client Guard
+(`clientGuard.js`, proxy fail-closed sobre o cliente PocketBase real). O kill switch
+(`agentes_tecnicos.ativo=false`) age numa camada ainda mais forte: o próprio PocketBase recusa a
+autenticação do agente, não apenas o processamento aplicativo.
 
 ## 6. Observabilidade e Auditoria
 
 Toda ação de agente (sugestão, decisão, escrita) gera registro em `timeline_events`
 (append-only/imutável desde a migration 176) com `actorId` identificando o agente (nunca a string
-genérica `'Sistema'`). **Confirmado com dado real (Missão 008)**: `correlation_id` gerado pelo Policy
-Layer real, `decisao_id`/`analise_id` referenciando os registros reais de
-`agent_decisoes_cobertura`/`agent_analises_escala` — ver `REAL-RUNTIME-VALIDATION.md` §10. Depende de
+genérica `'Sistema'`): `correlation_id` gerado pelo Policy Layer, `decisao_id`/`analise_id`
+referenciando os registros de `agent_decisoes_cobertura`/`agent_analises_escala`. Depende de
 TD-002 (histórico do WorkflowEngine persistido) ser resolvido antes de qualquer agente ganhar
 autonomia MEDIUM/HIGH.
 
-## 7. Estado real de implementação por camada (Missão 009 — CONFIRMADO)
+## 7. Estado de implementação por camada
 
-| Camada | Estado | Evidência |
+| Camada | Estado | Onde ver |
 |---|---|---|
 | IRMA | **DESIGN** — nenhum código próprio | `context/AGENTS/IRMA.md` |
-| ISA | **DESIGN** — nenhum código próprio | `context/AGENTS/ISA.md`, §3 acima |
-| `agent-os-core` (Registry/Permission/Tool/Policy/Client Guard/Approval) | **IMPLEMENTADO** | Missões 005-007, 62/62 testes |
-| IOPS | **IMPLEMENTADO, SHADOW, validado pontualmente contra ambiente real** | `IOPS-IMPLEMENTATION.md`, `IOPS-SHADOW-E2E.md` (Missão 008) |
-| IESC | **IMPLEMENTADO, SHADOW, validado pontualmente contra ambiente real** | `IESC-SPECIFICATION.md`, `IOPS-SHADOW-E2E.md` (Missão 008) |
-| ICRM, IPAD, ICON, IDOC, IFIN | **DESIGN/ESPECIFICAÇÃO** | `DOMAIN-AGENTS-SPECIFICATION.md` |
-| IWA | **DESIGN** (correção de topologia aplicada, não implementado) | `context/AGENTS/IWA.md` |
+| ISA | **IMPLEMENTADA** — fundação em `apps/agent-runtime/src/isa/` | `ISA-IMPLEMENTATION.md`, §3 acima |
+| `agent-os-core` (Registry/Permission/Tool/Policy/Client Guard/Approval) | **IMPLEMENTADO** | `apps/agent-os-core` |
+| IOPS | **IMPLEMENTADO, SHADOW** | `IOPS-IMPLEMENTATION.md` |
+| IESC | **IMPLEMENTADO, SHADOW** | `IESC-SPECIFICATION.md` |
+| ICRM, IPAD, ICON | **IMPLEMENTADOS, LOW** | `ICRM-*`, `IPAD-*`, `ICON-*` |
+| IDOC, IFIN | **DESIGN/ESPECIFICAÇÃO** | `DOMAIN-AGENTS-SPECIFICATION.md` |
+| IWA | **IMPLEMENTADO** — canal WhatsApp | `IWA-SPECIFICATION.md` |
 
-**Nota crítica preservada da Missão 008**: a validação real de IOPS/IESC é uma **execução pontual e
-controlada**, não uma amostra estatística — nenhum critério numérico de `SHADOW-EXIT-CRITERIA.md`
-pode ser considerado avaliado/aprovado a partir dela (ver `SHADOW-METRICS.md` §"Nota sobre
-representatividade"). Esta missão não altera esse estado nem aumenta autonomia de nenhum dos dois.
+**Nota crítica**: nenhum critério numérico de `SHADOW-EXIT-CRITERIA.md` pode ser considerado
+avaliado ou aprovado para IOPS/IESC — falta volume estatístico real de operação em shadow. Até lá,
+a autonomia dos dois permanece onde está.
 
 ## 8. Por que não propor uma quinta camada nem renomear nada existente
 
-Avaliado e descartado explicitamente desde a Missão 002, reafirmado nesta consolidação:
+Avaliado e descartado explicitamente:
 
-- **Renomear ISA** para bater com uma expansão de sigla diferente da já registrada no roadmap
- (`ROADMAP_OFICIAL.md`). Decisão: manter o nome e significado já em produção documental — trocar
- geraria uma segunda fonte de verdade divergente (o mesmo padrão de erro que `FONTE_DA_VERDADE.md`
- já identifica e corrige ativamente em outros pontos do projeto).
+- **Renomear ISA** para bater com uma expansão de sigla diferente da já registrada no roadmap do
+ produto. Decisão: manter o nome e significado já em produção documental — trocar geraria uma
+ segunda fonte de verdade divergente, exatamente o padrão de erro que o projeto combate.
 - **Pular a camada ISA e ligar IRMA direto nos agentes de domínio.** Rejeitado: misturaria
  responsabilidade de meta-nível (IRMA) com orquestração operacional (ISA), quebrando a separação de
  responsabilidade que este projeto já demonstra valorizar em toda a arquitetura Engine/Service.
 
 ## 9. Documentos relacionados (não duplicados aqui)
 
-`ARCHITECTURE-IRMA-ISA.md` (histórico, Missão 002), `ISA-SPECIFICATION.md` (histórico, Missão 005),
+`ARCHITECTURE-IRMA-ISA.md` (histórico), `ISA-SPECIFICATION.md` (histórico),
 `AGENT-TOPOLOGY.md`, `DOMAIN-AGENTS-SPECIFICATION.md`, `AGENT-TAXONOMY.md`, `AGENT-REGISTRY.md`,
-`AGENT-LIFECYCLE.md`, `OMNICHANNEL-ARCHITECTURE.md`, `RUNTIME-DECISION.md`, `OPENCLAW-ARCHITECTURE.md`.
+`AGENT-LIFECYCLE.md`, `OMNICHANNEL-ARCHITECTURE.md`, `RUNTIME-DECISION.md`.

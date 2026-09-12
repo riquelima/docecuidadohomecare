@@ -2,7 +2,7 @@
 
 > Herda de [`DOMAINS`](README.md). Agente responsável: [ICRM](../AGENTS/ICRM.md).
 
-## Escopo real (CONFIRMADO — `DISCOVERY-SALUTIS.md` §3-4)
+## Escopo real (CONFIRMADO)
 
 Fluxo: **Lead → Cliente → Estudo Comercial → Simulação → Proposta**.
 
@@ -11,17 +11,20 @@ Services principais: `leadService`, `clienteService`, `estudoComercialService`,
 
 ## Fronteiras (herdadas de `AGENT-TOPOLOGY.md` §5, não repetidas em cada agente)
 
-- CRM nunca calcula Financeiro nem regra de Escala (`MASTER_ARCHITECTURE.md` §4.1).
-- `pricingEngine` é a única fonte de precificação — CRM consome, não recalcula.
+- CRM nunca calcula Financeiro nem regra de Escala.
+- `pricingEngine` é a única fonte de precificação — CRM consome, não recalcula
+ (`docs/governanca/ENGINE_BOUNDARIES.md`).
 
 ## Canal de entrada relevante
 
-WhatsApp é canal já decidido em roadmap para captação de lead (`ROADMAP_OFICIAL.md` v1.6.0/v2.0.0).
-O agente de entrada desse canal é **IWA** — tratado nesta missão como agente de entrada
-omnichannel, não como especialista subordinado ao CRM (ver [`IWA.md`](../AGENTS/IWA.md) e
-correção registrada em `docs/ai/AGENT-TOPOLOGY.md` §3).
+WhatsApp é prioridade de produto para captação de lead (`docs/governanca/ESTRATEGIA_PRODUTO.md`).
+O agente de entrada desse canal é **IWA**, agente de entrada omnichannel, não um especialista
+subordinado ao CRM (ver [`IWA.md`](../AGENTS/IWA.md), `docs/ai/AGENT-TOPOLOGY.md` §3).
 
 ## Estado de automação
 
-Nenhuma automação de agente implementada neste domínio nesta missão — apenas especificação
-(`ICRM.md`). Ver `AGENT-OPPORTUNITIES.md` para oportunidades priorizadas.
+[ICRM](../AGENTS/ICRM.md) está implementado em `apps/agent-runtime/src/icrm*.js`, quase todo de
+leitura (lead, estudo comercial, proposta, histórico comercial). A única escrita de domínio
+autorizada é o campo `observacoes` de `leads`, mais o registro da própria auditoria em
+`timeline_events`. Nenhuma etapa do funil — qualificação, precificação, emissão de proposta —
+é automatizada.

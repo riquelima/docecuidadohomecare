@@ -25,7 +25,7 @@
 - Geração e regeneração de Ocorrências — BPS-003.
 - Execução em si (check-in, check-out, conclusão de Ocorrência) — BPS-004. Este BPS consome os Fatos que o BPS-004 publica (`OCORRENCIA_NAO_REALIZADA`, `ALOCACAO_RECUSA_APLICADA`), nunca os produz.
 - Faturamento — BPS-006.
-- Registros assistenciais (evoluções, anexos) — fora de escopo do BPL nesta fase (`Salutis-CareOS_Backlog-Arquitetural.md`, item 1).
+- Registros assistenciais (evoluções, anexos) — fora do escopo do BPL.
 
 **Invariantes especialmente relevantes:**
 - **AI-01** (SSOT) — reforçado aqui como em nenhum outro BPS: a Necessidade Operacional nunca é a fonte da verdade sobre "existe vaga"; mesmo quando este processo a abre por uma ausência comunicada, quem confirma que a vaga está de fato preenchida continua sendo a combinação Ocorrência + Alocação (ADR-TOBE-003 §4.9).

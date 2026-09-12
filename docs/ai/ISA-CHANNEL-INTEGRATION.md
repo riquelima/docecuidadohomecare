@@ -1,4 +1,4 @@
-# ISA-CHANNEL-INTEGRATION.md — Como o Canal se Conecta à Fundação ISA (Missão 012)
+# Como o Canal se Conecta à Fundação ISA
 
 > Ver `ISA-IMPLEMENTATION.md` (Missão 011) para a fundação em si. Este documento é o "mapa de
 > emenda" entre a camada nova (`isa/channel/*.js`) e a camada congelada (`isa/*.js`).

@@ -85,7 +85,7 @@ A ISA (Inteligência Salutis Assistencial) é a inteligência operacional do Sal
 
 Áreas de atuação previstas: Comercial, Operacional, Escalas, Coberturas, Financeiro, Contratos, Assistencial, Comunicação, Indicadores, Integrações.
 
-Ver `ROADMAP_OFICIAL.md` para o detalhamento funcional (Inteligência Analítica, Comunicação Proativa) e o estágio de implementação de cada capacidade da ISA.
+O detalhamento funcional da ISA — arquitetura, topologia de agentes, níveis de autonomia e estágio de cada capacidade — vive em [`../ai/`](../ai/).
 
 ---
 
@@ -160,7 +160,3 @@ Toda funcionalidade nova deve responder: **"Isso reduz trabalho operacional?"** 
 De forma mais ampla, toda decisão relacionada ao produto deve responder positivamente às seguintes perguntas: gera valor para a operação? simplifica processos? reduz retrabalho? mantém a integridade das informações? é escalável? está alinhada às regras de negócio? contribui para a evolução do produto? Caso a resposta seja negativa para qualquer um desses pontos, a decisão deve ser reavaliada.
 
 **Diretrizes permanentes:** qualidade, padronização, escalabilidade, segurança, performance, usabilidade, automação, auditoria, continuidade operacional, evolução sustentável do produto.
-
----
-
-> **Nota de consolidação:** este documento incorpora o conteúdo de `VISAO_ESTRATEGICA.md` (antes em `consolidado/`), que tratava do mesmo assunto — visão estratégica do produto — com maior detalhamento em alguns pontos (público-alvo, papel da ISA, estratégia tecnológica, objetivos por horizonte de tempo).

@@ -1,6 +1,6 @@
 # QUIZ — Assistencial (AVAL-ASS) · aprovação ≥ 7/9
 
-| Código / Versão / Data | AVAL-ASS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | AVAL-ASS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 > Respostas padronizadas em **b**; embaralhar na aplicação.

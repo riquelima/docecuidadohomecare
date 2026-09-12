@@ -1,14 +1,17 @@
+# Design System
 
 ## Objetivo
 
 Fundação visual (tokens, tipografia, componentes) e biblioteca de componentes do ERP.
 
+A implementação vive em [`apps/web/src/design-system/`](../../apps/web/src/design-system/README.md);
+a documentação viva, renderizada com os componentes reais, em `apps/design-docs`.
+
 ## Arquitetura
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — documento mestre (promovido de
- `DESIGN_SYSTEM_GA.md`): fundação de tokens, famílias GA, garantias
- verificadas por contrato automatizado, política de evolução/versionamento
- e critérios para novas famílias.
+- [ARCHITECTURE.md](ARCHITECTURE.md) — documento mestre: fundação de tokens (três
+  camadas), famílias em GA, as garantias estruturais G1–G15, política de
+  evolução/versionamento e critérios de aceite para novas famílias.
 
 ## Documentação Oficial
 
@@ -16,25 +19,23 @@ Fundação visual (tokens, tipografia, componentes) e biblioteca de componentes 
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — arquitetura e garantias do Design System.
 - [ADR_INDEX.md](ADR_INDEX.md) — índice de todas as ADRs do módulo.
- (DS Gap Backlog, Migration Master Tracker, UI Polish Program e seu backlog
- de correções).
- famílias da Component Library ainda não construídas (Tabela, Feedback
- completo, Navegação, Overlay restante).
 
 **Documentos de referência (anexos)** — específicos de componente, padrão ou
-proposta, sem sobreposição de assunto com os mestres acima. 29 documentos em
-[`anexos/`](anexos/), incluindo: `ACTION_BAR_STANDARD.md`,
-`DATATABLE_DESIGN_SYSTEM.md`, os `DESIGN_DOC_*.md` (Alert, Card Interactive,
-Checkbox, Currency, DatePicker, Empty, Radio, Skeleton, Switch),
-`DESIGN_TYPOGRAPHY_GUIDELINES.md`, `DS-021_CONTEXTUAL_ACTIONS.md`,
-`DS-022_HEADER_PAGE_STANDARD.md`, `DS_TIPOGRAFIA_ROTULOS.md`,
-`EMENDAS_FUNDACAO.md`, `FAMILIA_TABLE_AUDITORIA.md`,
-`FAMILIA_TABLE_COMPONENTES.md`, `PROPOSTA_DS_API_FREEZE_V1.md`,
-`PROPOSTA_DS_THEME_GLOBAL_INTEGRACAO.md`, `REUSABLE_FORMS.md`,
-`UI_TABLE_PATTERNS.md`, `UI_UX_AUDIT_FASE1.md`, `WIZARD_DESIGN_SYSTEM.md`,
-`WORKSPACE_PATTERN.md`, e os 4 backlogs detalhados indexados por
-`BACKLOG.md` (`DS_GAP_BACKLOG.md`, `DS_MIGRATION_MASTER_TRACKER.md`,
-`UI_POLISH_PROGRAM.md`, `UI_POLISH_CORRECTIONS_BACKLOG.md`).
+proposta, sem sobreposição de assunto com os mestres acima. 23 documentos em
+[`anexos/`](anexos/), agrupados assim:
+
+- **Padrões de tela e composição:** `ACTION_BAR_STANDARD.md`,
+  `WORKSPACE_PATTERN.md`, `WIZARD_DESIGN_SYSTEM.md`, `REUSABLE_FORMS.md`,
+  `UI_TABLE_PATTERNS.md`, `DATATABLE_DESIGN_SYSTEM.md`,
+  `FAMILIA_TABLE_COMPONENTES.md`.
+- **Design docs de componente:** `DESIGN_DOC_ALERT.md`,
+  `DESIGN_DOC_CARD_INTERACTIVE.md`, `DESIGN_DOC_CHECKBOX.md`,
+  `DESIGN_DOC_CURRENCY.md`, `DESIGN_DOC_DATEPICKER.md`, `DESIGN_DOC_EMPTY.md`,
+  `DESIGN_DOC_RADIO.md`, `DESIGN_DOC_SKELETON.md`, `DESIGN_DOC_SWITCH.md`.
+- **Tipografia:** `DESIGN_TYPOGRAPHY_GUIDELINES.md`, `DS_TIPOGRAFIA_ROTULOS.md`.
+- **Fundação e propostas:** `EMENDAS_FUNDACAO.md`, `PROPOSTA_DS_API_FREEZE_V1.md`,
+  `PROPOSTA_DS_THEME_GLOBAL_INTEGRACAO.md`.
+- **Levantamentos de interface:** `UI_UX_AUDIT_FASE1.md`, `UI_POLISH_PROGRAM.md`.
 
 ## ADRs
 
@@ -42,10 +43,9 @@ Ver [ADR_INDEX.md](ADR_INDEX.md) — índice completo com número, título, stat
 e resumo de cada ADR. Os 12 arquivos de ADR estão em [`adrs/`](adrs/):
 ADR-011 (Wizard) e ADR-DS-001 a ADR-DS-011.
 
-Ver detalhes em `ADR_INDEX.md`, seção "Pares duplicados resolvidos".
+## Famílias ainda não construídas
 
-## Roadmap
-
- adendo com o estado real das famílias entregues após a
- última atualização do documento e uma divergência de numeração de fase
- ainda pendente de esclarecimento do PO.
+Tabela, o restante de Feedback (Toast, Banner, ConfirmDialog, Spinner,
+ProgressBar), Navegação e as camadas de Overlay (Modal, Drawer, Popover,
+Tooltip, HoverCard). O estado por família está na tabela de
+[`apps/web/src/design-system/README.md`](../../apps/web/src/design-system/README.md).

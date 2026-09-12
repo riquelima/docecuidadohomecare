@@ -1,4 +1,4 @@
-# DEPENDENCY_MATRIX.md — Matriz Oficial de Dependências por Camada
+# Matriz Oficial de Dependências por Camada
 
 > Criado pela TASK-ARCH-002 (Service Boundary Enforcement). Consolida, em
 > um único documento, o que cada camada da arquitetura pode e não pode

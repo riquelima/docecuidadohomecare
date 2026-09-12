@@ -1,6 +1,6 @@
 # Proposta — DS API Freeze v1
 
-**Data:** 2026-07-26 · **Status: proposta, aguardando decisão** · Solicitada pelo PO antes da Fase 5
+**Data:** 2026-07-26 · **Status: proposta, aguardando decisão** · Solicitada pelo PO
 **Escopo:** superfície pública da Component Library como base estável para a migração do ERP
 
 ---
@@ -111,7 +111,7 @@ Quando a família Tabela chegar, ou se acrescenta `size="compact"` — **aditivo
 ## 7. Recomendação
 
 1. **Acrescentar `size` a `Input` e `Textarea`** (§5.1) — antes de congelar.
-2. **Criar o manifesto e o contrato `CT-DS-03`** — um dia de trabalho.
+2. **Criar o manifesto da superfície pública** (`api.manifest.json`) — um dia de trabalho.
 3. **Congelar como DS API v1.0**, cobrindo as quatro famílias entregues.
 4. **Só então iniciar a migração do ERP**, que passa a ter garantia de que nenhum rename a atinge sem ADR.
 5. Famílias 5–9 nascem já sob a política, e o freeze v2 é só a ampliação do manifesto.

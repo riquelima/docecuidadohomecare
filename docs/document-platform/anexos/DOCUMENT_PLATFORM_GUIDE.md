@@ -1,4 +1,4 @@
-# DOCUMENT_PLATFORM_GUIDE.md — Guia Oficial da Plataforma Documental
+# Guia Oficial da Plataforma Documental
 
 ## Salutis Care OS
 

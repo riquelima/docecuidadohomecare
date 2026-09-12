@@ -1,15 +1,15 @@
-# CHANNEL-ADAPTERS.md — Interface Genérica + Primeiro Adaptador Real (Missão 012)
+# Channel Adapters — Interface Genérica e Adaptador de API
 
 > Módulos: `apps/agent-runtime/src/isa/channel/channelAdapter.js` (interface genérica), `apiChannelAdapter.js` (primeiro adaptador real).
 
 ## 1. Interface genérica (`channelAdapter.js`)
 
-Fluxo obrigatório do enunciado: **Channel Adapter → Normalizer → ISA**. Nenhuma lógica específica
+Fluxo obrigatório: **Channel Adapter → Normalizer → ISA**. Nenhuma lógica específica
 de canal pode viver dentro da ISA — sempre fica no adaptador. Um adaptador é um objeto simples com:
 
 - `canal` — um dos `CANAIS_SUPORTADOS`.
 - `autenticar(contextoRequisicao)` — decide se a REQUISIÇÃO tem credencial válida (nunca decide
- quem é o remetente da mensagem — isso é `isaIdentity`, Missão 011).
+ quem é o remetente da mensagem — isso é `isaIdentity`).
 - `traduzirEntrada(payloadBrutoDoCanal)` — traduz o formato bruto do canal para o formato aceito
  por `channelContract.normalizarEntradaCanal` (ainda não validado).
 - `formatarSaida(respostaCanalConsolidada)` — traduz o contrato de saída comum (`CHANNEL-CONTRACT.md`
@@ -31,7 +31,7 @@ Escolha justificada em `OMNICHANNEL-FOUNDATION.md` §2 (CONFIRMADO por leitura d
 3. NORMALIZAR/VALIDAR (channelContract.js) → 400 se inválido
 4. VERIFICAR DUPLICATA (idempotência) → 409 se replay
 5. AUDITAR "RECEBIDO" (channelAudit.js)
-6. ISA — isaCore.processarSolicitacao() (Missão 011, inalterada)
+6. ISA — isaCore.processarSolicitacao()
 7. ATUALIZAR SESSÃO (channelSession.js)
 8. AUDITAR "PROCESSADO_ISA"
 9. CONSOLIDAR RESPOSTA (channelResponse.js) → 200 sempre (erro de negócio/policy vai no CORPO,
@@ -42,16 +42,16 @@ Escolha justificada em `OMNICHANNEL-FOUNDATION.md` §2 (CONFIRMADO por leitura d
 Nenhum passo lança para fora de `processarRequisicao` — toda falha (auth, rate limit, validação,
 duplicata) vira uma resposta estruturada via `channelResponse.respostaRecusadaNoCanal`.
 
-### Least privilege (enunciado, seção 8)
+### Least privilege
 
 Este adaptador **nunca importa `agent-os-core`/Tool Registry diretamente** — a única chamada que
 alcança qualquer agente de domínio é `isaCore.processarSolicitacao`, que já é o único ponto
-governado de entrada da fundação (Missão 011). Não existe nenhum caminho de código no adaptador que
+governado de entrada da fundação. Não existe nenhum caminho de código no adaptador que
 contorne Policy/Permission Layer.
 
 ### Servidor HTTP (`iniciarServidorApi`)
 
-Wrapper fino em `node:http` puro (mesmo padrão de `index.js::iniciarServidorMetricas`, Missão
+Wrapper fino em `node:http` puro (mesmo padrão de `index.js::iniciarServidorMetricas`,
 004/005) — expõe `POST /isa/mensagens`. **Não é iniciado automaticamente por nenhum bootstrap
 existente nesta missão** — a capacidade está em código e testada; colocar este servidor em
 produção é uma decisão de deploy fora do escopo desta missão (ver `PRÓXIMA MISSÃO` no relatório

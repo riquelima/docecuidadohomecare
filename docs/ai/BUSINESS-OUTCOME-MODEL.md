@@ -1,11 +1,9 @@
-# BUSINESS-OUTCOME-MODEL.md — Missão 026 (Response Integrity + Business Outcome Semantics)
+# Business Outcome Model
 
-Modelo de dado PURO em `apps/agent-runtime/src/isa/isaResultModel.js` —
-"não invente semântica nova se o código real já possuir estados
-equivalentes" (enunciado, MODO). Todo enum abaixo é um subconjunto ou uma
-renomeação de vocabulário JÁ EXISTENTE no repositório, confirmado por
-leitura direta durante o discovery desta missão — nunca um estado
-inventado sem lastro em código real.
+Modelo de dado PURO em `apps/agent-runtime/src/isa/isaResultModel.js`, sob a regra de nunca
+inventar semântica nova quando o código real já possui estados equivalentes. Todo enum abaixo é um
+subconjunto ou uma renomeação de vocabulário JÁ EXISTENTE no repositório — nunca um estado
+sem lastro em código real.
 
 ## 1. TRANSPORT_STATUS
 
@@ -21,17 +19,16 @@ Fonte: `agent-os-core/salutisAgentAdapter.js::executarAcaoDeAgente` —
 
 ## 2. EXECUTION_STATUS
 
-**Reusa, sem redefinir**, `isaOrchestration.js::STATUS_INVOCACAO` (Missão
-020): `OK`, `AGENTE_NAO_IMPLEMENTADO`, `SEM_TOOL_DISPONIVEL`,
-`TOOL_NAO_IMPLEMENTADO`, `NEEDS_CLARIFICATION`, `ERRO`. Este já era, antes
-desta missão, o vocabulário exato de "a decisão/roteamento chegou a
-TENTAR chamar uma tool?" — nenhuma mudança necessária aqui.
+**Reusa, sem redefinir**, `isaOrchestration.js::STATUS_INVOCACAO`:
+`OK`, `AGENTE_NAO_IMPLEMENTADO`, `SEM_TOOL_DISPONIVEL`,
+`TOOL_NAO_IMPLEMENTADO`, `NEEDS_CLARIFICATION`, `ERRO`. Esse é o
+vocabulário exato de "a decisão/roteamento chegou a TENTAR chamar uma tool?".
 
 ## 3. DOMAIN_STATUS
 
-Fonte: o `{ok, estado}` que ICRM/ICON/IPAD já devolvem (Missões 015-019,
-`ESTADOS_ICRM`/`ESTADOS_ICON`/`ESTADOS_IPAD`). `isaResultModel.js::
-classificarDominio` MAPEIA os valores de `estado` já existentes:
+Fonte: o `{ok, estado}` que ICRM/ICON/IPAD devolvem
+(`ESTADOS_ICRM`/`ESTADOS_ICON`/`ESTADOS_IPAD`). `isaResultModel.js::classificarDominio`
+MAPEIA os valores de `estado` já existentes:
 
 | DOMAIN_STATUS | `estado` de origem |
 |---|---|
@@ -42,10 +39,9 @@ classificarDominio` MAPEIA os valores de `estado` já existentes:
 | `DOMAIN_FAILURE` | `CRITERIO_AUSENTE`, `TIPO_ENTIDADE_INVALIDO`, `ERRO`; qualquer `estado` desconhecido com `ok:false` (desempate final, nunca mascarado) |
 
 Tools da convenção mais antiga sem `estado` nenhum (`identificarLacunasEscala`
-do IESC, `analisarCoberturaAtendimento` do IOPS — Missões 004-009/018)
+do IESC, `analisarCoberturaAtendimento` do IOPS)
 são tratadas como `DOMAIN_SUCCESS`: o único sinal disponível é a chamada
-não ter lançado e ter devolvido dado — **exatamente** o comportamento já
-em produção antes desta missão, nenhuma regressão.
+não ter lançado e ter devolvido dado.
 
 ## 4. BUSINESS_OUTCOME
 
@@ -78,8 +74,8 @@ todo) e implicitamente por `isaResponse.js::consolidarRespostaDeWorkflow`
 (via `derivarTipo`, que aplica a mesma lógica de prioridade sobre
 contagens de baldes). Regras:
 
-2. Todos os valores iguais → aquele valor.
-3. Pelo menos um `SUCCESS` misturado com outros → `PARTIAL`.
-4. Nenhum `SUCCESS`, mistura de negativos → prioridade determinística e
+1. Todos os valores iguais → aquele valor.
+2. Pelo menos um `SUCCESS` misturado com outros → `PARTIAL`.
+3. Nenhum `SUCCESS`, mistura de negativos → prioridade determinística e
  documentada: `DENIED > TIMEOUT > NOT_FOUND > AMBIGUOUS > PENDING > FAILED`
- (nunca "escolhida arbitrariamente" — enunciado seção 4).
+ — nunca escolhida arbitrariamente.

@@ -1,13 +1,12 @@
 # MATRIZ FUNCIONALIDADE × TREINAMENTO (cobertura)
 
-| Código / Versão / Data | TRAIN-COV-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-COV-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 Garante que **nenhuma funcionalidade crítica fica sem cobertura**. Linhas = grupos
 funcionais da [Matriz Mestra](00-auditoria/TRAIN-AUD-002_MATRIZ_MESTRA_FUNCIONALIDADES.md)
-(coluna "Treinamento" de lá aponta para cá). Screenshots: arquivos em
-screenshots/ (índice com legenda em
-screenshots/INDICE_SCREENSHOTS.md).
+(coluna "Treinamento" de lá aponta para cá). Os códigos `SCR-*` da coluna
+Screenshot são os arquivos de `apps/web/public/academia/screenshots/`.
 
 | Funcionalidade (grupo) | Documentação | Vídeo (roteiro) | Screenshot | Exercício | Avaliação |
 |---|---|---|---|---|---|
@@ -25,7 +24,7 @@ screenshots/INDICE_SCREENSHOTS.md).
 | Propostas: gerar, enviar, versionar | TRAIN-COM-03 · GUIA-COM-005 | VIDEO-COM-004 | SCR-COM-006/007 | EX-COM-03 | AVAL-COM |
 | Aceite com vencedor + conversão | TRAIN-COM-03 · GUIA-COM-006 | VIDEO-COM-005 | SCR-COM-007 | EX-COM-03 | AVAL-COM |
 | Contratos: ciclo, aditivos, reajuste/renovação/cancelamento | TRAIN-COM-04 · GUIA-COM-007/009 | VIDEO-COM-006 | SCR-COM-008/009 | EX-COM-04 | AVAL-COM |
-| Ativação do contrato | TRAIN-COM-04 · GUIA-COM-008 · Jornada Comercial e7 | VIDEO-COM-006 | SCR-COM-008/009 (diálogo de ativação: captura pendente — ver QA §gaps) | EX-COM-04 · SIM-A | AVAL-COM + prática |
+| Ativação do contrato | TRAIN-COM-04 · GUIA-COM-008 · Jornada Comercial e7 | VIDEO-COM-006 | SCR-COM-008/009 (diálogo de ativação: captura pendente) | EX-COM-04 · SIM-A | AVAL-COM + prática |
 | Pacientes: lista/cadastro | TRAIN-OPS-01 · GUIA-OPS-001 | VIDEO-OPS-001 | SCR-OPS-001/002 | EX-OPS-01 | AVAL-OPS |
 | Workspace do Paciente (7 abas) — ⚠️ "Nova Ocorrência" é atalho para Reabilitação; Timeline do paciente nunca recebe eventos | TRAIN-OPS-02 | VIDEO-OPS-002 | SCR-OPS-003/004 | EX-OPS-01 | AVAL-OPS |
 | Profissionais: cadastro/ciclo | TRAIN-OPS-03 / TRAIN-RH-01 · GUIA-RH-001 | VIDEO-RH-001 | SCR-OPS-005 | EX-RH-01 | AVAL-OPS/AVAL-RH |
@@ -78,5 +77,5 @@ screenshots/INDICE_SCREENSHOTS.md).
 | OPS-006 (exportação ignora período) | TRAIN-OPS-04 (nota) |
 | CRM-002/003/004 (suspenso sem retorno; cancelado sem reabertura; sem motivo de encerramento) | TRAIN-COM-01/04 · Jornada Comercial |
 | **ACAD-CONT-001** (UI de cobertura: sem botão "Solicitar Cobertura", sem ranking de candidatas, sem modo automático/assistido; substituição é UPDATE direto sem timeline/auditoria; turno vazio grava como `titular`) | TRAIN-OPS-05 · GUIA-OPS-005 · Jornada Operacional e6 · EX-OPS-03 · AVAL-OPS 7/11/12 · SIM-A e13 · SIM-B (inteira) · GUIA_RAPIDO · FAQ 12 · Glossário · VIDEO-OPS-005 · VIDEO-FIM-001 |
-| **ACAD-CONT-002** (não existe formulário/collection de "ocorrência"; "Nova Ocorrência" é atalho de navegação para `/eventos-assistenciais`; timeline de `entity_type='paciente'` nunca é escrita) | TRAIN-OPS-02 · TRAIN-ONB-02 §10 · TRAIN-ASS-02 · Jornada Operacional e7 · EX-OPS-01 · EX-ASS-02 · AVAL-OPS 13 · AVAL-ASS 7 · SIM-B t5/t9 · GUIA_RAPIDO · Glossário · VIDEO-OPS-002 · INDICE_SCREENSHOTS (SCR-OPS-004) |
-| **ACAD-CONT-003** (Reabilitação: abas reais `Prescrições`/`Agenda`; evento assistencial = regra recorrente de prescrição, sem campo de evolução/intercorrência; "modelos de objetivo de atendimento" pertencem a `/leads`) | TRAIN-ASS-02 · GUIA-ASS-002 · EX-ASS-02 · AVAL-ASS 6/9 · Jornada Operacional e7 · Glossário · MAPA_DE_TRILHAS · VIDEO-ASS-001 · INDICE_SCREENSHOTS (SCR-ASS-002) · QA §gaps |
+| **ACAD-CONT-002** (não existe formulário/collection de "ocorrência"; "Nova Ocorrência" é atalho de navegação para `/eventos-assistenciais`; timeline de `entity_type='paciente'` nunca é escrita) | TRAIN-OPS-02 · TRAIN-ONB-02 §10 · TRAIN-ASS-02 · Jornada Operacional e7 · EX-OPS-01 · EX-ASS-02 · AVAL-OPS 13 · AVAL-ASS 7 · SIM-B t5/t9 · GUIA_RAPIDO · Glossário · VIDEO-OPS-002 · SCR-OPS-004 |
+| **ACAD-CONT-003** (Reabilitação: abas reais `Prescrições`/`Agenda`; evento assistencial = regra recorrente de prescrição, sem campo de evolução/intercorrência; "modelos de objetivo de atendimento" pertencem a `/leads`) | TRAIN-ASS-02 · GUIA-ASS-002 · EX-ASS-02 · AVAL-ASS 6/9 · Jornada Operacional e7 · Glossário · MAPA_DE_TRILHAS · VIDEO-ASS-001 · SCR-ASS-002 |

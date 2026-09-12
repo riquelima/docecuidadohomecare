@@ -248,7 +248,7 @@ flowchart TD
 
 # Estado da Tabela — `useDataTableController`
 
-> Sprint "Infraestrutura Única de Tabelas" (2026-07-12). Resolve o problema
+> A infraestrutura única de estado de tabela (2026-07-12). Resolve o problema
 > de ordenação/paginação/busca/filtros implementados de forma diferente —
 > e às vezes perdidos ao trocar de página — em cada tela do sistema.
 
@@ -314,7 +314,7 @@ sem Kanban, mas migradas em modo `client` porque já carregavam o dataset
 inteiro de uma vez; ganharam paginação real que não existia antes.
 
 > Migração completa para `server` (Lista + Kanban juntos) nesses módulos
-> fica registrada como evolução futura — fora do escopo desta sprint.
+> fica registrada como evolução futura.
 
 ## Fluxo de dados (sempre nesta ordem)
 
@@ -970,11 +970,11 @@ composto, sem quebrar nada.
  Propostas, PAD, Recebimentos) para `mode: 'server'` completo — incluindo
  o Kanban, que exigiria buscar por coluna/status paginado. Este é o item
  de maior risco arquitetural do roadmap e deveria ser tratado como uma
- iniciativa própria, não uma tarefa dentro de uma sprint de tabelas.
+ iniciativa própria.
 3. `tableDefaults.js` evoluir de mapa estático para um registro validado
  em tempo de build (ex.: checar contra o schema real do PocketBase, para
- nunca mais acontecer o que já aconteceu nesta Fase 1 — um default
- apontando para um campo inexistente).
+ nunca mais acontecer o que já aconteceu — um default apontando para um
+ campo inexistente).
 4. Telemetria/analytics pluga na `ClickableRow` (já preparada para isso,
  ver seção "Analytics" deste documento) para instrumentar uso real das
  tabelas e orientar decisões futuras de UX (quais colunas são mais
@@ -1020,7 +1020,7 @@ flowchart TD
  N4A[Zero tabela parcial]
  N4B[Visual unificado]
  N4C[TableToolbar/Filters/EmptyState/Skeleton]
- N4D[Cobertura Playwright mínima]
+ N4D[Estados de tabela padronizados]
  end
 
  subgraph N5["Nível 5 — Plataforma"]

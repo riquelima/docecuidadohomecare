@@ -1,6 +1,6 @@
 # DatePicker — Família 10
 
-**DS v1.0.0** · Especificação: `API_REFERENCE.md` §10 · Fase Data Entry Avançado (construção)
+**DS v1.0.0**
 Decisão: [Design Doc](../../../../../../docs/design-system/anexos/DESIGN_DOC_DATEPICKER.md)
 Camada: [ADR-DS-008](../../../../../../docs/design-system/adrs/ADR_DS_008_DATEPICKER_OVERLAY.md) —
 segunda família pública sobre a infraestrutura de Overlay, depois de Dialog.
@@ -79,8 +79,7 @@ foco sem sair da grade — mesmo padrão que o `Select` já usa na lista.
 - cada dia é um `<button>` com `aria-label` da data por extenso
  (`toLocaleDateString('pt-BR', { weekday: 'long',... })`), `aria-current="date"`
  no dia de hoje e `aria-pressed` no dia selecionado;
-- grade com `role="group"` e `aria-label` do mês/ano visível;
-- verificado com jest-axe na matriz.
+- grade com `role="group"` e `aria-label` do mês/ano visível.
 
 ## Personalização (Theme Global)
 

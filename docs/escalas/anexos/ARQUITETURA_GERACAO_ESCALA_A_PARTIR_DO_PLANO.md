@@ -1,8 +1,12 @@
-# Arquitetura — Geração de Escala a partir do Plano Assistencial (PA-3)
+# Arquitetura — Geração de Escala a partir do Plano Assistencial
 
-> Define **exatamente** como cada `plano_item` é interpretado pela Escala. Documento de
-> **arquitetura para aprovação** — nada implementado.
-> Base: `ARQUITETURA_PLANO_ASSISTENCIAL.md` + `MATRIZ_ASSISTENCIAL_DOCE_CUIDADO.md`.
+> Define **exatamente** como cada `plano_item` é interpretado pela Escala. "PA-3" é o nome
+> interno desta arquitetura, usado também em comentários do código.
+>
+> **O que já existe:** a geração de plantões a partir do plano vigente
+> (`escalaEngine/generator.js::gerarPayloadsAtendimentoPorPlano`,
+> `useGerarEscala.js::gerarEscalaPorPlano`, workflow `GERACAO_ESCALA_PLANO`, acionada em
+> `GerarEscalaModal.jsx`). Os incrementos das seções 8 e 9 ainda não existem.
 
 ---
 
@@ -136,16 +140,16 @@ Integra-se ao **Gerar Escala** como um novo modo "**Por Plano**" (ao lado de "Po
 
 ---
 
-## 9. Fases do PA-3
+## 9. Incrementos do PA-3
 
-- **PA-3.1** — gerar **plantões** das modalidades do plano vigente (modo "Por Plano" no Gerar Escala). Idempotente, sem atribuir profissional.
-- **PA-3.2** — gerar **eventos de serviço** (nova coleção `eventos_assistenciais` + agenda de serviços).
+- **PA-3.1** — gerar **plantões** das modalidades do plano vigente (modo "Por Plano" no Gerar Escala). Idempotente, sem atribuir profissional. **Existe.**
+- **PA-3.2** — gerar **eventos de serviço** (coleção `eventos_assistenciais` + agenda de serviços).
 - **PA-3.3** — **recursos** → integração financeira (faturamento de locação/insumo) e lembrete logístico.
 - **PA-3.4** — **hooks de IA** (matching/cobertura/priorização) sobre a estrutura.
 
 ---
 
-## 10. Riscos e decisões pendentes (para aprovar antes do PA-3)
+## 10. Riscos e decisões pendentes
 
 1. **Serviços:** coleção separada `eventos_assistenciais` (recomendado) vs estender `atendimentos`.
 2. **Turno parcial (8h):** o `atendimentos` precisa aceitar turno `parcial` + `carga_horaria`.

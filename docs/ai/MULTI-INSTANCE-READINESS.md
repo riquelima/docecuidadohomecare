@@ -1,19 +1,19 @@
-# MULTI-INSTANCE READINESS — Missão 030
+# Multi-Instance Readiness
 
-## Escopo (enunciado §11)
+## Escopo
 
-"Não é necessário criar cluster real nesta missão, mas o modelo não pode depender de memória local."
-Este documento demonstra **conceitualmente** — com prova automatizada onde possível — que Runtime A
-+ Runtime B podem compartilhar estado operacional sem duplicação, perda de estado, bypass de
-idempotência, ou conflito de workflow. Nenhum cluster real foi criado; a prova é sobre o **modelo**,
-usando um `pb` fake compartilhado entre duas instâncias independentes do mesmo store — o que é
-suficiente para demonstrar que nenhuma das duas guarda estado que a outra não veja.
+O modelo de estado operacional do Agent Runtime não depende de memória
+local. Runtime A + Runtime B podem compartilhar estado operacional sem
+duplicação, perda de estado, bypass de idempotência, ou conflito de
+workflow. A garantia é sobre o **modelo**, não sobre um cluster: nenhuma
+das duas instâncias guarda estado que a outra não veja, porque tudo que
+importa está no armazenamento compartilhado.
 
-## Prova por categoria
+## Garantia por categoria
 
-| Categoria | Mecanismo que impede bypass por memória local | Prova automatizada |
+| Categoria | Mecanismo que impede bypass por memória local | Por que se sustenta |
 |---|---|---|
-| Audit | `agent_audit` é append-only — nenhuma escrita de uma instância pode sobrescrever/perder a de outra | Estrutural (índice nunca exige unicidade em `agent_audit` — cada evento é uma linha nova) |
+| Audit | `agent_audit` é append-only — nenhuma escrita de uma instância pode sobrescrever/perder a de outra | Estrutural: o índice nunca exige unicidade em `agent_audit` — cada evento é uma linha nova |
 
 ## Por que "nenhuma duplicação" está garantido
 
@@ -37,12 +37,11 @@ mesmo `correlationId`) vê exatamente o que a instância morta deixou.
 
 O rate limiter persistido tem uma janela de corrida estreita documentada em
 `RATE-LIMIT-PERSISTENCE.md` (leitura de `contagem` antes do incremento atômico) — aceito
-deliberadamente como suficiente para o estágio atual (enunciado §6: "implementar somente a
-complexidade necessária"), nunca apresentado como uma garantia de exclusão mútua perfeita.
+deliberadamente como suficiente para o estágio atual, na regra de implementar somente a
+complexidade necessária, e nunca apresentado como garantia de exclusão mútua perfeita.
 
-## O que esta missão NÃO faz (nunca antecipado)
+## O que esta prontidão NÃO afirma
 
-Nenhum cluster real (múltiplos processos `agent-runtime` de fato rodando simultaneamente) foi
-criado ou testado nesta missão — a prova é inteiramente no nível do modelo (dois stores
-independentes, um `pb` compartilhado). Um teste de carga real multi-processo fica registrado como
-pendência futura (`PD-030-2`, ver `DECISIONS.md`), fora do escopo desta fundação.
+Nenhum cluster real (múltiplos processos `agent-runtime` de fato rodando simultaneamente) existe —
+a garantia é inteiramente no nível do modelo. Validação sob carga real multi-processo permanece em
+aberto (`PD-030-2`, ver `DECISIONS.md`).

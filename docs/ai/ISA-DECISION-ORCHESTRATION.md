@@ -1,4 +1,4 @@
-# ISA-DECISION-ORCHESTRATION.md — Missão 022 (Workflow Decision Engine, PD-50)
+# ISA Decision Orchestration
 
 > Enunciado secão 8 (ISA INTEGRATION): "integrar o Decision Engine ao
 > isaCore preservando INTENT/ENTITY/OPERATION/DOMAIN/TOOL ROUTING/WORKFLOW

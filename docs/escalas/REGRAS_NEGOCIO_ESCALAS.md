@@ -73,12 +73,12 @@ Planejados para Escalas Inteligentes e ISA:
 - Prioridade assistencial
 ---
 
-## Regras Gerais de Negócio (fundidas de REGRAS_NEGOCIO.md)
+## Regras Gerais de Negócio
 
 >
-> Legenda original: 🟢 CONFIRMADO · 🟡 INFERIDO · 🔴 A VALIDAR NO CÓDIGO
+> Legenda: 🟢 CONFIRMADO · 🟡 INFERIDO · 🔴 A VALIDAR NO CÓDIGO
 >
-> O domínio detalhado nas memórias disponíveis à época do levantamento original era
+> O levantamento que originou esta seção cobriu
 > **exclusivamente o módulo Escala**. Regras de negócio dos demais módulos (Financeiro,
 > Contratos, Equipamentos, Faturamento, Pacientes, Profissionais) não foram registradas
 > nesta seção e precisam ser levantadas diretamente no código/conversas com o usuário.
@@ -135,9 +135,9 @@ Valores confirmados como devendo existir na coleção (PocketBase):
 
 - `fisioterapeuta`
 - `nutricionista`
-- (mais valores existentes pré-bugfix, não enumerados nas memórias) 🔴
+- (o enum tem outros valores, não enumerados aqui) 🔴
 
-Ver `BANCO_DADOS.md` para o histórico do bug relacionado a este campo.
+O enum real de `profissao` está na migration que cria a coleção — confira lá antes de assumir a lista acima como completa.
 
 ### 5. Observações por Paciente/Dia 🟢
 
@@ -170,4 +170,4 @@ avaliada quanto a:
 
 Isso vale especialmente para mudanças no módulo Escala, dado que ele intersecciona
 diretamente com Financeiro (faturamento por turno coberto) e Contratos (SLA de
-cobertura), ainda que essas integrações não estejam documentadas em código nesta sessão.
+cobertura), ainda que essas integrações não estejam descritas aqui.

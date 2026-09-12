@@ -1,4 +1,4 @@
-# ISA Approval Model — Missão 038
+# ISA Approval Model
 
 > Formaliza o modelo de aprovação (Human-in-the-loop) exigido pela fórmula de autonomia de
 > `ISA-AUTONOMY-MODEL.md` (Missão 037C: CAPABILITY+IDENTITY+ROLE+POLICY+PERMISSION+RISK+CONTEXT+

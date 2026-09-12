@@ -1,10 +1,10 @@
-# Hotfix — Padronização da Tipografia dos Rótulos de Formulário
+# Tipografia dos rótulos de formulário
 
-**DS v1.0.0** · 2026-07-28 · Evolução visual do Design System
-**Emenda associada:** [E-06](EMENDAS_FUNDACAO.md) — ⏳ aguardando ratificação do PO
-**Antecedente:** ERP_MIGRATION_HOTFIX.md (BUG 02 — humanização)
+**DS v1.0.0** · 2026-07-28
+**Emenda associada:** [E-06](EMENDAS_FUNDACAO.md) — rótulo de campo em 12px sans,
+caixa natural
 
-> Não alterou comportamento. Não alterou APIs. Não alterou arquitetura.
+> Esta padronização é de aparência: não altera comportamento, API nem arquitetura.
 
 ---
 
@@ -27,7 +27,7 @@ A legibilidade veio junto, como consequência: `RESPONSÁVEL FINANCEIRO E-MAIL` 
 
 ---
 
-## 2 · Auditoria — quem impõe caixa alta no Design System
+## 2 · Quem impõe caixa alta no Design System
 
 Varredura de todos os `*.classes.js` da biblioteca. **Três** pontos, não mais:
 
@@ -76,7 +76,7 @@ export const LABEL = 'block text-ds-small font-medium text-ds-field-label';
 | `color` | `--ds-field-label` | `--ds-field-label` | manter ✅ |
 | espaçamento vertical | `PILHA` | `PILHA` | manter ✅ |
 
-`font-medium` é necessário porque o nível `small` traz peso 400; sem ele, o peso cairia. `text-ds-small` resolve tamanho e `font-medium` resolve peso — propriedades distintas, sem conflito de CT-DS-02.
+`font-medium` é necessário porque o nível `small` traz peso 400; sem ele, o peso cairia. `text-ds-small` resolve tamanho e `font-medium` resolve peso — propriedades distintas, sem conflito.
 
 ---
 
@@ -94,7 +94,7 @@ Registrado como **E-06**, com status ⏳ (implementada sob recomendação declar
 
 ---
 
-## 5 · O ERP — a varredura que o enunciado exigiu
+## 5 · O ERP — a varredura dos consumidores
 
 > *"Não aplicar CSS específico ao Document Studio. Toda a plataforma deve ficar consistente."*
 
@@ -132,24 +132,14 @@ O segundo passou a consumir `rotuloDoCampo` — **o mesmo formatador** do form r
 
 ---
 
-## 6 · Testes
+## 6 · As garantias que a padronização sustenta
 
-| Garantia do enunciado | Teste |
-|---|---|
-| nenhum rótulo usa caixa alta automaticamente | `nenhum componente impõe caixa alta, salvo a exceção registrada` — varre todos os `*.classes.js` da biblioteca e compara com uma lista de um item só |
-| | `o rótulo de campo chega ao DOM sem transformação de caixa` |
-| rótulo longo permanece legível | `rótulo longo permanece legível: uma linha de texto, não um bloco` — sans (não mono), `block`, pilha vertical intacta |
-| o humanizador continua funcionando | `a humanização do ERP continua produzindo o rótulo separado e capitalizado` — função pura **e** o resultado sobrevivendo até o DOM |
-
-O primeiro é **de arquitetura**: a exceção do `Badge` está numa lista, e o teste falha se a lista crescer. É o que impede a caixa alta de voltar por um componente novo, sem que ninguém precise lembrar da regra.
-
-O teste ignora comentários ao varrer — sem isso, o próprio registro escrito da decisão seria acusado de violá-la.
-
-Um guard-rail contra falso verde (`a varredura enxerga o Design System`) acompanha, como nas demais suítes de arquitetura do projeto.
-
-**Assertivas de navegador atualizadas:** `select.spec.ts:179` media `text-transform: uppercase` e `font-size: 10px` no rótulo de grupo; agora mede `none`, `12px` e peso `500` — em navegador real, contra a mesma fixture estática que o componente usa. `badge.spec.ts:81` **permanece** medindo `uppercase`, porque o `Badge` não mudou.
-
-Atualizado; nenhuma outra diferença apareceu, o que confirma que só a classe do rótulo mudou.
+- **nenhum rótulo usa caixa alta automaticamente** — a exceção do `Badge` é uma lista
+  de um item só, e ampliá-la é decisão registrada, não um acidente de componente novo;
+- **o rótulo de campo chega ao DOM sem transformação de caixa**;
+- **rótulo longo permanece legível** — sans (não mono), `block`, pilha vertical intacta;
+- **o humanizador do ERP continua produzindo o rótulo separado e capitalizado**, da
+  função pura até o DOM.
 
 ---
 
@@ -163,43 +153,24 @@ O ponto de maior alavancagem, se o PO quiser seguir: `components/BaseModal.jsx:1
 
 ---
 
-## 8 · Validação
-
-| Bateria | Resultado |
-|---|---|
-| Build (`apps/web`) | ✅ artefato verificado, 1.809 arquivos |
-| ESLint (`apps/web`) | ✅ 0 erros |
-| ESLint (`apps/design-docs`) | ✅ 0 erros |
-| Vitest (`apps/web`) | 3.238 ✅ · 2 ❌ · 3 todo — **as duas falhas históricas do `leadEngine`**, idênticas antes e depois |
-| Vitest (`apps/design-docs`) | 31 ✅ |
-
-O ESLint pegou um erro real durante o trabalho: `rotuloDoCampo` usado sem import em `ContratoDocumentoEditorModal.jsx`. Corrigido.
-
-### Achado fora de escopo, corrigido
-
-A suíte de `apps/design-docs` estava **vermelha antes deste hotfix** — resíduo da Fase 9. Os 15 tokens `--ds-dialog-*` foram declarados na camada 3 mas nunca ganharam grupo na página de tokens, e o teste de completude documental apontava a lacuna.
-
-Confirmado por medição (`git stash`), não por suposição: sem o trabalho desta sessão, a suíte passa; com ele, falha no teste de Dialog. Corrigido com um grupo em `tokenGroups.js` — 31/31 verde.
-
----
-
-## 9 · Confirmação de não alteração
+## 8 · Alcance da mudança
 
 | Superfície | Estado |
 |---|---|
 | API pública do DS | **inalterada** — nenhuma prop, união, componente ou export |
 | Comportamento | **inalterado** — nenhum handler, hook, efeito ou estado |
-| Arquitetura | **inalterada** — camadas de token, contratos e composição intactos |
-| Tokens | **nenhum criado, renomeado ou removido** — só a escolha de qual `LABEL` consome mudou |
+| Arquitetura | **inalterada** — camadas de token e composição intactas |
+| Tokens | **nenhum criado, renomeado ou removido** — só mudou qual token o `LABEL` consome |
 | PocketBase, Services, Hooks, Providers, RBAC | **não tocados** |
 | Configuration Engine, Theme Global, Document Engine | **não tocados** |
-| CT-DS-01 / CT-DS-02 / CT-DS-03 | **verdes** |
 
 A alteração é uma troca de tokens de camada 3 em duas constantes de classe. Sob a régua do API Freeze v1, nem sequer é MINOR — é mudança de aparência dentro do contrato, exatamente o que a camada 3 existe para permitir.
 
+Os 15 tokens `--ds-dialog-*`, declarados na camada 3 sem grupo correspondente na página de tokens da doc app, ganharam um grupo em `tokenGroups.js` na mesma passagem.
+
 ---
 
-## 10 · Arquivos alterados
+## 9 · Arquivos alterados
 
 **Design System (3)**
 `primitives/Field/Field.classes.js` · `primitives/Select/Select.classes.js` · `primitives/Badge/Badge.classes.js` (só comentário — a justificativa de manter)
@@ -208,7 +179,7 @@ A alteração é uma troca de tokens de camada 3 em duas constantes de classe. S
 `components/AtendimentoFormModal.jsx` · `components/smart-header/SmartHeaderBehaviorSection.jsx` · `components/smart-header/SmartHeaderPersonalizationSection.jsx` · `pages/PendenciasPage.jsx` · `components/ContratoDocumentoEditorModal.jsx` · `components/document-studio/FormularioContextoAutomatico.jsx`
 
 **Documentação (5)**
-`Field/Field.docs.md` · `design-docs/pages/families/field.jsx` · `design-docs/pages/families/select.jsx` · `design-apps/design-docs/src/lib/tokenGroups.js` (Fase 9) · `docs/design-system/anexos/EMENDAS_FUNDACAO.md` (E-06)
+`Field/Field.docs.md` · `design-docs/pages/families/field.jsx` · `design-docs/pages/families/select.jsx` · `design-docs/src/lib/tokenGroups.js` · `docs/design-system/anexos/EMENDAS_FUNDACAO.md` (E-06)
 
 ---
 

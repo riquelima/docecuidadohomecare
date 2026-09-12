@@ -1,4 +1,4 @@
-# ISA-ORCHESTRATION.md — Agent Invocation + Multi-Domain (Missão 011; seleção de tool refeita na Missão 020)
+# Agent Invocation + Multi-Domain
 
 > Código: `apps/agent-runtime/src/isa/isaOrchestration.js`. Implementa o enunciado seções 7-8 (Missão 011) e a resolução de PD-49 (Missão 020, seção 3 do enunciado desta missão).
 

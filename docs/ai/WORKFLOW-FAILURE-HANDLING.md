@@ -1,4 +1,4 @@
-# WORKFLOW-FAILURE-HANDLING.md — Missão 021 (Multi-Agent Workflow Foundation)
+# Workflow Failure Handling
 
 > Cobre o enunciado seção 6 (FAILURE HANDLING) e seção 8 (RETRY) — os modos de falha tratados por
 > `isaWorkflowEngine.js`, e por que cada um é ou não retryado.

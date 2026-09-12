@@ -1,31 +1,23 @@
 # Arquitetura do Módulo Operação — Salutis Care OS
 
-> **Documento mestre.** Nenhum conteúdo foi removido, apenas reorganizado sob seções `##` abaixo.
+> **Documento mestre do módulo Operação.**
 
 ## Sumário
 
-1. [Plano Assistencial / Operacional (proposta de modelagem)](#1-plano-assistencial--operacional-proposta-de-modelagem) — a partir de `ARQUITETURA_PLANO_ASSISTENCIAL.md`
-2. [Business Rules Engine — BRE (implementado)](#2-business-rules-engine--bre-implementado) — a partir de `BUSINESS_RULES_ENGINE.md`
-3. [Domain Event Architecture (implementado)](#3-domain-event-architecture-implementado) — a partir de `DOMAIN_EVENTS.md`
-4. [OperationalStateEngine — OSE (implementado)](#4-operationalstateengine--ose-implementado) — a partir de `OPERATIONAL_STATE_ENGINE.md`
-5. [Documentos Operacionais Gerados](#5-documentos-operacionais-gerados) — Check-in/Check-out, Escala de Atendimento, Ficha de Equipamento, Ficha de Insumo, Ordem de Serviço, movidos para `anexos/`
+1. [Plano Assistencial / Operacional](#1-plano-assistencial--operacional)
+2. [Business Rules Engine — BRE](#2-business-rules-engine--bre)
+3. [Domain Event Architecture](#3-domain-event-architecture)
+4. [OperationalStateEngine — OSE](#4-operationalstateengine--ose)
+5. [Documentos Operacionais Gerados](#5-documentos-operacionais-gerados) — Check-in/Check-out, Escala de Atendimento, Ficha de Equipamento, Ficha de Insumo e Ordem de Serviço, em `anexos/`
 
 ---
 
-## 1. Plano Assistencial / Operacional (proposta de modelagem — **IMPLEMENTADA, ver nota**)
+## 1. Plano Assistencial / Operacional
 
-> Fonte: `ARQUITETURA_PLANO_ASSISTENCIAL.md` (20/06/2026). Documento de **modelagem
-> para aprovação** — nada implementado. Descreve a ponte que falta entre Comercial e
-> Operação, para que a Escala nunca dependa diretamente da Proposta comercial.
+O Plano Assistencial é a **ponte** entre Comercial e Operação: existe para que a
+Escala nunca dependa diretamente da Proposta comercial.
 
-> A **ponte** que falta entre Comercial e Operação. Documento de **modelagem para aprovação**
-> — nada implementado. Decisão do PO: modelar o Plano ANTES de qualquer V2.2, para que a
-> Escala nunca dependa diretamente da Proposta.
-
-> **CORREÇÃO — verificação código×doc:** apesar da
-> nota de origem acima ("nada implementado", "pendente de aprovação"), o modelo
-> descrito nesta seção **já está implementado no código hoje**, com fidelidade alta
-> ao desenho abaixo:
+> **O modelo desta seção está implementado**, com fidelidade alta ao desenho abaixo:
 > - Collections `planos_assistenciais` e `plano_itens` existem desde
 > `apps/pocketbase/pb_migrations/1781321030_008_created_planos_assistenciais.js`
 > (comentário da própria migration: *"PA-1 — Plano Assistencial VERSIONADO. Camada
@@ -33,8 +25,8 @@
 > campos `contrato_id`, `paciente_id`, `versao`, `status`
 > (rascunho/vigente/substituido/encerrado), `vigencia_inicio`/`vigencia_fim`,
 > `grau_complexidade`, `criticidade`, `prioridade`, `requisitos_assistenciais` —
-> praticamente idênticos aos descritos na seção 3 abaixo. Migration
-> `1782900031_097_planos_assistenciais_config_assistencial.js` (EPIC-OPS-001)
+> praticamente idênticos aos descritos na seção 3 abaixo. A migration
+> `1782900031_097_planos_assistenciais_config_assistencial.js`
 > expandiu ainda mais o schema. Alguns nomes de campo de `plano_itens` divergem do
 > texto abaixo (código usa `perfil_profissional_requerido` e
 > `quantidade_profissionais` onde o texto describe `categoria_profissional` e
@@ -52,11 +44,8 @@
 > (`gerarEscalaPorPlano`) e workflow `GERACAO_ESCALA_PLANO`, e já consumido pela UI
 > em `apps/web/src/components/GerarEscalaModal.jsx`.
 >
-> Ou seja: a seção 7 ("Pendente: aprovação final deste modelo revisado. Nada será
-> implementado até sua confirmação") e o roadmap da seção 6 estão desatualizados —
-> este documento nunca foi atualizado para refletir a implementação já concluída.
-> Mesma observação vale para `docs/escalas/README.md`/`ARCHITECTURE.md`, que também
-> descrevem PA-3 como "proposta, não implementada" (ver módulo Escalas).
+> Por isso, trate as marcações de "pendente de aprovação" e o roadmap da subseção 6
+> abaixo como texto histórico: PA-1, PA-2 e PA-3 existem no código.
 
 ---
 
@@ -228,18 +217,15 @@ alocação (profissional_clientes) = quem cobre cada linha (passo da coordenaç�
 - **Requisitos assistenciais** estruturados (multi-select: Alzheimer, Parkinson, Acamado, GTT, SNE, Traqueostomia, Oxigenoterapia, Mobilização, Transferência, Outros).
 - **Frequência personalizada** (`diaria`, `semanal`, `quinzenal`, `mensal`, `a_cada_x_dias` + `intervalo_dias`, `personalizada` + `dias_semana`) e `carga_horaria`/turno `parcial` (8h).
 
-**Pendente:** aprovação final deste modelo revisado. Nada será implementado até sua confirmação.
-
-> Base de referência dos enums: `MATRIZ_ASSISTENCIAL_DOCE_CUIDADO.md`.
+> Os enums acima vêm da matriz assistencial do Doce Cuidado; os valores efetivos
+> estão nas migrations que criam `planos_assistenciais` e `plano_itens`.
 
 ---
 
-## 2. Business Rules Engine — BRE (implementado)
+## 2. Business Rules Engine — BRE
 
-> Fonte: `BUSINESS_RULES_ENGINE.md` (Sprint M5, 27/06/2026). Motor central de decisões
-> de regras de negócio, já implementado em `apps/web/src/lib/businessRulesEngine/`.
-
-**Sprint M5 — 27/06/2026**
+> Motor central de decisões de regras de negócio, implementado em
+> `apps/web/src/lib/businessRulesEngine/`.
 
 ---
 
@@ -453,8 +439,7 @@ await seedRegrasPocketBase;
 1. Adicionar entrada em `registry.js` com código BR-NNN, metadados e função `avaliar(ctx)`
 2. Adicionar seed em `migration_seed.js` (SEEDS array)
 3. Integrar no motor com `bre.avaliar('BR-NNN', contexto, 'NomeMotor')`
-4. Registrar em `BUSINESS_RULES_AUDIT.md`
-5. Atualizar CHANGELOG.md
+4. Documentar a regra nesta seção, com o código e o que ela decide
 
 ---
 

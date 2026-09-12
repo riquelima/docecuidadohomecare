@@ -1,4 +1,4 @@
-# WORKFLOW-MODEL.md — Missão 021 (Multi-Agent Workflow Foundation)
+# Workflow Model
 
 > Referência do módulo `apps/agent-runtime/src/isa/isaWorkflowModel.js`. Define a FORMA dos dados
 > que `isaWorkflowEngine.js` produz e consome — zero lógica de execução, zero conhecimento de

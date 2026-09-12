@@ -1,23 +1,18 @@
 # ROUTES_MASTER — Mapa de Rotas
 
 > Documento de conhecimento gerado por leitura direta de `apps/web/src/App.jsx`.
-> Nenhum arquivo de código foi alterado. Origem: TASK-KNOWLEDGE-001, 2026-07-03.
+> Nenhum arquivo de código foi alterado para produzi-lo.
 >
-> **Estado atual do código.** A tabela de rotas
-> protegidas abaixo foi **reescrita** para refletir o roteador real
-> (`apps/web/src/App.jsx`) na data desta revalidação — o roteador mudou
-> substancialmente desde 03/07/2026 (Workspace do Paciente, Central de Documentos/
-> Document Studio, Comercial expandido com Leads/Contratos/Competências,
-> Biblioteca de Componentes, e três rotas antigas viraram redirect permanente).
-> Rotas confirmadas removidas do documento original: `/documentos` (página
-> `DocumentosPage.jsx` movida para `pages/_to_delete/`, sem rota) e
-> `/gestao-documentos` como rota de página própria (hoje é redirect, ver abaixo).
+> A tabela de rotas protegidas espelha o roteador real (`apps/web/src/App.jsx`).
+> Não existem mais as rotas `/documentos` (a página `DocumentosPage.jsx` saiu do
+> roteador) nem `/gestao-documentos` como página própria — esta última é hoje um
+> redirect, ver abaixo.
 
 ## Rotas públicas (fora do `ProtectedRoute`)
 
 | Rota | Página | Observação |
 |---|---|---|
-| `/` | *(redirect permanente → `/login`)* | Não renderiza `HomePage.jsx` — esse componente foi removido do repositório (CONSOLIDATION-001, 02/08/2026); a rota raiz hoje só redireciona para o login. |
+| `/` | *(redirect permanente → `/login`)* | Não renderiza `HomePage.jsx` — esse componente não existe mais no repositório; a rota raiz só redireciona para o login. |
 | `/login` | `LoginPage.jsx` | Autenticação — único componente de rota pública carregado estaticamente (não `React.lazy`). |
 
 ## Rotas protegidas (dentro de `ProtectedRoute` + `RoleGuard` por rota)
@@ -27,7 +22,7 @@ Sidebar + Header/PageHeader/main/HelpPanel, ocultos em `focusMode`) e passam por
 `RoleGuard path="..."` (componente `G` em `App.jsx`) antes de montar a página —
 controle de acesso por papel é feito nesta camada, não no PocketBase (coleções
 usam a mesma regra genérica `@request.auth.id != ''`). Toda página roteada é
-`React.lazy()` desde a SPRINT-PERF-001 (02/08/2026); `<Suspense>` envolve `<Routes>`.
+`React.lazy()`; `<Suspense>` envolve `<Routes>`.
 
 | Rota | Página | Domínio |
 |---|---|---|
@@ -43,7 +38,7 @@ usam a mesma regra genérica `@request.auth.id != ''`). Toda página roteada é
 | `/despesas` | `DespesasPage.jsx` | Financeiro (administrativo) |
 | `/fluxo-caixa` | `FluxoCaixaPage.jsx` | Financeiro (consolidado) |
 | `/gestao-documentos` | *(redirect permanente → `/documentos-central`)* | Legado (EPIC-022 Fase 2) — antiga tela de administração de templates |
-| `/documentos-central` | `DocumentCenterPainelPage.jsx` | Central de Documentos — painel (Sprint B1 · B-01, SDP-4) |
+| `/documentos-central` | `DocumentCenterPainelPage.jsx` | Central de Documentos — painel |
 | `/documentos-central/todos` | `DocumentCenterPage.jsx` | Central de Documentos — todos os documentos |
 | `/documentos-central/publicacoes` | *(redirect permanente → `/document-studio`)* | "Publicações" não existe mais como tela própria |
 | `/documentos-central/anexos` | `DocumentCenterAnexosPage.jsx` | Anexos (arquivos externos vinculados a paciente/profissional/contrato) |
@@ -68,16 +63,13 @@ usam a mesma regra genérica `@request.auth.id != ''`). Toda página roteada é
 
 ## Observações
 
-- **`/agenda-eventos` não existe mais como rota própria** — a versão de 03/07/2026
- deste documento a listava como rota separada (`AgendaEventosPage.jsx`); hoje a
- funcionalidade de agenda está consolidada em abas dentro de
- `/eventos-assistenciais` (comentário `PA-3.2`/`TASK-HML-007+` em `App.jsx`).
-- **Duas páginas sem rota registrada** continuam presentes em `pages/`:
- `GestaoFinanceiraPage.jsx` e `CalendarioPage.jsx` — **atenção:** na verificação de
- 03/07/2026 (`CODIGO_MORTO_E_VIOLACOES.md` §2) elas ainda existiam como arquivo órfão;
- na revalidação de 04/08/2026, **nenhuma das duas foi encontrada em `apps/web/src/pages/`
- (nem em `pages/_to_delete/`)** — parecem ter sido removidas do repositório desde então.
- Ver nota correspondente em `anexos/CODIGO_MORTO_E_VIOLACOES.md`.
+- **`/agenda-eventos` não existe como rota própria** — a funcionalidade de agenda
+ (antiga `AgendaEventosPage.jsx`) está consolidada em abas dentro de
+ `/eventos-assistenciais`.
+- **`GestaoFinanceiraPage.jsx` e `CalendarioPage.jsx` não existem mais.** Já foram
+ páginas sem rota registrada; hoje não estão nem em `apps/web/src/pages/` nem em
+ `pages/_to_delete/`. Documentos antigos que as citam como consumidoras estão
+ desatualizados nesse ponto.
 - `/cadastro`, `/gestao-documentos`, `/documentos-central/publicacoes`, `/usuarios` e
  `/backup` são todos redirects permanentes (`<Navigate replace>`), não páginas —
  mantidos por compatibilidade de links/favoritos salvos.

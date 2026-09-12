@@ -2,7 +2,7 @@
 
 > 2026-07-14 · **DDS-0.6 — Specification First** · Somente especificação; **nenhuma implementação, nenhum HTML/CSS**. Cláusulas: SC-CMP-01..06, SC-DS-01..04, SC-FUND-01..03. Regra transversal: **nenhum componente conhece documentos específicos** (SC-CMP-02) nem empresa (SC-CMP-03) — recebe dados por contrato de propriedades e marca por slots da Brand Layer.
 >
-> **Atualizado em 2026-07-17 — DDS v1.1 ("Biblioteca Documental Premium", ADR-012)**: catálogo estendido de 15 para 19 componentes (§6) e implementado em código (`apps/web/src/lib/sdp/dds/component-library/index.js`); a Library deixou de ser somente especificação e passou a ter implementação real a partir do bloco B4 (ver `SDP_CHANGELOG.md`).
+> **Atualizado em 2026-07-17 — DDS v1.1 ("Biblioteca Documental Premium", ADR-012)**: catálogo estendido de 15 para 19 componentes (§6) e implementado em código (`apps/web/src/lib/sdp/dds/component-library/index.js`); a Library deixou de ser somente especificação e passou a ter implementação real a partir do bloco B4.
 >
 > **Atualizado em 2026-07-17 — DDS v1.2 ("SDP Configuration — Fase 1")**: `DocHeader`/`DocFooter` (v1.0→v1.1) ganham props opcionais e aditivas para o padrão definitivo de cabeçalho/rodapé (§2.1/§2.2) — extensão pontual autorizada pelo PO diante de um conflito real entre o brief (que pedia colunas que a v1.1 não suportava) e a regra "não alterar a Component Library" (ver `SDP_CHANGELOG.md`, entrada v1.2, e `DECISOES_PENDENTES.md`). 100% retrocompatível — nenhum template existente foi alterado.
 
@@ -255,4 +255,4 @@ Formato de cada ficha: finalidade · responsabilidades · propriedades · depend
 
 **Validação DDS-0.6**: 15 componentes, todos com as 8 seções exigidas; nenhum conhece documento específico ou empresa; todos os tokens referenciados existem em `06_DESIGN_TOKENS.md`; nenhuma implementação.
 
-**Validação DDS v1.1 (2026-07-17)**: 19 componentes (15 + 4 novos, §6); catálogo agora implementado em código e coberto por CT-02, CT-05, CT-06, CT-11 (65 testes verdes, zero regressão da v1.0); zero duplicação de nome/aparência com o catálogo v1.0 (ADR-012); zero token/família nova além dos 3 pontuais listados em `SDP_CHANGELOG.md`.
+**Validação DDS v1.1 (2026-07-17)**: 19 componentes (15 + 4 novos, §6); catálogo implementado em código, sem regressão da v1.0; zero duplicação de nome/aparência com o catálogo v1.0 (ADR-012); zero token/família nova além dos 3 pontuais listados em `SDP_CHANGELOG.md`.

@@ -168,7 +168,7 @@ Segue a hierarquia oficial (`BPS-TEMPLATE.md` v1.2): `tenant_id → case_id [res
 
 **`jornada_origem_id` — limitação conhecida da convenção de observabilidade, não deficiência da arquitetura:** um Lançamento Financeiro tipicamente consolida Ocorrências de **múltiplas** jornadas de atendimento (BPS-004) distintas. Como `jornada_origem_id` é singular por definição (`BPS-TEMPLATE.md` v1.2), ele não consegue representar essa relação N:1 — a consolidação, por desenho, não atribui `jornada_origem_id`. Isso não é um erro nem uma lacuna a corrigir: é o sinal correto de que o domínio Financeiro opera sobre um **conjunto** de fatos operacionais, não sobre uma jornada específica — a própria natureza do processo, não uma falha de modelagem. A rastreabilidade real não se perde: o Lançamento Financeiro já carrega `ocorrencias_ids` (ADR-TOBE-003 §4.10), que permite reconstruir cada jornada de origem individualmente, só não como um único campo de observabilidade.
 
-**Sobre um futuro mecanismo de agrupamento N:N:** este caso é evidência de que ele *poderia* um dia se justificar — mas **não há necessidade arquitetural comprovada neste momento**. A representação atual (`ocorrencias_ids` + reconstrução individual) continua válida e suficiente. Resolver isso agora seria antecipar um problema que ainda não existe — exatamente o tipo de decisão que o Backlog Arquitetural (`Salutis-CareOS_Backlog-Arquitetural.md`) existe para adiar com disciplina, não para essa nota tentar resolver sozinha.
+**Sobre um futuro mecanismo de agrupamento N:N:** este caso é evidência de que ele *poderia* um dia se justificar — mas **não há necessidade arquitetural comprovada neste momento**. A representação atual (`ocorrencias_ids` + reconstrução individual) continua válida e suficiente. Resolver isso agora seria antecipar um problema que ainda não existe — exatamente o tipo de decisão que o backlog arquitetural existe para adiar com disciplina, não para essa nota tentar resolver sozinha.
 
 ---
 
@@ -191,7 +191,7 @@ Segue a hierarquia oficial (`BPS-TEMPLATE.md` v1.2): `tenant_id → case_id [res
 - ☑ Workflow declarativo — nenhuma Task calcula valor de cobrança ou decide regra de agrupamento; ambos vivem no Domain Service (§9).
 - ☑ Tasks idempotentes — todas com `idempotency_key` declarada (§5).
 - ☑ AI preservadas — AI-01, AI-04, AI-06, AI-11 verificadas explicitamente em §0; nenhuma das doze violada.
-- ☑ Fitness Tests continuam válidos — em particular AT-004 (Lançamento Financeiro único lugar de valor monetário) e AT-013/AT-014/AT-015 (Financeiro não altera Ocorrência, Direção Única) são diretamente exercitados; nenhuma Task/Policy/Workflow deste BPS viola AT-001 a AT-045.
+- ☑ Contratos arquiteturais respeitados — em particular AT-004 (Lançamento Financeiro único lugar de valor monetário) e AT-013/AT-014/AT-015 (Financeiro não altera Ocorrência, Direção Única) são diretamente aplicáveis aqui; nenhuma Task/Policy/Workflow deste BPS viola AT-001 a AT-045.
 
 **Regra de escopo:** este documento descreve um único processo coeso — a consolidação e emissão de faturamento, independentemente do gatilho (periódico ou extraordinário). Não modela a resposta à fatura nem o recebimento — isso é BPS-007.
 
@@ -219,7 +219,7 @@ Segue a hierarquia oficial (`BPS-TEMPLATE.md` v1.2): `tenant_id → case_id [res
 **Não pode alterar:** Ocorrência, Alocação Operacional, Contrato, Cliente, Responsabilidade Financeira — mesma disciplina de Direção Única já aplicada no BPS-006.
 
 **Não inclui (fronteiras explícitas, deliberadamente estreitas):**
-- **Recebimento bancário / conciliação** — a máquina formal de Lançamento Financeiro (ADR-TOBE-004 §7) não vai além de `aprovado`; a confirmação de que o valor efetivamente entrou na conta não tem entidade no modelo atual. Registrado no backlog arquitetural (`Salutis-CareOS_Backlog-Arquitetural.md`, item 2), não modelado aqui.
+- **Recebimento bancário / conciliação** — a máquina formal de Lançamento Financeiro (ADR-TOBE-004 §7) não vai além de `aprovado`; a confirmação de que o valor efetivamente entrou na conta não tem entidade no modelo atual. Registrado no backlog arquitetural (item 2), não modelado aqui.
 - **Repasse ao profissional** — pagamento à cuidadora é um fluxo financeiro conceitualmente distinto da cobrança ao Cliente; não tem agregado modelado. Registrado no backlog (item 3), não modelado aqui.
 - **Renegociação, inadimplência prolongada, acordos, cobrança judicial** — processos de negócio distintos, com seu próprio ciclo de vida e responsáveis; não nascem automaticamente de uma glosa, mesmo quando uma glosa é o gatilho real que os motivaria no mundo real. Se o domínio precisar deles, cada um merece seu próprio BPS.
 
@@ -365,6 +365,6 @@ Um estorno (`ESTORNO_LANCAMENTO_SOLICITADO`), por ser sempre uma decisão humana
 - ☑ Workflow declarativo — nenhuma Task decide se uma glosa deve ser contestada ou aceita; essa decisão é deixada explicitamente para um coordenador (§9, Princípio da Intervenção Operacional).
 - ☑ Tasks idempotentes — todas com `idempotency_key` declarada (§5).
 - ☑ AI preservadas — AI-02, AI-03, AI-04, AI-11 e os três princípios corolários (Compromisso Operacional, Intervenção Operacional, Irreversibilidade Financeira) verificados explicitamente em §0; nenhuma das doze violada.
-- ☑ Fitness Tests continuam válidos — em particular AT-005/AT-006 (monotonicidade) e AT-013 (Financeiro não altera Ocorrência) são diretamente exercitados; nenhuma Task/Policy/Workflow deste BPS viola AT-001 a AT-045.
+- ☑ Contratos arquiteturais respeitados — em particular AT-005/AT-006 (monotonicidade) e AT-013 (Financeiro não altera Ocorrência) são diretamente aplicáveis aqui; nenhuma Task/Policy/Workflow deste BPS viola AT-001 a AT-045.
 
 **Regra de escopo:** este documento descreve um único processo coeso — a liquidação de um Lançamento Financeiro e sua eventual correção compensatória. Não modela recebimento bancário, repasse ao profissional, renegociação, inadimplência ou cobrança judicial — todos registrados como fora de escopo (§0) ou no backlog arquitetural.

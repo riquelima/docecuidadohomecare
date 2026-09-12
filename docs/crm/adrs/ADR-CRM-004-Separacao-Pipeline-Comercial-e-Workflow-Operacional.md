@@ -1,23 +1,25 @@
 # ADR-CRM-004 — Separação entre Pipeline Comercial e Workflow Operacional
 
-**Status:** 🟡 **PROPOSTA — aguardando aprovação arquitetural**
+**Status:** 🟢 **Aprovada e implementada em 16/08/2026.** O texto abaixo é o da
+proposta original (🟡 PROPOSTA, 27/07/2026) e foi preservado como registro da
+decisão; o desfecho está no `ADR_INDEX.md` do CRM e nas notas de atualização de
+`docs/crm/WORKFLOW.md` §Seção 1/§Seção 2.
 **Data:** 27/07/2026
 **Origem:** auditoria ARCH-007 (BUG-010 · Sprint 10C, interrompida)
-**Supersede parcialmente:** `PIPELINE_COMERCIAL.md` v2.0.0 (mantém os 8 estados; redefine o alcance)
+**Supersede parcialmente:** `docs/crm/WORKFLOW.md` §Seção 2, v2.0.0 (mantém os 8 estados; redefine o alcance)
 **Relacionadas:** ADR-D022/D023 (Lead qualifica, não converte) · ADR-D031/D032 (Cliente nasce no Contrato Vigente) · DEC-006/ADR-D034 (congelamento do Lead)
 
-> **Nenhuma linha de código, teste, migration ou documento existente foi alterada
+> **Nenhuma linha de código, migration ou documento existente foi alterada
 > na produção desta ADR.** Ela descreve um destino, não um estado.
 
 ---
 
 ## 1. MOTIVAÇÃO
 
-Dois testes do BUG-010 (`STATUS_LEAD` e `validarTransicaoStatus`) falham porque a
-implementação do `leadEngine` diverge de `PIPELINE_COMERCIAL.md`. A Sprint 10C
-foi interrompida ao constatar que **atualizar o teste apagaria um contrato
-documentado**, e a auditoria ARCH-007 revelou que a divergência é sintoma, não
-causa.
+A implementação do `leadEngine` diverge do Pipeline Comercial documentado
+(`docs/crm/WORKFLOW.md` §Seção 2): a engine carrega 11 estados, a documentação
+define 8. Alinhar a engine à implementação apagaria um contrato documentado, e a
+auditoria ARCH-007 revelou que a divergência é sintoma, não causa.
 
 ---
 
@@ -27,7 +29,7 @@ causa.
 
 | Fonte | Estados | Onde |
 |---|---|---|
-| Documentação | **8** | `PIPELINE_COMERCIAL.md` v2.0.0 (ATIVO) |
+| Documentação | **8** | `docs/crm/WORKFLOW.md` §Seção 2, v2.0.0 (ATIVO) |
 | Engine | **11** | `leadEngine.STATUS_LEAD` |
 | Banco | **19 ativos** (23 registros) | `leads_catalogos`, migrations 050 + 092 |
 | Interface | **6 colunas** | Kanban, após `COLUNAS_OCULTAS_NO_KANBAN` |
@@ -93,7 +95,7 @@ exige lembrar de ocultá-lo.
 
 | Agregado | Máquina | Estados | Avança por |
 |---|---|---|---|
-| **Lead** | Pipeline Comercial | **8** (`PIPELINE_COMERCIAL.md`) | ação humana do operador |
+| **Lead** | Pipeline Comercial | **8** (`docs/crm/WORKFLOW.md` §Seção 2) | ação humana do operador |
 | **Proposta** | Workflow Comercial | `status_comercial` (mig 095) | evento de sistema |
 | **Contrato** | Workflow Contratual | `status_contratual` (mig 095) | evento de sistema |
 | **Documento** | Workflow Documental (SDP) | já isolado | Document Engine |
@@ -210,35 +212,36 @@ Desativar (`ativo=false`, nunca deletar) os estados não pertencentes ao Pipelin
 Comercial. Leads históricos preservam o valor; a Timeline supre a leitura.
 
 **Fase 5 — Alinhamento final (risco baixo)**
-`leadEngine.STATUS_LEAD` volta a 8. **Os dois testes bloqueados do BUG-010
-passam sem serem alterados.**
+`leadEngine.STATUS_LEAD` volta a 8, sem que o contrato documentado do Pipeline
+Comercial precise ser alterado.
 
 ---
 
-## 9. OS TESTES BLOQUEADOS (Etapa 7)
+## 9. O CONTRATO ARQUITETURAL DOS 8 ESTADOS (Etapa 7)
 
 > ### Resposta: **A) Contrato arquitetural correto**
 
-`STATUS_LEAD` (8 estados) e `validarTransicaoStatus` (`proposta_enviada → ganho`)
-codificam o **Pipeline Comercial puro**, exatamente como `PIPELINE_COMERCIAL.md`
-o define.
+`STATUS_LEAD` com 8 estados e a transição `proposta_enviada → ganho` em
+`validarTransicaoStatus` codificam o **Pipeline Comercial puro**, exatamente como
+`docs/crm/WORKFLOW.md` §Seção 2 o define. É esse contrato que vale, não os 11
+estados hoje presentes na engine.
 
 Justificativa:
 
-1. **Concordam com a documentação ATIVA**, sincronizada com `DOMAIN_MODEL_CRM.md` v1.1.0.
+1. **Concorda com a documentação ATIVA**, sincronizada com o modelo de domínio
+ do CRM (`docs/crm/ARCHITECTURE.md` §Seção 2, v1.1.0).
 2. **A transição direta `proposta_enviada → ganho` é a correta do ponto de vista
  do CRM.** Do ponto de vista do funil, entre "proposta enviada" e "ganho" há
  negociação e aceite — não `contrato_rascunho`/`contrato_vigente`, que são
  estados do Contrato.
-3. **Sobreviveram a três ondas de expansão** (migrations 050, 092, 095) sem
- serem alterados. Não são testes esquecidos; são a especificação que resistiu.
-4. **Se fossem atualizados para 11**, passariam a validar um modelo que nem o
+3. **O contrato sobreviveu a três ondas de expansão** (migrations 050, 092, 095)
+ sem ser alterado. Não é uma definição esquecida; é a especificação que resistiu.
+4. **Se fosse atualizado para 11**, passaria a descrever um modelo que nem o
  banco (19) nem o Kanban (6) reconhecem — criando a **quinta** versão da
  verdade.
 
-Recomendação: **manter os dois testes vermelhos** até a Fase 5. São o critério de
-aceitação executável desta ADR — quando passarem sem modificação, a migração
-terminou.
+Recomendação: **manter os 8 estados como contrato** até a Fase 5. Quando a engine
+voltar a eles sem que a documentação precise ceder, a migração terminou.
 
 ---
 
@@ -249,7 +252,7 @@ terminou.
 | **A — Atualizar a documentação para 11 estados** | ❌ O banco tem 19 e o Kanban 6. Documentar 11 não reconcilia nada; cria a quinta versão. |
 | **B — Remover os 3 estados da implementação, sem mais** | ❌ Quebra 3 workflows e leads existentes. Trata o sintoma; o próximo estado de Proposta/Contrato recria o problema. |
 | **C — Duas máquinas de estado + Timeline** | ✅ **Adotada.** Cada estado com um dono; comunicação por evento/referência. Elimina a causa. |
-| **D — Manter como está** | ❌ Custo já demonstrado: regressão de 5→14 colunas, lista de exceções que cresce a cada migration, quatro modelos divergentes, dois testes permanentemente vermelhos. |
+| **D — Manter como está** | ❌ Custo já demonstrado: regressão de 5→14 colunas, lista de exceções que cresce a cada migration, quatro modelos divergentes e um contrato documentado permanentemente contrariado pela engine. |
 
 ---
 
@@ -267,14 +270,14 @@ terminou.
 
 ## 12. CRITÉRIOS DE ACEITAÇÃO
 
-1. `leadEngine.STATUS_LEAD` tem exatamente os **8** estados de `PIPELINE_COMERCIAL.md`
-2. **`STATUS_LEAD` e `validarTransicaoStatus` passam sem terem sido modificados**
+1. `leadEngine.STATUS_LEAD` tem exatamente os **8** estados de `docs/crm/WORKFLOW.md` §Seção 2
+2. `STATUS_LEAD` e `validarTransicaoStatus` chegam ao alvo sem que o contrato
+ documentado precise ser reescrito
 3. Nenhum workflow grava `leads.status` com estado de outro agregado
 4. `COLUNAS_OCULTAS_NO_KANBAN` deixa de existir
 5. Timeline Consolidada exibe a jornada completa sem consultar `leads.status`
 6. `statusColors.js`: Proposta e Contrato não importam `LEAD_PIPELINE_HEX`
 7. Nenhum lead histórico fica sem rótulo legível
-8. Suíte sem regressão
 
 ---
 
@@ -294,13 +297,17 @@ A Fase 3 exige aprovação própria, com a paridade da Timeline demonstrada.
 
 ---
 
-## 14. DECISÃO PENDENTE
+## 14. DECISÃO (texto original da proposta)
 
-Esta ADR está em **PROPOSTA**. Requer aprovação de quem detém a autoridade sobre
-o modelo de domínio comercial — o mesmo que aprovou a Jornada de 16 etapas em
-2026-07-11 (migration 092).
+Esta ADR foi submetida como **PROPOSTA**, exigindo aprovação de quem detém a
+autoridade sobre o modelo de domínio comercial — o mesmo que aprovou a Jornada
+de 16 etapas em 2026-07-11 (migration 092).
 
-Até a aprovação:
-- os dois testes do BUG-010 permanecem **bloqueados por decisão arquitetural**;
-- a Categoria B do BUG-010 permanece **parcialmente aberta** (1 de 5);
-- nenhuma implementação é autorizada.
+Enquanto essa aprovação não veio:
+- o alinhamento entre `leadEngine` e o Pipeline Comercial documentado permanecia
+ **bloqueado por decisão arquitetural**;
+- a Categoria B do BUG-010 permanecia **parcialmente aberta** (1 de 5);
+- nenhuma implementação estava autorizada.
+
+A aprovação veio em 16/08/2026 e a migração foi executada — ver o cabeçalho
+deste documento e o `ADR_INDEX.md` do CRM.

@@ -1,4 +1,4 @@
-# DOMAIN-AGENTS-SPECIFICATION.md — Especificação dos 7 Agentes de Domínio (Missão 005)
+# Especificação dos 7 Agentes de Domínio
 
 > **DESIGN/ESPECIFICAÇÃO** para ICRM, IPAD, ICON, IDOC, IESC, IFIN (nenhuma operação completa
 > implementada — restrição explícita do enunciado). **IOPS é exceção**: já implementado desde a

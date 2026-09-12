@@ -1,11 +1,11 @@
-# HUMAN-IN-THE-LOOP.md — Fundação de Aprovação para HIGH/CRITICAL (Missão 007, Etapa 4)
+# Fundação de Aprovação para HIGH/CRITICAL
 
 > **FUNDAÇÃO IMPLEMENTADA — não uma tela de aprovação real, nem nenhuma ação HIGH/CRITICAL sendo
 > executada.** Resolve PD-15 (Missão 005): "Construir o fluxo de Human-in-the-loop... depende de
 > decisão de produto (onde/como o aprovador vê a fila) — fora do escopo técnico puro". Esta missão
 > entrega o contrato de dados e ciclo de vida; a UI de aprovação e a promoção para collection
 > persistida continuam PENDENTES, por desenho. Código:
-> `apps/agent-os-core/src/approvalLayer.js` (12 testes).
+> `apps/agent-os-core/src/approvalLayer.js`.
 
 ## 1. Por que esta é a etapa mais sensível da missão (e como o enunciado foi respeitado)
 
@@ -67,7 +67,7 @@ infraestrutura especulativa sem consumidor. Promover para collection persistida 
 reinícios do processo e uma tela real para um coordenador decidir) é candidato explícito de próxima
 missão, quando houver um agente elevado a MEDIUM/HIGH de fato aguardando decisão.
 
-## 6. Testes (12 testes)
+## 6. Garantias
 
 Cobrem: criação e validação de campos obrigatórios; fail-closed de `risco` fora de HIGH/CRITICAL; expiração determinística via fake timers; todas as regras fail-closed de `decidirAprovacao` (inexistente, estado terminal, aprovador ausente, decisão inválida); filtragem de `listarAprovacoesPendentes` por `agentId`.
 
@@ -84,7 +84,7 @@ HIGH/CRITICAL, porque nenhuma ação real desses dois agentes é classificada ac
 (`approvalStore.js::criarMirrorApproval`) já existiam desde a Missão 030 (§5 acima), prontos, mas
 com zero teste e nunca ligados em nenhum bootstrap de produção. A Missão 049 ligou
 `definirMirrorPersistenteApproval(criarMirrorApproval(sessao.pb))` em `isaRealApiBootstrap.mjs` e
-entregou 9 testes novos provando os
+estabeleceu os
 estados REQUESTED/APPROVED/REJECTED/EXPIRED/CONSUMED espelhados, e que a persistência é
 verdadeiramente fire-and-forget (uma falha de escrita nunca altera nem impede nenhuma decisão real —
 o `Map` em memória de `approvalLayer.js` continua sendo a ÚNICA fonte de verdade síncrona, exatamente

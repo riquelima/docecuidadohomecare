@@ -2,7 +2,7 @@
 
 > Herda de [`DOMAINS`](README.md). Agente responsável: [IFIN](../AGENTS/IFIN.md).
 
-## Escopo real (CONFIRMADO — `DISCOVERY-SALUTIS.md` §3-4)
+## Escopo real (CONFIRMADO)
 
 Competências, Faturamento, Pagamento, Fluxo de Caixa.
 
@@ -18,5 +18,5 @@ Services principais: `financeiroService`, família de Services de Competência, 
 
 ## Estado de automação
 
-Nenhuma automação de agente implementada neste domínio nesta missão — apenas especificação
-(`IFIN.md`).
+Nenhuma automação de agente implementada neste domínio — apenas especificação
+([`IFIN.md`](../AGENTS/IFIN.md)).

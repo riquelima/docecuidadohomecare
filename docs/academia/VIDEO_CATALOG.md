@@ -2,33 +2,31 @@
 
 | Código / Versão / Data | ACAD-VCA-001 · 1.0.0 · 04/09/2026 |
 |---|---|
-| Estado | **Catálogo decidido** — 94 vídeos, 93 produzíveis, 1 bloqueado por lacuna de produto. 2 produzidos e aprovados nos portões técnicos. |
+| Estado | **Catálogo decidido** — 94 vídeos, 93 produzíveis, 1 bloqueado por lacuna de produto. 9 com master publicado. |
 | Substitui | `docs/treinamento/videos/CATALOGO_VIDEOS.md` (TRAIN-CAT-001 · 1.2.0 · 28/08/2026), que listava **32 vídeos roteirizados** |
 | Fonte | decisão trilha a trilha conferida contra o código-fonte (`lib/roles.js`, `lib/academy/catalog/`, `pb_hooks/`, migrations) |
-| Ambiente de gravação | ver `ACAD-VCB-001` — VIDEO_CAPTURE_BASELINE.md. Este documento **não repete** o baseline. |
 
 Este documento é a **lista oficial do que vai ser gravado**. Ele não é um plano
-de produção (isso é `ACAD-VPM-001`), não é um checklist de pré-produção
-(`ACAD-VPC-001`) e não é a matriz de cobertura funcional (`ACAD-MTX-001`). Ele
-responde a uma pergunta só, e responde para cada item: **qual vídeo existe, por
-que ele existe, o que ele ensina, a quem, em que tela, e quanto dura.**
+de produção, não é um checklist de pré-produção e não é a matriz de cobertura
+funcional (`ACAD-MTX-001`, [MATRIZ_RASTREABILIDADE.md](MATRIZ_RASTREABILIDADE.md)).
+Ele responde a uma pergunta só, e responde para cada item: **qual vídeo existe,
+por que ele existe, o que ele ensina, a quem, em que tela, e quanto dura.**
 
 O catálogo anterior descrevia um acervo de 32 vídeos roteirizados, dos quais
 **31 estavam efetivamente referenciados pelo código** (o 32º, `VIDEO-FIM-001`,
 era órfão: nenhuma aula o citava, logo ele não existia para o produto) e
-**11 estavam classificados `READY_FOR_RECORDING`**. Nenhum deles foi jamais
-gravado: a coleção `academia_assets` está vazia. Este documento substitui aquela
+**11 estavam classificados `READY_FOR_RECORDING`**. Nenhum tinha master publicado
+quando este catálogo foi decidido, e a coleção `academia_assets` estava vazia —
+os nove masters que existem hoje (§1.5) nasceram depois. Este documento substitui aquela
 lista integralmente — cada um dos 31 vídeos herdados recebeu uma decisão
 explícita (manter, regravar, dividir, substituir ou descartar), e 53 vídeos
 novos foram acrescentados para cobrir aulas que nunca tiveram cobertura
 audiovisual.
 
-> **Dependência de código que ainda não foi cortada.** O teste de integridade
-> lê
-> `docs/treinamento/videos/CATALOGO_VIDEOS.md` para validar todo `videoCodigo`
-> referenciado pelas aulas. Enquanto esse ponteiro não for repontado para este
-> arquivo, o catálogo antigo **não pode ser removido do repositório**, mesmo
-> estando superado como fonte de decisão. Isso é pendência, não decisão.
+> **O catálogo anterior continua no repositório.** `docs/treinamento/videos/CATALOGO_VIDEOS.md`
+> segue publicado como registro do acervo de 32 roteiros que antecedeu este
+> documento. Como fonte de decisão ele está superado: quem for produzir vídeo
+> lê este arquivo.
 
 ---
 
@@ -40,7 +38,7 @@ audiovisual.
 |---|---|---|
 | Vídeos listados | 32 | 94 |
 | Vídeos alcançáveis pelo produto | 31 (`VIDEO-FIM-001` órfão) | 93 produzíveis + 1 bloqueado |
-| Vídeos gravados | 0 (`academia_assets` vazia) | 2 (`VIDEO-OPS-001`, `VIDEO-ONB-002`) |
+| Vídeos gravados | 0 (`academia_assets` vazia) | 9 masters no repositório (§1.5) |
 | Prontos para gravação | 11 `READY_FOR_RECORDING` | 94 com decisão, objetivo, público, rotas e cenas |
 | Minutos de vídeo | — | **534** somados; **530** produzíveis |
 
@@ -90,22 +88,31 @@ Nenhum vídeo recebeu decisão MANTER, EXPANDIR, FUNDIR ou DESCARTAR: **nenhum d
 
 ### 1.5 O que já saiu da fábrica
 
-| Vídeo | Duração do master | Data de captura | Artefatos |
-|---|---:|---|---|
-| `VIDEO-OPS-001` | 138,5 s (4.155 quadros) | 04/09/2026 | `docs/academia/videos/VIDEO-OPS-001/` |
-| `VIDEO-ONB-002` | 140,9 s (4.228 quadros) | 04/09/2026 | `docs/academia/videos/VIDEO-ONB-002/` |
+Nove vídeos têm master publicado. A duração de cada um sai da contagem de
+quadros da captura (quadro ÷ 30 fps) e está registrada no `storyboard.md` do
+próprio vídeo.
 
-Os dois masters estão em `apps/web/public/academia/videos/` (`.mp4` + `.vtt`),
-gravados contra o commit `1c26c6d` no ambiente isolado `:3111`/`:8191`, a
-1920×1080 / 30 fps / H.264 high@4.2. A engine que os produziu vive em
-`tools/academia-video/`; hoje ela tem arquivos de cena para quatro vídeos
-(`VIDEO-ADM-010`, `VIDEO-FIN-006`, `VIDEO-ONB-002`, `VIDEO-OPS-001`).
+| Vídeo | Duração do master | Artefatos de produção |
+|---|---:|---|
+| `VIDEO-ADM-001` | 155,5 s | `docs/academia/videos/VIDEO-ADM-001/` |
+| `VIDEO-ADM-010` | 123,3 s | `docs/academia/videos/VIDEO-ADM-010/` |
+| `VIDEO-COM-007` | 179,5 s | `docs/academia/videos/VIDEO-COM-007/` |
+| `VIDEO-DOC-012` | 133,5 s | `docs/academia/videos/VIDEO-DOC-012/` |
+| `VIDEO-FIN-006` | 129,0 s | `docs/academia/videos/VIDEO-FIN-006/` |
+| `VIDEO-ONB-001` | 133,8 s | `docs/academia/videos/VIDEO-ONB-001/` |
+| `VIDEO-ONB-002` | 182,2 s | `docs/academia/videos/VIDEO-ONB-002/` |
+| `VIDEO-OPS-001` | 170,4 s | `docs/academia/videos/VIDEO-OPS-001/` |
+| `VIDEO-RH-001` | 173,0 s | `docs/academia/videos/VIDEO-RH-001/` |
 
-> **A coluna `Dur` das tabelas abaixo é alvo de planejamento, não medida.** Os
-> dois masters existentes vieram abaixo do alvo (138,5 s e 140,9 s contra 5 min
-> planejados em ambos). A reconciliação entre alvo e master medido é feita no
-> `qa-report.md` de cada vídeo, e a duração real de cada item só é conhecida
-> depois da captura.
+Os masters estão em `apps/web/public/academia/videos/` (`.mp4` + `.vtt`), a
+1920×1080 / 30 fps / H.264. A pasta de cada vídeo em `docs/academia/videos/`
+guarda o roteiro, o storyboard com os tempos de cena, a descrição visual, o
+texto de locução, as legendas (`captions.vtt`) e o pôster.
+
+> **A coluna `Dur` das tabelas abaixo é alvo de planejamento, não medida.** Todos
+> os masters existentes vieram abaixo do alvo — ficaram entre 2 e 3 minutos,
+> contra alvos de 3 a 7 minutos. A duração real de cada item só é conhecida
+> depois da captura, e é a do storyboard que vale.
 
 ---
 
@@ -866,5 +873,3 @@ Onze lacunas foram encontradas por mais de uma trilha. Estão listadas uma vez s
 - **O guard de escalonamento de papel não produz nenhum sinal na interface:** só `console.log`/`console.error` no servidor. Uma tentativa bloqueada é invisível para o administrador.
 - **O menu declara `roleVariants: { gerencial: … }` para `/configuracoes`**, e "gerencial" não existe em `ROLES`: é código morto.
 - **O seed de gravação escreve em `logo_documentos` um placeholder "DEMO · Home Care"** quando o campo está vazio. Qualquer vídeo que exiba documento gerado contra uma base recém-semeada ensinaria um cabeçalho falso — e a verificação por contagem de registros não detecta isso.
-
----

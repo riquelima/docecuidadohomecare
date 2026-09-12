@@ -16,7 +16,7 @@ Rastreando o caminho de código (`publisher/index.js` → `SDP.updateTemplate` �
 - `registrar` (`platform/template-registry/index.js` linha 191) grava, no momento da CRIAÇÃO do template, uma entrada de histórico `{ versao: 1, motivo: 'registro inicial' }` — ou seja, a versão 1 já nasce dentro de `historico[]`.
 - `atualizar` (mesma arquivo, linha 221-222) grava uma NOVA entrada de histórico com `versao: atual.versaoAtual` — ou seja, na primeira vez que `atualizar` roda sobre qualquer template, ele tenta arquivar "a versão 1" de novo, gerando uma segunda entrada com `versao: 1` no mesmo array.
 
-Em memória isso nunca quebrou nada — `historico` é um array JS sem checagem de unicidade — e por isso passou despercebido pelos ~292 testes do núcleo síncrono. Os seeds de produção (migrations 128/129, e presumivelmente 130) seguem fielmente o padrão de `registrar`: todos os 56 templates hoje persistidos já têm uma linha `versao: 1, motivo: "registro inicial"` — logo, qualquer um deles vai colidir da mesma forma na primeira vez que for atualizado via Publisher.
+Em memória isso nunca quebrou nada — `historico` é um array JS sem checagem de unicidade — e por isso passou despercebido. Os seeds de produção (migrations 128/129, e presumivelmente 130) seguem fielmente o padrão de `registrar`: todos os 56 templates hoje persistidos já têm uma linha `versao: 1, motivo: "registro inicial"` — logo, qualquer um deles vai colidir da mesma forma na primeira vez que for atualizado via Publisher.
 
 ## A pergunta que esta ADR responde
 
@@ -66,10 +66,10 @@ Antes de afirmar que a correção é segura, verifiquei as 4 perguntas que qualq
 
 **Nenhuma migration de dados é necessária** para os 56 templates já seedados — sob o Modelo A, a linha `versao: 1` de cada um já é exatamente o que o modelo exige. O primeiro `atualizar` real sobre qualquer um deles, após a correção, vai gravar corretamente a versão 2 (em vez de tentar reescrever a versão 1).
 
-**Importante: a confirmação de `sdp_templates.versao_atual` (Fase 1, ver `19_SDP_PUBLISHING.md`) não decide SE a implementação pode acontecer — decide apenas se existe uma tarefa ADICIONAL de saneamento de dados antes dela.** A implementação em si (correção de `atualizar` + testes) é a mesma nos dois cenários:
+**Importante: a confirmação de `sdp_templates.versao_atual` (Fase 1, ver `19_SDP_PUBLISHING.md`) não decide SE a implementação pode acontecer — decide apenas se existe uma tarefa ADICIONAL de saneamento de dados antes dela.** A implementação em si (correção de `atualizar`) é a mesma nos dois cenários:
 
-- **Cenário A — `versao_atual = 1` (nenhuma escrita parcial).** Implementar → atualizar os 3 testes → adicionar o teste de integração (critério de aceitação abaixo) → reexecutar o Publisher.
-- **Cenário B — `versao_atual = 2` (escrita parcial confirmada).** Registrar a ocorrência → executar o procedimento de reparo pontual sobre a linha de `contrato-particular-servicos` (reverter `versao_atual` para 1, ou gravar a linha de histórico v2 que faltou — decisão a tomar com base no estado exato observado) → **em seguida**, os mesmos passos do Cenário A (implementar → atualizar testes → teste de integração → reexecutar Publisher).
+- **Cenário A — `versao_atual = 1` (nenhuma escrita parcial).** Implementar → conferir contra o critério de aceitação abaixo → reexecutar o Publisher.
+- **Cenário B — `versao_atual = 2` (escrita parcial confirmada).** Registrar a ocorrência → executar o procedimento de reparo pontual sobre a linha de `contrato-particular-servicos` (reverter `versao_atual` para 1, ou gravar a linha de histórico v2 que faltou — decisão a tomar com base no estado exato observado) → **em seguida**, os mesmos passos do Cenário A (implementar → conferir → reexecutar Publisher).
 
 Ou seja: em ambos os cenários a mudança de código é implementada; o que muda é a existência (ou não) de uma etapa prévia de recuperação de dado para esta linha específica.
 

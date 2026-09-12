@@ -1,4 +1,4 @@
-# HUMAN-HANDOFF.md — Contrato IWA → ISA → HUMANO (Missão 014)
+# Contrato IWA → ISA → HUMANO
 
 > Enunciado, seção 4. Módulo: `apps/agent-runtime/src/isa/channel/whatsapp/
 > iwaHandoff.js`. Substitui o sinalizador plano de `WHATSAPP-INBOUND.md` §4

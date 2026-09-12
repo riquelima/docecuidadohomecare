@@ -1,4 +1,4 @@
-# ISA-AUTONOMY-MODEL.md — Missão 037C
+# ISA Autonomy Model
 
 > **CONSOLIDAÇÃO, não recongelamento.** `GOVERNANCE-FREEZE.md` §2-4 já é a fonte única e CONGELADA
 > dos 4 níveis de autonomia (LOW/MEDIUM/HIGH/CRITICAL) e dos 4 pré-requisitos de infraestrutura —

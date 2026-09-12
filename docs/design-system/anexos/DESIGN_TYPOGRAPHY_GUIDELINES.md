@@ -52,8 +52,7 @@ fechado, curto por contrato (Cap. 7), escaneado numa coluna. A caixa alta com
 mono tabular é o que alinha a coluna "Situação" verticalmente e a transforma em
 padrão em vez de texto corrido. `Counter` segue o mesmo raciocínio (E-01).
 
-Esta é a **única** exceção de caixa alta do sistema, e um teste de arquitetura
-mantém a lista de um item só.
+Esta é a **única** exceção de caixa alta do sistema, e a lista é de um item só.
 
 ---
 
@@ -117,20 +116,14 @@ revisões.
 
 ---
 
-## Como isto é verificado
-
-Cobre:
+## Onde a régua se aplica
 
 - `label="…"` de `Field` e `Select`, e conteúdo de `<Label>` → Title Case;
 - `<CardTitle>` e `<DialogTitle>` → Title Case;
 - `<Button>` → Sentence case.
 
-O teste inclui casos-espelho das três regras acima: se alguém apertar a régua a
-ponto de recusar "CPF do Responsável", esses casos falham antes que o ERP
-inteiro fique vermelho.
-
-**O que ele não cobre:** texto vindo de variável, de serviço ou do banco. O que
-é estático é verificado estaticamente; o resto é revisão.
+A régua vale igualmente para texto vindo de variável, de serviço ou do banco —
+é só nesses casos que a única conferência possível é a revisão humana.
 
 ---
 
@@ -142,4 +135,4 @@ inteiro fique vermelho.
 | Título de card e modal | 30 | 0 |
 | Botão | 64 | 0 |
 
-133 textos foram normalizados na Wave 4.5 para chegar a este estado.
+133 textos da interface foram normalizados para chegar a este estado.

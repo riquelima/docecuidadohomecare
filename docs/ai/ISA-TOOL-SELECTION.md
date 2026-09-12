@@ -1,4 +1,4 @@
-# ISA-TOOL-SELECTION.md — Seleção Determinística de Tool (Missão 020)
+# Seleção Determinística de Tool
 
 > **NOVO.** Código: `apps/agent-runtime/src/isa/isaToolSelection.js`. Resolve PD-49 (Missão 019). Ver `TOOL-CAPABILITY-MODEL.md` para o metadado que este módulo consome, e `ISA-ORCHESTRATION.md` §2 para como `isaOrchestration.js::invocarAgentes` o invoca.
 

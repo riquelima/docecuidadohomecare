@@ -1,14 +1,14 @@
 # ADR-DS-009 — Nem toda máscara do Cap. 4 formata a cada tecla
 
 **Status:** Aceita · 2026-07-29
-**Contexto:** Fase Data Entry Avançado (construção) · Design System v1.0.0
-**Relacionada:** Fase 2 (arquitetura de máscaras, `masks.js`/`presets.jsx`)
+**Contexto:** Design System v1.0.0
+**Relacionada:** arquitetura de máscaras (`masks.js`/`presets.jsx`)
 
 ## Contexto
 
-A Fase 2 preparou a arquitetura de máscaras do Cap. 4 (`masks.js`,
-`presets.jsx`, `PRESETS_PENDENTES`) com uma suposição implícita, nunca
-testada contra um caso real até agora: que TODA máscara é aplicada por
+A arquitetura de máscaras do Cap. 4 (`masks.js`, `presets.jsx`,
+`PRESETS_PENDENTES`) carrega uma suposição implícita, nunca confrontada com um
+caso real até `currency`: que TODA máscara é aplicada por
 `Input.aoMudar` **a cada tecla** —
 
 ```js
@@ -32,8 +32,8 @@ já validado nos 26 call sites reais) faz. O legado usa um padrão diferente:
 **bruto enquanto edita, formatado ao sair** — o campo aceita dígito/vírgula/
 ponto livremente durante a digitação, e só remonta para "1.234,56" no blur.
 Forçar `currency` pelo tubo genérico de `Input.aoMudar` reescreveria esse
-comportamento já testado em produção só para caber numa suposição
-arquitetural que nunca tinha sido validada contra dinheiro de verdade.
+comportamento já validado em produção só para caber numa suposição
+arquitetural que nunca tinha encontrado dinheiro de verdade.
 
 ## Decisão
 
@@ -53,15 +53,15 @@ como os demais presets do Cap. 4. É um componente próprio
  diretamente, não via `Input.aoMudar`.
 
 `Input` com `mask="currency"` cru (sem passar por `CurrencyInput`) continua
-existindo e continua se comportando como antes desta fase — sem
+existindo e continua se comportando como antes — sem
 reformatação por tecla, porque a suposição do tubo genérico simplesmente não
 se aplica a esta máscara. Isso não é regressão: é a mesma coisa que já
 acontecia enquanto `currency` não estava implementada.
 
 ## Por que agora, e por que este nome
 
-`Currency` é a primeira das cinco peças da Fase Data Entry Avançado e a
-primeira máscara do Cap. 4 a sair de "prevista" para "implementada". O
+`Currency` é a primeira máscara do Cap. 4 a sair de "prevista" para
+"implementada". O
 gatilho concreto foi tentar encaixar o comportamento já validado do legado
 no tubo genérico de `Input.aoMudar` e constatar que a suposição
 "toda máscara é live" não se sustenta para dinheiro — decisão registrada
@@ -94,5 +94,5 @@ aqui em vez de silenciosamente reescrita ou contornada.
 2. **Reformatar a cada tecla mesmo assim**, aceitando o atropelo de cursor
  como um custo. Rejeitada — é uma regressão de UX mensurável contra um
  componente já em produção e validado; nenhum call site real pede esse
- comportamento, e a Fase Data Entry Avançado existe para CONSTRUIR sobre o
- que já funciona, não para piorar.
+ comportamento, e esta família existe para CONSTRUIR sobre o que já
+ funciona, não para piorar.

@@ -1,4 +1,4 @@
-# ISA-SPECIFICATION.md — Especificação Técnica Completa da ISA (Missão 005)
+# Especificação Técnica Completa da ISA
 
 > **SUPERSEDIDO PARA LEITURA CORRENTE.** Consolidado, junto com `ARCHITECTURE-IRMA-ISA.md`, em
 > [`IRMA-ISA-ARCHITECTURE.md`](IRMA-ISA-ARCHITECTURE.md) §3 (Missão 009); a especificação técnica
@@ -31,8 +31,7 @@ tornarem candidatos a automação, conforme `AGENT-OPPORTUNITIES.md`).
 ## 3. Fronteiras
 
 - Nunca implementa regra de negócio própria — delega sempre a um agente de domínio (mesmo princípio
- já em vigor no `workflowEngine` humano: "Workflow nunca implementa cálculo financeiro próprio",
- `MASTER_ARCHITECTURE.md` §10).
+ já em vigor no `workflowEngine` humano: "Workflow nunca implementa cálculo financeiro próprio").
 - Nunca chama Engine diretamente — via Service, como qualquer outro agente (herdado de
  [`SALUTIS`](context/SALUTIS/README.md)).
 - Nunca decide o nível de autonomia de uma ação — isso é declarado no Agent Registry de cada agente

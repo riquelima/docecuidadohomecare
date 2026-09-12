@@ -1,4 +1,4 @@
-# WORKFLOW-RESULT-SEMANTICS.md — Missão 026 (Response Integrity + Business Outcome Semantics)
+# Workflow Result Semantics
 
 PD-57. Como `isaWorkflowEngine.js` e `isaResponse.js` preservam, para um
 workflow (Missão 021/022), o status geral, o resultado por step, a falha

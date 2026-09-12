@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Arquitetura e Modelo de Domínio do CRM
+# Arquitetura e Modelo de Domínio do CRM
 
 > Ver também: [`anexos/LEADS_ARCHITECTURE.md`](anexos/LEADS_ARCHITECTURE.md)
 > (schema real do Lead implementado) e
@@ -9,26 +9,22 @@
 
 ---
 
-## Seção 1 — Arquitetura Geral do CRM
-
-> Fonte original: `CRM_ARCHITECTURE.md`
-
-# CRM_ARCHITECTURE.md — Arquitetura do CRM e Jornada Comercial
+## Seção 1 — Arquitetura Geral do CRM e Jornada Comercial
 
 > **EPIC-CRM-002 — Consolidação do Fluxo Comercial Oficial**
 >
-> Este documento descreve a arquitetura funcional do domínio CRM do Salutis
+> Esta seção descreve a arquitetura funcional do domínio CRM do Salutis
 > Care OS. Leitura obrigatória antes de qualquer alteração no fluxo
 > comercial.
 >
 > Versão: 2.0.0 · Criado em: 2026-07-05 · Revisado em: 2026-07-06
-> Status: ATIVO — sincronizado com `DOMAIN_MODEL_CRM.md` v1.1.0
+> Status: ATIVO — sincronizado com o modelo de domínio da Seção 2 (v1.1.0)
 >
-> **Revisão 2.0.0 (EPIC-CRM-002, 2026-07-06)**: documento reescrito para
+> **Revisão 2.0.0 (EPIC-CRM-002, 2026-07-06)**: seção reescrita para
 > refletir o modelo de domínio definitivo aprovado. Decisões anteriores
-> (EPIC-DES-001, EPIC-CRM-001, EPIC-CORE-001) que conflitem com este
-> documento estão **superadas**. A fonte de verdade do modelo de domínio
-> é.
+> (EPIC-DES-001, EPIC-CRM-001, EPIC-CORE-001) que conflitem com ela estão
+> **superadas**. A fonte de verdade do modelo de domínio é a Seção 2
+> deste documento.
 >
 > **Alterações principais vs. versão anterior**:
 > - `avaliacoes_iniciais` como collection separada → **eliminada**. A
@@ -66,7 +62,7 @@ avaliação clínica ou necessidade informada.
 
 **Ciclo de vida**: nasce no 1º contato → vive durante o pipeline →
 torna-se **somente-leitura** ao atingir status `ganho` (Lead qualifica,
-não converte — ver `DOMAIN_MODEL_CRM.md` §1.1).
+não converte — ver Seção 2 §1.1).
 
 **Campos**: `codigo`, `nome`, `telefone`, `whatsapp`, `email`, `cidade`,
 `estado`, `bairro`, `origem` (catálogo), `campanha`, `responsavel_id`,
@@ -110,10 +106,9 @@ ela contém faz parte do processo comercial de estudo do paciente.
 **Campos adicionados na EPIC-CRM-002** (além dos já existentes):
 - `lead_id` (relation)
 - `cliente_id` (relation, opcional — retroativamente preenchido no aceite)
-- ~25 campos de paciente, avaliação e necessidade (ver
- `DOMAIN_MODEL_CRM.md` §"Estudo Comercial")
+- ~25 campos de paciente, avaliação e necessidade (ver Seção 2 §7)
 
-**Schema real**: `ESTUDO_COMERCIAL.md` + expansão EPIC-CRM-002.
+**Schema real**: `anexos/ESTUDO_COMERCIAL.md` + expansão EPIC-CRM-002.
 
 ### 2.4 Simulações (collection própria)
 
@@ -167,7 +162,7 @@ Lead → Contato → Estudo Comercial → Simulações → Proposta
  → Plano Assistencial → Implantação → Operação
 ```
 
-Detalhamento completo em `DOMAIN_MODEL_CRM.md` §5.
+Detalhamento completo na Seção 2 §5.
 
 ---
 
@@ -229,33 +224,27 @@ pelo workflow, possui checklist de documentos/equipe/escalas. A
 
 ## 8. Decisões que este documento NÃO introduz
 
-Este documento é uma **sincronização** com `DOMAIN_MODEL_CRM.md`, não uma
-nova decisão arquitetural. Todas as decisões foram aprovadas e congeladas
-no documento de modelo de domínio (v1.1.0, 2026-07-06).
+Esta seção é uma **sincronização** com o modelo de domínio da Seção 2, não
+uma nova decisão arquitetural. Todas as decisões foram aprovadas e
+congeladas no modelo de domínio (v1.1.0, 2026-07-06).
 
 ---
 
 ## Referências
 
-- — **fonte de verdade** do modelo de domínio CRM
-- §4.9 — visão consolidada
+- Seção 2 deste documento — **fonte de verdade** do modelo de domínio CRM
+- Seção 3 deste documento — catálogo de eventos de domínio
 - `docs/crm/anexos/LEADS_ARCHITECTURE.md` — schema real de Lead (EPIC-CRM-001)
-- — máquina de estados do Lead
+- `docs/crm/WORKFLOW.md` §Seção 2 — máquina de estados do Lead
 - `docs/crm/anexos/ESTUDO_COMERCIAL.md` — schema do EC (EPIC-CORE-001)
-- — catálogo de eventos
-- — ordem de dependência das EPICs
 
 ---
 
 ## Seção 2 — Modelo de Domínio da Jornada Comercial
 
-> Fonte original: `DOMAIN_MODEL_CRM.md`
-
-# DOMAIN_MODEL_CRM.md — Modelo de Domínio da Jornada Comercial
-
 > **EPIC-CRM-002 — Consolidação do Fluxo Comercial Oficial**
 >
-> Este documento é a fonte de verdade do modelo de domínio da Jornada
+> Esta seção é a fonte de verdade do modelo de domínio da Jornada
 > Comercial do Salutis Care OS. Nenhuma migration, collection, engine,
 > service ou workflow desta EPIC pode ser implementado sem que este
 > documento esteja aprovado e congelado.
@@ -516,14 +505,14 @@ Simulações → Proposta → Aceite → Novo Contrato → Novo Paciente
 
 ### 6.1 Lead (Pipeline CRM)
 
-> o diagrama abaixo (herdado
-> de `DOMAIN_MODEL_CRM.md` v1.1.0) está desatualizado frente ao código. O enum real
+> o diagrama abaixo (herdado do modelo de
+> domínio v1.1.0) está desatualizado frente ao código. O enum real
 > (`STATUS_LEAD` em `apps/web/src/lib/leadEngine/index.js`) tem 3 estados adicionais
 > não listados aqui: `proposta_rascunho` (entre `estudo_comercial` e
 > `proposta_enviada`), `contrato_rascunho` e `contrato_vigente` (entre `negociacao` e
 > `ganho`) — este último reflete a regra vigente de que o Cliente nasce quando o
 > Contrato fica Vigente (§4 acima, ADR-D031), não no aceite da Proposta. A versão em
-> `WORKFLOW.md` §1 (`COMMERCIAL_STATE_MACHINE.md`, marcada "vigente") já inclui
+> `WORKFLOW.md` §Seção 1, marcada "vigente", já inclui
 > `proposta_rascunho`, mas também não lista `contrato_rascunho`/`contrato_vigente`
 > como estados do Lead — nenhum dos dois documentos reflete o enum completo hoje
 > implementado. Divergência objetiva registrada; correção do diagrama fica pendente
@@ -684,8 +673,8 @@ Este documento é o artefato dessa EPIC para o domínio CRM/Comercial.
 
 | Fase | Entrega | Valida |
 |------|---------|--------|
-| **1 — Documentação** | Atualizar MASTER_ARCHITECTURE, CRM_ARCHITECTURE, PIPELINE_COMERCIAL, ROADMAP_CRM, ESTUDO_COMERCIAL, ADR_INDEX, USER_JOURNEYS, CHANGELOG para refletir o modelo definitivo | Docs consistentes e congelados |
-| **2 — Engines** | `leadEngine` (máquina de estados rígida + regra do Lead congelado) + `simulacaoEngine` (validações de cenário) + `clienteEngine` (validações de criação) | Testes unitários |
+| **1 — Documentação** | Atualizar a arquitetura do domínio, o pipeline comercial, o Estudo Comercial, o índice de ADRs e as jornadas do usuário para refletir o modelo definitivo | Docs consistentes e congelados |
+| **2 — Engines** | `leadEngine` (máquina de estados rígida + regra do Lead congelado) + `simulacaoEngine` (validações de cenário) + `clienteEngine` (validações de criação) | Regras de estado e validação concentradas nas engines puras |
 | **3 — Services** | `clienteService`, `simulacaoService`, `atividadeService`, `timelineService` + expandir `leadService` e `estudoComercialService` | Operações de domínio funcionais |
 | **4 — Workflow** | Expandir `CONVERSAO_PROPOSTA`: criar Cliente + Paciente + Contrato + Plano — mapeando dados do EC sem redigitação | Conversão ponta a ponta funcional |
 | **5 — Migrations** | Criar 4 collections novas + expandir 3 existentes + deprecar `lead_followups` | PocketBase inicia sem erros, schema validado |
@@ -696,25 +685,20 @@ Este documento é o artefato dessa EPIC para o domínio CRM/Comercial.
 
 ## Referências
 
--
--
+- Seção 1 deste documento — arquitetura funcional do domínio CRM
+- Seção 3 deste documento — catálogo de eventos de domínio
 - `docs/crm/anexos/ESTUDO_COMERCIAL.md`
--
 - `docs/crm/anexos/LEADS_ARCHITECTURE.md`
--
--
+- `docs/crm/anexos/USER_JOURNEYS.md`
+- `docs/crm/WORKFLOW.md` §Seção 2 — pipeline comercial do Lead
 
 ---
 
 ## Seção 3 — Eventos de Domínio da Jornada Comercial e Operacional
 
-> Fonte original: `DOMAIN_EVENTS_CRM.md`
-
-# DOMAIN_EVENTS_CRM.md — Eventos de Domínio da Jornada Comercial e Operacional
-
 > **EPIC-DES-001**. Catálogo de modelagem — nenhum evento aqui é
-> implementado por este documento. `eventTypes.js`/`registry.js`/`bus.js`
-> continuam exatamente como estão hoje; este documento define o que deve
+> implementado por esta seção. `eventTypes.js`/`registry.js`/`bus.js`
+> continuam exatamente como estão hoje; esta seção define o que deve
 > ser adicionado quando as EPICs futuras da jornada forem implementadas.
 >
 > Versão: 1.0.0 · Criado em: 2026-07-05
@@ -784,7 +768,7 @@ abaixo (§3) resolve essa equivalência explicitamente.
 | `AtendimentoIniciado` | `AtendimentoCriado` (`eventTypes.js:42`) | Reusar o existente |
 | `CompetenciaAberta` | `CompetenciaAberta` (`eventTypes.js:71`, já publicado) | Reusar sem alteração |
 | `PacienteCriado` | `PacienteCriado` (`eventTypes.js:22`) | Reusar sem alteração |
-| `LeadCriado`, `LeadQualificado`, `AvaliacaoConcluida`, `PlanoAssistencialProposto`, `SimulacaoCriada`, `PropostaCriada`, `PropostaAceita`, `ImplantacaoCriada`, `ImplantacaoConcluida` | Não existem | Adicionar em `eventTypes.js` na EPIC de implementação correspondente (ver `ROADMAP_CRM.md`) |
+| `LeadCriado`, `LeadQualificado`, `AvaliacaoConcluida`, `PlanoAssistencialProposto`, `SimulacaoCriada`, `PropostaCriada`, `PropostaAceita`, `ImplantacaoCriada`, `ImplantacaoConcluida` | Não existem | Adicionar em `eventTypes.js` na EPIC de implementação correspondente |
 
 ## 4. Diagrama de fluxo de eventos (ponta a ponta)
 
@@ -821,6 +805,6 @@ Quando qualquer evento novo desta lista for implementado, ele deve:
 ## Referências
 
 - `docs/crm/anexos/USER_JOURNEYS.md` — jornada completa.
-- — transições que disparam cada evento.
+- `docs/crm/WORKFLOW.md` — transições que disparam cada evento.
 - `docs/crm/anexos/AUTOMATION_BLUEPRINT.md` — o que cada evento aciona automaticamente.
 - `apps/web/src/lib/domainEvents/eventTypes.js` / `registry.js` / `bus.js` — implementação real hoje.

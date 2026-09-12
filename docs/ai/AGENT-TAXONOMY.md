@@ -1,22 +1,21 @@
-# AGENT-TAXONOMY.md — Taxonomia Formal do Salutis Agent OS (Missão 009, CONGELADA na Missão 010)
+# Taxonomia Formal do Salutis Agent OS
 
 > **CONGELADA — NOMENCLATURA OFICIAL (`GOVERNANCE-FREEZE.md` §16).** Este documento não inventa
-> categorias novas — formaliza, num único lugar, uma distinção que já existia espalhada
-> (`AGENT-TOPOLOGY.md` §7, `AGENT-OS-ARCHITECTURE.md`, `ARCHITECTURE-IRMA-ISA.md`) e que o enunciado
-> da Missão 009 pediu explicitamente: "diferenciar rigorosamente UNIDADE DE INTELIGÊNCIA, AGENT,
-> SUB-AGENT, SERVICE, SKILL, TOOL, WORKFLOW, EVENT, DOMAIN. Não transformar toda função em agente."
-> **Revisão Missão 010**: §7 (novo) classifica exaustivamente cada elemento real da arquitetura atual
-> numa única categoria, conforme exigido pelo enunciado desta missão. Nenhuma reclassificação aqui
-> altera código ou autonomia — é disciplina de nomenclatura, agora oficial e estável (renomear
-> qualquer categoria ou sigla exige decisão explícita de IRMA em `DECISIONS.md`).
+> categorias novas — formaliza, num único lugar, uma distinção que também aparece espalhada em
+> `AGENT-TOPOLOGY.md` §7, `AGENT-OS-ARCHITECTURE.md` e `ARCHITECTURE-IRMA-ISA.md`: diferenciar
+> rigorosamente UNIDADE DE INTELIGÊNCIA, AGENT, SUB-AGENT, SERVICE, SKILL, TOOL, WORKFLOW, EVENT e
+> DOMAIN, para que nem toda função vire agente. §7 classifica exaustivamente cada elemento real da
+> arquitetura atual numa única categoria. Classificar não altera código nem autonomia — é disciplina
+> de nomenclatura, oficial e estável (renomear qualquer categoria ou sigla exige decisão explícita
+> de IRMA em `DECISIONS.md`).
 
 ## 1. Por que isso importa
 
 Um projeto que nomeia tudo como "agente" perde a única vantagem real de ter um Agent Registry: saber,
 olhando a lista, o que de fato toma decisão autônoma e precisa de todo o aparato de governança
 (autonomia, Policy Layer, auditoria, RBAC próprio) — versus o que é só uma função, um processo ou uma
-convenção de trabalho. `AGENT-TOPOLOGY.md` §7 já aplicou esse cuidado às frentes corporativas de IRMA
-na Missão 005; este documento generaliza o critério para qualquer conceito futuro.
+convenção de trabalho. `AGENT-TOPOLOGY.md` §7 aplica esse cuidado às frentes corporativas de IRMA;
+este documento generaliza o critério para qualquer conceito futuro.
 
 ## 2. As 9 categorias
 
@@ -33,8 +32,9 @@ que justifica a existência da árvore de herança em `context/AGENTS/`.
 `agentRegistry.js::registrarAgente({id, nome, camada, dominio, autonomiaAtual, autonomiaMaxima,
 ativo})` — ou seja, tem domínio próprio, nível de autonomia declarado e verificável pelo Policy
 Layer, fronteiras explícitas, e gera auditoria própria em `timeline_events`. Exemplos reais:
-**IOPS** e **IESC** (`camada: DOMINIO`, implementados). Exemplos DESIGN: ICRM, IPAD, ICON, IDOC,
-IFIN, e as camadas **IRMA** (`camada: MASTER`) e **ISA** (`camada: MAE_OPERACIONAL`).
+**IOPS**, **IESC**, **ICRM**, **IPAD** e **ICON** (`camada: DOMINIO`, implementados). Exemplos
+DESIGN: IDOC, IFIN, e a camada **IRMA** (`camada: MASTER`). **ISA** (`camada: MAE_OPERACIONAL`)
+tem fundação implementada.
 **O que não é AGENT**: qualquer frente corporativa que não tem estado de decisão sobre um caso
 concreto (ver §4) — ter um nome de 4 letras disponível não é critério de nascimento.
 
@@ -71,7 +71,7 @@ Referência direta e registrada (Tool Registry, `toolRegistry.js::registrarTool(
 executar, {modo, descricao})`) a uma função já existente — nunca uma nova implementação. Sempre
 escopada a um `agentId` específico (`${agentId}::${nome}`), nunca global. Exemplos reais:
 `IOPS::buscarDisponiveis`, `IOPS::calcularRanking`, `IESC::precisaCobertura`
-(`apps/agent-runtime/src/engineTools.js`, Missão 007).
+(`apps/agent-runtime/src/engineTools.js`).
 
 ### 2.7 WORKFLOW
 
@@ -116,17 +116,16 @@ Antes de propor algo novo como AGENT ou SUB-AGENT, responder em ordem:
 5. **Atravessa mais de um domínio em sequência?** Sim → é WORKFLOW orquestrado por ISA, nunca uma
  chamada direta agente-a-agente.
 
-## 4. Reclassificação formal das frentes corporativas de IRMA (Missão 009)
+## 4. Classificação formal das frentes corporativas de IRMA
 
-A Missão 005 já classificou tecnicamente estas frentes em `AGENT-TOPOLOGY.md` §7 usando nomes por
-extenso. O enunciado desta missão nomeia as mesmas frentes com códigos formais de 4 letras
+`AGENT-TOPOLOGY.md` §7 classifica tecnicamente estas frentes usando nomes por extenso. A tabela
+abaixo dá às mesmas frentes códigos formais de 4 letras
 (consistentes com a convenção de nomenclatura de agentes, `AGENT-TOPOLOGY.md` §1), diretamente
-subordinadas a **IRMA** (nunca a ISA — são meta-nível, não operação de domínio). Esta tabela apenas
-mapeia o código formal à classificação técnica já existente — **nenhuma reclassificação de
-substância**, e **nenhuma dessas 9 frentes é um AGENT** por esta taxonomia (não têm estado de decisão
+subordinadas a **IRMA** (nunca a ISA — são meta-nível, não operação de domínio). O código formal é
+só um rótulo: **nenhuma dessas 9 frentes é um AGENT** por esta taxonomia (não têm estado de decisão
 autônomo sobre um caso concreto de negócio):
 
-| Código | Nome expandido | Equivalente Missão 005 (`AGENT-TOPOLOGY.md` §7) | Classificação técnica |
+| Código | Nome expandido | Nome por extenso (`AGENT-TOPOLOGY.md` §7) | Classificação técnica |
 |---|---|---|---|
 | **IEN** | Engenharia & Desenvolvimento | Engenharia & Desenvolvimento | DOMÍNIO LÓGICO de responsabilidade de IRMA |
 | **IOP** | Operação & Suporte | Operação & Suporte | DOMÍNIO LÓGICO, com potencial de SUB-AGENTE futuro (triagem de chamado) — não proposto |
@@ -158,7 +157,7 @@ WORKFLOW-SKILL), nunca `tipo: AGENT`.
 
 ## 6. Aplicação ao Agent Registry V1
 
-O `AGENT-REGISTRY.md` (V1, Missão 009) registra entradas para os 9 AGENT/SUB-AGENT reais e
+O `AGENT-REGISTRY.md` (V1) registra entradas para os 9 AGENT/SUB-AGENT reais e
 especificados (IRMA, ISA, ICRM, IPAD, ICON, IDOC, IESC, IOPS, IFIN, IWA) com `tipo: AGENT` ou
 `tipo: SUB-AGENT`, e, apenas para navegação e rastreabilidade de escopo, uma entrada por frente
 corporativa (§4 acima) com `tipo` igual à sua classificação técnica — nunca `tipo: AGENT`. Isso evita
@@ -166,20 +165,21 @@ que uma leitura futura do Registry conclua erroneamente que existem 19 agentes q
 taxonomia, existem no máximo 10 candidatos a UNIDADE DE INTELIGÊNCIA (AGENT/SUB-AGENT) e 9 frentes
 que são DOMÍNIO LÓGICO/SERVIÇO/WORKFLOW-SKILL.
 
-## 7. Classificação exaustiva de todo elemento real (Missão 010)
+## 7. Classificação exaustiva de todo elemento real
 
-Exigido pelo enunciado desta missão: "para cada elemento da arquitetura atual, classificar
-exatamente uma categoria." Tabela abaixo cobre agentes, frentes, componentes de código, engines,
+Regra: cada elemento da arquitetura atual recebe exatamente uma categoria. A tabela
+abaixo cobre agentes, frentes, componentes de código, engines,
 services e mecanismos reais já mencionados em `docs/ai/` — nenhum elemento aparece em mais de uma
 categoria.
 
 | Elemento | Categoria | Nota |
 |---|---|---|
 | IRMA | AGENT (camada MASTER) | Meta-nível, DESIGN |
-| ISA | AGENT (camada MAE_OPERACIONAL) | DESIGN |
-| ICRM, IPAD, ICON, IDOC, IFIN | AGENT (camada DOMINIO) | DESIGN/SPECIFICATION ONLY |
+| ISA | AGENT (camada MAE_OPERACIONAL) | Fundação implementada (E2) |
+| ICRM, IPAD, ICON | AGENT (camada DOMINIO) | IMPLEMENTADO (E2) |
+| IDOC, IFIN | AGENT (camada DOMINIO) | DESIGN/SPECIFICATION ONLY |
 | IESC, IOPS | AGENT (camada DOMINIO) | IMPLEMENTADO, shadow, E3 |
-| IWA | SUB-AGENT | Reporta a ISA, DESIGN |
+| IWA | SUB-AGENT | Reporta a ISA, implementado (E2) |
 | ICOB, ICOBRA | SUB-AGENT (não nascido) | E0 — sem Service subjacente |
 | IEN, IOP, IMG, IRH, IJUR, IDAT, IADM | DOMÍNIO LÓGICO | Sem massa de decisão automatizável |
 | IQA | WORKFLOW/SKILL | Processo aplicado pela Agent Factory a cada agente novo |
@@ -208,17 +208,9 @@ Nenhum elemento desta tabela pertence a mais de uma categoria simultaneamente �
 ISEC) representa uma soma de componentes de código, a categoria reflete a natureza agregada
 (SERVIÇO), nunca é promovida a AGENT só por ter um código de 4 letras associado.
 
-## Atualização Missão 027 (Architecture Baseline V1 — correção de staleness)
+## 8. Estabilidade da taxonomia
 
-**Correção**: a linha 36 ("Exemplos DESIGN: ICRM, IPAD, ICON, IDOC,...") e a linha 180 ("| ICRM,
-IPAD, ICON, IDOC, IFIN | AGENT (camada DOMINIO) | DESIGN/SPECIFICATION ONLY |") acima estavam
-corretas quando escritas, mas ficaram desatualizadas depois que ICON foi implementado na Missão
-015. **Estado real confirmado nesta missão**: ICRM, IPAD e ICON são **IMPLEMENTED**; apenas IDOC e
-IFIN permanecem DESIGN/SPECIFICATION ONLY. Ver quadro completo e atualizado em
-`ARCHITECTURE-BASELINE-V1.md` §5.
-
-Reafirmado sem alteração: os 9 termos da taxonomia (UNIDADE DE INTELIGÊNCIA, AGENT, SUB-AGENT,
-SERVICE, SKILL, TOOL, WORKFLOW, EVENT, DOMAIN) permanecem congelados. Confirmado por auditoria de
-código nesta missão: nenhuma das 9 frentes corporativas de IRMA (IEN, IOP, IQA, IMG, IRH, IJUR,
-IDAT, ISEC, IADM) foi convertida em `tipo: AGENT` em nenhum lugar — o erro comum descrito nos §5/§7
-acima não ocorreu.
+Os 9 termos (UNIDADE DE INTELIGÊNCIA, AGENT, SUB-AGENT, SERVICE, SKILL, TOOL, WORKFLOW, EVENT,
+DOMAIN) estão congelados. Nenhuma das 9 frentes corporativas de IRMA (IEN, IOP, IQA, IMG, IRH,
+IJUR, IDAT, ISEC, IADM) é `tipo: AGENT` em lugar nenhum — o erro comum descrito nos §5/§7
+acima não ocorre. O quadro de status por agente vive em `ARCHITECTURE-BASELINE-V1.md` §5.

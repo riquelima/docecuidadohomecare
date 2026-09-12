@@ -1,6 +1,6 @@
 # Coverage Engine — Motor de Cobertura Inteligente
 
-**Sprint F2 | Status: ✅ Implementado**
+**Status: ✅ Implementado**
 
 ---
 
@@ -8,7 +8,7 @@
 
 Centralizar toda a lógica de cobertura de escalas em um único motor.
 
-Antes da Sprint F2, decisões de cobertura estavam distribuídas em:
+As decisões de cobertura já estiveram distribuídas em:
 - `escalaShared.js` — classificar/calcular cobertura
 - `useGerarEscala.js` — verificar conflitos inline (L98–233)
 - `EscalaPadraoModal.jsx` — calcular indisponíveis inline
@@ -155,10 +155,10 @@ Níveis: `excelente` (≥90) | `bom` (≥75) | `adequado` (≥60) | `baixo` (≥
 | `CoberturaConfirmada` | Cobertura confirmada no PB |
 
 ### Consumidos
-| Evento | Ação | Sprint |
-|--------------------------|-------------------------------|--------|
-| `EscalaGerada` | Invalida cache de conflitos | F3 |
-| `PacienteEstadoAlterado` | Recalcula disponibilidade | F3 |
+| Evento | Ação | Situação |
+|--------------------------|-------------------------------|----------|
+| `EscalaGerada` | Invalida cache de conflitos | Previsto |
+| `PacienteEstadoAlterado` | Recalcula disponibilidade | Previsto |
 
 Consumidores registrados via `ce.registrarConsumidores()` — lazy import, fail-open.
 
@@ -196,7 +196,7 @@ Consumidores registrados via `ce.registrarConsumidores()` — lazy import, fail-
 
 ---
 
-## Integração Pendente (Sprint F3)
+## Integração Pendente
 
 | Item | Localização | Status |
 |------|-------------|--------|
@@ -205,8 +205,8 @@ Consumidores registrados via `ce.registrarConsumidores()` — lazy import, fail-
 | Migrar conflito inline para CE | `useGerarEscala.js:98-233` | Pendente |
 | Migrar indisponíveis para CE | `EscalaPadraoModal.jsx:183` | Pendente |
 | Migrar KPIs inline para CE | `EscalaPage.jsx:508` | Pendente |
-| Coleções férias/afastamento no PB | Não existe ainda | F3+ |
-| Disponibilidade dinâmica real | Campo estático hoje | F3+ |
+| Coleções férias/afastamento no PB | Não existe ainda | Pendente |
+| Disponibilidade dinâmica real | Campo estático hoje | Pendente |
 
 ---
 
@@ -217,7 +217,3 @@ Consumidores registrados via `ce.registrarConsumidores()` — lazy import, fail-
 3. **Dependency injection**: `ranking.js` recebe `avaliarCompatib` como parâmetro para evitar circular
 4. **Lazy imports**: integração com `DomainEventBus` e outros motores via `await import()` no runtime
 5. **Zero acoplamento direto**: nenhum import direto de EscalaEngine, OSE, BRE, FinancialEngine
-
----
-
-*Sprint F2 — Coverage Engine | 2026-06-27*

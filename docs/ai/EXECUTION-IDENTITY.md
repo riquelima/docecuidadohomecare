@@ -1,4 +1,4 @@
-# EXECUTION-IDENTITY.md — Identity Context em Execução (Missão 017)
+# Identity Context em Execução
 
 > Complementa `AGENT-EXECUTION-MODEL.md` (Missão 016 — as duas formas de disparo, fila vs. via ISA,
 > sobre a mesma cadeia AGENT→POLICY→PERMISSION→TOOL→SERVICE/ENGINE→RESULT→AUDIT) descrevendo,

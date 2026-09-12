@@ -228,8 +228,8 @@ pendentes* do cabeçalho reflete a contagem e é clicável (leva à aba).
  `revisao_necessaria` vai a `false`, `motivo_revisao` é limpo e `revisado_em`
  recebe o carimbo de agora. O mesmo botão existe na aba Conteúdo, na linha do
  item marcado.
-5. **Registre no changelog do treinamento**,
- marcando **"reciclagem exigida"** quando o procedimento ensinado mudou.
+5. **Atualize o material equivalente em `docs/treinamento/`**, marcando
+ **"reciclagem exigida"** quando o procedimento ensinado mudou.
 
 **Ordem importa.** Concluir a revisão **antes** de o conteúdo corrigido estar em
 produção devolve o material a `published` sem que ele tenha sido corrigido — o
@@ -259,7 +259,7 @@ procedimento que já não existe.
 | **Revisor de conteúdo** | aprovar o PR; conferir se o material bate com o sistema real e se as ressalvas ativas estão declaradas | PR | revisão de código |
 | **Administrador da Academia** (`admin`) | publicar, despublicar, arquivar; marcar para revisão; concluir revisão; acompanhar o progresso da equipe | `/academia/admin`, abas **Conteúdo** e **Revisão pendente** | `Select` de status, "Marcar para revisão", "Concluir revisão" |
 | **Produção audiovisual** | gravar o vídeo a partir do roteiro; publicar o arquivo; cadastrar os metadados | painel do PocketBase (upload) + `/academia/admin`, aba **Vídeos e materiais** | `academia_assets`; o upload **não** está implementado na tela — usa-se `url_externa` ou o painel do PocketBase |
-| **Avaliador da Certificação Operacional** | aplicar a prova prática presencial, com o colaborador operando o sistema em homologação | fora do produto | matrizes `CERT-*` na raiz do repositório |
+| **Avaliador da Certificação Operacional** | aplicar a prova prática presencial, com o colaborador operando o sistema em homologação | fora do produto | os exercícios de `docs/treinamento/exercicios/` e as simulações de `docs/treinamento/simulacoes/` |
 | **Aluno / colaborador** | estudar, fazer a avaliação, **autodeclarar** o exercício prático, emitir o certificado | `/academia` | `useAcademia` |
 
 ### 5.1 Quem certifica na prática — e o que o certificado da Academia não diz
@@ -301,7 +301,7 @@ toca paciente, contrato, plantão ou prontuário** (ver [DATA_MODEL.md](DATA_MOD
 
 Todo exemplo, captura de tela e exercício usa a **réplica de homologação** com o
 seed oficial de dados fictícios (nomes realistas, pessoas inexistentes) — o mesmo
-padrão já adotado pelos 61 screenshots de `docs/treinamento/screenshots/`.
+padrão já adotado pelos 61 screenshots de `apps/web/public/academia/screenshots/`.
 
 **Todo exercício prático é executado em homologação.** O `PainelExercicio`
 renderiza o aviso como rodapé **fixo, não opcional**, mesmo quando os

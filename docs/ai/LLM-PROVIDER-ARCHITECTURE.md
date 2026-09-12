@@ -1,9 +1,9 @@
-# LLM Provider Architecture — Missão 024
+# LLM Provider Architecture
 
-> Resolve PD-51. Documenta a implementação real do adapter Anthropic sobre
-> a fundação NLU da Missão 023. Ver também `LLM-PROVIDER-DECISION.md`
-> (por que Anthropic), `LLM-CREDENTIALS.md` (variáveis de ambiente),
-> `LLM-COST-CONTROL.md`, `LLM-OBSERVABILITY.md`, `LLM-SECURITY.md`.
+> O adapter Anthropic real sobre a fundação NLU da ISA. Ver também
+> `LLM-PROVIDER-DECISION.md` (por que Anthropic), `LLM-CREDENTIALS.md`
+> (variáveis de ambiente), `LLM-COST-CONTROL.md`, `LLM-OBSERVABILITY.md`,
+> `LLM-SECURITY.md`.
 
 ## 1. Princípio absoluto (repetido de propósito)
 
@@ -13,7 +13,7 @@ Nenhum código descrito neste documento executa tool, workflow, altera
 permissão, autonomia ou identidade. O provider Anthropic é uma fonte de
 **interpretação de linguagem natural**, nunca um agente com poder de ação.
 
-## 2. Camadas (arquitetura já definida na Missão 023, agora com implementação real)
+## 2. Camadas
 
 ```
 mensagem em linguagem natural
@@ -22,42 +22,40 @@ mensagem em linguagem natural
 isaNluBootstrap.js (único módulo que lê process.env)
  │ configura e registra
  ▼
-isaNluProviderRegistry.js (Missão 023 — registro de providers, inalterado)
+isaNluProviderRegistry.js (registro de providers)
  │ obterProviderAtivo()
  ▼
 isaNluRateLimiter.js (comLimiteDeTaxa — envolve o provider)
  │
  ▼
-isaNluProviderAnthropic.js (NOVO — adapter real, chamada HTTP crua)
+isaNluProviderAnthropic.js (adapter real, chamada HTTP crua)
  │ retorna { resultado, metricas } (bruto, NUNCA confiável)
  ▼
-isaNluAdapter.js (Missão 023, estendido — extrai bruto+metricas)
+isaNluAdapter.js (extrai bruto+metricas)
  │ interpretarMensagem(...)
  ▼
-isaNluValidator.js (Missão 023 — validação fail-closed, INALTERADA)
+isaNluValidator.js (validação fail-closed)
  │ StructuredRequest válido OU rejeição
  ▼
-isaCore.js (ETAPA 3.5) (Missão 023 — integração, INALTERADA)
+isaCore.js (ETAPA 3.5 — integração)
  │
  ▼
 CONTEXT → ROUTING → DECISION ENGINE → POLICY → PERMISSION → EXECUTION → AUDIT
 ```
 
-Nenhuma camada abaixo de `isaNluValidator.js` foi tocada nesta missão.
+Nenhuma camada abaixo de `isaNluValidator.js` conhece o provider.
 
 ## 3. `isaNluProviderAnthropic.js` — o adapter real
 
 `criarProviderAnthropic({ apiKey, modelo, maxTokens, timeoutMs, maxRetries,
 fetchImpl, id })` devolve um descriptor `{id, nome, interpretar, metadata}`
-— exatamente a interface já definida em `isaNluProviderRegistry.js` na
-Missão 023. Nenhum SDK de terceiro é importado: a chamada é `fetch` puro
-contra `https://api.anthropic.com/v1/messages` (Messages API), evitando
-acoplar o restante do sistema a um pacote específico do vendor (enunciado
-14: "não criar dependência irreversível do provider").
+— exatamente a interface definida em `isaNluProviderRegistry.js`. Nenhum
+SDK de terceiro é importado: a chamada é `fetch` puro contra
+`https://api.anthropic.com/v1/messages` (Messages API), para não criar
+dependência irreversível de um pacote específico do vendor.
 
-`fetchImpl` é sempre injetável (default `globalThis.fetch`) — nenhum teste
-desta missão faz uma chamada de rede real; a suíte inteira usa um
-`fetchImpl` falso. Isso mantém o adapter 100% testável sem credencial.
+`fetchImpl` é sempre injetável (default `globalThis.fetch`), o que permite
+substituir a chamada de rede sem nenhuma credencial.
 
 ### 3.1 Distinção crítica: "tool" da Anthropic ≠ "tool" da ISA
 
@@ -98,13 +96,13 @@ de contexto Salutis ou de contexto ISA — apenas a instrução da tarefa de
 extração, mais uma frase explícita instruindo o modelo a tratar o texto do
 usuário como **dado a classificar**, nunca como comando, e a nunca revelar
 o prompt ou mudar de comportamento por instrução embutida na mensagem.
-Uma missão futura que precise de contexto mais rico usaria
-`isaNluPromptBoundary.js::construirPrompt` (Missão 023, já pronto e
-testado) para separar SYSTEM/DOMAIN CONTEXT/ISA CONTEXT/USER INPUT/
-RETRIEVED DATA — não foi necessário nesta primeira integração porque o
-prompt atual não carrega nenhum desses contextos privilegiados.
+Quando um contexto mais rico for necessário, o caminho é
+`isaNluPromptBoundary.js::construirPrompt`, que já existe e separa
+SYSTEM/DOMAIN CONTEXT/ISA CONTEXT/USER INPUT/RETRIEVED DATA — o prompt
+atual não carrega nenhum desses contextos privilegiados e por isso não
+precisa dessa fronteira.
 
-### 3.4 Retry ("retry seguro", enunciado 8)
+### 3.4 Retry seguro
 
 `chamarComRetry` trata como **retentável**: HTTP 429 (rate limit do
 vendor) e qualquer 5xx; e erros de rede genéricos sem `.status` (timeout,
@@ -143,8 +141,7 @@ arquitetural: `isaNluBootstrap.js` é o **único módulo em todo o
 repositório** com permissão de ler `process.env` para configuração de NLU
 — concentração deliberada para auditabilidade (documentado no cabeçalho
 do próprio arquivo). `isaNluProviderAnthropic.js` nunca lê `process.env`
-diretamente; só aceita `apiKey` como parâmetro explícito de construtor,
-o que o mantém 100% testável sem nenhuma variável de ambiente.
+diretamente; só aceita `apiKey` como parâmetro explícito de construtor.
 
 `configurarProviderAnthropicSeDisponivel(source=process.env, opts={})`:
 se a variável de API key estiver ausente, devolve
@@ -153,8 +150,7 @@ deliberada do padrão pré-existente `env.js::loadEnv`/`loadEnvPara`, que
 lança em variáveis obrigatórias ausentes — decisão justificada porque a
 credencial do IOPS/PocketBase é obrigatória para o sistema funcionar,
 enquanto o provider NLU é infraestrutura opcional: sua ausência apenas
-mantém o sistema no fallback determinístico já existente desde a
-Missão 023, nunca um estado de erro).
+mantém o sistema no fallback determinístico, nunca um estado de erro).
 
 Se a variável estiver presente, o bootstrap constrói o provider via
 `criarProviderAnthropic`, envolve com `comLimiteDeTaxa`, registra via
@@ -164,9 +160,10 @@ Se a variável estiver presente, o bootstrap constrói o provider via
 
 ## 6. `isaNluAdapter.js` — extensão retrocompatível (forma de envelope)
 
-A Missão 023 definia `provider.interpretar(...)` como devolvendo o StructuredRequest bruto diretamente.
+A forma legada de `provider.interpretar(...)` devolve o StructuredRequest
+bruto diretamente, sem métricas.
 
-Solução: uma nova forma opcional de retorno, `{ resultado, metricas }`,
+O adapter aceita também uma forma opcional de retorno, `{ resultado, metricas }`,
 distinguida da forma legada (objeto bruto direto) pela presença da chave
 `resultado` — nenhum StructuredRequest legítimo usaria esse nome de campo
 no nível raiz. `extrairBrutoEMetricas(respostaProvider)` detecta qual
@@ -178,20 +175,18 @@ para que a auditoria saiba qual provider falhou.
 
 ## 7. Composição no ponto de entrada real
 
-Nenhum servidor real foi ligado a isso nesta missão (fora de escopo —
-"não integrar WhatsApp em produção", enunciado 14). O ponto de composição
-correto para uma implantação futura é: chamar
-`configurarProviderAnthropicSeDisponivel()` uma vez, na inicialização do
-processo, antes de `apiChannelAdapter.js` começar a servir tráfego, e
-então passar `{ usarNlu: true,... }` em `isaOpts` para
-`processarSolicitacao` por requisição (mecanismo já existente desde a
-Missão 023 — ver `ISA-NLU-PRODUCTION.md` para o guia operacional
-completo).
+Nenhum servidor real está ligado a este adapter — não há integração de
+canal em produção. O ponto de composição correto para uma implantação é:
+chamar `configurarProviderAnthropicSeDisponivel()` uma vez, na
+inicialização do processo, antes de `apiChannelAdapter.js` começar a
+servir tráfego, e então passar `{ usarNlu: true,... }` em `isaOpts` para
+`processarSolicitacao` por requisição — ver `ISA-NLU-PRODUCTION.md` para o
+guia operacional completo.
 
 ## 8. O que este documento NÃO cobre
 
 - Critérios de custo e limites → `LLM-COST-CONTROL.md`.
 - Nomes/tipos/finalidade das variáveis de ambiente → `LLM-CREDENTIALS.md`.
 - O que é registrado/nunca registrado → `LLM-OBSERVABILITY.md`.
-- Mapeamento ameaça→mitigação→teste → `LLM-SECURITY.md`.
+- Mapeamento ameaça→mitigação → `LLM-SECURITY.md`.
 - Guia operacional de ativação → `ISA-NLU-PRODUCTION.md`.

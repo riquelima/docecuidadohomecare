@@ -1,4 +1,4 @@
-# USER_JOURNEYS.md — Jornada Oficial do Cliente (Salutis Care OS)
+# Jornada Oficial do Cliente (Salutis Care OS)
 
 > **EPIC-DES-001 — Modelagem Completa da Jornada Comercial e Operacional**
 > Este documento é a **definição oficial única** da jornada do cliente, do
@@ -58,10 +58,9 @@ resolver essa divergência, não ignorá-la:
 > `wfe.executar(WORKFLOW_IDS.CONVERSAO_PROPOSTA,...)` mesmo antes desta
 > correção. Ou seja, a duplicação real sempre foi entre **dois** caminhos de
 > criação de paciente (`PacienteFormModal` direto e `AssistenteImplantacaoPage`
-> via `IMPLANTACAO_PACIENTE`) — não três. Ver `ESTUDO_COMERCIAL.md` §2 e o
-> RELATÓRIO FINAL de EPIC-CORE-001 para o detalhamento e a correção aplicada
-> (redirecionamento de `PacienteFormModal`/"Novo Paciente" para
-> `EstudoComercialFormModal`).
+> via `IMPLANTACAO_PACIENTE`) — não três. Ver `ESTUDO_COMERCIAL.md` §2 para o
+> detalhamento e a correção aplicada (redirecionamento de
+> `PacienteFormModal`/"Novo Paciente" para `EstudoComercialFormModal`).
 
 Nenhum dos dois caminhos hoje nasce de uma Proposta. Por outro lado, o
 workflow **`CONVERSAO_PROPOSTA` já existe** (`workflowDefinitions.js`) e já
@@ -123,8 +122,8 @@ flowchart TD
 Indicação, Parceiros, Hospitais, Médicos.
 
 **Papel do WhatsApp**: canal oficial de entrada preferencial — ver
-`CRM_ARCHITECTURE.md` para o desenho completo (recepção automática,
-identificação de Lead, transferência para comercial).
+`docs/crm/ARCHITECTURE.md` §Seção 1, §5 para o desenho completo (recepção
+automática, identificação de Lead, transferência para comercial).
 
 **Saída desta etapa**: criação de um registro de `Lead` com `origem`
 preenchida a partir do canal.
@@ -136,10 +135,11 @@ Entidade real (`leads`), com `lead_followups` (múltiplos Follow-ups) e
 funcionais exigidos pela jornada: origem, status (Pipeline de 11 estados),
 responsável, timeline de interações, anotações — todos implementados. Ver
 schema completo em `docs/crm/anexos/LEADS_ARCHITECTURE.md` e o
-Pipeline em (nota: o schema real
-é mais enxuto que a proposta original de `CRM_ARCHITECTURE.md` §2.1 — ver
-reconciliação em `LEADS_ARCHITECTURE.md` §7; "documentos" segue planejado
-como parte de uma futura Avaliação Inicial, não faz parte do Lead em si).
+Pipeline em `docs/crm/WORKFLOW.md` §Seção 2 (nota: o schema real
+é mais enxuto que a modelagem conceitual original de
+`docs/crm/ARCHITECTURE.md` §Seção 1, §2.1 — ver reconciliação em
+`LEADS_ARCHITECTURE.md` §7; "documentos" segue planejado como parte de uma
+futura Avaliação Inicial, não faz parte do Lead em si).
 
 Eventos reais publicados: `LeadCriado`, `LeadAtualizado`, `LeadQualificado`,
 `LeadConvertido`, `ResponsavelAlterado`, `FollowupCriado`,
@@ -150,7 +150,7 @@ nunca automática — ver `LEADS_ARCHITECTURE.md` §6.
 ## 3. Pré-triagem ⚪ planejado
 
 Sub-etapa do Lead (não uma collection própria — ver justificativa em
-`CRM_ARCHITECTURE.md` §2.2). Perguntas iniciais: cidade, paciente
+`docs/crm/ARCHITECTURE.md` §Seção 1, §2.3). Perguntas iniciais: cidade, paciente
 (nome/idade de referência, ainda não é `pacientes.id`), urgência, tipo de
 atendimento desejado (já deve usar o vocabulário oficial `tipo_atendimento`
 — ADR-D002/D018, nunca inventar um vocabulário próprio), objetivo do
@@ -161,16 +161,16 @@ Transição de saída: Lead passa de `novo` para `qualificado` (ou
 
 ## 4. Avaliação Inicial ⚪ planejado
 
-Entidade nova (`avaliacoes_iniciais`, ver `CRM_ARCHITECTURE.md` §2.3).
-Questionário clínico estruturado: condição clínica, mobilidade, cognição,
+Entidade nova (`avaliacoes_iniciais`, ver `docs/crm/ARCHITECTURE.md`
+§Seção 1, §2.3). Questionário clínico estruturado: condição clínica, mobilidade, cognição,
 equipamentos, medicamentos, rotina, riscos, necessidades, preferências
 familiares.
 
 **Importante (decisão de modelagem)**: a Avaliação Inicial é uma entidade
 **distinta** do Plano Assistencial — ela é o insumo (o "porquê"), o Plano é
-o resultado estruturado (o "o quê"). Isso reafirma a decisão já registrada
-em `MASTER_ARCHITECTURE.md` §4.3 ("Assistencial nunca substitui nem é
-substituído pela Avaliação Inicial").
+o resultado estruturado (o "o quê"). Isso reafirma a decisão arquitetural já
+registrada: o Plano Assistencial nunca substitui nem é substituído pela
+Avaliação Inicial.
 
 ## 5. Plano Assistencial Proposto ⚪ planejado (reusa mecanismo 🟢 já existente)
 
@@ -181,8 +181,7 @@ totalmente versionada** hoje (`versao`, índice único `contrato_id+versao`,
 esta etapa ("gerado automaticamente, editável, versionado, sem alterar o
 histórico") **já existe como mecanismo** — o que falta é permitir que a
 **primeira versão** de um Plano nasça **antes** do Contrato existir (hoje
-`contrato_id` é campo `relation required` — ver `MASTER_ARCHITECTURE.md`
-§12.1 e `ROADMAP_CRM.md`, item de pré-requisito).
+`contrato_id` é campo `relation required` — pré-requisito ainda em aberto).
 
 **Regra de negócio explícita desta jornada**: o Plano Assistencial inicial
 representa **apenas uma hipótese**. Ele pode mudar durante Avaliação,
@@ -192,8 +191,8 @@ comparável — isso já é 100% verdade no mecanismo atual; a jornada só
 precisa alimentá-lo mais cedo (a partir da Proposta, não só do Contrato).
 
 Gerado automaticamente a partir da Avaliação Inicial (sugestão de IA — ver
-seção IA abaixo e `CRM_ARCHITECTURE.md` §5); sempre editável antes de
-seguir para Simulações.
+seção IA abaixo e `docs/crm/ARCHITECTURE.md` §Seção 1, §6); sempre editável
+antes de seguir para Simulações.
 
 ## 6. Simulações ⚪ planejado
 
@@ -206,7 +205,7 @@ Comparativo de custo e comparativo operacional lado a lado.
 de múltiplos cenários. Simulação é, portanto, uma camada nova
 **acima** do Pricing Engine (chama `calcularPrecificacao` N vezes, uma por
 cenário, e apresenta o comparativo) — **nunca uma reimplementação** da
-fórmula de precificação. Ver `CRM_ARCHITECTURE.md` §4.
+fórmula de precificação. Ver `docs/crm/ARCHITECTURE.md` §Seção 1, §4.
 
 Cada cenário de Simulação usa `tipo_atendimento` (vocabulário operacional)
 como entrada; a tradução para `tipo_precificacao` (vocabulário comercial)
@@ -234,7 +233,7 @@ versionamento real hoje), `data_conversao`, `contrato_id`,
 
 **Não existe hoje**: duplicação de proposta, comparação entre versões,
 histórico de revisões, `motivo_perda`, `motivo_revisao`. Estes são gaps
-reais a fechar em EPIC futura de Propostas 2.0 (ver `ROADMAP_CRM.md`) —
+reais a fechar em EPIC futura de Propostas 2.0 —
 usando como referência de padrão o mecanismo de versionamento **já
 comprovado** em `planos_assistenciais` (mesma lógica: nunca sobrescrever,
 sempre nova versão + campo `substituido`/`vigente`).
@@ -251,8 +250,8 @@ Proposta→Paciente→Contrato→Plano em 7 etapas (`validar_proposta` →
 `useConverterProposta.js` — correção de EPIC-CORE-001 (ver nota acima; a
 afirmação anterior de que "não é acionado por nenhuma tela" estava incorreta).
 
-**Gaps identificados** (não corrigidos nesta EPIC, registrados em
-`ROADMAP_CRM.md`): sem collection formal de aditivos (`reajustes_contratos`
+**Gaps identificados** (não corrigidos nesta EPIC): sem collection formal
+de aditivos (`reajustes_contratos`
 é histórico de valor por **paciente**, não por **contrato**, e não cobre
 aditivos de escopo/equipe); sem campo de referência bidirecional
 `contratos.proposta_id` (hoje só existe `propostas.contrato_id`).
@@ -265,15 +264,16 @@ cadeia Proposta→Contrato→Plano. A jornada oficial define Implantação como
 uma etapa formal com: checklist, responsáveis, documentos, equipe inicial,
 escalas, treinamentos, materiais, equipamentos, **data oficial de início**.
 
-Ver desenho completo em `CRM_ARCHITECTURE.md` §6 e estados em
-`STATE_MACHINE_CRM.md` §5.
+Ver desenho completo em `docs/crm/ARCHITECTURE.md` §Seção 1, §7 e estados
+em `docs/crm/WORKFLOW.md` §Seção 3, §5.
 
 ## 11. Paciente Oficial 🟢 já implementado
 
 Cadastro definitivo em `pacientes`. A partir daqui, tudo já é 100%
 implementado e não é alterado por esta EPIC: Operação (Escalas/
-Atendimentos), Competências, Financeiro, Dashboard — ver
-`MASTER_ARCHITECTURE.md` §4.2, §4.4, §4.5, §4.6.
+Atendimentos), Competências, Financeiro, Dashboard — ver a documentação
+própria de cada um desses domínios (`docs/escalas/`, `docs/operacao/`,
+`docs/financeiro/`, `docs/dashboard/`).
 
 ---
 
@@ -320,9 +320,9 @@ erDiagram
 
 | Integração | Papel na jornada | Status |
 |---|---|---|
-| WhatsApp / Evolution API | Canal de entrada oficial (Primeiro Contato→Lead→acompanhamento) | ⚪ planejado — ver `CRM_ARCHITECTURE.md` §3 |
-| OpenAI/Claude (ISA) | Interpretação de linguagem natural, sugestões (Plano/equipe/escala/proposta/resumos) | ⚪ planejado — ver `CRM_ARCHITECTURE.md` §5 |
-| n8n | Orquestração de automações externas ao `workflowEngine` | ⚪ planejado — ver `MASTER_ARCHITECTURE.md` §12 |
+| WhatsApp / Evolution API | Canal de entrada oficial (Primeiro Contato→Lead→acompanhamento) | ⚪ planejado — ver `docs/crm/ARCHITECTURE.md` §Seção 1, §5 |
+| OpenAI/Claude (ISA) | Interpretação de linguagem natural, sugestões (Plano/equipe/escala/proposta/resumos) | ⚪ planejado — ver `docs/crm/ARCHITECTURE.md` §Seção 1, §6 |
+| n8n | Orquestração de automações externas ao `workflowEngine` | ⚪ planejado |
 | Pricing Engine | Precificação (etapa 7) e cada cenário de Simulação (etapa 6) | 🟢 já existe, reaproveitado sem alteração |
 | Workflow Engine (`CONVERSAO_PROPOSTA`) | Automação Proposta aceita→Contrato+Paciente+Plano | 🟢 já existe e já é acionado por `PropostaConverterModal.jsx` (correção EPIC-CORE-001) |
 | Domain Event Bus (`bus.js`) | Propagação de todos os eventos novos da jornada | 🟢 infraestrutura já existe, eventos novos a cadastrar |
@@ -331,11 +331,10 @@ erDiagram
 ## Referências
 
 - `docs/crm/anexos/LEADS_ARCHITECTURE.md` — schema real do Lead implementado (EPIC-CRM-001).
-- — estados oficiais do Pipeline de Leads.
+- `docs/crm/WORKFLOW.md` §Seção 2 — estados oficiais do Pipeline de Leads.
 - `docs/crm/anexos/LEAD_TIMELINE.md` — Timeline compartilhada.
-- — desenho conceitual de Pré-triagem/Avaliação/WhatsApp/IA (ainda planejados).
-- — eventos de cada transição.
-- — estados/transições/responsáveis/permissões.
+- `docs/crm/ARCHITECTURE.md` §Seção 1 — desenho conceitual de Pré-triagem/Avaliação/WhatsApp/IA (ainda planejados).
+- `docs/crm/ARCHITECTURE.md` §Seção 3 — eventos de cada transição.
+- `docs/crm/WORKFLOW.md` §Seção 3 — estados/transições/responsáveis/permissões.
 - `docs/crm/anexos/AUTOMATION_BLUEPRINT.md` — automações gatilho→ação.
-- — ordem de EPICs futuras para implementar esta jornada.
-- §4.1/§4.2/§4.3/§4.9 — domínios já implementados que esta jornada consome.
+- `docs/pacientes/`, `docs/escalas/`, `docs/financeiro/` — domínios já implementados que esta jornada consome.

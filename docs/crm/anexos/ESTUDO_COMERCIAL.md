@@ -1,16 +1,16 @@
-# ESTUDO_COMERCIAL.md — Núcleo Comercial Único do Salutis Care OS
+# Núcleo Comercial Único do Salutis Care OS
 
 > EPIC-CORE-001 — Consolidação da Jornada Comercial. Este documento é a fonte
 > de verdade sobre o "Estudo Comercial": o que é, quem cria, quem altera,
 > quem consome, e como ele elimina a duplicação de fluxo/precificação/plano
 > assistencial/conversão que existia antes desta EPIC. Leitura obrigatória
 > antes de qualquer alteração futura no domínio comercial (junto com
-> `DOMAIN_MODEL_CRM.md`, `CRM_ARCHITECTURE.md`, `ROADMAP_CRM.md`).
+> `docs/crm/ARCHITECTURE.md`, Seções 1 e 2).
 >
 > Versão: 3.0.0 · Criado em: 2026-07-05 · Revisado em: 2026-07-06
 >
 > **Revisão 3.0.0 (EPIC-CRM-002, 2026-07-06)**: sincronizado com o modelo
-> de domínio definitivo (`DOMAIN_MODEL_CRM.md` v1.1.0). Alterações:
+> de domínio definitivo (`docs/crm/ARCHITECTURE.md` §Seção 2, v1.1.0). Alterações:
 > - O EC passa a ser o **centro da jornada**: concentra dados do paciente,
 > avaliação clínica, necessidade informada (antes planejados como
 > collections separadas — decisão revista: vivem como campos/abas do EC).
@@ -77,12 +77,12 @@ auditados e realinhados nesta EPIC:
 - **`PropostaConverterModal.jsx` / `useConverterProposta.js`**: já delegava
  a `wfe.executar(WORKFLOW_IDS.CONVERSAO_PROPOSTA,...)` **antes** desta
  EPIC — não havia uma segunda duplicação aqui, apenas uma imprecisão em
- `USER_JOURNEYS.md` (EPIC-DES-001), corrigida no RELATÓRIO FINAL desta EPIC.
+ `USER_JOURNEYS.md` (EPIC-DES-001), já corrigida naquele documento.
 
 `AssistenteImplantacaoPage.jsx` (workflow `IMPLANTACAO_PACIENTE`, cria
 Paciente/Escala à parte) **não foi alterado nesta EPIC** — decisão explícita
-do usuário ("Preparar arquitetura, adiar execução"). Seu realinhamento é
-`EPIC-IMPL-001` em `ROADMAP_CRM.md`.
+do usuário ("Preparar arquitetura, adiar execução"). Seu realinhamento cabe
+à `EPIC-IMPL-001`.
 
 ## 3. Precificação — um único ponto de cálculo
 
@@ -116,8 +116,8 @@ Dois conceitos deliberadamente separados:
  **depois** de Contrato + Workflow + Implantação. Nunca o inverso.
 
 Esta EPIC **não altera** o schema de `planos_assistenciais` (tornar
-`contrato_id` opcional é `EPIC-PA-002`, marcada em `ROADMAP_CRM.md` como
-decisão de produto a validar antes de implementar).
+`contrato_id` opcional é `EPIC-PA-002`, marcada como decisão de produto a
+validar antes de implementar).
 
 ## 5. Versionamento
 
@@ -146,7 +146,7 @@ resultados deve **consumir** via os Services listados, nunca reimplementar.
 ## 7. O que esta EPIC deliberadamente NÃO fez
 
 - Não criou a collection `leads` (Lead é hoje um JSON embutido em
- `lead_referencia`) — `EPIC-CRM-001` em `ROADMAP_CRM.md`.
+ `lead_referencia`) — coube à `EPIC-CRM-001`.
 - Não criou `avaliacoes_iniciais` como collection própria (embutida em
  `avaliacao_inicial`) — `EPIC-CRM-002`.
 - Não implementou WhatsApp nem IA — apenas preparou os pontos de extensão
@@ -287,7 +287,7 @@ valores da Proposta para o Contrato recém-criado.
 
 > Esta seção documenta os campos que serão adicionados à collection
 > `estudos_comerciais` pela EPIC-CRM-002. Fonte de verdade completa:
-> `DOMAIN_MODEL_CRM.md` §"Estudo Comercial".
+> `docs/crm/ARCHITECTURE.md` §Seção 2, §7.
 
 ### 13.1 Novas relations
 
@@ -341,8 +341,8 @@ valores da Proposta para o Contrato recém-criado.
 ### 13.5 Simulações → collection própria
 
 O campo `simulacoes` (json array) é substituído pela collection
-`estudos_comerciais_simulacoes` (1:N). Ver `DOMAIN_MODEL_CRM.md`
-§"Simulações" para o schema completo.
+`estudos_comerciais_simulacoes` (1:N). Ver `docs/crm/ARCHITECTURE.md`
+§Seção 1, §2.4 e §Seção 2, §7 para o schema completo.
 
 A Proposta **nasce automaticamente** quando
 `estudos_comerciais_simulacoes.status = 'aprovado'` para um cenário —
@@ -358,7 +358,7 @@ universal com `entity_type = 'estudo_comercial'`).
 
 ## Referências
 
-- — **fonte de verdade** do modelo
-- — arquitetura funcional
-- — máquina de estados do Lead
-- — roadmap e dependências
+- `docs/crm/ARCHITECTURE.md` §Seção 2 — **fonte de verdade** do modelo de domínio
+- `docs/crm/ARCHITECTURE.md` §Seção 1 — arquitetura funcional do CRM
+- `docs/crm/WORKFLOW.md` §Seção 2 — máquina de estados do Lead
+- `docs/crm/anexos/USER_JOURNEYS.md` — jornada do cliente ponta a ponta

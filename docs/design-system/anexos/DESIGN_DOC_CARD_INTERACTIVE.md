@@ -1,15 +1,9 @@
-# Design Doc curto — `Card` ganha o estado `interactive` (Wave 8b)
+# Design Doc — o estado `interactive` do `Card`
 
 **Data:** 2026-07-29
-**Tipo:** extensão aditiva pequena à API v1 GA do Design System (`Card`, família 4/Cap. 5)
-**Autorização:** decisão do usuário/orquestrador, tomada ao resolver o bloqueio de
-`BaseKPICard.jsx` registrado em Wave 8 §0/§4 — ver adendo
-"Wave 8b" no mesmo arquivo.
-**Status:** implementado e validado em sandbox de nuvem, pré-commit. **Pendente:**
-ratificação formal em `docs/design-system/anexos/EMENDAS_FUNDACAO.md` (E-0x) — esse arquivo não
-está disponível neste sandbox (a cópia de trabalho usada nesta migração nunca incluiu a
-pasta `docs/architecture/`), então a entrada formal de emenda fica para quando este
-trabalho for revisado no repositório real. Este documento é o registro do que foi
+**Tipo:** extensão aditiva à API v1 do Design System (`Card`, família 4/Cap. 5)
+**Pendente:** ratificação formal em
+[`EMENDAS_FUNDACAO.md`](EMENDAS_FUNDACAO.md) (E-0x). Este documento é o registro do que foi
 decidido e por quê, para servir de base a essa entrada quando ela for feita.
 
 ---
@@ -32,7 +26,7 @@ NENHUMA affordance de hover — uma regressão de interação, não só de esté
 padrão visual "isto é clicável" desapareceria do produto inteiro de uma vez, em qualquer
 tela que use esses componentes.
 
-## 2. Alternativas consideradas (registradas na Wave 8, resolvidas agora)
+## 2. Alternativas consideradas
 
 1. **Remover o feedback de hover e seguir sem substituto.** Rejeitada pelo usuário —
  perda de affordance real, não cosmética.
@@ -65,7 +59,7 @@ Quando `true` **e** `onClick` está presente:
 
 Sem `interactive`, `onClick` continua passando direto (via `...rest`, como sempre) —
 **nenhum comportamento muda para quem já usa `onClick` sem essa prop** (ex.:
-`AlertaSummaryCards.jsx`, migrado na Wave 8, que usa `onClick` sem `interactive` e
+`AlertaSummaryCards.jsx`, que usa `onClick` sem `interactive` e
 continua idêntico).
 
 **Por que não reaproveitar o `KpiCard`, que já faz algo parecido:** o `KpiCard` já
@@ -89,23 +83,16 @@ no `Card` base, para quem precisa de card clicável fora do formato KPI — como
 - Não usa sombra em nenhum momento — a regra "sem sombra nunca" do Cap. 5 permanece
  intacta, inclusive para o novo estado.
 
-## 5. Testes adicionados/tocados
+## 5. Arquivos tocados
 
-- `Card.classes.js` — `CARD_INTERATIVO` (nova constante de classes).
+- `Card.classes.js` — `CARD_INTERATIVO` (constante de classes).
 - `Card.jsx` — prop `interactive`, lógica de `role`/`tabIndex`/`onKeyDown`, aviso de dev
- quando `interactive` sem `onClick`.
+ quando `interactive` vem sem `onClick`.
 - `Card.types.d.ts` — `interactive`/`onClick` documentados em `CardProps`.
-- `Card.matrix.jsx` — uma linha nova ("card interativo") para a matriz visual, coberta
- pelos testes que já varrem a matriz inteira (camada exclusiva, sem valor literal no
- DOM, snapshot, axe).
-- `components.js`/`components.css` — 3 tokens novos, na mesma ordem, seção "Card".
-- `tailwind.config.js` — 3 entradas novas em `ds-card` (mesmo grupo dos tokens
- existentes de Card).
+- `components.js`/`components.css` — 3 tokens, na mesma ordem, seção "Card".
+- `tailwind.config.js` — 3 entradas em `ds-card` (mesmo grupo dos demais tokens de Card).
 
-Nenhum teste existente foi enfraquecido ou removido para este trabalho passar.
+## 6. Uso
 
-## 6. Uso — migração habilitada por este Design Doc
-
-Com `interactive` disponível, `BaseKPICard.jsx` (e os 6 KPI Cards que dependem dele +
-`MetricWidget.jsx`) puderam ser migrados na mesma leva — ver adendo "Wave 8b" em
-ERP_MIGRATION_WAVE8.md.
+Com `interactive` disponível, `BaseKPICard.jsx` (e os 6 KPI Cards que dependem dele, mais
+`MetricWidget.jsx`) puderam ser migrados para o `Card` do Design System.

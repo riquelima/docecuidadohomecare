@@ -17,11 +17,11 @@ Esta regra **não** autoriza reinterpretar identidade visual. Ela resolve confli
 
 ## E-01 · Counter — tamanho tipográfico
 
-**Status:** ✅ Aprovado em 2026-07-26 · Fase 3
+**Status:** ✅ Aprovado em 2026-07-26
 
 | Fonte | Diz |
 |---|---|
-| Cap. 7 / `API_REFERENCE.md` §3 | `Counter` em "mono 11" |
+| Cap. 7 | `Counter` em "mono 11" |
 | Cap. 14 (Fundação) | "nada abaixo de 12px, exceto o micro-label de 10px" |
 | Cap. 2.4 (Fundação) | onze níveis tipográficos; 11px não é nenhum deles |
 
@@ -33,13 +33,13 @@ Esta regra **não** autoriza reinterpretar identidade visual. Ela resolve confli
 
 ## E-02 · Filete de acento lateral — 3px
 
-**Status:** ✅ **Aprovada em 2026-07-27 · Fase 5.2**
+**Status:** ✅ **Aprovada em 2026-07-27**
 
 | Fonte | Diz |
 |---|---|
 | Cap. 2.7 (Fundação) | "Borda: 1px sempre — 2px só em foco e em estado ativo de aba" |
-| Cap. 5 / `API_REFERENCE.md` §4 | `WarningCard` com "borda esquerda 3px na cor do tom" |
-| Cap. 8 / `API_REFERENCE.md` §6 | `Toast` com "borda esquerda 3px no tom" |
+| Cap. 5 | `WarningCard` com "borda esquerda 3px na cor do tom" |
+| Cap. 8 | `Toast` com "borda esquerda 3px no tom" |
 | AppShell Turno 4, achado 14 | removeu a barra de 3px **do KPI**, porque "um alerta nunca é maior que o dado que ele qualifica" |
 
 **Leitura:** a regra do Cap. 2.7 trata de **borda de contorno** — a linha que delimita a superfície. O filete de 3px do WarningCard e do Toast é outro dispositivo: um **acento lateral** que marca o tom da mensagem, presente no protótipo congelado em duas famílias distintas. O Turno 4 removeu o acento do KPI, mas o preservou onde a mensagem é o próprio conteúdo.
@@ -54,14 +54,12 @@ Esta regra **não** autoriza reinterpretar identidade visual. Ela resolve confli
 
 **Implementado como:** `--ds-card-accent-width: 3px` (camada 3).
 
-**Verificado por contrato — CT-DS-02, bloco “filete de acento ≠ borda de contorno”:**
+**Regras que decorrem da emenda — “filete de acento ≠ borda de contorno”:**
 
-1. o acento é classificado como **largura de borda lateral**, nunca como contorno;
+1. o acento é **largura de borda lateral**, nunca contorno;
 2. nenhuma família declara largura de contorno acima de 1px (`border-2`/`border-4` são proibidos na composição);
 3. o filete só aparece nas famílias autorizadas pela emenda — ampliar a lista exige nova emenda;
 4. o filete nunca coexiste com outra cor na mesma lateral.
-
-A distinção deixou de depender de quem lê a especificação: agora quebra o build.
 
 **Alternativa descartada:** reduzir para 2px, aplicando a regra de precedência ao pé da letra. Foi rejeitada porque o Cap. 2.7 trata de contorno, não de acento — e a redução alteraria o resultado visual congelado em duas famílias sem ganho de consistência real.
 
@@ -69,12 +67,12 @@ A distinção deixou de depender de quem lê a especificação: agora quebra o b
 
 ## E-03 · Família Badges — a quinta forma
 
-**Status:** ✅ **Aprovada em 2026-07-27 · Fase 6.0** · [ADR-DS-003](../adrs/ADR-DS-003-Escala-Categorica-e-Evolucao-Fase-6.md) · D38
+**Status:** ✅ **Aprovada em 2026-07-27** · [ADR-DS-003](../adrs/ADR-DS-003-Escala-Categorica-e-Evolucao-Fase-6.md) · D38
 
 | Fonte | Diz |
 |---|---|
-| Cap. 7 / `API_REFERENCE.md` §3 | "quatro formas, quatro significados, nunca trocados" |
-| Wave 1 · achado 1 | oito grupos de coleções em `BackupPage` sem escala de cor que os represente |
+| Cap. 7 | "quatro formas, quatro significados, nunca trocados" |
+| Achado de migração | oito grupos de coleções em `BackupPage` sem escala de cor que os represente |
 
 **Leitura:** a regra do Cap. 7 protege contra **trocar** as formas — usar chip onde cabe badge, badge onde cabe ponto. Ela não fecha a família em quatro; fecha o pareamento forma↔significado. Um significado que o capítulo não previu (**categoria**, que classifica em vez de qualificar) exige forma própria justamente para não violar o pareamento.
 
@@ -92,26 +90,26 @@ A alternativa — acrescentar `category` ao `Badge` — violaria a regra de verd
 
 **Implementado como:** `DS_BADGE_FORMS` com cinco entradas · `--ds-tag-*` (camada 3) · `--ds-categorical-1..8-{bg,fg}` (camada 2).
 
-**Verificado por contrato:**
+**Regras que decorrem da emenda:**
 
 1. `DS_BADGE_FORMS` tem exatamente cinco entradas — a sexta exige nova emenda;
 2. `Tag` e `Badge` partilham a altura e **nunca** o raio;
 3. nenhum degrau categórico coincide com um par semântico;
 4. os oito degraus são distintos entre si e todos passam AA (≥ 4,5:1);
-5. `tone` e `category` não têm nenhum termo em comum (CT-DS-03).
+5. `tone` e `category` não têm nenhum termo em comum.
 
 ---
 
 ## E-04 · Cabeçalho de card — segunda forma, de duas linhas
 
-**Status:** ✅ **Aprovada em 2026-07-27 · Fase 6.0** · [ADR-DS-003](../adrs/ADR-DS-003-Escala-Categorica-e-Evolucao-Fase-6.md) · D39
+**Status:** ✅ **Aprovada em 2026-07-27** · [ADR-DS-003](../adrs/ADR-DS-003-Escala-Categorica-e-Evolucao-Fase-6.md) · D39
 
 | Fonte | Diz |
 |---|---|
-| Cap. 5 / `API_REFERENCE.md` §4 | cabeçalho de **36px** com hairline |
-| Wave 1 · achado 2 | o cabeçalho "título + linha de apoio" é o mais comum do ERP e não cabe em 36px |
+| Cap. 5 | cabeçalho de **36px** com hairline |
+| Achado de migração | o cabeçalho "título + linha de apoio" é o mais comum do ERP e não cabe em 36px |
 
-**Leitura:** a faixa de 36 é a anatomia do cabeçalho **simples**, e continua sendo. O que a Fase 6.0 acrescenta é uma **segunda forma**, escolhida pelo conteúdo e não pelo chamador — sem alterar a primeira.
+**Leitura:** a faixa de 36 é a anatomia do cabeçalho **simples**, e continua sendo. O que esta emenda acrescenta é uma **segunda forma**, escolhida pelo conteúdo e não pelo chamador — sem alterar a primeira.
 
 **Emenda ao Cap. 5 — texto oficial:**
 
@@ -123,26 +121,26 @@ A alternativa — acrescentar `category` ao `Badge` — violaria a regra de verd
 
 **Implementado como:** `CARD_HEADER_EMPILHADO` · `--ds-card-header-stack-padding-y` · `--ds-card-header-description`.
 
-**Verificado por contrato:** sem `description`, a marcação é byte a byte a de antes; com `description`, a altura fixa some; as duas nunca coexistem (CT-DS-02).
+**Regra:** sem `description`, a marcação é byte a byte a de antes; com `description`, a altura fixa some; as duas nunca coexistem.
 
 ---
 
 ## E-05 · Cabeçalho de card — duas ações ⏳
 
-**Status:** ⏳ **Proposta — aguardando ratificação do PO** · Fase 6.0
+**Status:** ⏳ **Proposta — aguardando ratificação do PO**
 
 | Fonte | Diz |
 |---|---|
-| Cap. 5 / `API_REFERENCE.md` §4 | "no máximo uma ação no cabeçalho" |
-| Escopo da Fase 6.0 | "Permitir: title, description, **actions**" |
+| Cap. 5 | "no máximo uma ação no cabeçalho" |
+| Escopo proposto | "Permitir: title, description, **actions**" |
 
-**Situação:** o escopo da fase citou `actions` no plural. `title` e `description` foram implementados; a plural **não**.
+**Situação:** o escopo proposto citava `actions` no plural. `title` e `description` foram implementados; o plural **não**.
 
-**Motivo da não implementação:** o Cap. 5 congela a ação única, e o próprio enunciado da fase determina *não alterar anatomia já congelada sem justificativa arquitetural*. A justificativa teria de vir de uso medido, e a Wave 1 não produziu nenhum: o achado registrado foi título + descrição, e nenhuma tela auditada pediu duas ações no cabeçalho.
+**Motivo da não implementação:** o Cap. 5 congela a ação única, e a régua deste documento é *não alterar anatomia já congelada sem justificativa arquitetural*. A justificativa teria de vir de uso medido, e não há nenhum: o achado registrado foi título + descrição, e nenhuma tela levantada pediu duas ações no cabeçalho.
 
-Alargar a anatomia com base no enunciado do pedido, e não no uso medido, inverteria o método que produziu todas as demais decisões deste sistema. Por isso a proposta é registrada aqui em vez de implementada em silêncio.
+Alargar a anatomia com base no enunciado de um pedido, e não no uso medido, inverteria o método que produziu todas as demais decisões deste sistema. Por isso a proposta é registrada aqui em vez de implementada em silêncio.
 
-**Se ratificada:** `action` passa a aceitar array, o Cap. 5 é emendado para "no máximo duas ações no cabeçalho", e o contrato correspondente é ampliado. Custo estimado: uma linha de componente, uma de tipo, um teste.
+**Se ratificada:** `action` passa a aceitar array e o Cap. 5 é emendado para "no máximo duas ações no cabeçalho". Custo estimado: uma linha de componente e uma de tipo.
 
 **Enquanto não for:** `action` (singular) permanece inalterada.
 
@@ -150,11 +148,11 @@ Alargar a anatomia com base no enunciado do pedido, e não no uso medido, invert
 
 ## E-06 · Rótulo de campo — a exceção de 10px não se aplica
 
-**Status:** ✅ **Aprovada em 2026-07-29 · Ratificada pelo PO/PMO** · Hotfix de tipografia
+**Status:** ✅ **Aprovada em 2026-07-29 · Ratificada pelo PO/PMO**
 
 | Fonte | Diz |
 |---|---|
-| Cap. 4 / `API_REFERENCE.md` §2 | rótulo de campo em "micro 10 / 0,12em, mono, caixa alta" |
+| Cap. 4 | rótulo de campo em "micro 10 / 0,12em, mono, caixa alta" |
 | Cap. 14 (Fundação) | "nada abaixo de 12px, **exceto o micro-label** de 10px" |
 | Cap. 2.4 (Fundação) | `small` = 12px, sans, peso 400 |
 
@@ -168,7 +166,7 @@ O segundo é mais sério: **caixa alta apaga a informação que a capitalizaçã
 
 **Por que o tamanho subiu junto — e por que isso não é escopo excedido.** A exceção do Cap. 14 é concedida à **forma**, não ao componente: são a caixa alta, o mono e o tracking largo que compensam os 10px e mantêm o texto legível. Removida a forma, não há exceção a invocar e o piso de 12px volta a valer. Manter 10px em sans caixa natural contrariaria o mesmo capítulo que autoriza o 10.
 
-O enunciado do hotfix pedia "manter: tamanho". Cumpri-lo ao pé da letra exigiria violar a Fundação, que prevalece por regra de precedência deste documento. Registro a divergência em vez de resolvê-la em silêncio: **reverter para 10px é trocar `text-ds-small` por `text-ds-micro` em uma linha** de `Field.classes.js`.
+O pedido original era "manter: tamanho". Cumpri-lo ao pé da letra exigiria violar a Fundação, que prevalece por regra de precedência deste documento. A divergência fica registrada em vez de resolvida em silêncio: **reverter para 10px é trocar `text-ds-small` por `text-ds-micro` em uma linha** de `Field.classes.js`.
 
 **Alcance:** o rótulo de grupo do `Select` acompanhou, por já ser declaradamente "a mesma tipografia do rótulo de campo".
 
@@ -182,4 +180,4 @@ O enunciado do hotfix pedia "manter: tamanho". Cumpri-lo ao pé da letra exigiri
 
 1. Encontrou conflito entre capítulos durante a implementação? **Pare, registre aqui, recomende, e siga com a recomendação.**
 2. Nenhuma emenda entra sem aprovação do PO — as marcadas ⏳ estão implementadas sob recomendação declarada e podem ser revertidas em uma linha, porque vivem em token.
-3. Emenda aprovada vira regra: o contrato automatizado passa a impedir a volta do valor antigo.
+3. Emenda aprovada vira regra: o valor antigo deixa de ser opção.

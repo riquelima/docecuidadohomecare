@@ -4,7 +4,7 @@
 |---|---|
 | **Código / Versão / Data** | TRAIN-MTP-001 · 1.0.0 · 21/08/2026 |
 | **Sistema de referência** | Salutis Care OS — árvore de trabalho de 21/08/2026 (PocketBase 0.38.0, 286 migrations, 77 collections) |
-| **Status do treinamento** | v1.0 — produzido sobre auditoria completa (TRAIN-AUD-001); sistema em homologação pré-Go-Live |
+| **Status do treinamento** | v1.0 — produzido sobre a Matriz Mestra de Funcionalidades ([TRAIN-AUD-002](00-auditoria/TRAIN-AUD-002_MATRIZ_MESTRA_FUNCIONALIDADES.md)); sistema em homologação pré-Go-Live |
 | **Responsável** | PO (William) · Produção: equipe de treinamento assistida por IA |
 
 ## 1. Propósito
@@ -27,7 +27,7 @@ base de certificação interna.
 4. **Telas reais** — screenshots capturados do sistema real com dados fictícios de
  homologação (nunca dados reais de paciente).
 5. **Versionado e rastreável** — códigos TRAIN-/GUIA-/VIDEO-/EX-/AVAL-/SIM- ligam
- funcionalidade → material → avaliação (changelog).
+ funcionalidade → material → avaliação.
 
 ## 3. Estrutura da Academia
 
@@ -36,21 +36,21 @@ base de certificação interna.
 | **Onboarding** | 4 módulos comuns a todos os perfis (navegação, conceitos, governança/LGPD, arquitetura funcional) | [trilhas/00-onboarding/](trilhas/00-onboarding/) |
 | **Trilhas por perfil** | 8 trilhas espelhando os perfis reais do sistema | [MAPA_DE_TRILHAS.md](MAPA_DE_TRILHAS.md) |
 | **Jornadas fim a fim** | 3 processos completos (Comercial, Operacional, Financeira) — o eixo principal do treinamento | [jornadas/](jornadas/) |
-| **Guias de procedimento** | Passo a passo por tarefa (GUIA-*) dentro de cada trilha | trilhas/*/GUIAS_*.md |
-| **Vídeos** | 31 vídeos curtos (3–8 min) com roteiro completo e narração institucional | [videos/CATALOGO_VIDEOS.md](videos/CATALOGO_VIDEOS.md) |
-| **Screenshots** | Evidências visuais reais numeradas, reutilizadas por guias/roteiros | screenshots/ + screenshots/INDICE_SCREENSHOTS.md |
+| **Guias de procedimento** | Passo a passo por tarefa, nas seções `GUIA-*` de cada trilha | [trilhas/](trilhas/) |
+| **Vídeos** | 32 vídeos curtos (3–8 min) com roteiro completo e narração institucional | [videos/CATALOGO_VIDEOS.md](videos/CATALOGO_VIDEOS.md) |
+| **Screenshots** | 61 telas reais numeradas, reutilizadas por guias/roteiros | `apps/web/public/academia/screenshots/` |
 | **Exercícios** | Práticos, por módulo, com critérios de aprovação | [exercicios/](exercicios/) |
 | **Simulações** | 3 cenários completos (Novo Cliente; Cobertura de Falta; Fechamento de Competência) | [simulacoes/](simulacoes/) |
-| **Avaliações** | Quiz por trilha + avaliação prática + Certificação Operacional | [avaliacoes/](avaliacoes/) |
+| **Avaliações** | Quiz por trilha, com gabarito e nota mínima | [avaliacoes/](avaliacoes/) |
 | **Consulta rápida** | Guia rápido, FAQ, Glossário oficial | [guias-rapidos/](guias-rapidos/) · [faq/](faq/) · [glossario/](glossario/) |
-| **Governança do treinamento** | Auditoria-fonte, matriz de cobertura, QA, changelog, relatório final | [00-auditoria/](00-auditoria/) · [MATRIZ_FUNCIONALIDADES_TREINAMENTO.md](MATRIZ_FUNCIONALIDADES_TREINAMENTO.md) · qa/ · changelog/ |
+| **Governança do treinamento** | Matriz mestra de funcionalidades, perfis e permissões, matriz de cobertura | [00-auditoria/](00-auditoria/) · [MATRIZ_FUNCIONALIDADES_TREINAMENTO.md](MATRIZ_FUNCIONALIDADES_TREINAMENTO.md) |
 
 ## 4. Formato e portal
 
 O treinamento vive em **`docs/treinamento/`** (Markdown versionado no repositório),
-seguindo o padrão documental oficial do projeto (START_HERE / MODULE_INDEX) — decisão
-de sustentabilidade: mesmo fluxo de manutenção do restante da documentação, sem nova
-aplicação. Integração futura recomendada (sem mudança estrutural): preencher
+seguindo o padrão documental do restante do projeto — decisão de sustentabilidade:
+mesmo fluxo de manutenção da documentação, sem nova aplicação. Integração futura
+recomendada (sem mudança estrutural): preencher
 `_meta.docsUrl`/`videoUrl` do sistema de ajuda contextual (`lib/helpContent.js`) com
 links para estes materiais (TRAINING_UX_OPPORTUNITY-01).
 
@@ -63,7 +63,7 @@ screenshots reais — a gravação em si é etapa de produção audiovisual post
 | Papel | Responsabilidade |
 |---|---|
 | **PO** | Aprova conteúdo, decide ressalvas de negócio, autoriza publicação de novas versões |
-| **Mantenedor do treinamento** | A cada mudança de sistema: consultar a [Matriz Funcionalidade × Treinamento](MATRIZ_FUNCIONALIDADES_TREINAMENTO.md) para localizar materiais afetados; atualizar; registrar no CHANGELOG |
+| **Mantenedor do treinamento** | A cada mudança de sistema: consultar a [Matriz Funcionalidade × Treinamento](MATRIZ_FUNCIONALIDADES_TREINAMENTO.md) para localizar materiais afetados; atualizar; incrementar a versão no cabeçalho de cada documento tocado |
 | **Gestores de área** | Aplicam exercícios/simulações e atestam a avaliação prática |
 
 **Gatilhos de atualização obrigatória:** correção dos bugs GL-002 citados como
@@ -73,10 +73,12 @@ regra financeira; go-live (revisar TRAIN-ONB e status geral).
 
 ## 6. Certificação
 
-Cada trilha tem quiz + exercícios + cenário prático com critérios objetivos
-([avaliacoes/](avaliacoes/)). A **Certificação Operacional Salutis Care OS**
-(avaliacoes/CERTIFICACAO_OPERACIONAL.md)
-atesta que o colaborador executa, sem ajuda, as atividades essenciais do seu perfil.
+Cada trilha tem quiz ([avaliacoes/](avaliacoes/)), exercícios
+([exercicios/](exercicios/)) e cenário prático ([simulacoes/](simulacoes/)), com
+critérios objetivos. A **Certificação Operacional Salutis Care OS** é a prova
+prática presencial, aplicada por um avaliador humano sobre esses mesmos
+exercícios e simulações: ela atesta que o colaborador executa, sem ajuda, as
+atividades essenciais do seu perfil, e não é substituída pelo quiz.
 
 ## 7. Estado desta versão (v1.0.0 — 21/08/2026)
 
@@ -85,4 +87,6 @@ atesta que o colaborador executa, sem ajuda, as atividades essenciais do seu per
  [MATRIZ_FUNCIONALIDADES_TREINAMENTO.md](MATRIZ_FUNCIONALIDADES_TREINAMENTO.md).
 - Screenshots: capturados do sistema real em 21/08/2026 (réplica funcional com massa
  fictícia de homologação).
-- Limitações e riscos: ver RELATORIO_FINAL_TREINAMENTO.md.
+- Limitações e ressalvas ativas do produto: cada uma está declarada no material que
+ ensina a funcionalidade afetada, e a
+ [matriz de cobertura](MATRIZ_FUNCIONALIDADES_TREINAMENTO.md) lista onde.

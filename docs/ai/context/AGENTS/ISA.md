@@ -1,17 +1,17 @@
 # ISA — Intelligence Service Assistencial
 
-> **Herda de**: [IRMA](IRMA.md). Fonte de verdade: `docs/ai/ISA-SPECIFICATION-V2.md` (Missão 010,
-> especificação técnica formal atual — identidade/contexto/memória/tools/events/workflows/
+> **Herda de**: [IRMA](IRMA.md). Fonte de verdade: `docs/ai/ISA-SPECIFICATION-V2.md`
+> (especificação técnica formal atual — identidade/contexto/memória/tools/events/workflows/
 > permissões/autonomia/HITL/auditoria/observabilidade/canais), `docs/ai/ARCHITECTURE-IRMA-ISA.md` §3
 > (topologia), `docs/ai/AGENT-HIERARCHY.md` (fronteira IRMA↔ISA), `docs/ai/OMNICHANNEL-ARCHITECTURE.md`,
-> `docs/ai/ISA-IMPLEMENTATION.md` (Missão 011, fundação real em código), `docs/ai/OMNICHANNEL-FOUNDATION.md`
-> (Missão 012, primeiro canal real — API/HTTP — sobre a fundação da Missão 011).
+> `docs/ai/ISA-IMPLEMENTATION.md` (fundação real em código), `docs/ai/OMNICHANNEL-FOUNDATION.md`
+> (canal API/HTTP sobre essa fundação).
 
 ## Missão
 
 Agente-mãe operacional — único ponto de coordenação dos agentes de domínio, único canal externo de
-entrada operacional (hoje: WhatsApp como canal principal, por decisão já registrada em
-`ROADMAP_OFICIAL.md` v2.0.0; e-mail/SMS como secundários).
+entrada operacional (WhatsApp como canal principal — prioridade de produto registrada em
+`docs/governanca/ESTRATEGIA_PRODUTO.md`; e-mail/SMS como secundários).
 
 ## Responsabilidades (resumo — especificação completa em `ISA-SPECIFICATION.md`)
 
@@ -41,17 +41,16 @@ de ISA (ver `OMNICHANNEL-ARCHITECTURE.md`).
 ## Autonomia
 
 Não executa ação de negócio diretamente — sua "ação" é rotear. Nível de risco do roteamento em si:
-**LOW** (decisão reversível, não escreve dado de negócio). Nenhuma implementação de autonomia acima
-de LOW nesta missão.
+**LOW** (decisão reversível, não escreve dado de negócio). Não há autonomia acima de LOW
+implementada.
 
 ## Estado de implementação
 
-**DESIGN + especificação completa** (`ISA-SPECIFICATION.md`, Missão 005; `ISA-SPECIFICATION-V2.md`,
-Missão 010). **Fundação real implementada e testada na Missão 011** (`ISA-IMPLEMENTATION.md`) — os
-8 estágios do pipeline (INGRESS/IDENTITY/INTENT/CONTEXT/ROUTING/AGENT INVOCATION/RESULT/RESPONSE/
-AUDIT) existem em código (`apps/agent-runtime/src/isa/`), autonomia LOW, sem nenhuma operação
-crítica. **Missão 012** (`OMNICHANNEL-FOUNDATION.md`) acrescenta o primeiro canal real de entrada
-externa — API/HTTP (`apps/agent-runtime/src/isa/channel/`), sem alterar nenhum dos 11 módulos da
-Missão 011 — ainda não implantada em nenhum processo de produção (a capacidade existe em código e
-testes; subir o servidor real é PD-28, pendência operacional). WhatsApp permanece apenas um valor
-de campo aceito pelo contrato, sem nenhuma integração real.
+**Especificação completa** em `ISA-SPECIFICATION.md` e `ISA-SPECIFICATION-V2.md`. **Fundação real
+em código** (`ISA-IMPLEMENTATION.md`): os 8 estágios do pipeline (INGRESS/IDENTITY/INTENT/CONTEXT/
+ROUTING/AGENT INVOCATION/RESULT/RESPONSE/AUDIT) existem em `apps/agent-runtime/src/isa/`, com
+autonomia LOW e sem nenhuma operação crítica. Sobre essa fundação há um canal de entrada externa —
+API/HTTP (`apps/agent-runtime/src/isa/channel/`, `OMNICHANNEL-FOUNDATION.md`) — que não está
+implantado em nenhum processo de produção: a capacidade existe em código, mas subir o servidor real
+é PD-28, pendência operacional. WhatsApp permanece apenas um valor de campo aceito pelo contrato,
+sem nenhuma integração real por parte da ISA.

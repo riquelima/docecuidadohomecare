@@ -1,4 +1,4 @@
-# ISA-ENTERPRISE-CAPABILITY-MODEL.md — Missão 037C (ISA Enterprise Capability Architecture)
+# ISA Enterprise Capability Model
 
 > **DESIGN + CONSOLIDAÇÃO.** Este documento formaliza CAPABILITY como a unidade central de
 > planejamento da ISA (enunciado da missão, seção 3: "a unidade principal de planejamento deve ser

@@ -1,6 +1,6 @@
 # EXERCÍCIOS — Assistencial (EX-ASS)
 
-| Código / Versão / Data | EX-ASS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | EX-ASS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 ## EX-ASS-01 — PAD: nova versão vigente

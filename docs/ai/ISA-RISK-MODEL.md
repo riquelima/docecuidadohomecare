@@ -1,4 +1,4 @@
-# ISA-RISK-MODEL.md — Missão 037C
+# ISA Risk Model
 
 > **CONSOLIDAÇÃO.** Os 4 níveis de risco/autonomia (LOW/MEDIUM/HIGH/CRITICAL) já estão congelados
 > em `GOVERNANCE-FREEZE.md` §2 — este documento não os recria. O que faltava, e este documento

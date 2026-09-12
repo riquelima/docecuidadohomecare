@@ -1,7 +1,6 @@
-# ISA-INGRESS-CONTRACT.md — Contrato de entrada normalizado (Missão 011)
+# Contrato de entrada normalizado
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaIngress.js`. Testes:
-> (9 testes). Implementa o enunciado seção 2.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaIngress.js`. Implementa o enunciado seção 2.
 
 ## 1. Objetivo
 

@@ -1,28 +1,27 @@
-# CONVERSATIONAL-OBSERVABILITY.md — Missão 025 (ISA Conversational Runtime + Session Real)
+# Observabilidade Conversacional
 
-Enunciado secão 13: latência por turno, NLU latency, execution latency,
-session errors, context resolution errors, token usage, provider, model,
-failures. Toda métrica reusa campos JÁ existentes desde as Missões
-011/023/024 — nenhum sistema de métricas novo foi criado; a novidade
-desta missão é a CORRELAÇÃO por `sessionId`/`turn`.
+Métricas de um turno de conversa: latência por turno, NLU latency, execution latency,
+session errors, context resolution errors, token usage, provider, model e failures. Toda métrica
+reusa campos que já existem na auditoria — nenhum sistema de métricas paralelo. O que esta camada
+acrescenta é a CORRELAÇÃO por `sessionId`/`turn`.
 
 ## 1. Duas trilhas de auditoria, correlacionadas
 
 | Trilha | Módulo | Nível | Novo nesta missão |
 |---|---|---|---|
 | Canal | `channelAudit.js` | por REQUISIÇÃO HTTP (inclui as que nunca chegam à ISA — auth negada, replay, rate limit) | 3 campos aditivos: `sessionId`, `turn`, `referenciasContextoUsadas` (contagem apenas) |
-| ISA | `isaAudit.js` | por solicitação PROCESSADA (`intent`, `route`, `decisao`, `nluEstado`/`nluProvider`/`nluModelo`/`nluLatenciaMs`, Missões 020/022/023/024) | nenhum campo novo — só agora alcançável via `auditRefIsa` a partir de um evento de canal com `sessionId`/`turn` |
+| ISA | `isaAudit.js` | por solicitação PROCESSADA (`intent`, `route`, `decisao`, `nluEstado`/`nluProvider`/`nluModelo`/`nluLatenciaMs`) | nenhum campo próprio de sessão — é alcançável via `auditRefIsa` a partir de um evento de canal com `sessionId`/`turn` |
 
 Correlação: `channelAudit` evento `PROCESSADO_ISA` → `auditRefIsa` → `isaAudit.obterAuditoria(evento.correlationId)` → registro completo com latência/provider/modelo.
 
 ## 2. Latência
 
-- **NLU latency**: `nluLatenciaMs` (Missão 024) — populada quando o
+- **NLU latency**: `nluLatenciaMs` — populada quando o
  provider ativo reporta `metricas.latenciaMs` no envelope
  `{resultado, metricas}`; `null` quando não há provider ativo
  (`INDISPONIVEL`) ou o provider falhou antes de medir.
 - **Execution latency**: `duracaoMs` por sub-invocação, já em
- `resultadosInvocacao[i].duracaoMs` (Missão 020) — não duplicado no
+ `resultadosInvocacao[i].duracaoMs` — não duplicado no
  nível de auditoria de canal (evitar redundância de trilhas).
 - **Latência por turno** (ponta-a-ponta): não há um campo único
  dedicado — reconstruível a partir de `timestamp` de dois eventos de
@@ -32,7 +31,7 @@ Correlação: `channelAudit` evento `PROCESSADO_ISA` → `auditRefIsa` → `isaA
 
 ## 3. Provider/modelo/token usage
 
-`nluProvider`/`nluModelo` (Missão 024) continuam sendo os únicos campos
+`nluProvider`/`nluModelo` são os únicos campos
 de identificação de provider/modelo — token usage (`tokensEntrada`/
 `tokensSaida`) já existe no envelope de métricas do provider
 (`isaNluAdapter.js`) mas NUNCA foi promovido a campo de auditoria em

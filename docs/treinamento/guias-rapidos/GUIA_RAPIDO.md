@@ -1,6 +1,6 @@
 # GUIA RÁPIDO — Salutis Care OS (consulta de 1 página por área)
 
-| Código / Versão / Data | TRAIN-GR-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-GR-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 **Atalhos universais:** Ctrl+K = Busca Global · "?" ao lado do título = ajuda da

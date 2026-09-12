@@ -1,6 +1,6 @@
 # QUIZ — Operação (AVAL-OPS) · aprovação ≥ 8/10 + as 3 de ressalva + prática
 
-| Código / Versão / Data | AVAL-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | AVAL-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 > Posição das respostas padronizada em **b** no material-fonte; embaralhar na aplicação.

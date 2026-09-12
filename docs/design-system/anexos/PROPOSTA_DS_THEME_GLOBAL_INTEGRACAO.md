@@ -1,13 +1,13 @@
 # Proposta Arquitetural — Design System × Theme Global × Configuration Engine
 
 **Data:** 2026-07-26 · **Status: aguardando decisão** · **Fase 1 não iniciada**
-**Contexto:** Esclarecimento Arquitetural do PO (2026-07-26) · [ADR-DS-001](../adrs/ADR-DS-001-Component-Library-Tokens-v1.md) · Auditoria do handoff
+**Contexto:** Esclarecimento Arquitetural do PO (2026-07-26) · [ADR-DS-001](../adrs/ADR-DS-001-Component-Library-Tokens-v1.md)
 
 ---
 
 ## 1. Veredito
 
-A direção é implementável e **não descarta nada do que já foi construído** — nem o Configuration Engine, nem o Theme Global, nem a Fase 0 entregue ontem.
+A direção é implementável e **não descarta nada do que já foi construído** — nem o Configuration Engine, nem o Theme Global, nem a fundação de tokens já entregue.
 
 Duas correções de premissa, ambas favoráveis:
 
@@ -145,13 +145,13 @@ D21 diz que token congelado só muda por ADR. O Theme Global vai mudar valores d
 
 ### E · Regra 1 (zero hardcoded) × fallback literal
 
-Os primitivos legados usam `var(--button-primary-bg, hsl(var(--primary)))` — fallback literal embutido, com razão documentada (proteção em teste que não carrega CSS). O contrato CT-DS-01 proíbe literal em componente da biblioteca. Os dois não podem valer juntos.
+Os primitivos legados usam `var(--button-primary-bg, hsl(var(--primary)))` — fallback literal embutido, com razão documentada. A regra de zero valor cru (G1) proíbe literal em componente da biblioteca. Os dois não podem valer juntos.
 
 **Proposta:** na biblioteca nova, `var(--ds-*)` **sem** fallback literal — o valor sempre existe porque `tokens.css` é importado uma vez no documento. O legado permanece como está. Regra 1 fica intacta e o legado não é tocado.
 
 ### F · Classe arbitrária do Tailwind
 
-O Button legado usa `bg-[var(--button-primary-bg,…)]` — classe arbitrária, proibida pelo CT-DS-01 na biblioteca nova. Para a biblioteca consumir camada 3 sem classe arbitrária, os tokens de componente precisam entrar no `tailwind.config.js` sob o namespace `ds-*`, como já foi feito para camadas 1 e 2. Aditivo, sem risco — mas é volume de configuração proporcional ao número de slots.
+O Button legado usa `bg-[var(--button-primary-bg,…)]` — classe arbitrária, proibida pela regra de zero valor cru na biblioteca nova. Para a biblioteca consumir camada 3 sem classe arbitrária, os tokens de componente precisam entrar no `tailwind.config.js` sob o namespace `ds-*`, como já foi feito para camadas 1 e 2. Aditivo, sem risco — mas é volume de configuração proporcional ao número de slots.
 
 ### G · Botões: 6 variantes no DS, 4 no Theme Global
 
@@ -174,8 +174,7 @@ O que muda em relação ao plano aprovado:
 | Origem do valor | `bg-ds-teal-700` (camada 1) | `bg-ds-button-primary-bg` (camada 3) |
 | Tokens novos | nenhum | ~30 de camada 3 para a família Botões |
 | Theme Global | não participava | passa a repintar o Button do DS pelo mesmo campo que já repinta o legado |
-| Teste de Tema Global | trocar `--ds-brand-primary` repinta o fundo | **mais forte:** trocar `--ds-button-primary-bg` repinta só o botão; trocar `--ds-brand-primary` repinta a cadeia inteira |
-| Aceite | 14 testes | 14 + os de camada 3 e ponte |
+| Efeito do Tema Global | trocar `--ds-brand-primary` repinta o fundo | **mais fino:** trocar `--ds-button-primary-bg` repinta só o botão; trocar `--ds-brand-primary` repinta a cadeia inteira |
 
 O escopo de arquivos da Fase 1 não muda: `design-system/` + a extensão aditiva do `tailwind.config.js`. **Nenhuma tela, nenhum componente legado é alterado.**
 
@@ -203,9 +202,7 @@ O escopo de arquivos da Fase 1 não muda: `design-system/` + a extensão aditiva
 | **D27** | `danger` e `success` do Button ligados às semânticas já editáveis | aprovar — zero campo novo |
 | **D28** | Conversão de Sidebar/Header do inline JS para tokens: fase própria, **depois** da biblioteca | aprovar o adiamento |
 
-Continuam pendentes da auditoria, agora com peso maior: **D9** (teste em navegador real — com personalização em runtime, verificar repintura de verdade deixa de ser opcional) e **D10** (`jest-axe`).
-
-**D13 fica resolvida por esta decisão**, e no sentido oposto ao que eu havia recomendado: a biblioteca **não** será imune à personalização — ela será o alvo oficial dela. Registro a mudança explicitamente para que não fique um resíduo contraditório na auditoria.
+**D13 fica resolvida por esta decisão**, e no sentido oposto ao que fora recomendado antes: a biblioteca **não** será imune à personalização — ela será o alvo oficial dela. A mudança fica registrada explicitamente para não deixar resíduo contraditório.
 
 ---
 

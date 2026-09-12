@@ -1,7 +1,6 @@
-# ISA-IDENTITY.md — Identity Resolution (Missão 011)
+# Identity Resolution
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaIdentity.js`. Testes:
-> (6 testes). Implementa o enunciado seção 3.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaIdentity.js`. Implementa o enunciado seção 3.
 
 ## 1. Princípio central
 

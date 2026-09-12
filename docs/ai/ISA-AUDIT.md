@@ -1,4 +1,4 @@
-# ISA-AUDIT.md — Auditoria (Missão 011)
+# Auditoria
 
 > **NOVO.** Código: `apps/agent-runtime/src/isa/isaAudit.js`. Implementa o enunciado seção 10.
 

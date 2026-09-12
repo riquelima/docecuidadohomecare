@@ -1,6 +1,6 @@
-# ICRM-IMPLEMENTATION.md — Missão 019 (ICRM Foundation)
+# Implementação do ICRM
 
-## 1. Arquivos criados
+## 1. Arquivos do agente
 
 | Arquivo | Papel |
 |---|---|
@@ -10,14 +10,13 @@
 | `apps/agent-runtime/src/icrmFoundation.js` | Delegação a `criarFundacaoAgente` (nenhuma foundation própria) |
 | `apps/agent-runtime/src/icrmTools.js` | Registro das 6 tools no Tool Registry |
 | `apps/agent-runtime/src/icrmIndex.js` | Bootstrap (conta técnica própria, Network Identity, wire dos Services reais) |
-| `apps/agent-runtime/src/agentCredentialsCatalog.js` (modificado) | 5ª entrada do catálogo (ICRM) |
+| `apps/agent-runtime/src/agentCredentialsCatalog.js` | 5ª entrada do catálogo (ICRM) |
 
 ## 2. Por que nenhuma foundation própria
 
-Enunciado, seção 2: "Usar `criarFundacaoAgente`. Não criar foundation específica." —
-`icrmFoundation.js` delega 100% a `agent-os-core::criarFundacaoAgente` (Missão 016, estendida na
-Missão 017 para `parent` opcional), exatamente como `iconFoundation.js`/`ipadFoundation.js`. Zero
-código de registro/kill-switch/Policy Layer duplicado.
+`icrmFoundation.js` delega 100% a `agent-os-core::criarFundacaoAgente` (que aceita `parent`
+opcional), exatamente como `iconFoundation.js`/`ipadFoundation.js`. Zero código de
+registro/kill-switch/Policy Layer duplicado.
 
 ## 3. Por que 3 tipos de entidade, não 1
 
@@ -31,7 +30,7 @@ funções quase-idênticas. Ver `ICRM-AUTHORIZATION.md`.
 
 ## 4. Ordem de registro das tools
 
-`consultarLead` é registrada primeiro — mesma convenção de `iconTools.js`/`ipadTools.js`: `isaOrchestration.js::escolherToolDeConsulta` escolhe a primeira tool `modo:'read'` quando a ISA roteia genericamente (sem `argsPorAgente` explícito). Esta é a MESMA limitação já presente (e nunca corrigida) para ICON/IPAD, cujos testes E2E também exercitam só a tool primária — registrada aqui como achado, não uma regressão desta missão (ver `DECISIONS.md`, nova pendência PD-49).
+`consultarLead` é registrada primeiro — mesma convenção de `iconTools.js`/`ipadTools.js`: `isaOrchestration.js::escolherToolDeConsulta` escolhe a primeira tool `modo:'read'` quando a ISA roteia genericamente (sem `argsPorAgente` explícito). É a mesma limitação de roteamento genérico que vale para ICON e IPAD, registrada como pendência aberta do orquestrador, não como defeito do ICRM.
 
 ## 5. Services reais reutilizados — nenhum novo criado
 
@@ -39,23 +38,17 @@ funções quase-idênticas. Ver `ICRM-AUTHORIZATION.md`.
 topo do módulo — o próprio namespace do `import * as` é injetado diretamente (mesmo padrão de
 `ipadIndex.js` para `pacientesService`/`documentoVinculosService`). `proposalsService.js` exporta o
 namespace `propostas` explicitamente — usado sozinho, nunca o módulo inteiro (que também contém
-`propostaItens`, fora do escopo desta missão).
+`propostaItens`, fora do escopo do agente).
 
 ## 6. Zero mudança em arquivos compartilhados
 
-`isaRouting.js`, `isaOrchestration.js`, `isaCore.js`, `isaIdentity.js`, `agent-os-core` (nenhum
-arquivo) — nenhum precisou de alteração. `CRM: 'ICRM'` já existia desde a Missão 011.
+O ICRM não exige alteração em `isaRouting.js`, `isaOrchestration.js`, `isaCore.js`,
+`isaIdentity.js` nem em nenhum arquivo do `agent-os-core`. `CRM: 'ICRM'` já faz parte do mapa de
+roteamento da fundação.
 
-## 7. Testes
+## 7. Tool de escrita governada
 
-**647 testes totais passando no monorepo** (105 `agent-os-core` + 542 `agent-runtime`), incluindo todos os testes pré-existentes sem nenhuma regressão. Ver `ICRM-SECURITY.md` §5 para o detalhe de cobertura por categoria exigida pelo enunciado (seção 11).
-
-## 8. Atualização (Missão 047) — ICRM deixou de ser somente leitura
-
-> Aditivo — os números e testes acima (Missão 019) permanecem válidos como estavam; esta seção
-> apenas sinaliza que o escopo do agente cresceu desde então.
-
-Desde a Missão 041/042/045, o ICRM tem uma 8ª tool real (`atualizarObservacoesLead`, `modo:
-'write'`), executada de fato contra PocketBase real e roteável por linguagem natural — ver
-`ISA-GOVERNED-WRITE.md` e `MISSAO-047-RELATORIO-FINAL.md`. Este arquivo descreve corretamente o
-estado da Missão 019 (7 tools, 100% leitura); não é mais o estado atual do agente.
+Além das 7 tools de leitura descritas em `ICRM-TOOLS.md`, o ICRM tem uma 8ª tool
+(`atualizarObservacoesLead`, `modo: 'write'`), executada contra o PocketBase real e roteável por
+linguagem natural. É a única exceção governada ao caráter somente-leitura do agente — ver
+`ISA-GOVERNED-WRITE.md`.

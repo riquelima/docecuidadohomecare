@@ -1,4 +1,4 @@
-# FUNIL_COMERCIAL_GATES.md — Validações Progressivas do Funil Comercial
+# Validações Progressivas do Funil Comercial
 
 > **STATUS: APROVADO em 2026-07-16 — implementado e homologado ao vivo
 > (Gates 1 e 2 confirmados no navegador; Gate 3 revisado por leitura de
@@ -11,7 +11,8 @@
 > Antes desta consolidação, a única validação de contato do cliente
 > (equivalente ao CL002 do `clienteEngine`) ficava concentrada na Ativação
 > do Contrato — a última etapa do funil, várias etapas depois do Lead, que
-> aceitava cadastro só com nome. Referenciado por `ADR_INDEX.md` (DEC-011).
+> aceitava cadastro só com nome. Referenciado por
+> `docs/governanca/ADR_INDEX.md` (DEC-011).
 
 ---
 
@@ -90,8 +91,9 @@ Documentos não tem validação obrigatória.
 
 ### Gate 5 — Configuração Operacional → Operação (indicador não-bloqueante)
 
-**Decisão arquitetural preservada explicitamente**: `JORNADA_PACIENTE.md`
-(v0.2.0, aprovado 2026-07-14) já havia rejeitado formalmente a criação de
+**Decisão arquitetural preservada explicitamente**: a arquitetura da jornada
+do Paciente (`docs/pacientes/ARCHITECTURE.md`, v0.2.0, aprovada 2026-07-14)
+já havia rejeitado formalmente a criação de
 um novo status de Paciente (`implantacao`/"Implantação Pendente") ou de
 uma collection própria para gatear Escala/operação. Essa decisão **não foi
 revertida** por este documento — `ATIVACAO_CONTRATO` e a geração de Escala
@@ -125,7 +127,7 @@ circunstâncias.
 
 - **Indicador de Documentos no Gate 5**: depende de uma modelagem futura
  de "documento obrigatório" (provavelmente por modalidade de atendimento)
- no schema de anexos. Não fabricado nesta rodada — ver §3, Gate 5.
+ no schema de anexos. Não fabricado — ver §3, Gate 5.
 - **Erro "cenário escolhido não pertence a esta negociação (Estudo
  Comercial divergente)"**: encontrado durante a homologação ao vivo dos
  Gates 1/2 ao tentar aprovar uma segunda Proposta de teste. É um problema
@@ -134,8 +136,8 @@ circunstâncias.
 
 ## 5. Referências
 
-- (decisão preservada pelo Gate 5)
-- (DEC-011)
+- `docs/pacientes/ARCHITECTURE.md` (decisão preservada pelo Gate 5)
+- `docs/governanca/ADR_INDEX.md` / `docs/governanca/DECISIONS.md` (DEC-011)
 - `apps/web/src/lib/workflowEngine/workflowDefinitions.js` (steps dos
  Gates 1 e 2)
 - `apps/web/src/lib/workflowEngine/workflowExecutor.js` (handlers dos

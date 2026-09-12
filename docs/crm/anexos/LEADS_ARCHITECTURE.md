@@ -1,11 +1,11 @@
-# LEADS_ARCHITECTURE.md — Arquitetura Real do CRM de Leads (implementado)
+# Arquitetura Real do CRM de Leads (implementado)
 
 > **EPIC-CRM-001 — Gestão de Leads e Pipeline Comercial**. Este documento é
 > a referência de **schema e comportamento real** (não modelagem) do CRM de
 > Leads — primeira etapa formalmente implementada da Jornada Comercial
-> Oficial definida em `USER_JOURNEYS.md`. Complementa (não substitui)
-> `CRM_ARCHITECTURE.md` (modelagem conceitual original da EPIC-DES-001) —
-> ver §7 "Reconciliação com CRM_ARCHITECTURE.md" para as diferenças de
+> Oficial definida em `USER_JOURNEYS.md`. Complementa (não substitui) a
+> arquitetura geral do CRM (`docs/crm/ARCHITECTURE.md` §Seção 1, modelagem
+> conceitual original da EPIC-DES-001) — ver §7 abaixo para as diferenças de
 > schema entre o que foi modelado e o que foi de fato implementado.
 >
 > Versão: 1.0.0 · Criado em: 2026-07-05 · Status: ATIVO — implementado
@@ -49,7 +49,7 @@ Campo por campo, exatamente como implementado em
 | `cidade` / `estado` | text | |
 | `origem` | text (**não** select) | valor validado contra `leads_catalogos` (tipo=`origem`) — nunca hardcoded, ver §4 |
 | `responsavel_id` | text (**não** relation) | armazena e-mail/id do usuário responsável — mesma convenção já usada em `estudos_comerciais.responsavel_atual`/`criado_por` (nunca relation, para não acoplar a `users` da forma que outras collections do sistema não acoplam) |
-| `status` | text (**não** select) | Pipeline Comercial — validado contra `leads_catalogos` (tipo=`status`), ver `PIPELINE_COMERCIAL.md` |
+| `status` | text (**não** select) | Pipeline Comercial — validado contra `leads_catalogos` (tipo=`status`), ver `docs/crm/WORKFLOW.md` §Seção 2 |
 | `temperatura` | text (**não** select) | Frio/Morno/Quente/Fechado/Perdido — ver §5, nunca usada como regra automática |
 | `observacoes` | text | |
 | `tags` | json (array de strings) | livre, definidas pelo comercial |
@@ -117,7 +117,7 @@ Seed inicial (migration `1782500015_038_created_leads_catalogos.js`):
 11 origens (google, instagram, facebook, whatsapp, telefone, site,
 indicacao, hospital, medico, parceiro, outro), 5 temperaturas (frio, morno,
 quente, fechado, perdido), 11 status na ordem oficial do Pipeline (ver
-`PIPELINE_COMERCIAL.md`).
+`docs/crm/WORKFLOW.md` §Seção 2).
 
 ### 4.1 `useLeadCatalogos.js` — leitura com fallback estático
 
@@ -168,9 +168,10 @@ entrada" e replicaria, na direção Lead→Estudo, o mesmo problema que
 `CONVERSAO_PROPOSTA` já resolve explicitamente na direção
 Proposta→Contrato (sempre ação humana, nunca side-effect silencioso).
 
-## 7. Reconciliação com `CRM_ARCHITECTURE.md`
+## 7. Reconciliação com a arquitetura geral do CRM
 
-`CRM_ARCHITECTURE.md` §2.1 (EPIC-DES-001, 2026-07-05) modelou um schema de
+A modelagem conceitual original (EPIC-DES-001, 2026-07-05, hoje em
+`docs/crm/ARCHITECTURE.md` §Seção 1) descreveu um schema de
 `leads` mais rico (`nome_contato`, `urgencia`, `tipo_atendimento_desejado`,
 `objetivo_contato`, `responsavel_id` como *relation*) pensado para incluir
 também os campos de Pré-triagem (etapa 3 da jornada) dentro do próprio
@@ -182,15 +183,15 @@ Leads, Pipeline Comercial, Timeline, Follow-up, Responsáveis, Origem,
 Status, Conversão para Estudo Comercial", com a Pré-triagem/Avaliação
 explicitamente fora de escopo ("Não implementar ainda: WhatsApp, IA,
 Avaliação Clínica, Simulações"). O schema real e mínimo desta EPIC está
-documentado em §2 acima e é a fonte de verdade — `CRM_ARCHITECTURE.md`
+documentado em §2 acima e é a fonte de verdade — a arquitetura geral do CRM
 permanece como referência conceitual de para onde o domínio pode evoluir
-(EPIC-CRM-002 — Avaliação Inicial, ver `ROADMAP_CRM.md`), mas seus campos
+(EPIC-CRM-002 — Avaliação Inicial), mas seus campos
 de Pré-triagem **não** devem ser adicionados a `leads` sem antes reconciliar
-com este documento — se forem necessários, o caminho preferencial é uma
-entidade de Avaliação (já modelada em `CRM_ARCHITECTURE.md` §2.3), não
-inchar `leads`.
+com este documento — se forem necessários, o caminho preferencial é a
+entidade de Avaliação já modelada em `docs/crm/ARCHITECTURE.md` §Seção 1
+(bloco de entidades do domínio CRM), não inchar `leads`.
 
-Diferença adicional: `CRM_ARCHITECTURE.md` modela `responsavel_id` como
+Diferença adicional: a modelagem conceitual trata `responsavel_id` como
 `relation (users)`; a implementação real usa `text`, para ficar consistente
 com a convenção já em produção em `estudos_comerciais.responsavel_atual`/
 `criado_por` (texto livre com e-mail/id, nunca relation formal a `users`
@@ -198,9 +199,9 @@ neste domínio).
 
 ## 8. Referências
 
-- — estados oficiais do Pipeline e transições.
+- `docs/crm/WORKFLOW.md` §Seção 2 — estados oficiais do Pipeline e transições.
 - `docs/crm/anexos/LEAD_TIMELINE.md` — formato e reuso da Timeline.
-- — modelagem conceitual original (EPIC-DES-001).
+- `docs/crm/ARCHITECTURE.md` §Seção 1 — modelagem conceitual original (EPIC-DES-001).
 - `docs/crm/anexos/ESTUDO_COMERCIAL.md` — núcleo comercial único, destino da conversão.
-- — ADR-D022 (Leads como porta única de entrada).
+- `docs/governanca/ADR_INDEX.md` — ADR-D022 (Leads como porta única de entrada).
 - `apps/web/src/lib/leadEngine/index.js`, `apps/web/src/services/leadService.js` — implementação real.

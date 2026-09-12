@@ -1,9 +1,9 @@
 # Alert — Família 9
 
-**DS v1.0.0** · Especificação: `API_REFERENCE.md` §9 · E-02 · Fase Feedback (construção)
+**DS v1.0.0** · Emenda E-02
 Decisão: [Design Doc](../../../../../../docs/design-system/anexos/DESIGN_DOC_ALERT.md)
 Emenda: [E-02](../../../../../../docs/design-system/anexos/EMENDAS_FUNDACAO.md) — filete de acento de 3px,
-ratificada em 27/07/2026 (Fase 5.2).
+ratificada em 27/07/2026.
 
 ## Objetivo
 
@@ -33,8 +33,8 @@ já usada por `Card`/`Dialog`.
 
 O legado (`@/components/ui/alert`) quase sempre acompanha um ícone
 (`AlertTriangle`) posicionado por seletor de irmão. O `WarningCard` — o
-sibling que já usa este mesmo filete — decidiu, desde antes desta
-construção, que "o filete já qualifica, o texto informa": nenhum ícone
+sibling que já usa este mesmo filete — decidiu que "o filete já
+qualifica, o texto informa": nenhum ícone
 colorido gigante. `Alert` segue a mesma regra: o filete lateral já
 carrega o tom, sem precisar de um segundo sinal visual competindo com ele.
 
@@ -57,8 +57,7 @@ Mesma régua, papéis ARIA diferentes porque a urgência é diferente.
 
 - `role="alert"` sempre — região viva assertiva;
 - `Alert.Title` é `<strong>`, `Alert.Description` é `<p>` — texto lido
- normalmente por tecnologia assistiva, nada decorativo aqui;
-- verificado com jest-axe sozinho e na matriz.
+ normalmente por tecnologia assistiva, nada decorativo aqui.
 
 ## Personalização (Theme Global)
 

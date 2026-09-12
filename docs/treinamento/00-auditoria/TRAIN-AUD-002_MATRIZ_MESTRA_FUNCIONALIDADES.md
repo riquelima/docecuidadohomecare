@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Código / Versão / Data** | TRAIN-AUD-002 · 1.2.0 · 28/08/2026 (rev. 1.1.0 e 1.0.0 — ver *Notas de revisão* abaixo) |
-| **Fonte de verdade** | TRAIN-AUD-001 (auditoria FASE 1) — status ancorado em GL-002 (21/08) e MATRIZ_GERAL (09/08) |
+| **Fonte de verdade** | leitura de código e conferência tela a tela na réplica de homologação, com os achados da certificação GL-002 (21/08/2026) transportados linha a linha |
 | **Uso** | Esta matriz é a fonte de verdade do treinamento: só entra em material didático o que está aqui. A coluna **Treinamento** liga cada funcionalidade à trilha/guia que a ensina (códigos em [CURRICULO.md](../CURRICULO.md)) |
 
 **Legenda de Status:** ✅ IMPLEMENTADA E VALIDADA · ⚠️ IMPLEMENTADA COM RESSALVA (ressalva citada) · ◐ PARCIAL · 🔨 EM DESENVOLVIMENTO · ⛔ NÃO IMPLEMENTADA · 🏛 LEGADO · ✖ DESCONTINUADA
@@ -22,13 +22,13 @@ de código). Consolidar é reunir, não arredondar. Valem três regras, sem exce
  existência de tela: o que o usuário lê na interface é a única fonte do texto das
  colunas "Funcionalidade" e "Tela".
 2. **"Certificado no back-end" não é "disponível ao usuário".** Motor implementado,
- workflow registrado, teste de integração verde e certificação de domínio aprovada
- descrevem o back-end. Quando o motor existe e a tela que o aciona não existe, o status
+ workflow registrado e certificação de domínio aprovada descrevem o back-end.
+ Quando o motor existe e a tela que o aciona não existe, o status
  é **◐** (parte do fluxo tem tela) ou **⛔** (nenhuma tela) — **nunca ✅** — e a lacuna
  é nomeada no próprio status e registrada na §7.
-3. **Ressalva declarada por fonte upstream nunca é suprimida.** Se uma fonte (`CERT-*`,
- `MATRIZ_GERAL`, `GL-*`, `TRAIN-AUD-001`) declara uma limitação, ela é transportada
- para cá com a citação da origem. É proibido converter, na consolidação, uma ressalva
+3. **Ressalva declarada por uma fonte nunca é suprimida.** Se a certificação de um
+ domínio ou um achado `GL-*` declara uma limitação, ela é transportada para cá com
+ a citação da origem. É proibido converter, na consolidação, uma ressalva
  explícita da fonte em ✅ silencioso.
 
 **Teste prático antes de escrever ✅:** "sei dizer em que tela, em que menu e em que botão
@@ -75,14 +75,11 @@ um arquivo de código, o status não é ✅.
 > certificados — mas nenhuma tela os aciona: `confirmarSubstituicao()`
 > (`hooks/useAtendimentos.js:255`) não tem consumidor e o gatilho
 > `!id && tipo === 'substituicao'` (`:151`) é inalcançável, porque todo ponto que abre o
-> modal preenche `initialData.id`. As duas fontes upstream já diziam isso com todas as
-> letras, e a ressalva foi suprimida na consolidação:
-> `CERT-OPS-03B_MATRIZ_OFICIAL_CERTIFICACAO_OPERACIONAL_2026-08-07.md:219,232,242`
-> ("nenhuma tela chama `confirmarSubstituicao()`… o modo assistido é funcionalmente
-> inacessível para o usuário final") e
-> `MATRIZ_GERAL_CERTIFICACAO_SALUTIS_CARE_OS_2026-08-07.md:141` ("UI do modo assistido de
-> Substituição inexistente (back-end funcional, sem tela)"). Status corrigido para **◐**,
-> com o fluxo manual — o único que existe em tela — descrito na própria linha.
+> modal preenche `initialData.id`. A certificação operacional já dizia isso com todas
+> as letras — nenhuma tela chama `confirmarSubstituicao()`, e o modo assistido é
+> funcionalmente inacessível para o usuário final —, e a ressalva foi suprimida na
+> consolidação. Status corrigido para **◐**, com o fluxo manual — o único que existe
+> em tela — descrito na própria linha.
 >
 > **Linha 60 — Reabilitação.** Nomeava a funcionalidade pela rota/collection
 > ("Eventos assistenciais", de `/eventos-assistenciais`) em vez do que está na tela: o
@@ -147,11 +144,11 @@ um arquivo de código, o status não é ✅.
 | Escala | Visões (rótulos em tela): **`Lista`**, **`Calendário`** (centrado no paciente ☀/🌙), **`Cobertura`**, **`Por Profissional`**; 10 KPIs no topo — `Turnos previstos`, `Turnos cobertos`, `Turnos descobertos`, `Cobertura`, `Total de Atendimentos`, `Profissionais Escalados`, `Pacientes Cobertos`, `Pacientes Sem Cobertura`, `Horas Programadas`, `Plantões Programados` | `/escala` | A C | Pacientes/profissionais | Operacional e4–e6 | ✅ | TRAIN-OPS-04 · VIDEO-OPS-003 |
 | Escala | **Gerar escala** — botão `Gerar Escala` → modal `Gerar Escala` com **`Paciente`** (um por vez), **`Origem da Escala`** (3 opções: **`Pelo PAD (modalidades)`** · **`Pelas Alocações (profissional × paciente)`** · **`Pela Escala Padrão do paciente`** — WFs GERACAO_ESCALA_PLANO/ALOCACOES/PADRAO), `Período`, `Data de Início`, `Data de Fim`; rodapé `Fechar` / `Gerar Escala`. Gates de validação e bloqueio de conflito | `/escala` (modal Gerar) | A C | Paciente ativo com modalidade/PAD | Operacional e4 | ✅ (OPS-001 fechado: hook + índice único) | TRAIN-OPS-04 · GUIA-OPS-003 · VIDEO-OPS-004 |
 | Escala | Atendimento manual — botão **`Adicionar Atendimento`** → modal homônimo: `Data *`, `Paciente *`, blocos **`☀️ Diurno`** e **`🌙 Noturno`** (cada um com `Profissional` e `Observações` próprios), resumo Faturamento/Custo/Lucro, rodapé `Cancelar` / `Salvar Atendimento`. **Não há campo de vínculo titular/substituta**: o rótulo `Substituta` só aparece quando o mesmo modal é aberto pelo ⟳ da célula do turno (`AtendimentoFormModal.jsx:450`) | `/escala` (modal) | A C | Paciente | Operacional e5 | ⚠️ profissional `inativo` escalável (GL002-OPS-002); mesma pessoa diurno+noturno em casas diferentes aceita (GL002-OPS-001-24h) | TRAIN-OPS-04 · GUIA-OPS-004 |
-| Escala | **Substituição de profissional** (ícone ⟳ na visão Lista → modal "🔄 Substituir Profissional(is)": escolha manual da substituta em lista alfabética de ativas; conflito recusado pelo hook server-side no salvamento) | `/escala` (visão Lista, modal) | A C | Atendimento existente com turno esperado | Operacional e6 | ◐ **UI parcial**: o motor de cobertura e o WF `SOLICITACAO_COBERTURA` (7 etapas, ranking em 5 dimensões, modos automático/assistido, timeline + auditoria + reflexo financeiro) estão implementados e certificados **no back-end** (BUGFIX-003), mas **nenhuma tela os aciona** — `confirmarSubstituicao()` não tem consumidor e o gatilho `!id` de `useAtendimentos.js` é inalcançável (CERT-OPS-03B §10.6/§11; MATRIZ_GERAL §141). Não há botão "Solicitar Cobertura", ranking de candidatas nem configuração de modo automático em nenhuma tela. A substituição real é um UPDATE direto: **sem timeline e sem campos de auditoria**. Treinar apenas o fluxo manual, com a checagem humana de conflito | TRAIN-OPS-05 · GUIA-OPS-005 · VIDEO-OPS-005 |
+| Escala | **Substituição de profissional** (ícone ⟳ na visão Lista → modal "🔄 Substituir Profissional(is)": escolha manual da substituta em lista alfabética de ativas; conflito recusado pelo hook server-side no salvamento) | `/escala` (visão Lista, modal) | A C | Atendimento existente com turno esperado | Operacional e6 | ◐ **UI parcial**: o motor de cobertura e o WF `SOLICITACAO_COBERTURA` (7 etapas, ranking em 5 dimensões, modos automático/assistido, timeline + auditoria + reflexo financeiro) estão implementados e certificados **no back-end** (BUGFIX-003), mas **nenhuma tela os aciona** — `confirmarSubstituicao()` não tem consumidor e o gatilho `!id` de `useAtendimentos.js` é inalcançável. Não há botão "Solicitar Cobertura", ranking de candidatas nem configuração de modo automático em nenhuma tela. A substituição real é um UPDATE direto: **sem timeline e sem campos de auditoria**. Treinar apenas o fluxo manual, com a checagem humana de conflito | TRAIN-OPS-05 · GUIA-OPS-005 · VIDEO-OPS-005 |
 | Escala | Encerrar a vida de um atendimento. O que existe em tela na visão `Lista` são três ações de linha: ⟳ (`Substituir`/`Atribuir <turno>`), ✏️ (editar) e 🗑️ (**`Excluir atendimento`**, com o aviso "Esta ação não pode ser desfeita."), mais a ação em massa `Excluir N registros` | `/escala` | A C | Atendimento | Operacional e7 | ⛔ **não existem botões `Cancelar` nem `Encerrar` em tela alguma**: `CANCELAMENTO_ATENDIMENTO` e `ENCERRAMENTO_ATENDIMENTO` estão no `workflowRegistry.js`/`workflowDefinitions.js` e **nenhum ponto da UI os aciona** (ACAD-CONT-007, §7). O bloqueio financeiro pós-fechamento de competência (RF-003 server-side) continua ✅ e independe destes workflows | TRAIN-OPS-06 · GUIA-OPS-006 |
 | Escala | Exportação Excel da escala | `/escala` | A C | dados no período | Operacional | ⚠️ exporta fora do período filtrado (OPS-006, aberto) | TRAIN-OPS-04 (nota) |
 | Operação | Pendências operacionais: gerar (idempotente, dedup), listar, tratar | `/pendencias` | A C | — | Operacional e8 | ✅ (GL-002: 3× sem duplicar) | TRAIN-OPS-07 · GUIA-OPS-007 · VIDEO-OPS-006 |
-| Operação | Central de Alertas — filtro **`Tipo de Alerta`** com **6 tipos**: `Pagamento Profissional` · `Recebimento Cliente` · `Adiantamento` · `Margem Baixa` · `Escala Sem Cobertura` · `Conflito de Profissional`; 7 cards de contador (os 6 acima + `Documentos dos Profissionais`) | `/alertas` | A C | — | Operacional e8 | ⚠️ GL002-ALT-001..004 (ver TRAIN-AUD-001 §7.2). Dois tipos existem no banco e **não** na tela: `documento_cuidadora` tem card mas nenhum hook o escreve (card sempre 0), e `despesa_recorrente` é escrito por `pb_hooks/alerta-despesa-recorrente.pb.js` mas não tem rótulo, filtro nem card — cairia como "Desconhecido" (`AlertasPage.jsx:302`) | TRAIN-OPS-07 · GUIA-OPS-009 |
+| Operação | Central de Alertas — filtro **`Tipo de Alerta`** com **6 tipos**: `Pagamento Profissional` · `Recebimento Cliente` · `Adiantamento` · `Margem Baixa` · `Escala Sem Cobertura` · `Conflito de Profissional`; 7 cards de contador (os 6 acima + `Documentos dos Profissionais`) | `/alertas` | A C | — | Operacional e8 | ⚠️ GL002-ALT-001..004. Dois tipos existem no banco e **não** na tela: `documento_cuidadora` tem card mas nenhum hook o escreve (card sempre 0), e `despesa_recorrente` é escrito por `pb_hooks/alerta-despesa-recorrente.pb.js` mas não tem rótulo, filtro nem card — cairia como "Desconhecido" (`AlertasPage.jsx:302`) | TRAIN-OPS-07 · GUIA-OPS-009 |
 
 ## 4. Financeiro
 
@@ -231,10 +228,7 @@ um arquivo de código, o status não é ✅.
 (45 ✅ + 22 ⚠️), 2 ◐ cujo treino se restringe ao que tem tela, **2 ⛔ cuja funcionalidade
 não tem ponto de entrada na UI** (Eventos de vida do paciente e Cancelar/Encerrar
 atendimento — treina-se o contorno real, nunca o workflow), 2 fora de escopo ativo
-(1 🏛 legado, 1 ✖ descontinuada) — mais 20 itens declarados não-implementados/com defeito
-na §7. Recontagem 1.2.0 de 28/08/2026, tela a tela: 5 linhas deixaram de ser ✅ (Workspace,
-Cancelar/Encerrar, Auditoria, Despesas, Eventos de vida — esta já era ⚠️) e a §7 ganhou 5
-entradas. Totais anteriores: "69 treináveis / 49 ✅ + 20 ⚠️ / 15 na §7"; antes disso,
-"66 / 54 / 2 / 10 + 11", que já não correspondia à tabela. Toda linha "Treinamento" existe no
+(1 🏛 legado, 1 ✖ descontinuada) — mais 19 itens declarados não-implementados/com defeito
+na §7. Toda linha "Treinamento" existe no
 [CURRICULO.md](../CURRICULO.md) e na
 [Matriz Funcionalidade × Treinamento](../MATRIZ_FUNCIONALIDADES_TREINAMENTO.md).

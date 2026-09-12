@@ -1,9 +1,8 @@
-# CHANNEL-RESPONSE-INTEGRITY.md — Missão 026 (Response Integrity + Business Outcome Semantics)
+# Channel Response Integrity
 
-PD-56/PD-57, enunciado seção 5. Como `channelResponse.js` foi corrigido
-para refletir o resultado REAL da ISA, preservando 100% do contrato
-público existente (enunciado: "não alterar contratos públicos
-desnecessariamente. Preservar retrocompatibilidade").
+PD-56/PD-57. Como `channelResponse.js` reflete o resultado REAL da ISA, preservando 100% do contrato
+público existente: contratos públicos não mudam sem necessidade, e a retrocompatibilidade é
+preservada.
 
 ## 1. O que mudou — e por quê é suficiente
 
@@ -16,25 +15,23 @@ corrigida a origem, a maior parte da correção aqui é **automática**:
 quantas ações foram de fato confirmadas, porque `resposta.confirmados`
 agora exclui itens negados/não encontrados.
 
-O que este arquivo precisou, de fato, mudar (tudo aditivo):
+O que o contrato de saída do canal precisa carregar, além do que já carregava (tudo aditivo):
 
-1. **Dois valores novos em `STATUS_SAIDA`**: `NAO_ENCONTRADO` (
+1. **Dois valores em `STATUS_SAIDA`**: `NAO_ENCONTRADO` (
  `'nao_encontrado'`) e `ACESSO_NEGADO` (`'acesso_negado'`).
- Deliberadamente uma STRING DIFERENTE do `NEGADO`/`'negado'` já
- existente (Missão 011) — aquele é sobre a PRÓPRIA solicitação ISA ter
+ Deliberadamente uma STRING DIFERENTE do `NEGADO`/`'negado'` — aquele é sobre a PRÓPRIA
+ solicitação ISA ter
  sido barrada pela Policy Layer ANTES de qualquer resultado de domínio
  (`ESTADOS_PROCESSAMENTO.NEGADO`); `ACESSO_NEGADO` é sobre um agente de
  DOMÍNIO ter negado acesso a um recurso específico DEPOIS de rodar (ex.:
  ICON `ACESSO_NEGADO`). Conflar os dois sob a mesma string apagaria essa
  distinção para qualquer consumidor que inspecione `status`.
-2. **Dois mapeamentos novos** em `MAPA_TIPO_RESPOSTA_PARA_STATUS`
+2. **Dois mapeamentos** em `MAPA_TIPO_RESPOSTA_PARA_STATUS`
  (`TIPOS_RESPOSTA.NAO_ENCONTRADO`→`STATUS_SAIDA.NAO_ENCONTRADO`,
  `TIPOS_RESPOSTA.NEGADO`→`STATUS_SAIDA.ACESSO_NEGADO`).
-3. **Dois `case` novos** em `resumoLegivel` — mensagens alinhadas aos
- exemplos explícitos do enunciado seção 3 ("Contrato inexistente →
- informar não encontrado"; "Acesso negado → informar ausência de
- autorização adequada, sem revelar dados protegidos").
-4. **Dois campos de nível superior novos, aditivos**: `naoEncontrados` e
+3. **Dois `case`** em `resumoLegivel` — um contrato inexistente informa "não encontrado"; um
+ acesso negado informa a ausência de autorização adequada, sem revelar dados protegidos.
+4. **Dois campos de nível superior, aditivos**: `naoEncontrados` e
  `negados` no corpo devolvido por `consolidarRespostaCanal` (e, com
  arrays vazios, em `respostaRecusadaNoCanal` e no ramo de
  `estado !== PROCESSADO`) — mesmo padrão de `pendencias`, para que um
@@ -47,91 +44,79 @@ O que este arquivo precisou, de fato, mudar (tudo aditivo):
  `approvals`/`errors` — mesma forma, mesmo significado para todo item
  que já pertencia a eles.
 - `respostaRecusadaNoCanal` (auth negada/duplicata/rate limit/entrada
- inválida) — comportamento inalterado, só ganhou os dois campos aditivos
- vazios para consistência de forma.
-- Nenhum consumidor existente (`apiChannelAdapter.js`,
- `whatsappChannelAdapter.js`, `isaConversationalApi.js`) precisou de
- QUALQUER alteração — todos os três já reusam `consolidarRespostaCanal`
+ inválida) — mesmo comportamento, com os dois campos aditivos
+ vazios por consistência de forma.
+- Nenhum consumidor (`apiChannelAdapter.js`,
+ `whatsappChannelAdapter.js`, `isaConversationalApi.js`) precisa de
+ QUALQUER alteração — todos os três reusam `consolidarRespostaCanal`
  sem modificação (ver `IWA-RESPONSE-INTEGRATION.md`).
 
-## 3. Segurança (enunciado seção 9) — nunca revelar dados através de mensagens de erro/negação
+## 3. Segurança — nunca revelar dados através de mensagens de erro/negação
 
-O mesmo vale para `naoEncontrados` — nunca inclui `dados`.
+Nem `negados` nem `naoEncontrados` incluem `dados`: um balde de resultado negativo carrega apenas o
+que identifica o item e o motivo, nunca o conteúdo do registro que o usuário não pôde ver.
 
-## 4. HTTP status — confirmação de que já estava correto
+## 4. HTTP status
 
 `apiChannelAdapter.js::processarRequisicao` devolve `httpStatus: 200`
 para QUALQUER `resultadoIsa` processado, independente do `status` do
 corpo (`confirmado`/`erro`/`nao_encontrado`/`acesso_negado`/`parcial`/...)
 — só falhas de TRANSPORTE do próprio canal (auth 401, rate limit 429,
 entrada inválida 400, duplicata 409) usam um código diferente de 200.
-Isto já implementava corretamente o princípio "HTTP 200 ≠ resultado de
-negócio" ANTES desta missão — confirmado, não alterado. A correção desta
-missão foi inteiramente no CORPO da resposta.
+Esse é o princípio "HTTP 200 ≠ resultado de negócio": o desfecho de negócio vive no CORPO da
+resposta, nunca no código HTTP.
 
-## 6. Missão 036 (Response Delivery Integrity) — o gap NÃO estava mais na origem
+## 5. Entrega da resposta até o usuário final
 
-A Missão "035 — Correção Final" corrigiu a origem (`isaCore.js`) e este
-arquivo já preservava/repassava `resposta` corretamente para a maioria
-dos casos (seção 1 acima). Mas o piloto real (relatório "PILOT BUSINESS
-RESPONSE GAP DIAGNOSED") mostrou que a frase de negócio nova daquela
-missão (`mensagemNegocio`, calculada em
-`isaCore.js::construirMensagemNegocioPrecondicao`) NUNCA chegava ao
-usuário final, por DOIS gaps distintos e empilhados, nenhum deles na
-origem (ISA):
+A frase de negócio calculada na origem
+(`mensagemNegocio`, em `isaCore.js::construirMensagemNegocioPrecondicao`) não chegava ao
+usuário final por DOIS gaps empilhados, nenhum deles na origem (ISA):
 
 1. **`channelResponse.js` descartava o campo na fronteira do canal** —
  `naoEncontrados`/`negados`/`erros`/`pendencias` só copiavam
- `dominio`/`agentId`/`tool`/`motivo` (este último já existia desde a
- Missão 011 só para `pendencias`) — nunca `mensagemNegocio` nem
- `workflowCandidate`. `resumoLegivel()` (a função que produz
- `response.mensagem`, o único campo que o piloto de fato exibia até
- esta missão) tinha um texto genérico por contagem HARDCODED para cada
- `tipo`, sem nunca olhar para o item que causou o resultado.
+ `dominio`/`agentId`/`tool`/`motivo` (este último só para `pendencias`) — nunca
+ `mensagemNegocio` nem `workflowCandidate`. `resumoLegivel()` (a função que produz
+ `response.mensagem`, o único campo que o CLI do piloto exibia) tinha um texto genérico por
+ contagem, HARDCODED para cada `tipo`, sem nunca olhar para o item que causou o resultado.
 2. **`isaConversationalApi.js::corpoFinal` nunca encaminhava os baldes de
  nível superior** — mesmo depois de (1) corrigido, `naoEncontrados`/
  `negados`/`errors`/`ambiguidades` que `consolidarRespostaCanal` já
  calculava corretamente eram descartados ANTES de chegar ao corpo HTTP
  real (só `response`/`status`/`auditRef`/`sessionId`/`turn` sobreviviam).
 
-Correção (ambas ADITIVAS, nenhum campo/valor anterior renomeado, removido
-ou teve seu significado alterado):
+Correção (ambas ADITIVAS — nenhum campo ou valor anterior é renomeado, removido ou tem seu
+significado alterado):
 
 - `extrairCamposSeguros(item)` (função nova, única fonte de verdade sobre
  o que é seguro expor) passa a preservar `motivo`/`mensagemNegocio`/
  `workflowCandidate` — nunca `dados`/`erro` bruto/`candidatos` — em
  TODOS os baldes (`naoEncontrados`/`negados`/`erros`/`pendencias`/
  `ambiguidades`, este último também novo — ver item abaixo).
-- Balde `ambiguidades` — NOVO. `TIPOS_RESPOSTA.AMBIGUIDADE` nunca tinha
+- Balde `ambiguidades`. Sem ele, `TIPOS_RESPOSTA.AMBIGUIDADE` não tinha
  representação própria no contrato do canal (caía no fallback genérico
- `STATUS_SAIDA.ERRO`, indistinguível de uma falha técnica). Agora tem
+ `STATUS_SAIDA.ERRO`, indistinguível de uma falha técnica). Tem
  `STATUS_SAIDA.AMBIGUO` próprio e um balde de nível superior, mesmo
  padrão de `naoEncontrados`/`negados`.
-- `isaConversationalApi.js::corpoFinal` agora inclui
+- `isaConversationalApi.js::corpoFinal` inclui
  `naoEncontrados`/`negados`/`errors`/`ambiguidades` (os MESMOS objetos
- que `consolidarRespostaCanal` já produzia, já seguros — nenhuma
- transformação nova nesta camada). `actions`/`approvals` permanecem
- FORA do escopo desta correção (carregam `dados` por desenho, Missão
- 026) — expor resultado de sucesso é uma decisão separada, não pedida
- nesta missão.
+ que `consolidarRespostaCanal` produz, já seguros — nenhuma
+ transformação nesta camada). `actions`/`approvals` permanecem
+ FORA deste escopo: carregam `dados` por desenho, e expor resultado de sucesso é uma decisão
+ separada.
 
-`isaRealPilotCli.mjs` — terceira e última camada do mesmo gap: o CLI só lia `response.mensagem`/`response.pendencias`, nunca os baldes de nível superior (que antes desta missão nem chegavam ao corpo HTTP mesmo). Nova função `formatarItem(item)` (única, reusada por todos os baldes: prefere `mensagemNegocio` > `motivo` > `erro.mensagem`/`erro.nome` > fallback `dominio/agentId`) — `formatarResposta` agora imprime, na ordem exigida (mensagem principal, pendências, não encontrados, negados, erros, ambiguidades), cada balde quando presente.
+`isaRealPilotCli.mjs` é a terceira camada do mesmo gap: o CLI só lia `response.mensagem`/`response.pendencias`, nunca os baldes de nível superior. A função `formatarItem(item)` (única, reusada por todos os baldes: prefere `mensagemNegocio` > `motivo` > `erro.mensagem`/`erro.nome` > fallback `dominio/agentId`) resolve isso — `formatarResposta` imprime, na ordem definida (mensagem principal, pendências, não encontrados, negados, erros, ambiguidades), cada balde quando presente.
 
-Também corrigido (Missão 036, seção 4 do enunciado): o texto residual "...
-ambiente de PILOTO, somente leitura, dados fictícios — nunca produção."
-em `isaRealPilotCli.mjs` era FALSO para este CLI especificamente (ele
-conecta ao PocketBase REAL do responsável do projeto desde a Missão 033
-— `pilotCli.mjs`, Missão 032, é quem de fato usa um `pb_data_pilot`
-isolado/fictício). Novo texto: "ambiente de DESENVOLVIMENTO/PILOTO,
+O aviso de contexto do `isaRealPilotCli.mjs` diz "ambiente de DESENVOLVIMENTO/PILOTO,
 conectado ao PocketBase REAL (dados reais), somente LEITURA — nenhuma
 ação de escrita de negócio é exposta por este CLI, nunca produção
-pública."
+pública." Isso é literal: este CLI conecta ao PocketBase REAL do responsável do projeto;
+quem usa um `pb_data_pilot` isolado, com dados fictícios, é o `pilotCli.mjs`. Um aviso de "dados
+fictícios" aqui seria falso.
 
-Regressão completa: agent-os-core 120/120 (inalterado), agent- runtime 111 arquivos / 1197 passed + 1 skip (era 109/1174+1 antes desta missão — 23 testes novos, nenhum pré-existente removido/enfraquecido). Ver `MAPA.md` entrada 244 e `DECISIONS.md` §93.
+Ver `DECISIONS.md` §93.
 
 Nenhuma alteração em Decision Engine, Workflow Engine, Entity Resolution,
 Preconditions, NLU, provider Anthropic, Policy Layer, Permission Model,
 Network Identity, Session, Operational State ou Agent Registry — escopo
 estritamente limitado a `channelResponse.js`/`isaConversationalApi.js`/
-`isaRealPilotCli.mjs` (a camada de ENTREGA da resposta, nunca a semântica
-de negócio já corrigida pela Missão "035 — Correção Final").
+`isaRealPilotCli.mjs`: a camada de ENTREGA da resposta, nunca a semântica de negócio.

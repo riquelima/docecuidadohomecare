@@ -1,9 +1,9 @@
-# ICRM-AUTHORIZATION.md — Missão 019 (ICRM Foundation), Domain Authorization
+# Domain Authorization do ICRM
 
-## 1. Princípio (enunciado, seção 4)
+## 1. Princípio
 
-"Nunca permitir consulta ou exposição de lead/cliente apenas por nome, telefone ou texto. Exigir
-identidade + autorização comprovável." `icrmAuthorization.js::autorizarAcessoComercial` é o único
+Nunca permitir consulta ou exposição de lead/cliente apenas por nome, telefone ou texto: é exigida
+identidade + autorização comprovável. `icrmAuthorization.js::autorizarAcessoComercial` é o único
 ponto de decisão — nunca lança, sempre devolve `{ permitido, nivel, motivo }` estruturado (mesma
 filosofia de `iconAuthorization.js`/`ipadAuthorization.js`).
 
@@ -24,7 +24,7 @@ Nenhuma identidade externa pode, estruturalmente, alcançar PROPRIO nestas duas 
 uma escolha conservadora, é uma consequência do schema real (`CRM-DOMAIN-MAP.md` §6): nenhum campo
 de `leads`/`estudos_comerciais` é uma relation indexada para `pacientes`/`clientes`/qualquer
 collection de identidade, e não existe tipo de identidade `'lead'` em `isaIdentity.js`. Inventar
-uma correspondência por `nome`/`telefone`/`e-mail`/texto seria exatamente o que o enunciado proíbe.
+uma correspondência por `nome`/`telefone`/`e-mail`/texto é justamente o que o princípio do §1 proíbe.
 
 ## 4. Por que `proposta` é a única exceção
 
@@ -35,7 +35,7 @@ ambiguidade — mesmo padrão já usado por `iconAuthorization.js` para `contrat
 `propostas.cliente_id`/`lead_id` (migration 046) são texto livre — por isso `cliente` continua
 NEGADO mesmo em `proposta`.
 
-## 5. Zero bypass — cenários cobertos
+## 5. Zero bypass — cenários tratados
 
 Identidade ausente/não confirmada/tipo não reconhecido; interno permitido nos 3 tipos; externo
 (paciente/cliente/cuidadora) negado em `lead`/`estudo_comercial`; PROPRIO permitido em `proposta`

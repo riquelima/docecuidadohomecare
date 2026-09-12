@@ -1,7 +1,7 @@
-# OMNICHANNEL-SECURITY.md — Segurança da Camada de Canal (Missão 012)
+# Omnichannel Security
 
-> Enunciado, seção 8: autenticação, autorização, rate limiting quando aplicável, validação,
-> proteção contra replay, idempotência, least privilege, auditoria, LGPD.
+> As garantias de segurança da camada de canal: autenticação, autorização, rate limiting quando
+> aplicável, validação, proteção contra replay, idempotência, least privilege, auditoria, LGPD.
 
 ## 1. Autenticação
 
@@ -15,8 +15,8 @@ em `channelAudit.js` como `AUTENTICACAO_NEGADA` — nunca vaza detalhe interno (
 ## 2. Autorização
 
 Duas camadas, nunca confundidas (ver `IDENTITY-INTEGRATION.md` §1): autenticação da REQUISIÇÃO
-(acima) vs. autorização da AÇÃO em si, sempre via Policy Layer/Permission Model (`agent-os-core`,
-Missões 005/007), acionada dentro de `isaCore.processarSolicitacao` — o adaptador de canal nunca
+(acima) vs. autorização da AÇÃO em si, sempre via Policy Layer/Permission Model (`agent-os-core`),
+acionada dentro de `isaCore.processarSolicitacao` — o adaptador de canal nunca
 reimplementa nenhuma decisão de autorização de negócio, apenas repassa o resultado.
 
 ## 3. Rate limiting
@@ -24,14 +24,14 @@ reimplementa nenhuma decisão de autorização de negócio, apenas repassa o res
 Janela fixa em memória de processo, por token (`criarRateLimiter`, dentro de
 `apiChannelAdapter.js`). Configurável (`limiteRequisicoesPorJanela`/`janelaMs`, default 60/60000ms)
 para permitir limites diferentes por ambiente/canal. Excedido → HTTP 429, `status:
-'limite_excedido'`, auditado como `LIMITE_EXCEDIDO`. **Escopo desta missão**: um único processo —
-rate limit distribuído entre múltiplas instâncias do `agent-runtime` fica para quando houver mais
-de um processo em produção (não existe hoje).
+'limite_excedido'`, auditado como `LIMITE_EXCEDIDO`. **Escopo**: um único processo — rate limit
+distribuído entre múltiplas instâncias do `agent-runtime` fica para quando houver mais de um
+processo em produção (não existe hoje).
 
 ## 4. Validação
 
-`channelContract.normalizarEntradaCanal` — fail-closed, mesmo padrão de `isaIngress.js` (Missão
-011): campo obrigatório ausente ou malformado nunca é inferido, a entrada é rejeitada com
+`channelContract.normalizarEntradaCanal` — fail-closed, mesmo padrão de `isaIngress.js`:
+campo obrigatório ausente ou malformado nunca é inferido, a entrada é rejeitada com
 `ChannelValidationError` (→ HTTP 400). Cobre: canal suportado, message/attachments presentes,
 identidade não-ambígua (ver `IDENTITY-INTEGRATION.md` §2).
 
@@ -43,22 +43,16 @@ Mesma implementação cobre os dois: dedup por `channel::channelMessageId` (`cha
 
 `apiChannelAdapter.js` **nunca importa `agent-os-core`/Tool Registry diretamente** — o único
 caminho para qualquer agente de domínio é `isaCore.processarSolicitacao`, que já aplica Policy
-Layer + Permission Model + Tool Registry (Missão 005/007/011). Nenhum bypass é possível a partir da
-camada de canal.
+Layer + Permission Model + Tool Registry. Nenhum bypass é possível a partir da camada de canal.
 
 ## 7. Auditoria
 
 Ver `ISA-CHANNEL-INTEGRATION.md` §4 (duas trilhas, `isaAudit.js` + `channelAudit.js`, a segunda
-cobrindo desfechos que nunca alcançam a primeira) e `OMNICHANNEL-TESTING.md`. Toda entrada — válida
+cobrindo desfechos que nunca alcançam a primeira). Toda entrada — válida
 ou não — deixa um registro auditável com canal, identidade (status, nunca o objeto sensível
 completo), intent/route (quando alcançados), agentes/tools envolvidos, resultado, erro, timestamps
 e correlationId.
 
 ## 8. LGPD
 
-`channelAudit.js` **nunca grava o texto de nenhuma mensagem** — apenas metadados (`tamanho`, `temAnexos`). Isto espelha a mesma disciplina já aplicada em `isa/isaAudit.js` (Missão 011), que também nunca grava o conteúdo da mensagem, só intent/route resumidos. A questão mais ampla de tratamento de dado sensível de paciente por canal externo permanece **PENDENTE**, fora do escopo técnico desta missão (mesma nota já registrada em `OMNICHANNEL-ARCHITECTURE.md` §4 desde a Missão 005/009).
-
-## 9. Estado de implementação
-
-Todos os itens da seção 8 do enunciado implementados e testados (ver `OMNICHANNEL-TESTING.md` para
-o mapeamento completo teste↔requisito).
+`channelAudit.js` **nunca grava o texto de nenhuma mensagem** — apenas metadados (`tamanho`, `temAnexos`). Isto espelha a mesma disciplina de `isa/isaAudit.js`, que também nunca grava o conteúdo da mensagem, só intent/route resumidos. A questão mais ampla de tratamento de dado sensível de paciente por canal externo permanece **PENDENTE**, fora do escopo técnico desta camada (mesma nota registrada em `OMNICHANNEL-ARCHITECTURE.md` §4).

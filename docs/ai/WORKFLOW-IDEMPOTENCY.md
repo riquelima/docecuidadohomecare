@@ -1,4 +1,4 @@
-# WORKFLOW-IDEMPOTENCY.md — Missão 021 (Multi-Agent Workflow Foundation)
+# Workflow Idempotency
 
 > Cobre o enunciado seção 7 (IDEMPOTÊNCIA): "avaliar o WorkflowEngine existente antes de criar
 > mecanismo paralelo." Resposta: nenhum mecanismo paralelo foi criado — a fundação REUSA o cache de

@@ -1,7 +1,7 @@
-# CRM-DOMAIN-MAP.md — Missão 019 (ICRM Foundation), DISCOVERY completo
+# Mapa do Domínio Comercial (CRM)
 
 Mapeamento do domínio comercial real, por leitura direta de migrations/Services/Engines —
-classificado CONFIRMADO / INFERIDO / PENDENTE, conforme exigido pelo enunciado.
+classificado CONFIRMADO / INFERIDO / PENDENTE.
 
 ## 1. Collections reais (CONFIRMADO)
 
@@ -93,12 +93,11 @@ pela qual `icrmAuthorization.js` nega, por padrão, qualquer identidade externa 
 
 ## 7. Roteamento ISA (CONFIRMADO, `isaRouting.js`)
 
-`MAPA_DOMINIO_AGENTE.CRM = 'ICRM'` e `{ dominio: 'CRM', palavras: ['lead', 'proposta', 'estudo comercial', 'simulacao comercial', 'cliente novo'] }` já existem desde a Missão 011 — **zero mudança de código nesta missão** (mesmo padrão já confirmado para `CONTRACTS→ICON`, Missão 015, e `PATIENTS→IPAD`, Missão 018).
+`MAPA_DOMINIO_AGENTE.CRM = 'ICRM'` e `{ dominio: 'CRM', palavras: ['lead', 'proposta', 'estudo comercial', 'simulacao comercial', 'cliente novo'] }` seguem o mesmo padrão de `CONTRACTS→ICON` e `PATIENTS→IPAD`: o roteamento por domínio não precisa de código específico por agente.
 
-## 8. Mecanismo multi-domínio futuro (enunciado, seção 7 — não implementado nesta missão)
+## 8. Mecanismo multi-domínio futuro (não implementado)
 
 `propostas.contrato_id` (relation real para `contratos`) é exposto deliberadamente por
 `consultarProposta` (campo `contratoId` no resumo) — o ponto de encadeamento para uma futura cadeia
-ICRM→ICON→IDOC (ex.: "mostre a proposta e o contrato associado"). Nenhuma cadeia foi implementada
-nesta missão (enunciado: "implementar somente o mecanismo necessário para a integração futura; não
-criar workflow comercial completo").
+ICRM→ICON→IDOC (ex.: "mostre a proposta e o contrato associado"). O mecanismo de encadeamento
+existe; a cadeia de negócio em si, não — não há workflow comercial completo.

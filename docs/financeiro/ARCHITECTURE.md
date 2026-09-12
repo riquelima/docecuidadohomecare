@@ -1,21 +1,21 @@
 # Arquitetura do Modulo Financeiro - Salutis Care OS
 
-> **Documento mestre.** Nenhum conteudo foi removido, apenas reorganizado sob secoes `##` abaixo.
+> **Documento mestre** do modulo Financeiro. Cada secao `##` abaixo cobre um bloco proprio: o motor ja implementado, a proposta original de reestruturacao, a matriz de regras e a arquitetura definitiva de Competencias.
 
 ## Sumario
 
-1. [Motor de Calculo - FinancialEngine (implementado)](#1-motor-de-calculo--financialengine-implementado) - a partir de `FINANCIAL_ENGINE.md`
-2. [Proposta Original de Reestruturacao](#2-proposta-original-de-reestruturacao) - a partir de `ARQUITETURA_FINANCEIRO.md`
-3. [Matriz Financeira - Dimensoes das Regras de Cobranca e Pagamento](#3-matriz-financeira--dimensoes-das-regras-de-cobranca-e-pagamento) - a partir de `MATRIZ_FINANCEIRA_DOCE_CUIDADO.md`
-4. [Arquitetura Definitiva do Modulo de Competencias](#4-arquitetura-definitiva-do-modulo-de-competencias) - a partir de `EPIC-FIN-001_ARQUITETURA_COMPETENCIAS.md` (documento que substitui, na pratica, o modelo de "lotes financeiros" da proposta original pelo modelo de Competencia com dono - contrato ou profissional)
-5. [Historico de Implementacao (Competencias)](#5-historico-de-implementacao-competencias) - epicos e tarefas que executaram esta arquitetura, movidos para `anexos/`
-6. [Documentos Financeiros Gerados](#6-documentos-financeiros-gerados) - Fatura, Recibo, Relatorio Financeiro, movidos para `anexos/`
+1. [Motor de Calculo - FinancialEngine (implementado)](#1-motor-de-calculo--financialengine-implementado)
+2. [Proposta Original de Reestruturacao](#2-proposta-original-de-reestruturacao)
+3. [Matriz Financeira - Dimensoes das Regras de Cobranca e Pagamento](#3-matriz-financeira--dimensoes-das-regras-de-cobranca-e-pagamento)
+4. [Arquitetura Definitiva do Modulo de Competencias](#4-arquitetura-definitiva-do-modulo-de-competencias) - substitui, na pratica, o modelo de "lotes financeiros" da proposta original pelo modelo de Competencia com dono (contrato ou profissional)
+5. [Fases de Implementacao (Competencias)](#5-fases-de-implementacao-competencias)
+6. [Documentos Financeiros Gerados](#6-documentos-financeiros-gerados) - Fatura e Recibo, detalhados em `anexos/`
 
 ---
 
 ## 1. Motor de Calculo - FinancialEngine (implementado)
 
-> Fonte: `FINANCIAL_ENGINE.md` (Sprint F1, 27/06/2026). Este e o unico bloco desta
+> Origem: 27/06/2026. Este e o unico bloco desta
 > arquitetura que descreve codigo **ja implementado e em producao** - os demais
 > blocos descrevem propostas/arquitetura-alvo para o subsistema de Competencias.
 
@@ -29,9 +29,9 @@
 
 Centralizar toda a lógica financeira do sistema em um único motor auditável, explicável e livre de duplicações.
 
-**Antes da Sprint F1:** 33 fórmulas financeiras distribuídas por 9 hooks, 6 pages e 3 libs. 5 duplicações confirmadas. Lógica de negócio dentro de componentes de UI.
+**Antes da centralização:** 33 fórmulas financeiras distribuídas por 9 hooks, 6 pages e 3 libs. 5 duplicações confirmadas. Lógica de negócio dentro de componentes de UI.
 
-**Depois da Sprint F1:** 1 motor central (`FinancialEngine`) com 27 funções puras. Zero duplicações novas. Hooks delegam ao motor. Domain Events publicados.
+**Hoje:** 1 motor central (`FinancialEngine`) com 27 funções puras. Zero duplicações novas. Hooks delegam ao motor. Domain Events publicados.
 
 ---
 
@@ -260,11 +260,11 @@ Nenhuma interface pública dos hooks foi alterada. Os callers existentes não pr
 3. Adicionar validação em `validator.js` se necessário
 4. Expor no método da classe em `index.js`
 5. Adicionar re-export no `export {}` ao final de `index.js`
-6. Atualizar `FINANCIAL_AUDIT.md` e este documento
+6. Atualizar este documento
 
 ---
 
-### 11. SELF REVIEW — HOMOLOGAÇÃO F1
+### 11. Autorrevisão do motor
 
 | Pergunta | Resposta | Evidência |
 |---|---|---|
@@ -283,7 +283,7 @@ Nenhuma interface pública dos hooks foi alterada. Os callers existentes não pr
 
 ## 2. Proposta Original de Reestruturacao
 
-> Fonte: `ARQUITETURA_FINANCEIRO.md` (22/06/2026). Documento de proposta -
+> Origem: proposta de 22/06/2026 -
 > diagnosticou o modelo entao vigente (`recebimentos_clientes`/`pagamentos_cuidadoras`
 > por string de mes) e propos um modelo de `competencias` + `lotes_financeiros` +
 > `faturamentos`/`pagamentos` com itens. **Nota de evolucao:** o modelo de dados
@@ -509,11 +509,11 @@ Aditiva e sem apagar dados: criar coleções novas vazias → back-fill do hist�
 
 ## 3. Matriz Financeira - Dimensoes das Regras de Cobranca e Pagamento
 
-> Fonte: `MATRIZ_FINANCEIRA_DOCE_CUIDADO.md` (22/06/2026). Documento de analise - base para `config_faturamento`/`config_pagamento` e para a priorizacao em `BACKLOG.md`.
+> Origem: analise de 22/06/2026 - base para `config_faturamento`/`config_pagamento` e para a priorizacao do backlog financeiro.
 
-> Consolidação das regras reais (engenharia reversa da agenda, ver `MAPA_REGRAS_FINANCEIRAS.md`)
+> Consolidação das regras reais (engenharia reversa da agenda)
 > **+ novas possibilidades** de ciclos, dias e formas. Documento de **análise** — nada implementado.
-> Complementa `ARQUITETURA_FINANCEIRO.md`.
+> Complementa a proposta original de reestruturação (Seção 2).
 
 ---
 
@@ -639,16 +639,16 @@ Não dependem de cliente nem profissional; exigem **centro de custo** e flag de 
 ---
 
 ### 9. Próximo passo sugerido
-Esta matriz é a base para a **Fase 1** já aprovada (competências + `config_faturamento` + `config_pagamento`), agora com os enums canônicos definidos e a categoria de **despesas/obrigações** incorporada. Nada será implementado até sua aprovação desta matriz.
+Esta matriz é a base para a **Fase 1** já aprovada (competências + `config_faturamento` + `config_pagamento`), agora com os enums canônicos definidos e a categoria de **despesas/obrigações** incorporada. Nada será implementado até a aprovação desta matriz.
 
 ---
 
 ## 4. Arquitetura Definitiva do Modulo de Competencias
 
-> Fonte: `EPIC-FIN-001_ARQUITETURA_COMPETENCIAS.md` (03/07/2026). Documento de
-> arquitetura mais recente e mais completo do modulo - baseado em leitura direta do
+> Origem: EPIC-FIN-001, 03/07/2026. Descricao de
+> arquitetura mais recente e mais completa do modulo - baseada em leitura direta do
 > codigo ja existente (`competencias`, `financeiroAdapter`, `comercialEngine`) - e que
-> a implementacao efetivamente seguiu (ver Secao 5, Historico de Implementacao). E a
+> a implementacao efetivamente seguiu (ver Secao 5). E a
 > referencia **definitiva** para o modelo de Competencias: substitui o conceito de
 > "lote financeiro" agrupador (Secao 2 acima) pelo de Competencia com dono unico
 > (1 contrato, para faturamento; 1 profissional, para pagamento).
@@ -876,7 +876,7 @@ granularidade.
 | `fechada_por` | **Proposto** | Text/relation → usuário — quem confirmou o fechamento (ou "sistema" se automático). |
 | `competencia_ajuste_de_id` | **Proposto** | Relation → `competencias` (self), preenchido só em competências de ajuste (§8, caso "atendimento após fechamento"). |
 
-Nenhum desses campos "propostos" é criado nesta tarefa — ficam registrados aqui
+Nenhum desses campos "propostos" existe hoje no schema — ficam registrados aqui
 como o alvo para a próxima epic de implementação.
 
 #### 4.2 Relações com o restante do domínio
@@ -1054,43 +1054,42 @@ dedicada. Antes (ou junto) da implementação de Competências de tipo
 (`comercialEngine`) para o lado Profissional, evitando que a nova Competência
 de pagamento precise reimplementar essa resolução do zero.
 
-9.5. Registro formal em `DECISIONS.md`/`AUDITS.md`/`MODULE_STATUS.md` não foi
-feito nesta tarefa (é documentação de arquitetura, não decisão de sprint
-fechada) — recomenda-se abrir um `DEC-005` quando a implementação for
-aprovada, referenciando este documento.
+9.5. Esta é documentação de arquitetura, não uma decisão formalizada: não há
+registro correspondente em `docs/governanca/DECISIONS.md`. Recomenda-se abrir
+uma decisão própria quando a implementação for aprovada, referenciando esta
+seção.
 
 ---
 
-## 5. Historico de Implementacao (Competencias)
+## 5. Fases de Implementacao (Competencias)
 
-Os documentos abaixo executaram, fase a fase, a arquitetura descrita na Secao 4.
-Cada um cobre um assunto/fase proprios (infraestrutura, entidade, apuracao,
-snapshot, fechamento, geracao de recebimentos/pagamentos, migracao do fluxo de
-caixa, conferencia e operacao completa) - por isso nao foram fundidos no texto
-acima, e sim preservados na integra em `anexos/`, referenciados aqui:
+A arquitetura descrita na Secao 4 foi implementada fase a fase, na ordem
+abaixo. Cada fase cobre um assunto proprio:
 
-| Documento | Fase / Assunto |
+| Fase | Assunto |
 |---|---|
-| anexos/EPIC-FIN-002_INFRAESTRUTURA_COMPETENCIAS.md | Preparacao de infraestrutura (schema, bloqueios estruturais) |
-| anexos/EPIC-FIN-003_ENTIDADE_COMPETENCIA_FASE1.md | Fase 1 - identidade e ciclo de vida da entidade Competencia |
-| anexos/TASK-FIN-021_RESOLVER_PERTENCIMENTO_COMPETENCIA.md | Fase 2 - resolucao de pertencimento de atendimentos |
-| anexos/TASK-FIN-022_APURACAO_FINANCEIRA_COMPETENCIA.md | Fase 3 - apuracao financeira em memoria |
-| anexos/TASK-FIN-023-PREP_CONSOLIDACAO_FORMULA_FATURAMENTO.md | Pre-requisito da Fase 4 - fonte unica da formula de faturamento |
-| anexos/TASK-FIN-023_SNAPSHOT_COMPETENCIA.md | Fase 4 - snapshot imutavel da Competencia |
-| anexos/TASK-FIN-024_FECHAMENTO_COMPETENCIA.md | Fase 5 - fechamento oficial da Competencia |
-| anexos/TASK-FIN-025_GERACAO_RECEBIMENTOS_PAGAMENTOS.md | Fase 6 - geracao de Recebimentos/Pagamentos |
-| anexos/TASK-FIN-026_MIGRACAO_FLUXO_CAIXA.md | Fase 7 - migracao do Fluxo de Caixa para Competencias |
-| anexos/EPIC-FIN-004_CONFERENCIA_FINANCEIRA_COMPETENCIA.md | Tela de conferencia financeira (somente leitura) |
-| anexos/EPIC-COMP-001_OPERACAO_COMPETENCIA.md | Camada de operacao/UI completa sobre a arquitetura de Competencias |
+| Preparacao | Infraestrutura: schema e bloqueios estruturais |
+| 1 | Identidade e ciclo de vida da entidade Competencia |
+| 2 | Resolucao de pertencimento de atendimentos a uma Competencia |
+| 3 | Apuracao financeira em memoria |
+| Pre-requisito da 4 | Fonte unica da formula de faturamento |
+| 4 | Snapshot imutavel da Competencia |
+| 5 | Fechamento oficial da Competencia |
+| 6 | Geracao de Recebimentos/Pagamentos a partir da Competencia fechada |
+| 7 | Migracao do Fluxo de Caixa para o modelo de Competencias |
+| Conferencia | Tela de conferencia financeira (somente leitura) |
+| Operacao | Camada de operacao/UI completa sobre a arquitetura de Competencias |
 
 ## 6. Documentos Financeiros Gerados
 
 Especificacoes curtas dos documentos/artefatos financeiros gerados pelo sistema -
-cada um e um assunto proprio (documento distinto), por isso preservados
-individualmente em `anexos/` em vez de fundidos nesta arquitetura:
+cada um e um assunto proprio, por isso mantido em `anexos/` em vez de fundido
+nesta arquitetura:
 
 | Documento | Artefato |
 |---|---|
 | [anexos/FATURA.md](anexos/FATURA.md) | Fatura (cobranca ao cliente) |
 | [anexos/RECIBO.md](anexos/RECIBO.md) | Recibo (comprovacao de recebimento) |
-| anexos/RELATORIO_FINANCEIRO.md | Relatorio Financeiro (consolidacao gerencial) |
+
+O Relatorio Financeiro (consolidacao gerencial) e gerado pelo sistema, mas nao
+tem especificacao propria neste repositorio.

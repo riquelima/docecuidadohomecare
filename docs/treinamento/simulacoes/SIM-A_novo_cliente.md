@@ -1,6 +1,6 @@
 # SIMULAÇÃO A — NOVO CLIENTE (fim a fim)
 
-| Código / Versão / Data | SIM-A · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | SIM-A · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 | Papéis | comercial (etapas 1–9) · coordenacao (10–14) · financeiro (15–16) — pode ser executada por 1 aluno multi-perfil (admin de homologação) ou em revezamento |
 | Duração | ~2h · Ambiente: homologação · Avaliador presente |

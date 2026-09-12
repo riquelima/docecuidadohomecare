@@ -1,4 +1,4 @@
-# WORKFLOW-AUDIT.md — Missão 021 (Multi-Agent Workflow Foundation)
+# Workflow Audit
 
 > Referência de `apps/agent-runtime/src/isa/isaWorkflowAudit.js`. Cobre o enunciado seção 10
 > (AUDIT). Módulo NOVO, deliberadamente separado de `isa/isaAudit.js` (Missão 011/020) — ver

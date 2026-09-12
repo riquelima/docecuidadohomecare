@@ -1,11 +1,11 @@
-# INCIDENT INVESTIGATION — Missão 031
+# Investigação de Incidente
 
 ## 1. Objetivo
 
-Demonstrar, com um cenário concreto (enunciado §11: "Uma resposta da ISA estava errada. Dado um
-correlationId, deve ser possível identificar: mensagem recebida, decisão de NLU, decisão de
-roteamento, agente, tool, resultado, resultado de negócio, resposta enviada — sem abrir dezenas de
-logs desconexos"), que `traceQuery.js` resolve isso hoje.
+Mostrar, com um cenário concreto, como `traceQuery.js` responde à pergunta operacional típica:
+uma resposta da ISA saiu errada e, a partir de um `correlationId`, é preciso identificar mensagem
+recebida, decisão de NLU, decisão de roteamento, agente, tool, resultado, resultado de negócio e
+resposta enviada — sem abrir dezenas de logs desconexos.
 
 ## 2. Cenário
 
@@ -19,9 +19,9 @@ const trace = await obterTraceCompleto(pb, 'isa:channel:e2e-cenario-b');
 
 Uma única chamada — nenhum log a abrir manualmente, nenhuma correlação feita à mão entre coleções.
 
-## 4. O que `trace` responde, campo a campo, mapeado às perguntas do enunciado §11
+## 4. O que `trace` responde, campo a campo
 
-| Pergunta do enunciado | Campo do trace | O que aparece |
+| Pergunta | Campo do trace | O que aparece |
 |---|---|---|
 | Mensagem recebida | `trace.request` | Evento `RECEBIDO`, canal, `sessionId` — nunca o texto bruto (minimizado, ver `OBSERVABILITY-PRIVACY.md`) — mas o `turn`/metadados de intenção sim |
 | Decisão de NLU | `trace.isa.fasesLogicas.nlu` | `{ estado, provider, modelo, latenciaMs, tokensEntrada, tokensSaida }` — qual provider decidiu, quanto custou, quanto demorou |
@@ -36,13 +36,12 @@ Uma única chamada — nenhum log a abrir manualmente, nenhuma correlação feit
 
 ## 5. Se a investigação encontrar um `PARCIAL`
 
-`trace.estado === 'PARCIAL'` e `trace.pendencias` explicita, em texto, exatamente qual peça está faltando — o investigador sabe imediatamente ONDE olhar em seguida (por exemplo, `isaWorkflowRecovery.js`/logs de processo, Missão 030), em vez de receber um erro genérico ou um objeto silenciosamente incompleto.
+`trace.estado === 'PARCIAL'` e `trace.pendencias` explicita, em texto, exatamente qual peça está faltando — o investigador sabe imediatamente ONDE olhar em seguida (por exemplo, `isaWorkflowRecovery.js` ou os logs de processo), em vez de receber um erro genérico ou um objeto silenciosamente incompleto.
 
-## 6. Por que isso resolve RT-003 sem abrir "dezenas de logs desconexos"
+## 6. Por que isso dispensa "dezenas de logs desconexos"
 
-Antes desta missão, a mesma investigação exigiria: (1) buscar manualmente em `agent_audit` por
-`correlation_id` do canal; (2) descobrir que a linha ISA tem um `correlation_id` DIFERENTE (o bug
-descrito em `TRACE-PROPAGATION.md`) e não encontrar nada; (3) mesmo corrigido o bug, juntar
-manualmente `workflow_execution` e `workflow_steps` por `workflow_id`, calculando latências e ordem
-à mão. `obterTraceCompleto` faz as três coisas numa chamada, já ordenada, já com latências
-calculadas, já com paralelismo sinalizado.
+Sem `obterTraceCompleto`, a mesma investigação exigiria: (1) buscar manualmente em `agent_audit`
+por `correlation_id` do canal; (2) lidar com a divergência de `correlation_id` entre canal e ISA
+descrita em `TRACE-PROPAGATION.md`; (3) juntar manualmente `workflow_execution` e `workflow_steps`
+por `workflow_id`, calculando latências e ordem à mão. `obterTraceCompleto` faz as três coisas numa
+chamada, já ordenada, já com latências calculadas, já com paralelismo sinalizado.

@@ -1,4 +1,4 @@
-# ENTITY-RESOLUTION-ICRM.md — Missão 034 (Entity Resolution Foundation)
+# Entity Resolution ICRM
 
 ## 1. Objetivo deste documento
 

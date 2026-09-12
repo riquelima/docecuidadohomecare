@@ -2,12 +2,12 @@
 
 > Herda de [`DOMAINS`](README.md). Agente responsável: [ICON](../AGENTS/ICON.md).
 
-## Escopo real (CONFIRMADO — `DISCOVERY-SALUTIS.md` §3-4)
+## Escopo real (CONFIRMADO)
 
 Contratos, Aditivos, Reajustes.
 
 Service principal: `contratosService`. Serviço de reajuste — **PENDENTE**: nome exato não confirmado
-por leitura direta de código nesta missão (herdado de `AGENT-TOPOLOGY.md` §2, não resolvido aqui).
+por leitura direta de código (herdado de `AGENT-TOPOLOGY.md` §2).
 
 ## Fronteiras
 
@@ -17,5 +17,7 @@ por leitura direta de código nesta missão (herdado de `AGENT-TOPOLOGY.md` §2,
 
 ## Estado de automação
 
-Nenhuma automação de agente implementada neste domínio nesta missão — apenas especificação
-(`ICON.md`).
+[ICON](../AGENTS/ICON.md) está implementado em `apps/agent-runtime/src/icon*.js` com escopo
+**somente leitura** (consulta de contrato, estado, vigência e pendências documentais). Nenhuma
+escrita automatizada existe neste domínio: reajuste, aditivo e alteração de vigência continuam
+inteiramente humanos.

@@ -4,12 +4,12 @@
 
 ## Atenção — colisão de numeração entre duas séries distintas
 
-Este módulo acumula ADRs de **duas séries independentes**, resultado da fusão física de documentação de fases diferentes do projeto. Isso produz **dois arquivos `ADR-008` e dois arquivos `ADR-010`** — não é erro de digitação, são documentos diferentes com o mesmo número de série:
+Este módulo guarda ADRs de **duas séries independentes**, que convivem na mesma pasta `adrs/`. Isso produz **dois arquivos `ADR-008` e dois arquivos `ADR-010`** — não é erro de digitação, são documentos diferentes com o mesmo número de série:
 
-- **Série SDP oficial** (`13_ADR/` no repositório original, 2026-07-14 em diante) — ADR-001 a ADR-022, numeração contínua e vinculante, citada por `ARCHITECTURE.md`.
-- **Série legada pré-SDP** (`docs/architecture/` no repositório original, 2026-07-13) — `ADR-008-Biblioteca-Corporativa-Documental.md` e `ADR-010-Layout-Resolution.md`, citadas por `anexos/DOCUMENT_PLATFORM_GUIDE.md`, numeração própria e não relacionada à série SDP.
+- **Série SDP oficial** (2026-07-14 em diante) — ADR-001 a ADR-022, numeração contínua e vinculante, citada por `ARCHITECTURE.md`.
+- **Série legada pré-SDP** (2026-07-13) — `ADR-008-Biblioteca-Corporativa-Documental.md` e `ADR-010-Layout-Resolution.md`, citadas por `anexos/DOCUMENT_PLATFORM_GUIDE.md`, numeração própria e não relacionada à série SDP.
 
-## Série SDP oficial (13_ADR/)
+## Série SDP oficial
 
 | ADR | Título | Status | Resumo |
 |---|---|---|---|
@@ -19,10 +19,10 @@ Este módulo acumula ADRs de **duas séries independentes**, resultado da fusão
 | [ADR-004](adrs/ADR-004-tiptap-como-consumidor.md) | TipTap Como Consumidor | Aceito | TipTap opera como consumidor da árvore semântica, nunca persiste HTML. |
 | [ADR-005](adrs/ADR-005-engine-agnostico-ao-renderer.md) | Document Engine Agnóstico ao Renderer | Aceito | Trocar/adicionar renderer não altera o Engine. |
 | [ADR-006](adrs/ADR-006-specification-first.md) | Specification First | Aceito | Nenhuma linha de código antes do congelamento pós-DDS-0.7. |
-| [ADR-007](adrs/ADR-007-contratos-executaveis.md) | Contratos Executáveis | Aceito | Cada regra estrutural (CT-01..CT-13) tem proteção executável declarada. |
+| [ADR-007](adrs/ADR-007-contratos-executaveis.md) | Contratos Executáveis | Aceito | Cada regra estrutural da SDP é um contrato numerado e rastreável (CT-01..CT-13). |
 | [ADR-008](adrs/ADR-008-print-first.md) | Print First | Aceito | O documento A4 paginado é o caso de projeto primário da plataforma. |
 | [ADR-009](adrs/ADR-009-componentes-reutilizaveis.md) | Componentes Reutilizáveis | Aceito | Componentes semânticos reutilizáveis em N templates, catalogados na Component Library. |
-| [ADR-010](adrs/ADR-010-versionamento-do-dds.md) | Versionamento do DDS | Aceito | Esquema MAJOR.MINOR com trava executável para o DDS. |
+| [ADR-010](adrs/ADR-010-versionamento-do-dds.md) | Versionamento do DDS | Aceito | Esquema MAJOR.MINOR próprio do DDS, independente da versão do produto. |
 | [ADR-011](adrs/ADR-011-documento-como-arvore-semantica.md) | Documento como Árvore Semântica | Aceito | Árvore semântica é a fonte da verdade; HTML/PDF/DOCX são projeções. |
 | [ADR-012](adrs/ADR-012-biblioteca-documental-premium-v1.1.md) | Biblioteca Documental Premium (DDS v1.1) | Aceito | Reaproveitamento antes de criação; catálogo estendido de 15 para 19 componentes. |
 | [ADR-013](adrs/ADR-013-semantica-do-historico-de-versoes.md) | Semântica do Histórico de Versões do Template Registry | Aceita | Precisa a implementação de CT-09 (snapshot-antes-de-update) sem alterar cláusulas SC-*. |
@@ -33,10 +33,10 @@ Este módulo acumula ADRs de **duas séries independentes**, resultado da fusão
 | [ADR-018](adrs/ADR-018-congelamento-conceitual-fase-3.md) | Congelamento Conceitual da Fase 3 | **Proposta — aguardando aprovação** | Complementa ADR-016/017. |
 | [ADR-019](adrs/ADR-019-document-projection-unica-fonte-leitura.md) | Document Projection como Única Fonte de Leitura | **Proposta — aguardando aprovação** | Formaliza arquitetura já implementada (Fases 4/5A/5B do Document Center). |
 | [ADR-020](adrs/ADR-020-documento-vivo-excecao-arquitetural.md) | Documento Vivo — Exceção Arquitetural Legítima | Aceita | `contratos_documento`/Editor Contratual não é legado a eliminar; é exceção arquitetural reconhecida. |
-| [ADR-021](adrs/ADR-021-roadmap-pos-cutover.md) | Roadmap Pós-Cutover | Aceita | Sequência oficial EPIC-021 → EPIC-022 → EPIC-023 (governança de roadmap, não de arquitetura). Resumo em `BACKLOG.md` §1. |
-| [ADR-022](adrs/ADR-022-convencao-ordinal-migrations.md) | Convenção de Nomenclatura de Migrations PocketBase | Aceita | Timestamp do nome do arquivo ordena a aplicação; ordinal é só rótulo humano. Documenta a colisão dos dois arquivos `_210_` (domínios diferentes) e por que nenhum dos dois precisa ser renomeado — achado da reconciliação SDP-PO-014A §2. |
+| [ADR-021](adrs/ADR-021-roadmap-pos-cutover.md) | Roadmap Pós-Cutover | Aceita | Sequência oficial EPIC-021 → EPIC-022 → EPIC-023 (governança de roadmap, não de arquitetura). |
+| [ADR-022](adrs/ADR-022-convencao-ordinal-migrations.md) | Convenção de Nomenclatura de Migrations PocketBase | Aceita | Timestamp do nome do arquivo ordena a aplicação; ordinal é só rótulo humano. Documenta a colisão dos dois arquivos `_210_` (domínios diferentes) e por que nenhum dos dois precisa ser renomeado. |
 
-## Série legada pré-SDP (docs/architecture/, numeração própria)
+## Série legada pré-SDP (numeração própria)
 
 | ADR | Título | Status | Resumo |
 |---|---|---|---|

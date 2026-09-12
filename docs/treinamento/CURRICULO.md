@@ -1,6 +1,6 @@
 # CURRÍCULO — Ordem recomendada dos cursos
 
-| Código / Versão / Data | TRAIN-CUR-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-CUR-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 Ordem pedagógica: **conceito → navegação → tarefa isolada → processo completo →
@@ -61,13 +61,12 @@ EX-ADM-03) → Quiz AVAL-ADM (30 min).
 
 1. **TRAIN-FIM-01** — [SIM-A Novo Cliente](simulacoes/SIM-A_novo_cliente.md) completa
  (multi-perfil; 2h).
-2. **Certificação Operacional** —
- avaliacoes/CERTIFICACAO_OPERACIONAL.md
- (avaliação prática do perfil, com avaliador).
+2. **Certificação Operacional** — avaliação prática do perfil, presencial, com
+ avaliador humano, sobre os exercícios e as simulações da trilha.
 
 ## Reciclagem (recomendação)
 
 Semestral: reler as jornadas do perfil + refazer o quiz da trilha. Obrigatória
-imediata quando o CHANGELOG marcar o módulo como
+imediata quando o material do módulo for marcado como
 **ATUALIZADO — reciclagem exigida** (ex.: correção de uma ressalva GL-002 muda o
 procedimento ensinado).

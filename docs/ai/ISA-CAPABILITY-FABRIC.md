@@ -1,4 +1,4 @@
-# ISA-CAPABILITY-FABRIC.md — Missão 037C: a Fabric já existe, distribuída
+# ISA Capability Fabric
 
 > Resposta direta à pergunta do enunciado (seção 18): **"avaliar explicitamente se precisamos
 > formalizar uma camada/fabric de capabilities entre ISA e agents/tools."** Conclusão, com evidência

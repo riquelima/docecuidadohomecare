@@ -1,13 +1,12 @@
-# AGENT-ID-PROPAGATION.md — Propagação de Identidade ISA → Agente (Missão 016)
+# Propagação de Identidade ISA → Agente
 
-> Enunciado, seção 5 (IDENTITY PROPAGATION). Resolve PD-40 (Missão 015): "a ISA resolve identidade
-> na ETAPA 2 (`isaIdentity.js`) mas nunca a repassava para o agente de domínio invocado — quem
-> chamava `processarSolicitacao` precisava duplicar manualmente essa identidade dentro de
-> `opts.argsPorAgente`".
+> Resolve PD-40: "a ISA resolve identidade na ETAPA 2 (`isaIdentity.js`) mas nunca a repassava para
+> o agente de domínio invocado — quem chamava `processarSolicitacao` precisava duplicar manualmente
+> essa identidade dentro de `opts.argsPorAgente`".
 
-## 1. O problema (achado da Missão 015, D-084/PD-40)
+## 1. O problema (D-084/PD-40)
 
-Antes desta missão, `isaCore.js::processarSolicitacao` computava `identidade` na ETAPA 2 e a
+`isaCore.js::processarSolicitacao` computava `identidade` na ETAPA 2 e a
 devolvia no envelope de resposta (`resultado.identidade`), mas **nunca a passava para
 `isaOrchestration.invocarAgentes`** — apenas `opts.argsPorAgente` (fornecido manualmente pelo
 chamador) chegava à tool de domínio. Isso significava que, mesmo a ISA já tendo resolvido QUEM está
@@ -23,16 +22,16 @@ Três mudanças, todas aditivas (nenhuma quebra comportamento existente):
  de `registrarTool` (IOPS/IESC, via `engineTools.js`) passa este campo — para elas, o valor é
  `false`, exatamente como se o campo não existisse. Nova função `obterTool(agentId, nome)` expõe
  o registro completo (incluindo o metadado) para quem precisar decidir com base nele.
-2. **`iconTools.js`** — as 5 tools do ICON agora declaram `recebeIdentidade: true`, porque TODAS já
- aceitavam `{ identidade,... }` como primeiro argumento desde a Missão 015 (`iconAgent.js`) — a
- ÚNICA mudança é o metadado; nenhuma função de `iconAgent.js` mudou.
-3. **`isaOrchestration.js::invocarAgentes`** — novo parâmetro opcional `opts.identidade`. Para cada
+2. **`iconTools.js`** — as 5 tools do ICON declaram `recebeIdentidade: true`, porque TODAS já
+ aceitavam `{ identidade,... }` como primeiro argumento (`iconAgent.js`) — é só o metadado;
+ nenhuma função de `iconAgent.js` precisa mudar.
+3. **`isaOrchestration.js::invocarAgentes`** — parâmetro opcional `opts.identidade`. Para cada
  destino, se a tool escolhida (`obterTool`) tem `recebeIdentidade: true` e `opts.identidade` foi
  informado, a identidade é injetada automaticamente no primeiro argumento — **mas apenas quando o
  chamador não já incluiu uma `identidade` explícita** nesse primeiro argumento. Um valor explícito
  SEMPRE vence, nunca é sobrescrito.
-4. **`isaCore.js`** — `identidade` (já computada na ETAPA 2) agora é passada como
- `opts.identidade` na chamada a `invocarAgentes`. Esta é a única linha nova desta função.
+4. **`isaCore.js`** — `identidade` (já computada na ETAPA 2) é passada como
+ `opts.identidade` na chamada a `invocarAgentes`.
 
 ## 3. Regra de precedência (a parte que importa para não quebrar nada)
 
@@ -46,21 +45,16 @@ se tool.recebeIdentidade E opts.identidade presente:
  → args inalterado
 ```
 
-Isso garante: (a) uma tool sem `recebeIdentidade` NUNCA recebe nada novo — comportamento
-bit-a-bit idêntico ao anterior a esta missão (IOPS/IESC intocados, verificado por teste); (b) um
-chamador que já passa `identidade` manualmente (todo o código/testes da Missão 015) continua
-funcionando exatamente igual — a identidade explícita nunca é substituída; (c) um chamador que NÃO
-passa `identidade` manualmente (o caso que motivou esta missão) agora recebe automaticamente a
-identidade que a ISA já resolveu.
+Isso garante: (a) uma tool sem `recebeIdentidade` NUNCA recebe nada novo — IOPS/IESC ficam
+intocados; (b) um chamador que já passa `identidade` manualmente continua funcionando exatamente
+igual — a identidade explícita nunca é substituída, mesmo sem `identity` no envelope; (c) um
+chamador que NÃO passa `identidade` manualmente recebe automaticamente a identidade que a ISA já
+resolveu.
 
-## 4. Prova — antes e depois, mesmo resultado
-
-O último teste do arquivo confirma explicitamente a retrocompatibilidade: passar `identidade` explícita continua funcionando, mesmo sem `identity` no envelope.
-
-## 5. O que esta missão NÃO propaga
+## 4. O que NÃO é propagado
 
 Apenas `identidade` é propagada automaticamente. Qualquer outro dado que uma tool de domínio precise
-(ex.: `contratoId`, que a ISA não tem como derivar do texto da mensagem nesta fundação — isso seria
-INTENT/entity extraction, fora do escopo de qualquer missão até agora) continua exigindo
+(ex.: `contratoId`, que a ISA não tem como derivar do texto da mensagem nesta camada — isso é
+INTENT/entity extraction, tratado à parte) continua exigindo
 `argsPorAgente` explícito. Isso é intencional — a ISA propaga o que ela mesma já resolveu com
 certeza (identidade, ETAPA 2), nunca infere dado de domínio que não possui.

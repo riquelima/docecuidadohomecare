@@ -1,4 +1,4 @@
-# TOOL-ROUTING.md — Pipeline Completo de Roteamento (Missão 020)
+# Pipeline Completo de Roteamento
 
 > **NOVO.** Visão de conjunto da cadeia completa exigida pelo enunciado da Missão 020:
 > `INTENT + ENTITY + CONTEXT → DOMAIN → AGENT → TOOL/CAPABILITY → POLICY → PERMISSION → EXECUTION →

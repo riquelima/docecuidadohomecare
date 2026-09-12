@@ -1,9 +1,8 @@
-# SECOND-BRAIN-ARCHITECTURE.md — Missão 037C
+# Second Brain Architecture
 
-> **NOVO.** Nenhum documento anterior trata deste tema (confirmado por busca exaustiva em
-> `docs/ai/*.md` antes de escrever este arquivo — zero ocorrências de "Segundo Cérebro"/"Second
-> Brain"). Este é, portanto, um documento de DESIGN CONCEITUAL puro — nenhum banco vetorial/grafo é
-> escolhido, nenhuma infraestrutura é criada, exatamente como o enunciado (seção 25) instrui.
+> DESIGN CONCEITUAL. Nenhum banco vetorial/grafo é escolhido e nenhuma infraestrutura existe: este
+> documento define o que a camada de conhecimento organizacional seria e que fronteiras ela
+> respeitaria.
 
 ## 1. Posicionamento — o Segundo Cérebro NÃO é um agente
 
@@ -24,7 +23,7 @@ SECOND BRAIN
 └── relações semânticas
 ```
 
-## 2. As 7 memórias — separação formal (enunciado seção 12, aplicada ao sistema real)
+## 2. As 7 memórias — separação formal, aplicada ao sistema real
 
 | Camada conceitual | O que é | Onde vive HOJE (evidência real) |
 |---|---|---|
@@ -33,15 +32,15 @@ SECOND BRAIN
 | **OPERATIONAL STATE** | Estado técnico de agentes/workflows em execução | `agentRegistry.js`, `workflowExecutionStore.js`, `workflowStepsStore.js` |
 | **BUSINESS DATA** | Verdade transacional do Salutis Care | PocketBase real (`pacientes`, `contratos`, `propostas`, `leads`, `atendimentos`, etc.) |
 | **KNOWLEDGE** | Conhecimento empresarial (políticas, procedimentos, regras de negócio) | Hoje: **só documental** (`docs/ai/*.md`, instruções gerais do projeto) — nenhuma forma consultável por agente em runtime |
-| **ORGANIZATIONAL MEMORY** | Decisões, aprendizados, histórico | Hoje: **só documental** (`DECISIONS.md`, `MAPA.md`) — nenhuma forma consultável por agente em runtime |
+| **ORGANIZATIONAL MEMORY** | Decisões, aprendizados, histórico | Hoje: **só documental** (`DECISIONS.md` e os documentos de domínio em `docs/`) — nenhuma forma consultável por agente em runtime |
 | **SECOND BRAIN** | A camada que ORGANIZA/RELACIONA as duas anteriores (KNOWLEDGE + ORGANIZATIONAL MEMORY) para consulta por agente | **NÃO EXISTE hoje** — é exatamente o gap que este documento especifica |
 
-**Achado central**: 5 das 7 camadas já existem e estão corretamente separadas em código real. As
+**Ponto central**: 5 das 7 camadas já existem e estão corretamente separadas em código real. As
 duas que faltam (KNOWLEDGE/ORGANIZATIONAL MEMORY consultáveis por agente) hoje só existem como
-Markdown lido por um responsável técnico humano (esta própria sessão) — nunca por um agente em
-runtime. O Second Brain é a camada que fecharia esse gap, não uma camada adicional às 7.
+Markdown lido por um responsável técnico humano — nunca por um agente em runtime. O Second Brain é
+a camada que fecharia esse gap, não uma camada adicional às 7.
 
-## 3. Fronteiras (enunciado seção 13) — reafirmadas com evidência
+## 3. Fronteiras
 
 ```
 SALUTIS CARE = fatos, estado e operação da empresa (PocketBase real)
@@ -61,7 +60,7 @@ disciplina: o LLM pode CONSULTAR o Second Brain e RACIOCINAR sobre o que encontr
 Brain nunca deve ser escrito diretamente pelo LLM sem validação — mesma garantia de "NLU nunca
 fabrica ID", generalizada para "LLM nunca fabrica conhecimento persistido".
 
-## 4. Lifecycle do conhecimento (enunciado seção 25) — design, não implementação
+## 4. Lifecycle do conhecimento — design, não implementação
 
 ```
 FONTE (docs/ai/*.md, decisões, incidentes, procedimentos, políticas)
@@ -70,7 +69,7 @@ VALIDAÇÃO (revisão humana ou de um responsável designado antes de entrar no 
  ↓
 VERSIONAMENTO (toda entrada de conhecimento tem uma versão — nunca sobrescrita silenciosa)
  ↓
-PROVENANCE (de onde veio: qual documento/decisão/missão originou este fato)
+PROVENANCE (de onde veio: qual documento ou decisão originou este fato)
  ↓
 RETRIEVAL (consulta por agente, sempre com PROVENANCE anexado à resposta)
  ↓
@@ -80,24 +79,22 @@ AUTORIZAÇÃO (nem todo conhecimento é acessível a todo agente — ex.: um pro
 RETENÇÃO (política de quanto tempo/quais versões manter — a definir por produto)
 ```
 
-## 5. Fontes previstas (enunciado, sem escolha de banco)
+## 5. Fontes previstas
 
-- Documentação de engenharia (`docs/ai/*.md`) — via GitHub, nunca duplicado no Second Brain em
+- Documentação de engenharia (`docs/ai/*.md`) — via repositório, nunca duplicada no Second Brain em
  forma bruta; o Second Brain armazenaria uma REPRESENTAÇÃO curada/indexada, com PROVENANCE
- apontando de volta ao arquivo/commit original (ver `docs/ai/... GITHUB / ENGINEERING MEMORY`
- abaixo, seção 6).
-- Decisões (`DECISIONS.md`) e histórico organizacional (`MAPA.md`) — mesma lógica: representação
- curada, não cópia.
+ apontando de volta ao arquivo/commit original.
+- Decisões (`DECISIONS.md`) e o histórico organizacional registrado nos documentos de domínio —
+ mesma lógica: representação curada, não cópia.
 - Procedimentos/políticas de negócio que hoje só existem como instrução informal do projeto (ex.: a
  regra "Cuidadora + Data + Turno = 1 plantão" já citada nas instruções gerais do projeto, mas sem
  nenhum lugar consultável por um agente em runtime hoje).
-- Incidentes e lições aprendidas (`PILOT-INCIDENTS.md`, `ISA-PILOT-INCIDENTS.md`, etc.) — hoje
- documental apenas.
+- Incidentes e lições aprendidas dos pilotos — hoje documentais apenas.
 
 ## 6. Não escolher banco vetorial/grafo agora — critérios objetivos para quando escolher
 
-O enunciado proíbe explicitamente escolher infraestrutura definitiva sem discovery. Critérios
-objetivos que justificariam a escolha (nenhum satisfeito hoje, porque nada foi ingerido ainda):
+Escolher infraestrutura definitiva sem discovery seria decidir no vazio. Critérios objetivos que
+justificariam a escolha (nenhum satisfeito hoje, porque nada foi ingerido ainda):
 volume real de documentos a indexar; necessidade real de busca semântica (vs. busca por
 palavra-chave/estrutura, que os `docs/ai/*.md` já suportam via grep/índice); necessidade real de
 relação grafo (vs. relação simples já expressa por links Markdown `[[nome]]`-like já usados em

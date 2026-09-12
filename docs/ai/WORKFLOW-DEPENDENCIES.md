@@ -1,4 +1,4 @@
-# WORKFLOW-DEPENDENCIES.md — Missão 021 (Multi-Agent Workflow Foundation)
+# Workflow Dependencies
 
 > Referência de `apps/agent-runtime/src/isa/isaWorkflowGraph.js` (planejamento do grafo) e da parte
 > de `isaWorkflowEngine.js::executarWorkflow` que consome o plano (execução por ondas). Módulo

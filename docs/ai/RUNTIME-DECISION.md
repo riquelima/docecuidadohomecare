@@ -1,11 +1,10 @@
-# RUNTIME-DECISION.md — Decisão de Infraestrutura de Execução de Agentes
+# Runtime Decision — Infraestrutura de Execução de Agentes
 
-> Missão 003. Fecha a pendência PD-01 da Missão 002 (`DECISIONS.md`). Base factual:
-> `ARCHITECTURE-IRMA-ISA.md` §4, `GAPS-DEPENDENCIES-RISKS.md` G-01/G-02, e leitura confirmada de
-> `pricingService.js`/`coverageService.js` (módulos JS puros, sem dependência de React, já
-> reutilizáveis fora do navegador). Convenção CONFIRMADO/INFERIDO/PENDENTE mantida.
+> Fecha a pendência PD-01 (`DECISIONS.md`). Base factual: `ARCHITECTURE-IRMA-ISA.md` §4 e leitura
+> confirmada de `pricingService.js`/`coverageService.js` (módulos JS puros, sem dependência de
+> React, já reutilizáveis fora do navegador). Convenção CONFIRMADO/INFERIDO/PENDENTE mantida.
 
-## 1. As 3 Opções (recapituladas da Missão 002)
+## 1. As 3 opções
 
 - **Opção A — Serviço backend dedicado** (Node, processo próprio ou função serverless) que importa
  diretamente os Services/Engines já existentes.
@@ -30,10 +29,10 @@
 | **Impacto em IRMA→ISA→agentes** | Um único runtime hospeda IRMA (governança/registro), ISA (orquestração) e todos os agentes de domínio — caminho natural para crescer a topologia inteira (`AGENT-TOPOLOGY.md`) num só lugar | Cada "agente" viraria um ou mais hooks dispersos — a topologia hierárquica (IRMA→ISA→domínio) fica difícil de expressar dentro do modelo de hooks independentes do PocketBase | O worker é onde IRMA/ISA/agentes realmente vivem; os hooks continuam sendo apenas "sensores" de baixo nível — a hierarquia fica inteira no lugar certo |
 | **Aderência ao IOPS shadow** | Suficiente sozinha, mas reintroduz o problema de **quem dispara o worker** sem um evento de banco (poll manual ou cron do próprio processo, menos preciso que um gatilho real de mutação) | Sozinha, esbarra na limitação de não conseguir rodar `ce.calcularRanking`/`ce.explicar` sem reescrever o CoverageEngine em JSVM | **Encaixe exato**: hook detecta mutação relevante em `atendimentos` (recomendação já registrada em `EVENT-AND-WORKFLOW-MAP.md` §5) → worker (Opção A) consome e chama o `coverageEngine`/`coverageService` real sem reescrita |
 
-## 3. Achado Central Desta Análise
+## 3. Achado central desta análise
 
 **IOPS, no modo shadow, não precisa de LLM.** `ce.buscarCobertura`/`ce.calcularRanking`/`ce.explicar`
-já são funções determinísticas, puras e testadas (`PILOT-ESCALAS.md` §4) — o "agente" aqui é uma
+são funções determinísticas e puras — o "agente" aqui é uma
 camada de **orquestração e governança** sobre um motor de decisão que já existe, não um raciocínio
 generativo. Isso muda o cálculo de custo/complexidade a favor da Opção C: o worker inicial não
 precisa hospedar um cliente de LLM, apenas invocar Services já existentes — o LLM só entra quando
@@ -59,15 +58,14 @@ uma fase posterior e um agente diferente.
  pré-requisito direto para a Agent Factory (`ARCHITECTURE-IRMA-ISA.md` §2) crescer no futuro sem
  reformular o runtime a cada novo agente.
 
-**O que esta decisão NÃO resolve ainda** (fica para `IMPLEMENTATION-ROADMAP.md`): tecnologia exata do
-worker (Node puro vs. framework), local de hospedagem (mesmo host do PocketBase vs. serviço
-separado), e se o worker roda como processo único ou multi-instância — são decisões de implementação,
-não de arquitetura, e ficam para a execução real (fora do escopo desta missão, que termina em DESIGN
-COMPLETE).
+**O que esta decisão NÃO resolve**: tecnologia exata do worker (Node puro vs. framework), local de
+hospedagem (mesmo host do PocketBase vs. serviço separado), e se o worker roda como processo único
+ou multi-instância — são decisões de implementação, não de arquitetura. O §5 registra as escolhas
+que a implementação real fez.
 
-## 5. Missão 004 — Validação Empírica da Decisão
+## 5. Como a decisão se materializou
 
-A Opção C foi implementada e testada (`docs/ai/IOPS-IMPLEMENTATION.md`), confirmando os 4 pontos da
+A Opção C está implementada (`docs/ai/IOPS-IMPLEMENTATION.md`), e confirma os 4 pontos da
 recomendação em §4: nenhuma linha de `coverageEngine`/`escalaEngine` foi reescrita (reutilizados via
 um loader ESM que resolve os aliases `@/...` do Vite dentro de um processo Node puro — `apps/agent-
 runtime/src/aliasLoader.mjs`); o `pb_hook` novo permaneceu deliberadamente simples (só enfileira,

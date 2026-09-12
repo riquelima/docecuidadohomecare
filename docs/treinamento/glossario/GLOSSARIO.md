@@ -1,11 +1,11 @@
 # GLOSSÁRIO OFICIAL — Salutis Care OS
 
-| Código / Versão / Data | TRAIN-GLO-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-GLO-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 > Terminologia como aparece **na interface real** (menus/telas), com o termo técnico
-> entre parênteses quando útil. Divergências históricas de documentação foram
-> resolvidas a favor da UI (ver TRAIN-AUD-001 §8).
+> entre parênteses quando útil. Divergências entre a documentação e a interface
+> são resolvidas a favor do que está na tela.
 
 ## Pessoas e papéis
 

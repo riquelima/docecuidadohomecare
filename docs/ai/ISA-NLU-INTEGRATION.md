@@ -1,4 +1,4 @@
-# ISA-NLU-INTEGRATION.md — Missão 023 (ISA NLU Foundation)
+# ISA NLU Integration
 
 > Enunciado secão 5 (ISA INTEGRATION): "adicionar camada NATURAL LANGUAGE
 > → NLU → STRUCTURED REQUEST → validação → ISA existente. Preservar

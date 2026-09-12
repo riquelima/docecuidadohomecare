@@ -1,9 +1,9 @@
-# AGENT-HIERARCHY.md — Hierarquia Formal e Fronteira IRMA↔ISA (Missão 010)
+# Hierarquia Formal e Fronteira IRMA↔ISA
 
-> **NOVO — CONGELADO.** Formaliza a árvore completa de agentes/frentes e, principalmente, o critério
-> objetivo de quando uma solicitação pertence a ISA e quando deve subir para IRMA — exigido
-> explicitamente pelo enunciado desta missão. Complementa `IRMA-ISA-ARCHITECTURE.md` (topologia geral)
-> sem duplicá-lo — este documento é a referência específica de fronteira/escalada.
+> **CONGELADO.** Formaliza a árvore completa de agentes/frentes e, principalmente, o critério
+> objetivo de quando uma solicitação pertence a ISA e quando deve subir para IRMA. Complementa
+> `IRMA-ISA-ARCHITECTURE.md` (topologia geral) sem duplicá-lo — este documento é a referência
+> específica de fronteira/escalada.
 
 ## 1. Árvore completa (congelada — nomenclatura oficial desde `AGENT-TAXONOMY.md`)
 
@@ -40,7 +40,7 @@ Especialistas de domínio futuros, não obrigatórios (E0 — não nascidos):
  agente de domínio em runtime) — sua relação com o resto da árvore é inteiramente de governança
  (IRMA a consulta/aplica), nunca de execução.
 - IOPS nunca decide valor financeiro (consulta IFIN via leitura); ICRM nunca decide escala/cobertura;
- IFIN nunca recalcula preço comercial — fronteiras de domínio inalteradas desde a Missão 002.
+ IFIN nunca recalcula preço comercial.
 
 ## 3. Fronteira IRMA↔ISA — critérios objetivos
 
@@ -68,8 +68,8 @@ segunda é IRMA.
  (`apps/agent-os-core`/`apps/agent-runtime`).
 - Governança — mudar qualquer regra congelada em `GOVERNANCE-FREEZE.md`.
 - Segurança — mudar política de quais Services um agente pode chamar, ou os limites de RBAC herdados.
-- Evolução da plataforma — decidir resolver TD-001/TD-002 ou mudar o runtime-base (ex.: a decisão
- OpenClaw da Missão 006).
+- Evolução da plataforma — decidir resolver TD-001/TD-002 ou mudar o runtime-base (ex.: adotar ou
+ rejeitar um harness de execução externo).
 - Criação de agentes — nascer um novo `AGENT`/`SUB-AGENT` (Agent Factory,
  `IRMA-SPECIFICATION.md` §8).
 - Decisões organizacionais de alto impacto — ex.: fundir IESC/IOPS (PD-05, ainda em aberto), ou mudar
@@ -104,20 +104,18 @@ A decisão completa sobre o nível de formalização das 9 frentes corporativas 
 lógico vs. entidade própria vs. agente real) está em `GOVERNANCE-FREEZE.md` §14 — não duplicada aqui.
 Resumo: **registry lógico para as 9, por padrão; nenhuma vira `AGENT`/`SUB-AGENT`**.
 
-## 6. Auditoria de coerência (Missão 010)
+## 6. Invariantes de coerência da árvore
 
-Verificado nesta missão: nenhuma frente corporativa aparece como filha de ISA (todas reportam
-diretamente a IRMA, §1); IWA aparece como filha de ISA, nunca de ICRM; nenhum agente de domínio
-aparece como pai de outro agente de domínio; ICOB/ICOBRA aparecem como E0 (não nascidos), nunca como
-entradas ativas da árvore.
+Propriedades que a árvore do §1 satisfaz e que qualquer alteração precisa preservar: nenhuma frente
+corporativa aparece como filha de ISA (todas reportam diretamente a IRMA); IWA é filha de ISA, nunca
+de ICRM; nenhum agente de domínio é pai de outro agente de domínio; ICOB/ICOBRA são E0 (não
+nascidos), nunca entradas ativas da árvore.
 
-## Atualização Missão 027 (Architecture Baseline V1)
+## 7. Relação com a baseline arquitetural
 
-A árvore do §1 acima (incluindo as 9 frentes corporativas diretamente sob IRMA) é confirmada como
-**a base da árvore canônica única** consolidada em `ARCHITECTURE-BASELINE-V1.md` §3 — este arquivo
-e `AGENT-TOPOLOGY.md` foram reconciliados nesta missão em torno dela. Confirmado por leitura de
-código: IESC e IOPS permanecem **IMPLEMENTADO, shadow, E3** (sem mudança de estágio desde a Missão
-008 — nenhum dado novo de produção avaliado nesta missão, consistente com a disciplina de
-`AGENT-LIFECYCLE.md`); ICRM, IPAD e ICON estão **IMPLEMENTADOS** (E1→E2/E2), não mais em E1 puro.
-IFIN é irmão de IOPS — nenhuma relação hierárquica no código ou nesta árvore os coloca um abaixo do
-outro. IWA é `SUB-AGENT` filho de ISA (canal), nunca subordinado a ICRM.
+A árvore do §1 (incluindo as 9 frentes corporativas diretamente sob IRMA) é **a base da árvore
+canônica única** consolidada em `ARCHITECTURE-BASELINE-V1.md` §3; este arquivo e `AGENT-TOPOLOGY.md`
+são coerentes com ela. IESC e IOPS estão **IMPLEMENTADO, shadow, E3**; ICRM, IPAD e ICON estão
+**IMPLEMENTADOS** (E2), não mais em E1 puro. IFIN é irmão de IOPS — nenhuma relação hierárquica no
+código ou nesta árvore os coloca um abaixo do outro. IWA é `SUB-AGENT` filho de ISA (canal), nunca
+subordinado a ICRM.

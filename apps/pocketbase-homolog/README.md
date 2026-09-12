@@ -2,9 +2,9 @@
 
 Instância separada da de desenvolvimento (`apps/pocketbase`). **Nunca**
 compartilha `pb_data`, storage ou banco com o dev. Só compartilha o
-**schema** (migrations) e a **lógica de negócio** (hooks) — copiados a
-partir de `apps/pocketbase` toda vez que `iniciar-homologacao.ps1` roda
-(somente leitura no dev, nunca escreve lá).
+**schema** (migrations) e a **lógica de negócio** (hooks), que entram aqui
+como cópia tirada de `apps/pocketbase` — a pasta do dev é lida, nunca
+escrita.
 
 | | Dev | Homologação isolada |
 |---|---|---|
@@ -12,28 +12,28 @@ partir de `apps/pocketbase` toda vez que `iniciar-homologacao.ps1` roda
 | Dados (`pb_data`, storage) | `apps/pocketbase/pb_data` | `apps/pocketbase-homolog/pb_data` (própria) |
 | Chave de criptografia | própria (`apps/pocketbase/.env`) | própria e diferente (`.env` aqui) |
 | Superusuário `_superusers` | o que já existir na base dev | criado no 1º boot via `PB_SUPERUSER_EMAIL`/`PB_SUPERUSER_PASSWORD` deste `.env` |
-| Migrations / hooks | fonte original | cópia sincronizada a partir do dev a cada `iniciar-homologacao.ps1` |
+| Migrations / hooks | fonte original | cópia sincronizada a partir do dev |
 | Login operacional (`users`) | `admin@docecuidado.com.br` — registro real do dev | mesmo e-mail (vem da mesma migration copiada), mas é um registro **separado**, em base separada — não é a mesma conta, só o mesmo endereço de e-mail no schema |
 
 ## Por que copiar o binário em vez de usar o mesmo arquivo
 
-O script copia
-`apps/pocketbase/pocketbase.exe` para dentro desta pasta na primeira
-execução. É o mesmo executável (ferramenta, não dado), mantido como cópia
-própria só para esta pasta não depender de nada fora dela para subir.
+Esta pasta tem a sua própria cópia de `pocketbase.exe`, tirada de
+`apps/pocketbase`. É o mesmo executável (ferramenta, não dado), duplicado
+só para a pasta não depender de nada fora dela para subir.
+
+O binário e o `pb_data` não são versionados: um clone novo traz apenas o
+`package.json`, o `.env.example` e este README.
 
 ## Como usar
 
-Os scripts de ciclo de vida ficam em `homologacao/isolada/` (junto dos
-outros scripts de homologação já existentes no projeto), não aqui.
-
-1. Confira/ajuste `apps/pocketbase-homolog/.env` (já vem preenchido com uma
- chave e senha geradas; troque se quiser).
-2. `PowerShell -ExecutionPolicy Bypass -File homologacao\isolada\iniciar-homologacao.ps1`
-3. `PowerShell -ExecutionPolicy Bypass -File homologacao\isolada\resetar-homologacao.ps1`
-4. `PowerShell -ExecutionPolicy Bypass -File homologacao\isolada\semear-homologacao.ps1`
-
-Detalhes de cada script em.
+1. Copie `.env.example` para `.env` e preencha — chave de criptografia
+ própria (`PB_ENCRYPTION_KEY`) e credenciais de superusuário
+ (`PB_SUPERUSER_EMAIL` / `PB_SUPERUSER_PASSWORD`), lidas no primeiro boot.
+ Use valores diferentes dos do dev.
+2. Coloque nesta pasta uma cópia do `pocketbase.exe` de `apps/pocketbase` e
+ as cópias de `pb_migrations/` e `pb_hooks/` que quiser homologar.
+3. `npm run start --prefix apps/pocketbase-homolog` — sobe a instância em
+ `0.0.0.0:8099` com `pb_data/`, migrations e hooks desta pasta.
 
 ## Rodando junto com o dev
 

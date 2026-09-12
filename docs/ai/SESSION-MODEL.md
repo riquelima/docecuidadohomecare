@@ -1,4 +1,4 @@
-# SESSION-MODEL.md — Missão 025 (ISA Conversational Runtime + Session Real)
+# Session Model
 
 ## 1. Objetivo
 

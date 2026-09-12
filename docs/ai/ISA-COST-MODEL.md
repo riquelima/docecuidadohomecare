@@ -1,4 +1,4 @@
-# ISA Cost Model — Missão 038
+# ISA Cost Model
 
 > Modelo de custo do NLU da ISA. Preços **verificados na fonte oficial** em 30/08/2026 (não
 > assumidos de memória — exigência explícita do enunciado, seção 26), via

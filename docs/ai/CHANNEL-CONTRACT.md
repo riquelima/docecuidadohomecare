@@ -1,6 +1,6 @@
-# CHANNEL-CONTRACT.md — Contrato Canônico de Entrada Omnichannel (Missão 012)
+# Contrato Canônico de Entrada Omnichannel
 
-> Módulo: `apps/agent-runtime/src/isa/channel/channelContract.js`. Ver também `ISA-INGRESS-CONTRACT.md` (Missão 011, o contrato que fica IMEDIATAMENTE DEPOIS deste, inalterado).
+> Módulo: `apps/agent-runtime/src/isa/channel/channelContract.js`. Ver também `ISA-INGRESS-CONTRACT.md` — o contrato que fica IMEDIATAMENTE DEPOIS deste.
 
 ## 1. Por que dois contratos (e não um só)
 
@@ -9,13 +9,13 @@ CANAL (bruto) → [channelContract.js — ESTE CONTRATO] → envelope omnichanne
  → paraIsaIngress() → subconjunto isaIngress → isaCore.processarSolicitacao
 ```
 
-O contrato de ingress da ISA (`isaIngress.js`, Missão 011) foi **congelado** por aquela missão e
+O contrato de ingress da ISA (`isaIngress.js`) é **congelado** e
 não sabe nada de `messageId`/`channelMessageId`/`recipient`/`metadata`/idempotência — esses campos
-são responsabilidade exclusiva da camada de CANAL, nunca da ISA. Em vez de alterar o contrato já
-testado da Missão 011 (risco de regressão em 66 testes), a Missão 012 acrescenta este contrato
-ESTRITAMENTE ANTERIOR, e projeta (`paraIsaIngress`) apenas os campos que a ISA já sabia consumir.
+são responsabilidade exclusiva da camada de CANAL, nunca da ISA. Em vez de alterar o contrato de
+ingress, este contrato fica ESTRITAMENTE ANTERIOR a ele e projeta (`paraIsaIngress`) apenas os
+campos que a ISA sabe consumir.
 
-## 2. Campos do contrato (enunciado, seção 1)
+## 2. Campos do contrato
 
 | Campo | Obrigatório | Gerado se ausente | Observação |
 |---|---|---|---|

@@ -1,10 +1,7 @@
-# ICON-SPECIFICATION.md — Especificação do Agente ICON (Missão 015)
+# Especificação do Agente ICON
 
-> Enunciado da Missão 015. Primeiro agente de domínio **operacional** sob a
-> ISA (Missões 011-014 construíram a fundação de canal/identidade; nenhuma
-> delas implementou um agente de domínio real — todos os 7 dominios de
-> `isaRouting.js` eram `registrado:false` até esta missão). ICON valida,
-> pela primeira vez em código, o pipeline completo ISA → DOMAIN AGENT →
+> ICON é um agente de domínio **operacional** sob a ISA. É o agente que
+> exercita, em código, o pipeline completo ISA → DOMAIN AGENT →
 > SERVICE/ENGINE → SALUTIS CORE → RESULT → ISA → RESPONSE → AUDIT.
 
 ## 1. Identidade
@@ -16,18 +13,16 @@
 | camada | `dominio` (`CAMADAS_AGENTE.DOMINIO`, agent-os-core) |
 | parent | ISA |
 | domínio | Contratos, Aditivos, Reajustes (`CONTRACTS`) |
-| autonomiaAtual / autonomiaMaxima | **LOW / LOW** (enunciado, seção 2 e 8 — nasce no teto, nunca acima) |
+| autonomiaAtual / autonomiaMaxima | **LOW / LOW** (nasce no teto, nunca acima) |
 | ativo | `true` (kill switch em memória, sincronizado do banco — mesmo padrão de IOPS/IESC/IWA) |
 | actorId | `agente:icon` |
 | papelRbac | `agente_sistema` (mesma identidade RBAC formal de IOPS/IESC/IWA) |
 | escopo | `iconScope.js` — 6 collections, todas `['read']` (ver `ICON-SECURITY.md` §1) |
-| versão | Missão 015 |
 
-Este é o primeiro registro REAL de ICON no Agent Registry — antes desta
-missão, `AGENT-REGISTRY.md`/`context/AGENTS/ICON.md` continham apenas uma
-especificação v0 (Missão 005), nunca código.
+O ICON tem registro real no Agent Registry; `AGENT-REGISTRY.md` e
+`context/AGENTS/ICON.md` descrevem o mesmo agente no nível de catálogo.
 
-## 2. Responsabilidades (enunciado, seção "Arquitetura")
+## 2. Responsabilidades
 
 1. Consultar contratos (`consultarContrato`).
 2. Localizar contratos (`localizarContratos`, restrito a `numero` ou
@@ -40,12 +35,11 @@ especificação v0 (Missão 005), nunca código.
  suportado, reutiliza o checklist de revisão real do "documento vivo",
  ver `ICON-TOOLS.md` §5).
 6. Preparar futuras operações de geração/envio, sem habilitá-las
- automaticamente nesta missão — o Domain Contract (§3) já está desenhado
- na forma INPUT→PROCESSING→OUTPUT que uma futura tool de escrita
- seguiria; nenhuma tool de escrita foi criada nesta missão nem como stub
- (NÃO FAZER, item 3).
+ automaticamente — o Domain Contract (§3) está desenhado na forma
+ INPUT→PROCESSING→OUTPUT que uma futura tool de escrita seguiria;
+ nenhuma tool de escrita existe, nem como stub.
 
-## 3. Domain Contract (enunciado, seção 3)
+## 3. Domain Contract
 
 ```
 INPUT -> { identidade, contratoId } ou { identidade, criterio }
@@ -66,7 +60,7 @@ OUTPUT -> resultado ESTRUTURADO para a ISA: { ok, estado,...dados }
  não-execução é um ESTADO, nunca uma exceção)
 ```
 
-## 4. Estados reais do domínio (DISCOVERY, CONFIRMADO por leitura de migrations)
+## 4. Estados reais do domínio (CONFIRMADO por leitura de migrations)
 
 - **Contrato** (`contratos`, migration 006 + 056): 6 estados —
  `rascunho → enviado → assinado → vigente → suspenso → encerrado`
@@ -78,22 +72,18 @@ OUTPUT -> resultado ESTRUTURADO para a ISA: { ok, estado,...dados }
  pode ter seu documento vivo em qualquer um desses 8 estados).
 - Ver `ICON-IMPLEMENTATION.md` §2 para o mapeamento completo de campos.
 
-## 5. Autonomia (enunciado, seção 8)
+## 5. Autonomia
 
 ICON pode SOMENTE: consultar, localizar, analisar estado, retornar
 informações autorizadas. Nunca: alterar contrato, gerar contrato final,
 enviar contrato, assinar, cancelar, excluir, nem qualquer ação HIGH/
 CRITICAL. As 5 tools registradas (`ICON-TOOLS.md`) são **todas modo
-`read`** — nenhuma função de escrita existe no código desta missão, nem
-como stub inerte.
+`read`** — nenhuma função de escrita existe no código, nem como stub
+inerte.
 
 ## 6. Estado de implementação
 
-**IMPLEMENTADO E TESTADO.** 6 módulos novos em
-`apps/agent-runtime/src/` (`iconScope.js`, `iconAuthorization.js`,
-`iconAgent.js`, `iconFoundation.js`, `iconTools.js`, `iconIndex.js`) — zero
-alteração em qualquer módulo das Missões 011-014. 61 testes novos, 371
-testes totais no monorepo, todos verdes. Ver `ICON-IMPLEMENTATION.md` e
-`ICON-TESTING` (seção correspondente em `IWA-TESTING.md`-like — nesta
-missão consolidada em `ICON-IMPLEMENTATION.md` §5, por não haver pedido de
-um arquivo `ICON-TESTING.md` separado no enunciado).
+**IMPLEMENTADO.** 6 módulos em `apps/agent-runtime/src/`
+(`iconScope.js`, `iconAuthorization.js`, `iconAgent.js`,
+`iconFoundation.js`, `iconTools.js`, `iconIndex.js`), sem exigir
+alteração nos módulos da fundação ISA. Ver `ICON-IMPLEMENTATION.md`.

@@ -1,4 +1,4 @@
-# WHATSAPP-PROVIDER-DECISION.md — DISCOVER de Provedor WhatsApp (Missão 013)
+# DISCOVER de Provedor WhatsApp
 
 > Enunciado, seção 1: "verificar opções viáveis de integração WhatsApp; avaliar API oficial
 > Meta/WhatsApp e/ou provedor compatível; webhook; autenticação; envio; recebimento; templates;

@@ -1,6 +1,6 @@
 # SIMULAÇÃO B — FALTA E COBERTURA SOB PRESSÃO
 
-| Código / Versão / Data | SIM-B · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | SIM-B · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 | Papel | coordenacao · Duração ~45 min · Ambiente: homologação |
 

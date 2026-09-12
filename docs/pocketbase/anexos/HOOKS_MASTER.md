@@ -1,27 +1,24 @@
 # HOOKS_MASTER — Base de Conhecimento dos Hooks
 
 > Documento de conhecimento gerado por leitura direta de `apps/web/src/hooks/*.js` e
-> dos imports declarados em cada um. Nenhum arquivo de código foi alterado.
-> Origem: TASK-KNOWLEDGE-001, 2026-07-03.
+> dos imports declarados em cada um. Nenhum arquivo de código foi alterado para produzi-lo.
 >
-> **Estado atual do código.** `apps/web/src/hooks/`
-> tem hoje 37 arquivos (excluindo `_to_delete/`), contra as ~23 entradas abaixo — 18
-> hooks novos não documentados aqui (`useAditivos`, `useAsyncAction`, `useCategorias`,
+> **Cobertura parcial:** `apps/web/src/hooks/`
+> tem hoje cerca de 40 arquivos (excluindo `_to_delete/`), contra as ~23 entradas abaixo. Não
+> estão descritos aqui (`useAditivos`, `useAsyncAction`, `useCategorias`,
 > `useContratos`, `useDataTableController`, `useDebouncedValue`, `useDocumentCenter`,
 > `useDocumentFavoritos`, `useDocumentTags`, `useDocumentosArquivos`, `useGlobalSearch`,
 > `useHeaderStatusCounts`, `useLeadCatalogos`, `usePageHeader`, `usePlaceholderCatalog`,
 > `useSdpTemplateRegistry`, `useSmartHeaderData`, `useSmartHeaderPreferences`). Seis
-> hooks documentados abaixo foram confirmados removidos/relocados (marcados
-> `[REMOVIDO]`/`[MOVIDO]` inline). Dado o volume da lacuna, **recomenda-se
-> regeneração completa deste documento**, fora do escopo de uma correção pontual;
-> as entradas que seguem cobrindo hooks ainda ativos não foram reverificadas
-> campo a campo (services/engines citados).
+> hooks descritos abaixo já foram removidos ou relocados e estão marcados
+> `[REMOVIDO]`/`[MOVIDO]` inline. Para cobertura completa, o documento precisa ser
+> regenerado a partir do código.
 
 Convenção: **Responsabilidade**, **Componentes/páginas consumidores**, **Services
 utilizados**, **Engines utilizadas**.
 
 ## `useAdiantamentos.js`
-- **Responsabilidade:** calcular e gerenciar adiantamentos salariais; `calculateSalarioAtendimentos` usa o snapshot financeiro do Atendimento (`DEC-004`), com fallback legado só quando o snapshot está ausente (correção de `BUG-004` desta sprint).
+- **Responsabilidade:** calcular e gerenciar adiantamentos salariais; `calculateSalarioAtendimentos` usa o snapshot financeiro do Atendimento (`DEC-004`), com fallback legado só quando o snapshot está ausente.
 - **Consumidores:** `AdiantamentosPage.jsx`, `AdiantamentoAlertCard.jsx`, `AdiantamentoFormModal.jsx`.
 - **Services:** `cuidadorasService`, `financeiroService` (`adiantamentos`, `recebimentos`), `atendimentosService`.
 - **Engines:** `financialEngine` (`calcAReceberAdiantamento`, `calcSalarioPorShifts`).
@@ -30,14 +27,14 @@ utilizados**, **Engines utilizadas**.
 - **Responsabilidade:** listar/gerenciar alertas gerados pelos `pb_hooks` server-side.
 - **Consumidores:** `AlertasPage.jsx`, `AlertaSummaryCards.jsx`.
 - **Services:** `alertasService`.
-- **Observação `[REMOVIDO — confirmado 04/08/2026]`:** `useAlerts.js` (a variação do Dashboard citada aqui, e a suposta duplicação de nome apontada no relatório de código morto) **não existe mais em `apps/web/src/hooks/`** — a observação sobre nomes quase idênticos está resolvida/obsoleta.
+- **Observação:** `useAlerts.js` — a variação do Dashboard, quase homônima deste hook — **não existe mais em `apps/web/src/hooks/`**; a ambiguidade de nome deixou de existir.
 
 ## `useAtendimentos.js`
 - **Responsabilidade:** CRUD de atendimentos para a tela de Escala.
 - **Consumidores:** `EscalaPage.jsx`, `AtendimentoFormModal.jsx`.
 - **Services:** `atendimentosService`.
 
-## `useChartData.js` **[REMOVIDO — confirmado 04/08/2026]**
+## `useChartData.js` **[REMOVIDO]**
 - Arquivo não existe mais em `apps/web/src/hooks/` (nem em `_to_delete/`).
 
 ## `useContratoDocumentos.js`
@@ -51,7 +48,7 @@ utilizados**, **Engines utilizadas**.
 - **Consumidores:** `PropostaConverterModal.jsx`.
 - **Services:** `pacientesService`.
 - **Lib (não-Engine):** `propostasShared.js` (`TIPOS_ITEM`).
-- **Observação:** este é o ponto de código onde `config_faturamento` já é escrito diretamente pelo fluxo comercial de Propostas, achado do `IMPACT-001` — vale checar consistência com o que `ConfigFinanceiraPage.jsx` grava para o mesmo schema.
+- **Observação:** este é o ponto de código onde `config_faturamento` já é escrito diretamente pelo fluxo comercial de Propostas — vale checar consistência com o que `ConfigFinanceiraPage.jsx` grava para o mesmo schema.
 
 ## `useDespesas.js`
 - **Responsabilidade:** CRUD de despesas administrativas.
@@ -64,11 +61,11 @@ utilizados**, **Engines utilizadas**.
 - **Services:** `documentosService` (`docsGerados`, `docHistorico`).
 - **Engines:** `documentEngine` (`DocumentEngine`, `WORKFLOW_ESTADOS`, `WORKFLOW_TRANSICOES`, `WORKFLOW_COR_CLASSES`).
 
-## `useDocumentos.js` **[MOVIDO — confirmado 04/08/2026]**
-- Arquivo hoje em — consistente com `DocumentosPage.jsx` também ter sido movida para `pages/_to_delete/` (ver `ROUTES_MASTER.md`).
+## `useDocumentos.js` **[REMOVIDO]**
+- O arquivo não existe mais em `apps/web/src/hooks/` — consistente com `DocumentosPage.jsx` também ter saído do roteador (ver [ROUTES_MASTER.md](ROUTES_MASTER.md)).
 
 ## `useEscalaCatalogos.js`
-- **Responsabilidade:** fonte única do catálogo de tipos de atendimento/escala usado nos formulários — introduzido/consolidado nesta sprint (`BUG-001`) para eliminar duplicação de catálogo entre abas do `PacienteFormModal.jsx`.
+- **Responsabilidade:** fonte única do catálogo de tipos de atendimento/escala usado nos formulários — existe para eliminar a duplicação de catálogo entre as abas do `PacienteFormModal.jsx`.
 - **Consumidores:** `PacienteFormModal.jsx`.
 - **Lib (não-Engine):** `modalidadeAtendimento.js` (`TIPOS_ATENDIMENTO` legado).
 - **Observação:** não usa `escalasService` diretamente segundo os imports lidos — mistura catálogo legado (`modalidadeAtendimento.js`) com o catálogo administrável (`turnos`/`tipos_atendimento`/`tipos_escala`/`regras_escala`); vale confirmar se há dupla fonte aqui também.
@@ -80,10 +77,10 @@ utilizados**, **Engines utilizadas**.
 
 ## `useFinancialAnalysis.js`
 - **Responsabilidade:** análises financeiras agregadas para os dashboards.
-- **Consumidores:** `DashboardPage.jsx` (`GestaoFinanceiraPage.jsx`, citada aqui como consumidora, não foi encontrada no código em 04/08/2026 — ver `ROUTES_MASTER.md`/`CODIGO_MORTO_E_VIOLACOES.md`).
+- **Consumidores:** `DashboardPage.jsx`. (`GestaoFinanceiraPage.jsx` já foi consumidora, mas não existe mais no código — ver [ROUTES_MASTER.md](ROUTES_MASTER.md).)
 - **Services:** `atendimentosService`.
 - **Engines:** `financialEngine` (`calcReceitaBruta`, `calcCustoTotalAtendimentos`, `calcMargemBruta`, `calcSaldosAberto`).
-- **`useFinancialMetrics.js` [REMOVIDO — confirmado 04/08/2026]:** não existe mais em `apps/web/src/hooks/`.
+- **`useFinancialMetrics.js` [REMOVIDO]:** não existe mais em `apps/web/src/hooks/`.
 
 ## `useFluxoCaixa.js`
 - **Responsabilidade:** consolidação de fluxo de caixa mensal (entradas/saídas).
@@ -115,7 +112,7 @@ utilizados**, **Engines utilizadas**.
 - **Lib (não-Engine):** `propostasShared.js` (`subtotalItem`, `totalProposta`).
 
 ## `useReajustes.js`
-- **Responsabilidade:** salvar reajuste de valor — intercepta via WorkflowEngine (`REAJUSTE_CONTRATUAL`) com fallback fail-open que escreve diretamente em `pacientes.valor_diario` (achado documentado em `ARQUITETURA_COMERCIAL.md`, Fase C pendente).
+- **Responsabilidade:** salvar reajuste de valor — intercepta via WorkflowEngine (`REAJUSTE_CONTRATUAL`) com fallback fail-open que escreve diretamente em `pacientes.valor_diario` — o reajuste ainda não é ancorado no contrato.
 - **Consumidores:** `ReajusteFormModal.jsx`.
 - **Services:** `contratosService` (`reajustes`), `pacientesService`.
 
@@ -124,15 +121,15 @@ utilizados**, **Engines utilizadas**.
 - **Consumidores:** `RecebimentosPage.jsx`.
 - **Services:** `financeiroService` (`recebimentos`), `pacientesService`, `atendimentosService`.
 - **Engines:** `financialEngine` (`calcReceitaBruta`).
-- **Observação:** confirmado (`IMPACT-001`/`ARQUITETURA_CONTRATOS.md`) — zero referência a `contrato_id`/`config_faturamento`/`competencia` neste hook; é o principal alvo da Fase 2 do `PLANO_MIGRACAO_COMERCIAL.md`.
+- **Observação:** zero referência a `contrato_id`/`config_faturamento`/`competencia` neste hook — a consolidação de recebimento ainda não passa pela regra de faturamento do contrato.
 
 ## `useRelatorios.js`
 - **Responsabilidade:** agregação de dados para a tela de relatórios (paciente, cuidadora, atendimento, alertas, financeiro juntos).
 - **Consumidores:** `RelatoriosPage.jsx`.
 - **Services:** `pacientesService`, `cuidadorasService`, `atendimentosService`, `alertasService`, `financeiroService` (`adiantamentos`, `pagamentos`).
 
-## `useTemplates.js` **[REMOVIDO — confirmado 04/08/2026]**
+## `useTemplates.js` **[REMOVIDO]**
 - Arquivo não existe mais (nem `templatesService.js`, seu service). Fluxo de templates hoje é Document Studio (SDP) — não coberto por esta base.
 
 ## Hooks utilitários (sem domínio de negócio)
-`use-toast.js` (wrapper de notificação `sonner`) — genérico de UI, sem relação com PocketBase/services/engines. `use-mobile.jsx` **[REMOVIDO — confirmado 04/08/2026]**: não existe mais em `apps/web/src/hooks/`.
+`use-toast.js` (wrapper de notificação `sonner`) — genérico de UI, sem relação com PocketBase/services/engines. `use-mobile.jsx` **[REMOVIDO]**: não existe mais em `apps/web/src/hooks/`.

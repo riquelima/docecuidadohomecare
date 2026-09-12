@@ -1,9 +1,9 @@
 # IRMA — Intelligence Resource Master
 
 > **Herda de**: [`GLOBAL`](../GLOBAL/README.md) diretamente (topo da árvore de agentes). Fonte de
-> verdade: `docs/ai/IRMA-SPECIFICATION.md` (Missão 010, especificação consolidada completa),
-> `docs/ai/ARCHITECTURE-IRMA-ISA.md` §2 (topologia), `docs/ai/GOVERNANCE-FREEZE.md` (Missão 010,
-> governança congelada), `docs/ai/AGENT-OS-FOUNDATION.md`.
+> verdade: `docs/ai/IRMA-SPECIFICATION.md` (especificação consolidada completa),
+> `docs/ai/ARCHITECTURE-IRMA-ISA.md` §2 (topologia), `docs/ai/GOVERNANCE-FREEZE.md` (governança
+> congelada), `docs/ai/AGENT-OS-FOUNDATION.md`.
 
 ## Missão
 
@@ -28,8 +28,7 @@ um segundo canal de atendimento.
 IEN (Engenharia/Desenvolvimento), IOP (Operação/Suporte), IQA (Qualidade), Segurança, Dados,
 Automação, Marketing, RH, Jurídico/Compliance, Administrativo — classificação técnica de cada uma em
 `docs/ai/AGENT-TOPOLOGY.md` §7 (AGENTE/SUB-AGENTE/SERVIÇO/WORKFLOW/SKILL/TOOL/DOMÍNIO LÓGICO).
-**Nenhuma implementada nesta missão** — apenas classificadas (Marketing, RH, Jurídico explicitamente
-fora do escopo de implementação da Missão 005).
+**Nenhuma delas está implementada** — todas existem apenas como classificação.
 
 ## Autonomia
 
@@ -40,5 +39,5 @@ agentes (criar/alterar definição de agente) é sempre **CRITICAL** para o Agen
 ## Estado de implementação
 
 **DESIGN.** Nenhum código de IRMA implementado. O `agent-os-core` (Registry/Permission/Tool/Policy)
-criado na Missão 005 é a infraestrutura que uma futura IRMA usaria para exercer Agent Factory e
-Governança — não é IRMA em si.
+é a infraestrutura que uma futura IRMA usaria para exercer Agent Factory e Governança — não é IRMA
+em si.

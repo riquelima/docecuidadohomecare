@@ -39,7 +39,7 @@ tools/
 ├── portao/ portão de validação
 └── seguranca/ varredura de segredo e inspeção de arquivo compactado
 
-scripts/ utilitários de linha de comando
+scripts/ pb.mjs — consulta ao PocketBase pela linha de comando
 docs/ documentação do sistema
 assets/ marca institucional usada pelos templates de documento
 ```
@@ -73,9 +73,12 @@ npm run salutis:status
 | `npm run dev` | front-end + PocketBase |
 | `npm run build` | build de produção do app e do site |
 | `npm run lint` | ESLint |
-| `npm run verificar` | varredura de segredo na árvore versionada |
+| `npm run verificar` | portão rápido: varredura de segredo na árvore versionada e dentro de arquivo compactado |
+| `npm run validar` | portão completo: o portão rápido mais lint e build |
+| `npm run hooks:instalar` | liga o portão rápido no `pre-commit` |
 | `npm run salutis` | Launcher (`start`/`stop`/`status`/`diagnose`) |
 | `npm run site:dev` | só o site institucional |
+| `npm run site:build` | build só do site institucional |
 
 ---
 
@@ -100,6 +103,7 @@ quando há fluxo operacional, `WORKFLOW.md`. O índice está em
 
 ## Requisitos
 
-- Node.js 22 ou 24
+- Node.js 22, 23 ou 24 — o campo `engines` aceita `>=22 <25`; o `.nvmrc` e o CI
+ fixam a 24, que é a versão de referência
 - npm 10 ou superior
 - Windows, Linux ou macOS — o Launcher tem integração adicional no Windows

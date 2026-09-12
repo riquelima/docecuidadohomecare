@@ -2,7 +2,7 @@
 
 | Metadados | |
 |---|---|
-| Código / Versão / Data | TRAIN-ASS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-ASS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 | Perfil | enfermagem (executa) · coordenacao · admin |
 | Pré-requisitos | Trilha 00 · TRAIN-OPS-01/02 (leitura: Pacientes e Workspace) |
 | Avaliação | [AVAL-ASS](../../avaliacoes/AVAL-ASS.md) · [EX-ASS](../../exercicios/EX-ASS.md) |
@@ -59,10 +59,10 @@ Agenda e entrar no custo.
  aqui — e nem no Workspace, que não tem formulário de ocorrência. O caminho é
  **Workspace → Gerar Documento → "Registro de Intercorrência"**, ou a observação
  do atendimento na Escala.
- *Nota de cobertura:* esta tela está funcional e foi validada em navegação real
- nesta auditoria; ela não fez parte do escopo exercitado pela certificação
- GL-002 — reporte qualquer comportamento estranho ao administrador
- (classificação ◐ na Matriz Mestra).
+ *Nota de cobertura:* esta tela está funcional e foi validada em navegação real,
+ mas não fez parte do escopo exercitado pela certificação GL-002 — reporte
+ qualquer comportamento estranho ao administrador (classificação ◐ na Matriz
+ Mestra).
 
 **Boas práticas assistenciais no sistema:** linguagem objetiva e factual (o
 registro é documento); dados clínicos apenas nos campos próprios; documentos

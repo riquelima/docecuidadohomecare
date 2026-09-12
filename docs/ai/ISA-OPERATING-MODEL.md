@@ -1,4 +1,4 @@
-# ISA-OPERATING-MODEL.md — Missão 037C
+# ISA Operating Model
 
 > **CONSOLIDAÇÃO.** Mapeia o pipeline conceitual do enunciado (seção 1) contra as ETAPAs reais de
 > `isaCore.js` (confirmado por grep de todos os comentários `ETAPA N` do arquivo) e formaliza a

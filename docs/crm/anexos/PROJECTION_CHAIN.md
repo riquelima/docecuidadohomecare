@@ -1,6 +1,6 @@
-# PROJECTION_CHAIN.md — Cadeia Oficial de Projeção Comercial
+# Cadeia Oficial de Projeção Comercial
 
-> 2026-07-13 · Criado na E2.4-Financeiro por recomendação do product owner. **Referência visual única da cadeia** — toda auditoria de espelhamento começa por este documento. Regras-mãe: Princípio do Espelhamento (`ARQUITETURA_ESPELHAMENTO_CENARIO_APROVADO.md`) + REGRA PROIBITIVA (`ENGINE_BOUNDARIES.md`): é proibido copiar manualmente qualquer campo comercial — sempre pelo Projection Engine, sempre `espelharOrigemNoDestino`.
+> 2026-07-13 · Criado na E2.4-Financeiro por recomendação do product owner. **Referência visual única da cadeia** — toda verificação de espelhamento começa por este documento. Regras-mãe: o Princípio do Espelhamento (§"Regras da cadeia" abaixo) e a REGRA PROIBITIVA de `docs/governanca/ENGINE_BOUNDARIES.md`: é proibido copiar manualmente qualquer campo comercial — sempre pelo Projection Engine, sempre `espelharOrigemNoDestino`.
 
 ```
 Pricing
@@ -29,12 +29,14 @@ Ramificações planejadas a partir do Contrato (nascem nas próximas fases):
  Contrato ─► Documento espelharContratoNoDocumento (E2.4-Documento)
 ```
 
-## Tabela oficial da cadeia
+## Saltos com engine e método nomeados
 
-| # | Salto | Engine responsável | Método oficial | Consumidores | Doc/ADR | Teste permanente |
-|---|---|---|---|---|---|---|
-| 3 | Cenário → Proposta (espelho) | **commercialProjectionEngine** | `espelharCenarioNaProposta` (açúcar de №2) | idem | E0 | idem |
-| 8* | Contrato → PAD / Escalas / Documento | **commercialProjectionEngine** (planejado) | `espelharContratoNoPAD/NaEscala/NoDocumento` | (fases E2.4 seguintes, cada uma homologada) | pendente | nascem com a fase |
+Os números seguem a ordem dos saltos do diagrama acima.
+
+| # | Salto | Engine responsável | Método oficial | Doc/ADR |
+|---|---|---|---|---|
+| 3 | Cenário → Proposta (espelho) | **commercialProjectionEngine** | `espelharCenarioNaProposta` | E0 |
+| 8* | Contrato → PAD / Escalas / Documento | **commercialProjectionEngine** (planejado) | `espelharContratoNoPAD`/`NaEscala`/`NoDocumento` | pendente — nasce com cada fase E2.4 |
 
 ## Regras da cadeia
 

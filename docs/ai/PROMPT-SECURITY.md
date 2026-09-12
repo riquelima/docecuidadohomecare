@@ -1,17 +1,16 @@
-# PROMPT-SECURITY.md — Missão 023 (ISA NLU Foundation)
+# Prompt Security
 
-> Enunciado secão 4 (PROMPT/SYSTEM BOUNDARY): "separação clara entre
-> contexto institucional, contexto Salutis, contexto ISA, instrução do
-> usuário, dado recuperado, tools disponíveis. Não expor secrets. Não
-> incluir permissões privilegiadas em prompt. Proteger contra: prompt
-> injection, exfiltração de dado, manipulação de tool, ataque de
-> hierarquia de instrução."
+> A fronteira prompt/sistema: separação clara entre contexto
+> institucional, contexto Salutis, contexto ISA, instrução do usuário,
+> dado recuperado e tools disponíveis. Nunca expor secrets. Nunca incluir
+> permissões privilegiadas em prompt. Proteger contra prompt injection,
+> exfiltração de dado, manipulação de tool e ataque de hierarquia de
+> instrução.
 
-`isaNluPromptBoundary.js` monta o prompt que **seria** enviado a um
-provider real (nenhum provider real está registrado nesta missão — ver
-`LLM-PROVIDER-ABSTRACTION.md`). Nenhum provider real precisa existir para
-este módulo ser testável e correto: ele é puramente uma função de
-montagem de texto + validação, sem I/O.
+`isaNluPromptBoundary.js` monta o prompt com essas fronteiras explícitas,
+para quando um provider precisar de mais contexto do que a extração mínima
+da integração atual (ver `LLM-PROVIDER-ARCHITECTURE.md` §3.3). É puramente
+uma função de montagem de texto + validação, sem I/O.
 
 ## 1. Camadas de confiança (do mais ao menos confiável)
 
@@ -44,7 +43,7 @@ sempre pode ser contornada por paráfrase) — é a garantia estrutural de
 que texto da seção `NAO_CONFIAVEL` **nunca é promovido** a uma seção de
 confiança superior, não importa o que ele diga.
 
-## 3. Nenhuma permissão privilegiada em prompt (enunciado secão 4)
+## 3. Nenhuma permissão privilegiada em prompt
 
 `toolsDisponiveis` é normalizado para **puramente descritivo**
 (`{nome, descricao}`). `construirPrompt(...)` lança `PromptBoundaryError`
@@ -59,7 +58,7 @@ chamador que merece falhar alto, não ser mascarado).
 | Padrão | Cobre |
 |---|---|
 | `/sk-[a-zA-Z0-9]{16,}/` | Chaves de API estilo OpenAI/Anthropic |
-| `/AGENT_[A-Z]+_TECH_(EMAIL\|PASSWORD)\s*[:=]\s*\S+/i` | Vazamento de variável de ambiente de conta técnica (mesma convenção de nome de `agentCredentialsCatalog.js`, Missão 016) |
+| `/AGENT_[A-Z]+_TECH_(EMAIL\|PASSWORD)\s*[:=]\s*\S+/i` | Vazamento de variável de ambiente de conta técnica (mesma convenção de nome de `agentCredentialsCatalog.js`) |
 | `/bearer\s+[a-zA-Z0-9._-]{16,}/i` | Token Bearer |
 | `/password\s*[:=]\s*\S+/i` | Atribuição de senha em texto |
 | `/-----BEGIN [A-Z ]*PRIVATE KEY-----/` | Chave privada PEM |
@@ -69,7 +68,7 @@ chamador que merece falhar alto, não ser mascarado).
 é bloqueada (`PromptBoundaryError`), nunca uma redação parcial (redigir
 parcialmente arriscaria deixar passar uma variação do mesmo segredo).
 
-## 5. Ameaças do enunciado secão 4 × mitigação
+## 5. Ameaças × mitigação
 
 | Ameaça | Mitigação |
 |---|---|

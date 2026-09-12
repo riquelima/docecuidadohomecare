@@ -42,11 +42,11 @@ Centralizar o valor visual em três camadas, com acesso unidirecional (component
 
 ## Alternativas descartadas
 
-Informação não recuperável nesta cópia do projeto — os comentários de código registram a decisão final e a regra de governança (D1–D8, D21), mas não preservam um registro textual das alternativas consideradas e rejeitadas para a estrutura de camadas. Diferente de ADR-DS-008/009/010/011 (que têm seção "Alternativas consideradas" explícita no próprio texto), nenhum arquivo-fonte localizado nesta auditoria transcreve as opções descartadas para esta decisão fundacional.
+Informação não recuperável nesta cópia do projeto — os comentários de código registram a decisão final e a regra de governança (D1–D8, D21), mas não preservam um registro textual das alternativas consideradas e rejeitadas para a estrutura de camadas. Diferente de ADR-DS-008/009/010/011 (que têm seção "Alternativas consideradas" explícita no próprio texto), nenhum arquivo-fonte do projeto transcreve as opções descartadas para esta decisão fundacional.
 
 ## Consequências
 
-- Toda nova família de componente nasce obrigada a consumir tokens de Camada 3 — nunca valor cru — sob pena de falhar `ct-ds-01`.
+- Toda nova família de componente nasce obrigada a consumir tokens de Camada 3 — nunca valor cru.
 - Uma eventual quarta camada, ou uma exceção de acesso direto à Camada 1/2 por um componente, exigiria uma nova ADR, pelo mesmo princípio que rege as demais decisões desta série (nenhuma mudança estrutural sem registro).
 - O modo white-label permanece opt-in e nunca é acionado pelo produto padrão (Salutis Care OS usa exclusivamente o modo Institucional).
 
@@ -58,4 +58,4 @@ Informação não recuperável nesta cópia do projeto — os comentários de c�
 
 ---
 
-**Nota de proveniência (Etapa 5, 2026-07-31):** este documento é uma reconstrução controlada, autorizada pelo Product Owner após as Etapas 1 e 2 desta consolidação documental terem confirmado que `ADR-DS-001` é citada por 12 arquivos do projeto (código-fonte e testes) mas não existe como arquivo nesta cópia do repositório. O conteúdo acima foi derivado exclusivamente dos comentários de código, do README do Design System e do padrão de escrita já estabelecido por `ADR-DS-008` a `ADR-DS-011`. Nenhuma decisão nova foi criada; nenhuma arquitetura foi reinterpretada.
+**Nota de proveniência (2026-07-31):** este documento é uma reconstrução controlada, autorizada pelo Product Owner: `ADR-DS-001` era citada por 12 arquivos do projeto mas não existia como arquivo. O conteúdo acima foi derivado exclusivamente dos comentários de código, do README do Design System e do padrão de escrita já estabelecido por `ADR-DS-008` a `ADR-DS-011`. Nenhuma decisão nova foi criada; nenhuma arquitetura foi reinterpretada.

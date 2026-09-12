@@ -1,6 +1,6 @@
 # Cards — Família 4
 
-**DS v1.0.0** · Especificação: Biblioteca Cap. 5 · `API_REFERENCE.md` §4
+**DS v1.0.0** · Biblioteca Cap. 5
 Decisões: [ADR-DS-002](../../../../../../docs/design-system/adrs/ADR-DS-002-Theme-Global-Como-Editor-de-Tokens.md) · [E-02](../../../../../../docs/design-system/anexos/EMENDAS_FUNDACAO.md)
 
 ## Objetivo
@@ -59,7 +59,7 @@ Todos compõem `Card` — nenhum reimplementa a superfície. Mudar o raio do car
 />
 ```
 
-**O sinal é um ponto junto ao rótulo — nunca uma barra.** O Turno 4 removeu a barra de 3px daqui porque ela pesava mais que o próprio dado: *um alerta nunca é maior que o dado que ele qualifica*. O ponto é o `StatusDot` da família 3, **composto**, não recriado — um sinal, um tamanho, em todo o produto.
+**O sinal é um ponto junto ao rótulo — nunca uma barra.** O sinal deixou de ser uma barra de 3px porque a barra pesava mais que o próprio dado: *um alerta nunca é maior que o dado que ele qualifica*. O ponto é o `StatusDot` da família 3, **composto**, não recriado — um sinal, um tamanho, em todo o produto.
 
 **Proibido:** barra como sinal de alerta · KPI sem unidade (avisa em dev) · gradiente de fundo.
 
@@ -69,7 +69,7 @@ Card com `onClick` vira alvo operável por teclado — `role="button"`, `tabInde
 
 ## WarningCard — o filete de 3px
 
-Filete de acento lateral na cor do tom, resto neutro. É **outro dispositivo** que a borda de contorno: a regra "1px sempre, 2px só em foco" do Cap. 2.7 trata de contorno; este é acento de mensagem, e existe em `WarningCard`, `Alert` e `Toast`. Registrado em [E-02](../../../../../../docs/design-system/anexos/EMENDAS_FUNDACAO.md) — aguardando ratificação.
+Filete de acento lateral na cor do tom, resto neutro. É **outro dispositivo** que a borda de contorno: a regra "1px sempre, 2px só em foco" do Cap. 2.7 trata de contorno; este é acento de mensagem, e existe em `WarningCard`, `Alert` e `Toast`. Registrado em [E-02](../../../../../../docs/design-system/anexos/EMENDAS_FUNDACAO.md).
 
 `tone` tem duas famílias, nunca combinadas no mesmo card:
 
@@ -119,7 +119,7 @@ O estado vazio é a **primeira tela** de todo cliente novo, não uma exceção. 
 
 `action` é obrigatório: empty state sem saída é beco. É também a única aparição autorizada de gradiente em área de conteúdo (`--ds-gradient-quiet`).
 
-## Estado interativo (`interactive`, Wave 8b)
+## Estado interativo (`interactive`)
 
 ```jsx
 <Card interactive onClick={() => abrirDetalhe(id)}>
@@ -132,7 +132,7 @@ decreto, inclusive para sinalizar interação. `interactive` resolve isso com o 
 vocabulário da superfície: destaque de hover vem de **borda** (escurece) e **fundo**
 (tinta neutra), nunca de elevação por sombra. O anel de foco (2px, só em `:focus-visible`) usa a
 mesma cor do `Button`. Sem `interactive`, `onClick` continua passando direto — nenhuma
-affordance nova, comportamento idêntico ao de antes desta prop.
+affordance nova.
 
 **Hover padronizado (SDP-PO-015, 2026-08-16):** todo card `interactive` ganha, além do
 reforço de borda/fundo, um nudge vertical de 1px (`hover:-translate-y-px`) — a mesma
@@ -141,18 +141,17 @@ versão mais pronunciada por ser um bloco maior), sem crescer o card nem desloca
 vizinhos. `motion-reduce:` zera a transição e o deslocamento. Card **informativo** (não
 clicável, mas com destaque sutil ao passar o mouse) usa `CARD_INFORMATIVO` — só reforço de
 borda, sem `cursor-pointer` nem anel de foco, composição manual no ponto de uso (não é uma
-prop nova do `Card` nesta rodada).
+prop do `Card`).
 
 **Exige `onClick`** — `interactive` sem `onClick` avisa em desenvolvimento (card
 "clicável" sem ação não faz sentido) e não recebe `role`/`tabIndex`. Com os dois,
-o card vira alvo operável por teclado (Enter/Espaço), mesma regra que já valia só
-para o `KpiCard` (Cap. 14: qualquer alvo clicável precisa ser operável por teclado) —
-agora disponível em qualquer `Card`.
+o card vira alvo operável por teclado (Enter/Espaço), mesma regra do Cap. 14:
+qualquer alvo clicável precisa ser operável por teclado.
 
 ## Acessibilidade
 
-- `Card` é `<section>`; cabeçalho é `<header>`, rodapé é `<footer>`. Com `interactive`
- (Wave 8b), o host vira `<div role="button">` — achado de axe-core: `role="button"` num
+- `Card` é `<section>`; cabeçalho é `<header>`, rodapé é `<footer>`. Com `interactive`,
+ o host vira `<div role="button">` — `role="button"` num
  `<section>` viola `aria-allowed-role` (ARIA só permite esse papel em elemento
  genérico); sem `interactive`, o host continua `<section>`, sempre;
 - `SummaryCard` usa `<dl>/<dt>/<dd>` — pares rótulo/valor são lista de definição;
@@ -160,8 +159,6 @@ agora disponível em qualquer `Card`.
 - `Sparkline` tem `role="img"` e rótulo acessível — gráfico sem nome não informa;
 - `CardSkeleton` é `aria-hidden`: o texto de carregamento pertence ao container ("Carregando pacientes");
 - card clicável é operável por teclado.
-
-Verificado com jest-axe em todos os componentes e na matriz completa.
 
 ## Correto / incorreto
 

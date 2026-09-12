@@ -131,32 +131,32 @@ Resultado: árvore semântica validada — sem HTML, sem CSS, sem marca embutida
 
 | Operação | Contrato resumido |
 |---|---|
-| `gerarDocumento(templateRef, contexto, opções)` | Carrega template **publicado** do Registry → gancho pré `podeGerarDocumento` (slot injetável, permissivo por padrão; desde o C26/PD-03 nenhum consumidor o preenche — a função homônima do `operationalStateEngine` foi removida do produto) → Placeholder Engine → validação → **materialização** (tríade G-AR08, ver nota abaixo) → registro em `documentos_gerados` (negócio) → evento `documentoGerado` (SC-ARQ-07). Falha em qualquer etapa aborta a geração (fail-closed) |
-| `renderizar(árvore | documentoRef, destino, opções)` | Delega ao Render Engine com CompanyTheme resolvido; sem CompanyTheme → `ERR_BRAND_AUSENTE` (SC-ARQ-05). Nota (DDS-0.7A, achado AR-25): renderizar árvore **não materializada** é operação de projeção/preview — não passa pelos ganchos de `gerarDocumento`, não registra documento e não gera efeitos de negócio |
+| `gerarDocumento(templateRef, contexto, opções)` | Carrega template **publicado** do Registry → gancho pré `podeGerarDocumento` (slot injetável, permissivo por padrão; nenhum consumidor o preenche, e a função homônima do `operationalStateEngine` não faz parte do produto) → Placeholder Engine → validação → **materialização** da tríade (ver §3.0.1) → registro em `documentos_gerados` (negócio) → evento `documentoGerado` (SC-ARQ-07). Falha em qualquer etapa aborta a geração (fail-closed) |
+| `renderizar(árvore \| documentoRef, destino, opções)` | Delega ao Render Engine com CompanyTheme resolvido; sem CompanyTheme → `ERR_BRAND_AUSENTE` (SC-ARQ-05). Renderizar árvore **não materializada** é operação de projeção/preview — não passa pelos ganchos de `gerarDocumento`, não registra documento e não gera efeitos de negócio |
 | `exportar(documentoRef, formato, opções)` | Delega ao Export Engine (`11_EXPORT_ENGINE.md`) |
 | `imprimir(documentoRef, opções)` | Delega ao Print Engine (`12_PRINT_ENGINE.md`) |
-| `explicar(documentoRef | resultadoGeracao)` | Explicabilidade de geração/transição (herda `explainer` legado — matriz §1.1) |
+| `explicar(documentoRef \| resultadoGeracao)` | Explicabilidade de geração/transição (herda `explainer` legado — matriz §1.1) |
 | Workflow de estados do documento gerado | Preserva o workflow de 8 estados do motor legado; transições disparam `businessRulesEngine` (SC-ARQ-07) |
 
 A API também expõe as portas de consulta que o Studio consome (listar templates via Registry, listar documentos gerados, catálogo de placeholders) — sempre sem expor collections.
 
-### 3.0.1 Materialização do documento gerado (G-AR08 — resolução de gate, B8)
+### 3.0.1 Materialização do documento gerado
 
-> Resolução aditiva (SC-VER-02 MINOR — nenhuma cláusula `SC-*` alterada), autorizada pelo PO em 2026-07-14. Fonte: achado **AR-08** e pendência nomeada em `DDS0_7A_CONSISTENCY_REVIEW.md` §3. Adota literalmente o caminho já recomendado na review ("snapshot do CompanyTheme por geração é o caminho mais simples e elimina a dependência de re-render histórico").
+> Contrato aditivo ao §3 (SC-VER-02 MINOR — nenhuma cláusula `SC-*` alterada). A escolha de fundo é o snapshot do CompanyTheme por geração: é o caminho mais simples e elimina a dependência de re-render histórico.
 
 `gerarDocumento` materializa exatamente a **tríade** abaixo — nunca menos, nunca HTML como fonte (CT-07):
 
 1. **Árvore resolvida imutável** — saída do Placeholder Engine (`10` §3 Etapa 4), já com valores materializados; é o registro canônico do que foi emitido.
 2. **Referência de versões** — `{ versaoDDS, template: { id, versao }, marca: { snapshot } }`. A "versão de marca" citada em `07_BRAND_LAYER.md` §3.3 fica definida aqui: é o **snapshot integral e imutável do CompanyTheme resolvido no instante da geração** (não uma referência a `organization_settings`, que muda com o tempo) — elimina a dependência de re-render histórico contra dados que podem já ter mudado. `origem` (`07` §2) é preservada dentro do snapshot para auditoria, mas o conteúdo do snapshot é a fonte de reprodução fiel, não uma segunda leitura futura de `organization_settings`.
-3. **Artefato de emissão** — referência ao arquivo exportado (ex.: PDF arquivado). A **produção** do artefato é do Export Engine (B9, fora do escopo do B8); `gerarDocumento` no B8 reserva o campo (`artefatoEmissao: null` até o B9 preencher) sem bloquear a materialização dos itens 1-2.
+3. **Artefato de emissão** — referência ao arquivo exportado (ex.: PDF arquivado). A **produção** do artefato é do Export Engine; `gerarDocumento` apenas reserva o campo (`artefatoEmissao: null` até o Export preencher), sem bloquear a materialização dos itens 1-2.
 
-Esta tríade é o que `registrarDocumentoGerado` (porta injetável do B8 — collections de negócio `documentos_gerados` permanecem fora da SDP, SC-ARQ-08) recebe para persistir; o B8 não grava na collection de negócio diretamente (essa integração real é do B10/Ata, primeiro consumidor).
+Esta tríade é o que `registrarDocumentoGerado` — porta injetável, porque as collections de negócio `documentos_gerados` ficam fora da SDP (SC-ARQ-08) — recebe para persistir. A Document API nunca grava na collection de negócio diretamente.
 
-## 3.1 Operações de ciclo de vida de template e componente (G-AR04 — resolução de gate, B8)
+## 3.1 Operações de ciclo de vida de template e componente
 
-> Resolução aditiva (SC-VER-02 MINOR — nenhuma cláusula `SC-*` alterada), autorizada pelo PO em 2026-07-14 para destravar o B8. Fonte: achado **AR-04** (`DDS0_7_ARCHITECTURE_REVIEW.md`) e pendência nomeada em `DDS0_7A_CONSISTENCY_REVIEW.md` §3 ("primeiro ato da DDS-1"). Transforma a recomendação já homologada em contrato executável — nenhuma decisão arquitetural nova.
+> Contrato aditivo ao §3 (SC-VER-02 MINOR — nenhuma cláusula `SC-*` alterada).
 
-O §3 acima especifica geração/renderização/exportação/impressão, mas era omisso quanto à gestão do próprio template — lacuna que atingia o primeiro entregável da DDS-1 (a Ata). As operações abaixo fecham essa lacuna, delegando integralmente ao Template Registry (`09_TEMPLATE_REGISTRY.md`):
+O §3 acima especifica geração, renderização, exportação e impressão; a gestão do próprio template é especificada aqui, delegando integralmente ao Template Registry (`09_TEMPLATE_REGISTRY.md`):
 
 | Operação | Contrato resumido |
 |---|---|
@@ -168,7 +168,7 @@ O §3 acima especifica geração/renderização/exportação/impressão, mas era
 | `obterTemplate(id, opcoes)` | Template completo (árvore + metadados) por id; respeita permissão `visualizar` |
 | `historicoTemplate(id)` | Trilha completa de versões (autor, data, motivo, snapshot) — insumo de `explicar()` |
 
-Permissões (`09` §2): cada operação acima checa o papel do solicitante contra `permissoes` do template (`visualizar`/`editar`/`gerar`/`publicar`); ausência de permissão é `ERR_PERMISSAO_NEGADA`, fail-closed — nunca acesso silenciosamente ampliado. Gestão de **componentes** (versionamento SC-CMP-06) permanece leitura — a Component Library é catálogo fechado da v1.0 (`05`); a Document API apenas expõe `VERSOES_COMPONENTES` via `explicar()`/manifesto do template, sem operação de escrita (não há "registrar componente" na v1.0 — divergência a avaliar em v1.1+ se o PO decidir abrir a Library a extensões dinâmicas).
+Permissões (`09` §2): cada operação acima checa o papel do solicitante contra `permissoes` do template (`visualizar`/`editar`/`gerar`/`publicar`); ausência de permissão é `ERR_PERMISSAO_NEGADA`, fail-closed — nunca acesso silenciosamente ampliado. Gestão de **componentes** (versionamento SC-CMP-06) permanece leitura — a Component Library é catálogo fechado da v1.0 (`05`); a Document API apenas expõe `VERSOES_COMPONENTES` via `explicar()`/manifesto do template, sem operação de escrita: não existe "registrar componente" na v1.0, e abrir a Library a extensões dinâmicas exigiria uma nova versão do DDS.
 
 ## 4. O que a API nunca faz
 

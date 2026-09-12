@@ -1,6 +1,6 @@
-# AGENT-CATALOG.md — Catálogo de Navegação Rápida (Missão 009)
+# Catálogo de Agentes
 
-> **NOVO.** Índice enxuto de toda UNIDADE DE INTELIGÊNCIA e frente corporativa já classificada no
+> Índice enxuto de toda UNIDADE DE INTELIGÊNCIA e frente corporativa já classificada no
 > Salutis Agent OS — uma linha por item, para localizar rapidamente onde está o detalhe. Para o
 > registro técnico completo (campos por agente), ver [`AGENT-REGISTRY.md`](AGENT-REGISTRY.md). Para a
 > diferença entre as categorias abaixo, ver [`AGENT-TAXONOMY.md`](AGENT-TAXONOMY.md). Nenhum dado
@@ -32,7 +32,7 @@
 
 | Código | Nome expandido | Classificação técnica | Status |
 |---|---|---|---|
-| IEN | Engenharia & Desenvolvimento | DOMÍNIO LÓGICO | Em atividade (é o próprio trabalho desta missão) |
+| IEN | Engenharia & Desenvolvimento | DOMÍNIO LÓGICO | Em atividade (é a própria construção da plataforma) |
 | IOP | Operação & Suporte | DOMÍNIO LÓGICO | Sem massa de decisão automatizável mapeada |
 | IQA | Qualidade | WORKFLOW/SKILL | Aplicado a cada agente novo (shadow + métricas) |
 | IMG | Marketing & Growth | DOMÍNIO LÓGICO | Fora do escopo de implementação |
@@ -45,13 +45,13 @@
 ## Legenda de status
 
 - **SPECIFICATION ONLY** — arquitetura/especificação existe; nenhum código de agente implementado.
-- **IMPLEMENTADO (shadow)** — código real em produção-piloto, autonomia LOW, zero side effect,
- validado por teste automatizado; validação pontual contra ambiente real feita na Missão 008
- (não é validação estatística — ver `SHADOW-METRICS.md`).
+- **IMPLEMENTADO (shadow)** — código real em produção-piloto, autonomia LOW, zero side effect. A
+ validação contra ambiente real é pontual, não estatística — os limiares numéricos que precisam
+ ser atingidos para sair do shadow estão em [`SHADOW-EXIT-CRITERIA.md`](SHADOW-EXIT-CRITERIA.md).
 - **NÃO NASCIDO** — nem sequer especificado em detalhe; aguarda pré-requisito de nascimento (Service
  de negócio subjacente em código real, `AGENT-LIFECYCLE.md`).
 
-## Contagem (Missão 009, CONFIRMADO)
+## Contagem
 
 9 AGENT (2 implementados: IOPS, IESC), 1 SUB-AGENT especificado (IWA) + 2 futuros não nascidos, 9
 frentes corporativas classificadas (0 são AGENT). Total de entradas no Agent Registry V1: 19.

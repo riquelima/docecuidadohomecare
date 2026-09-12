@@ -10,9 +10,9 @@
 
 ## Contexto
 
-A Fase 8 entregou a infraestrutura de camada e disse, em D53 e D54, o que
+A ADR-DS-005 entregou a infraestrutura de camada e disse, em D53 e D54, o que
 ficava para quem construísse `Dialog`: a armadilha de foco e o primeiro uso
-real do bloqueio de rolagem. Esta fase constrói exatamente isso.
+real do bloqueio de rolagem. É o que esta família constrói.
 
 O ERP tem **50 telas** que dependem de `BaseModal` ou `ui/dialog`.
 
@@ -29,7 +29,7 @@ prender `Tab` numa camada não-modal é defeito de acessibilidade (D53), então
 prender foco é propriedade do que é **modal** — e modal é este componente. A
 infraestrutura segue intocada.
 
-CT-DS-03 falha se `useFocusTrap` vazar para qualquer barrel.
+`useFocusTrap` não sai por nenhum barrel.
 
 ---
 
@@ -51,10 +51,10 @@ diálogos do ERP nasce de um botão e não precisa que a tela guarde esse estado
 
 ## D59 — Modal fecha no PRÓPRIO VÉU, não em "qualquer coisa fora"
 
-Esta é a decisão mais importante da fase, e ela veio de um defeito real.
+Esta é a decisão mais importante desta família, e ela veio de um defeito real.
 
-Depois que o `BaseModal` passou a usar esta família, um teste existente
-(`NovoTemplateModal`) quebrou. A causa: um `Select` **legado** (Radix) dentro
+Depois que o `BaseModal` passou a usar esta família, o `NovoTemplateModal`
+quebrou. A causa: um `Select` **legado** (Radix) dentro
 de um diálogo renderiza suas opções no portal **dele**, fora do painel do
 diálogo. Com a regra genérica de "clique fora do painel", clicar numa opção
 contava como clique fora — e o diálogo fechava antes de a escolha acontecer.
@@ -97,14 +97,14 @@ Aninhar o palco dentro do véu faria o diálogo inteiro herdar a opacidade de
 50% e nascer translúcido. São dois elementos irmãos na mesma parada de
 z-index: o véu pinta, o palco centraliza.
 
-Verificado em navegador: véu com `opacity: 0.5`, painel com `opacity: 1`.
+Véu com `opacity: 0.5`, painel com `opacity: 1`.
 
 ---
 
 ## D62 — `aria-describedby` só existe quando há descrição
 
 Um `aria-describedby` apontando para um `id` inexistente é atributo pendurado:
-o axe acusa e o leitor de tela ignora em silêncio.
+é marcação inválida, e o leitor de tela a ignora em silêncio.
 
 `Dialog.Description` anuncia a própria existência **em efeito**, e o painel só
 passa a apontar para ela depois. A alternativa — mutar o contexto durante a
@@ -133,8 +133,7 @@ desenhava um botão de fechar (X) sozinho. O do Design System não desenha o que
 não foi pedido. Sem uma linha explícita, 50 modais perderiam o X.
 
 **Risco assumido:** 50 telas mudam de camada de uma vez, e nenhuma delas tem
-verificação visual individual possível hoje. Build, ESLint e as 3.223 provas
-da suíte passam; a verificação visual é do time.
+verificação visual individual. A conferência visual é do time.
 
 ---
 
@@ -148,22 +147,21 @@ comportamentos que o `BaseModal` só tinha porque o Radix os trazia.
 **Custo.** 18 tokens de camada 3 (6 literais autorizados), 9 exports públicos
 (51 → 60), uma família a mais no manifesto.
 
-**Achado que vale para as próximas fases.** Camadas de sistemas diferentes não
+**Achado que vale para as próximas famílias.** Camadas de sistemas diferentes não
 se compõem sozinhas: enquanto houver overlay legado no produto, toda camada
 nova precisa decidir o que conta como "fora". Para modal, a resposta é o véu.
 
 **Pendências.** `AlertDialog`, `Popover`, `Tooltip`, `Drawer` e `ContextMenu`
-continuam fora — cada um exige a sua fase e o seu ADR.
+continuam fora — cada um exige o seu próprio ADR.
 
 ---
 
 ## Anexo — Trava de fronteira do contrato de API pública
 
-O contrato de API pública (CT-DS-03) trava explicitamente, por nome, que nenhuma
-outra família de camada seja publicada sem ADR própria: uma lista nomeada de
-proibidos (`Popover`, `Overlay`, `Portal`, `Tooltip`, `Drawer`, `Sheet`, `Combobox`,
-`Autocomplete`, `ContextMenu`, `MultiSelect`, `AlertDialog`) falha o teste se
-qualquer um desses nomes aparecer nos exports públicos ou internos. Remover um nome
-dessa lista é, por construção, um evento que exige a mesma decisão registrada que
-produziu esta ADR — foi esse mecanismo que, mais tarde, forçou a existência da
-ADR-DS-008 quando `DatePicker` precisou sair da lista de proibidos.
+O contrato de API pública mantém, por nome, a lista das famílias de camada que não
+podem ser publicadas sem ADR própria: `Popover`, `Overlay`, `Portal`, `Tooltip`,
+`Drawer`, `Sheet`, `Combobox`, `Autocomplete`, `ContextMenu`, `MultiSelect` e
+`AlertDialog`. Nenhum desses nomes aparece nos exports públicos ou internos.
+Remover um nome dessa lista é, por construção, um evento que exige a mesma decisão
+registrada que produziu esta ADR — foi esse mecanismo que, mais tarde, forçou a
+existência da ADR-DS-008 quando `DatePicker` precisou sair da lista de proibidos.

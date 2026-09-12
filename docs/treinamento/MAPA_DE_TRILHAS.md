@@ -1,6 +1,6 @@
 # MAPA DE TRILHAS — por perfil real do sistema
 
-| Código / Versão / Data | TRAIN-MAP-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-MAP-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 As trilhas espelham os **8 perfis reais** (`lib/permissions.js` — ver

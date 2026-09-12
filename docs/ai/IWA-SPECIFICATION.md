@@ -1,4 +1,4 @@
-# IWA-SPECIFICATION.md — Identidade do Agente IWA (Missão 013)
+# Identidade do Agente IWA
 
 > Enunciado, seção 2 ("IWA IDENTITY"). Módulo: `apps/agent-runtime/src/isa/channel/whatsapp/
 > iwaFoundation.js` (mirror exato de `isaFoundation.js`, Missão 011 — mesmo padrão de registro,

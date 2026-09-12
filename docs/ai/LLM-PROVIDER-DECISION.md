@@ -1,27 +1,27 @@
-# LLM-PROVIDER-DECISION.md — Missão 024 (Real LLM Provider)
+# LLM Provider Decision
 
-> Resolve PD-51 (Missão 023, `DECISIONS.md` §68): escolher e registrar um
-> provider real de NLU/LLM para a ISA. Pesquisa realizada em 28/08/2026 —
-> preços e nomes de modelo de LLM mudam com frequência; revalidar antes de
-> qualquer decisão de compra recorrente. Fontes citadas em cada linha.
+> Resolve PD-51 (`DECISIONS.md` §68): qual provider real de NLU/LLM a ISA
+> usa, e por quê. Pesquisa realizada em 28/08/2026 — preços e nomes de
+> modelo de LLM mudam com frequência; revalidar antes de qualquer decisão
+> de compra recorrente. Fontes citadas em cada linha.
 
-## 1. Providers avaliados (mínimo 3, enunciado secão 1)
+## 1. Providers avaliados
 
 | | Anthropic Claude | OpenAI | Google Gemini |
 |---|---|---|---|
 | Modelo candidato (mais barato/rápido com tool use) | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) | GPT-5-mini | Gemini 3.5 Flash-Lite |
 | Custo (entrada/saída, por MTok) | US$1 / US$5 [[1]](https://platform.claude.com/docs/en/about-claude/pricing) | US$0,25 / US$2 [[2]](https://inworld.ai/models/openai-gpt-5-mini) | US$0,30 / US$2,50 [[3]](https://ai.google.dev/gemini-api/docs/pricing) |
-| Latência | Mais rápido da própria família Claude [[1]] | Tier "mini", baixa latência (INFERIDO, não medido nesta missão) | Tier "Flash-Lite", baixa latência (INFERIDO) |
+| Latência | Mais rápido da própria família Claude [[1]] | Tier "mini", baixa latência (INFERIDO, não medido) | Tier "Flash-Lite", baixa latência (INFERIDO) |
 | Contexto | 200K tokens [[1]] | Não confirmado nesta pesquisa — PENDENTE | Não confirmado nesta pesquisa — PENDENTE |
 | Structured output | Tool use nativo, `tool_choice` forçado [[1]] | "Function Calling" + "Response Schema" confirmados [[2]] | `responseSchema` documentado pela Google (INFERIDO — não verificado nesta pesquisa) |
 | Function/tool calling | Sim [[1]] | Sim [[2]] | Provável (padrão da família Gemini) — INFERIDO |
-| Disponibilidade | SaaS, sem SLA formal contratado nesta missão | idem | idem |
+| Disponibilidade | SaaS, sem SLA formal contratado | idem | idem |
 | Privacidade/retenção (dado de API usado para treino?) | Não, por padrão. Opt-in explícito (thumbs up/down) retém até 5 anos; organização pode desabilitar feedback inteiramente [[4]](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) | Não, por padrão (desde mar/2023); opções de Zero Data Retention para clientes enterprise elegíveis [[5]](https://developers.openai.com/api/docs/guides/your-data) | Política de retenção/treino da Vertex/Gemini API não verificada nesta pesquisa — **PENDENTE** |
 | Segurança/governança | Console com API keys nomeadas, revogáveis | idem | idem |
 | Integração | HTTP puro documentado (Messages API), sem SDK obrigatório | HTTP puro documentado, sem SDK obrigatório | HTTP puro documentado, sem SDK obrigatório |
-| Rate limits | Por organização/tier, não medido nesta missão — PENDENTE validar antes de produção | idem | idem |
+| Rate limits | Por organização/tier, não medido — PENDENTE validar antes de produção | idem | idem |
 | Observabilidade | `usage.input_tokens`/`output_tokens` em toda resposta [[1]] | Campo `usage` equivalente (padrão da indústria) — INFERIDO | idem |
-| Lock-in | Baixo — este projeto usa HTTP cru, nunca um SDK; a abstração de provider (Missão 023) isola 100% do resto do sistema | idem | idem |
+| Lock-in | Baixo — este projeto usa HTTP cru, nunca um SDK; a abstração de provider isola 100% do resto do sistema | idem | idem |
 
 ## 2. Decisão: **Anthropic Claude Haiku 4.5**
 
@@ -36,13 +36,11 @@ Critério de decisão, em ordem de peso:
  plataforma de gestão de Home Care. **Custo por token, portanto, NÃO é o
  critério decisivo aqui** — diferente do que seria numa aplicação de
  altíssimo volume.
-2. **Relação organizacional já existente.** Todo o desenvolvimento deste
- repositório (esta própria sessão de engenharia, incluindo as Missões
- 004-023) é conduzido via Claude/Anthropic — confirmado pelo próprio
- ambiente desta sessão (`model: claude-sonnet-5`). Isso reduz fricção
- real de integração/procurement/compliance: uma relação comercial e
- revisão de segurança já em curso com o mesmo vendor, em vez de abrir
- uma nova avaliação de fornecedor do zero.
+2. **Relação organizacional já existente.** O desenvolvimento deste
+ repositório é conduzido via Claude/Anthropic. Isso reduz fricção real
+ de integração/procurement/compliance: uma relação comercial e revisão
+ de segurança já em curso com o mesmo vendor, em vez de abrir uma nova
+ avaliação de fornecedor do zero.
 3. **Structured output via tool use nativo, sem SDK.** A Anthropic
  documenta `tool_choice: {type: "tool", name: "..."}` para forçar uma
  chamada de tool específica — exatamente o mecanismo que
@@ -58,11 +56,10 @@ Critério de decisão, em ordem de peso:
 **Honestidade sobre o que NÃO decidiu esta escolha**: GPT-5-mini é
 objetivamente mais barato por token e também suporta structured
 output/function calling — seria uma escolha tecnicamente viável. A
-arquitetura de abstração de provider (Missão 023,
-`isaNluProviderRegistry.js`) torna essa troca, se necessária no futuro,
-uma questão de registrar um novo descriptor `{id, interpretar, metadata}`
-— nunca uma reescrita de `isaCore.js`/`isaNluAdapter.js` (enunciado:
-"manter arquitetura preparada para troca futura").
+arquitetura de abstração de provider (`isaNluProviderRegistry.js`) torna
+essa troca, se necessária no futuro, uma questão de registrar um novo
+descriptor `{id, interpretar, metadata}` — nunca uma reescrita de
+`isaCore.js`/`isaNluAdapter.js`.
 
 ## 3. PENDÊNCIAS explícitas desta comparação
 

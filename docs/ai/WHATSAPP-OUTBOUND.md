@@ -1,4 +1,4 @@
-# WHATSAPP-OUTBOUND.md — Fluxo de Saída (Missão 013)
+# Fluxo de Saída
 
 > Enunciado, seção 5. Módulos: `whatsappChannelAdapter.js::enviarRespostaSaida`,
 > `whatsappProvider.js::enviarMensagem`/`classificarErroEnvio`. Ver também

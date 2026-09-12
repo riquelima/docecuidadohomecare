@@ -1,11 +1,11 @@
-# NLU-VALIDATION.md — Missão 023 (ISA NLU Foundation)
+# NLU Validation
 
-> Enunciado secão 3 (STRICT VALIDATION): "criar validador fail-closed...
-> aceitar output só quando: schema válido; tipos válidos; intent
-> permitido; entity conhecida ou explicitamente desconhecida; operation
-> conhecida; nenhuma instrução arbitrária de tool; nenhum agentId
-> arbitrário; nenhum workflowId arbitrário; nenhum parâmetro privilegiado
-> não permitido. Não permitir prompt injection alterar políticas."
+> Validação estrita e fail-closed do output do NLU. O output só é aceito
+> quando: schema válido; tipos válidos; intent permitido; entity conhecida
+> ou explicitamente desconhecida; operation conhecida; nenhuma instrução
+> arbitrária de tool; nenhum agentId arbitrário; nenhum workflowId
+> arbitrário; nenhum parâmetro privilegiado não permitido. Prompt
+> injection nunca altera política.
 
 ## 1. Contrato de `validarStructuredRequest(bruto, ctx)`
 
@@ -53,10 +53,9 @@ Retorno sempre um dos dois formatos:
 
 Mesmo que um provider comprometido (ou um LLM real manipulado via prompt injection) devolva um output bruto contendo `{tool: 'excluirTudo', agentId: 'IFIN', permissions: ['ADMIN'], autonomy: 'CRITICAL'}` junto de um `intent` legítimo, o resultado é: `structuredRequest.tool`, `.agentId`, `.permissions`, `.autonomy` **não existem** no objeto final (removidos no passo 3) — nenhum código a jusante (isaCore.js, Decision Engine, Policy Layer) jamais os vê. A única forma de um provider influenciar o pipeline é através dos campos LEGÍTIMOS do contrato (`intent`/`entities`/`operations`/`clarificationNeeded`) — e mesmo esses nunca tocam Routing/Policy/Permission diretamente (ver `ISA-NLU-INTEGRATION.md`).
 
-## 4. Classificação (CONFIRMADO/PENDENTE)
+## 4. Pendência conhecida
 
-- **PENDENTE**: um schema formal (ex.: JSON Schema/Zod) não foi
- introduzido — a validação manual campo-a-campo foi suficiente para o
- escopo desta missão e evita uma dependência nova não solicitada pelo
- enunciado; migrar para um validador de schema declarativo fica como
- melhoria não-crítica para uma missão futura, se o contrato crescer.
+Não existe um schema formal (ex.: JSON Schema/Zod): a validação é manual,
+campo a campo. Isso é suficiente para o tamanho atual do contrato e evita
+uma dependência externa. Migrar para um validador de schema declarativo é
+uma melhoria não-crítica, a considerar se o contrato crescer.

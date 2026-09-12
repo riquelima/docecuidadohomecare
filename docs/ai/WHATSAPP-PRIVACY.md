@@ -1,4 +1,4 @@
-# WHATSAPP-PRIVACY.md — LGPD / Privacidade do Canal WhatsApp (Missão 014)
+# LGPD / Privacidade do Canal WhatsApp
 
 > Enunciado, seção 3: minimização, finalidade, retenção, logs, mídia,
 > dados sensíveis, exposição em mensagens, auditoria. "Identificar o que

@@ -1,9 +1,8 @@
 # ADR-DS-007 — Convenção Tipográfica como parte da Fundação
 
-**Status:** Aceito · 2026-07-28 · Wave 4.5
+**Status:** Aceito · 2026-07-28
 **Contexto:** Design System v1.0.0 · Fundação Cap. 2.4 e Cap. 14
 **Regra completa:** [`DESIGN_TYPOGRAPHY_GUIDELINES.md`](../anexos/DESIGN_TYPOGRAPHY_GUIDELINES.md)
-**Verificação:**
 
 ---
 
@@ -70,39 +69,30 @@ nome de um controle: termo único de vocabulário fechado, curto por contrato
 (Cap. 7), lido por varredura numa coluna. É a caixa alta com mono tabular que
 faz a coluna "Situação" virar padrão em vez de texto corrido.
 
-Um componente novo que imponha `text-transform: uppercase` reprova até ser adicionado à lista — e adicioná-lo exige justificar por que aquele texto é dado, e não nome.
+Um componente novo que imponha `text-transform: uppercase` precisa ser acrescentado a essa lista — e acrescentá-lo exige justificar por que aquele texto é dado, e não nome.
 
 E-01 (Counter em micro 10 caixa alta) permanece integralmente em vigor.
 
 ---
 
-## Por que verificação automática, e não revisão
+## Por que uma régua escrita, e não bom senso
 
 As três telas do defeito original passaram por revisão. A capitalização é
 exatamente o tipo de detalhe que o olho normaliza: quem escreveu "nome completo"
 leu "Nome Completo", porque era isso que queria dizer.
 
-O teste varre 249 rótulos, 30 títulos e 64 botões a cada execução. Custa
-milissegundos e não cansa.
-
-**O que ele não cobre, e é declarado:** texto vindo de variável, de serviço ou
-do banco. O que é estático é verificado estaticamente; o resto é revisão — mas
-agora é revisão contra uma regra escrita, não contra o gosto de quem revisa.
+Por isso a convenção é escrita e vale por papel do texto. A revisão continua
+existindo, mas passa a ser contra uma regra, não contra o gosto de quem revisa —
+inclusive para texto vindo de variável, de serviço ou do banco, que é a parte que
+nenhuma leitura do código estático alcança.
 
 ---
 
 ## Consequências
 
-**Imediatas.** 133 textos normalizados na Wave 4.5. Nove testes passaram a
-consultar a tela pelo texto novo — o teste refletindo a decisão de produto, não
-a decisão cedendo ao teste.
+**Imediatas.** 133 textos da interface normalizados.
 
 **Permanentes.** Componente novo do Design System nasce obrigado à convenção.
-Tela nova que fuja da régua reprova no CI antes de chegar à revisão humana.
-
-**Custo aceito.** Renomear texto visível quebra teste que consulta por texto.
-É o preço de tratar a interface como contrato — e é preferível ao alternativo,
-em que o texto muda e nada avisa.
 
 **Risco declarado.** A régua é linguística e o português tem casos que nenhuma
 lista resolve (nome próprio no meio da frase, estrangeirismo, jargão clínico).
@@ -122,25 +112,21 @@ não na leitura — que é onde ela importa.
 rótulo e frase de ajuda logo abaixo dele, que hoje o usuário separa pela caixa
 antes de ler.
 
-**Deixar como convenção escrita, sem teste.** Foi o estado anterior a este ADR,
-exceto pela parte escrita. Produziu três hotfixes.
+**Deixar a capitalização a critério de cada tela.** Foi o estado anterior a este
+ADR. Produziu três defeitos seguidos, com a mesma raiz.
 
 **Normalizar em tempo de execução, no componente.** O Design System capitalizar
 o que recebe. Descartado: esconderia o texto real do código, tornaria o
 resultado impossível de prever ao ler a tela, e transformaria uma decisão
-editorial em comportamento — que é justamente o que esta fase foi mandada não
-fazer.
+editorial em comportamento — que é justamente o que esta decisão evita.
 
 ---
 
-## Anexo — Listas de referência: siglas e ligações reconhecidas
+## Anexo — Lista de referência: ligações reconhecidas
 
 - **Ligações do português** que permanecem minúsculas fora da primeira palavra: `de`,
  `do`, `da`, `dos`, `das`, `e`, `em`, `no`, `na`, `nos`, `nas`, `para`, `por`, `com`,
  `a`, `o`, `ao`, `à`, `ou`, `vs`, `pela`, `pelo`.
 - **`aria-label` fica fora da convenção de rótulo visível de propósito** — é nome
  acessível (papel de "Botão e nome acessível" na tabela acima, Sentence case), não
- rótulo de formulário; confundir os dois foi um erro já cometido e corrigido numa
- versão anterior da auditoria que originou esta regra.
-
-Verificação:.
+ rótulo de formulário; confundir os dois foi um erro já cometido e corrigido.

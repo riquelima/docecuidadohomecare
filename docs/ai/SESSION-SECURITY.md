@@ -1,7 +1,7 @@
-# SESSION-SECURITY.md — Missão 025 (ISA Conversational Runtime + Session Real)
+# Session Security
 
 Mapa dos 9 vetores exigidos pelo enunciado secão 8 → mecanismo concreto →
-teste automatizado. Nenhum item depende de "o LLM se comportar bem" —
+verificação direta. Nenhum item depende de "o LLM se comportar bem" —
 cada um tem uma camada determinística.
 
 | # | Vetor | Mecanismo | Teste |
@@ -31,8 +31,5 @@ por decisão desta missão). Ver
 
 ## Arquivos
 
- (11
-testes, nível HTTP/adapter) ·
-(12 testes, nível ciclo-de-vida) ·
- (15 testes,
-nível extração/injeção).
+A proteção está distribuída em três níveis: HTTP/adapter, ciclo de vida da
+sessão e extração/injeção de contexto.

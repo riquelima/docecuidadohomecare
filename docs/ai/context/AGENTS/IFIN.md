@@ -24,4 +24,4 @@ Não implementado. Mapeado em `AUTONOMY-GOVERNANCE.md` §3: sinalizar divergênc
 
 ## Estado de implementação
 
-**DESIGN.** Nenhum código implementado nesta missão.
+**DESIGN.** Nenhum código deste agente implementado.

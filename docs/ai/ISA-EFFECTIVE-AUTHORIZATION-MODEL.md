@@ -1,8 +1,8 @@
-# ISA Effective Authorization Model — Missão 039, Fase B
+# ISA Effective Authorization Model
 
 > Formaliza IDENTITY+ROLE+CAPABILITY+ACTION+POLICY+PERMISSION+RISK+CONTEXT+APPROVAL=EFFECTIVE
 > AUTHORIZATION. Implementação real associada: `apps/agent-runtime/src/isa/
-> isaAutonomyProfileModel.js` (modelo puro, 15 testes, nunca chamado por código de decisão — mesma
+> isaAutonomyProfileModel.js` (modelo puro, nunca chamado por código de decisão — mesma
 > disciplina de `isaCapabilityCatalog.js`, Missão 038). **Nenhuma escrita habilitada, nenhuma
 > autonomia real elevada, nenhum caso fictício gravado em banco.**
 

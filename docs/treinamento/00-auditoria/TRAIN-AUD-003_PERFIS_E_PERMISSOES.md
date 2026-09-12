@@ -71,8 +71,8 @@ autenticado (SEC-006 — mudança para fail-closed aguarda decisão do PO). Dent
  tela permitida abrir vazia, confirmar com o administrador (não é "falta de dados").
 - `coordenacao` consegue criar/editar propostas pela API (matriz diz leitura) —
  GL002-SEC-003.
-- Escrita e escalonamento de privilégio estão corretos e testados (47/48 e 54/56;
- role-guard server-side impede auto-promoção a admin).
+- Escrita e escalonamento de privilégio conferem com a matriz: o role-guard
+ server-side impede auto-promoção a admin.
 
 ## 5. Responsabilidades por perfil (base das trilhas)
 

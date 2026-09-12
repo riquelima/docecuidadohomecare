@@ -1,6 +1,5 @@
-# DATA_ACCESS_LAYER.md — Sprint A0.3
+# Arquitetura de Acesso a Dados — PocketBase
 
-**Data:** 2026-06-28
 **Status:** ✅ HOMOLOGADO
 
 ---
@@ -72,7 +71,7 @@ Nenhuma camada pode "pular" a camada anterior para acessar PocketBase diretament
 | `eventosAssistenciaisService.js` | `eventos_assistenciais` |
 | `proposalsService.js`[^1] | `propostas`, `proposta_itens` |
 
-[^1]: **Revalidado 04/08/2026:** o arquivo real chama-se `proposalsService.js` (grafia em inglês), não `propostasService.js` como constava aqui. A linha `relatoriosService.js` foi removida desta tabela — não existe (nem nunca existiu sob esse nome) um service dedicado a relatórios; `RelatoriosPage.jsx` consome `pacientesService`/`cuidadorasService`/`atendimentosService`/`alertasService`/`financeiroService` diretamente. Esta tabela também não reflete os ~46 arquivos de service adicionados desde 28/06/2026 (ver pendência em `anexos/SERVICES_MASTER.md`) — fora do escopo desta revalidação pontual, que só corrigiu divergências objetivamente comprováveis nos itens já listados.
+[^1]: O arquivo real chama-se `proposalsService.js` (grafia em inglês), não `propostasService.js`. Não existe um service dedicado a relatórios: `RelatoriosPage.jsx` consome `pacientesService`/`cuidadorasService`/`atendimentosService`/`alertasService`/`financeiroService` diretamente. A tabela acima cobre apenas o núcleo histórico de services; o diretório `apps/web/src/services/` contém hoje bem mais arquivos do que os listados — o inventário por camada está em [anexos/SERVICES_MASTER.md](anexos/SERVICES_MASTER.md).
 
 ---
 
@@ -92,16 +91,11 @@ Arquivos que mantêm `import pb` por necessidade arquitetural justificada.
 
 ---
 
-## Contagem final (Sprint A0.3)
+## Invariantes da camada
 
-| Métrica | Valor |
-|---|---|
-| Chamadas `pb.collection()` auditadas no início da Sprint | ~120 em Pages/Components/Hooks |
-| Migradas para Services | ~105 |
-| Remanescentes EXEMPT (dinâmicas justificadas) | 15 |
-| Chamadas em Hooks: diretas não-autorizadas | 0 |
-| Chamadas em Services (única camada autorizada) | 139 |
-| Services criados/expandidos | 10 arquivos, 14 namespaces |
+- Services são a única camada autorizada a chamar `pb.collection()`.
+- Hooks não fazem chamadas diretas ao PocketBase.
+- As únicas chamadas diretas aceitas fora de Services são as marcadas `// EXEMPT A0.3`, para coleções resolvidas em runtime.
 
 ---
 
@@ -140,11 +134,9 @@ Quando o backend migrar para PostgreSQL + API própria:
 
 ## Anexo — Contratos de Dados detalhados
 
-> **Conteúdo consolidado a partir de:** `HOOK_CONTRACTS.md` (Sprints A0.2/A0.3, 28/06/2026). Traz o detalhamento original dos contratos PB → Services → Hooks → UI que fundamentou o Fluxo Oficial de Acesso a Dados descrito acima.
+> Detalhamento dos contratos PB → Services → Hooks → UI que fundamenta o Fluxo Oficial de Acesso a Dados descrito acima.
 
-# HOOK_CONTRACTS.md — Contratos de Dados PB → Services → Hooks → UI
-**Criado em:** 28/06/2026 | **Sprint:** A0.2 — Padronização de Contratos
-**Atualizado em:** 28/06/2026 | **Sprint:** A0.3 — Data Access Layer (DAL completa)
+## Contratos de Dados PB → Services → Hooks → UI
 
 ---
 
@@ -153,17 +145,16 @@ Quando o backend migrar para PostgreSQL + API própria:
 Eliminar a classe de erro `TypeError: X.map is not a function` causada por `ListResult` do PocketBase
 sendo usada diretamente como array em Pages e Components.
 
-Antes da Sprint A0.2, era possível escrever:
+O padrão abaixo, hoje proibido, é a origem dessa classe de erro:
 
 ```js
-// ❌ PROIBIDO — padrão que causou o bug ConfigFinanceiraPage
+// ❌ PROIBIDO — padrão que causou o bug em ConfigFinanceiraPage
 const result = await pb.collection('pacientes').getList(1, 500);
 setPacientes(result); // result é ListResult, não array
 // → pacientes.map is not a function
 ```
 
-A partir da A0.2, qualquer dado que sai do PocketBase passa por um contrato tipado
-antes de chegar à UI.
+Todo dado que sai do PocketBase passa por um contrato tipado antes de chegar à UI.
 
 ---
 
@@ -325,9 +316,9 @@ const pendentes = await contar('pagamentos_cuidadoras', { filter: 'status="pende
 
 ---
 
-## HOOKS PADRONIZADOS (Sprint A0.2)
+## HOOKS PADRONIZADOS
 
-Os seguintes hooks foram migrados para retornar `{ dados, paginacao }`:
+Os seguintes hooks retornam `{ dados, paginacao }`:
 
 | Hook | Função paginada | Callers atualizados |
 |---|---|---|
@@ -345,19 +336,13 @@ Os seguintes hooks foram migrados para retornar `{ dados, paginacao }`:
 
 ### Categoria: Pages/Components chamando pb diretamente
 
-A auditoria da Sprint A0.2 identificou **40 arquivos** que ainda chamam `pb.collection()`
-diretamente em vez de usar hooks ou `pbClient`:
-
-- 18 Pages
-- 22 Components
-
-Estes arquivos utilizam o padrão `const result = await pb...getList(); result.items` — que é
+Um resíduo de Pages e Components ainda chama `pb.collection()` diretamente em vez de usar
+hooks ou `pbClient`. Esses arquivos utilizam o padrão `const result = await pb...getList(); result.items` — que é
 tecnicamente correto (extrai `.items` do ListResult), mas viola o isolamento de camadas.
 
-**Status:** Não são bugs ativos — funcionam corretamente. A migração é incremental e está
-programada para a **Sprint A0.3**.
+**Status:** não são bugs ativos — funcionam corretamente. A migração é incremental.
 
-**Regra para novos arquivos:** A partir de A0.2, qualquer novo hook, page ou component DEVE
+**Regra para novos arquivos:** qualquer novo hook, page ou component DEVE
 usar `pbClient.js` ou um hook existente. Chamadas diretas a `pb.collection()` fora de hooks
 e services são consideradas violação arquitetural.
 
@@ -365,11 +350,11 @@ e services são consideradas violação arquitetural.
 
 ## O BUG QUE ORIGINOU ESTE DOCUMENTO
 
-**Data:** 28/06/2026 | **Arquivo:** `ConfigFinanceiraPage.jsx` | **Sprint:** A0.2
+**Arquivo:** `ConfigFinanceiraPage.jsx`
 
 ```js
-// ❌ CAUSA RAIZ — Sprint P1 (PERF-030) converteu getFullList → getList
-// mas não atualizou o.then() para extrair.items
+// ❌ CAUSA RAIZ — a conversão getFullList → getList não atualizou
+// o.then() para extrair.items
 
 pb.collection('pacientes').getList(1, 1500, { filter: 'status="ativo"', sort: 'nome' })
 .then(setPacientes) // ← setPacientes recebeu ListResult, não array
@@ -386,7 +371,7 @@ pb.collection('pacientes').getList(1, 1500, { filter: 'status="ativo"', sort: 'n
 .catch(() => {});
 ```
 
-**Prevenção estrutural:** a Sprint A0.2 criou `pbClient.js` e padronizou os 7 hooks paginados
+**Prevenção estrutural:** `pbClient.js` centraliza o acesso e os hooks paginados são padronizados
 para que `ListResult` nunca vaze para a camada de UI.
 
 ---
@@ -403,11 +388,9 @@ Antes de aprovar qualquer PR que envolva queries PocketBase, verificar:
 
 ---
 
-## ATUALIZAÇÃO A0.3 — Data Access Layer
+## Data Access Layer — regras de camada
 
-**Sprint A0.3** elevou os contratos ao nível de arquitetura completa.
-
-### Regras vigentes a partir de A0.3
+### Quem pode tocar o PocketBase
 
 | Camada | Pode importar `pb`? | Acessa PocketBase? |
 |---|---|---|
@@ -419,7 +402,7 @@ Antes de aprovar qualquer PR que envolva queries PocketBase, verificar:
 
 *\* Exceto arquivos com `// EXEMPT A0.3` — coleções dinâmicas em runtime.*
 
-### Checklist adicional A0.3
+### Checklist adicional da camada de acesso
 
 - [ ] Nenhuma Page ou Component importa `pb` sem comentário `// EXEMPT A0.3`
 - [ ] Novos fetches em Components usam `*Service.*` importado diretamente
@@ -439,24 +422,15 @@ Antes de aprovar qualquer PR que envolva queries PocketBase, verificar:
 
 ---
 
-*Documento gerado ao término da Sprint A0.2 — Padronização de Contratos — 28/06/2026*
-
----
-
 ## Documentos relacionados
 
-Este documento é o master de arquitetura do módulo PocketBase (fusão de `DATA_ACCESS_LAYER.md` + `HOOK_CONTRACTS.md`, ambos da mesma frente de trabalho Sprint A0.2/A0.3, 28/06/2026).
+Este documento é o master de arquitetura do módulo PocketBase: reúne o fluxo oficial de acesso a dados e os contratos PB → Services → Hooks → UI.
 
-**Base de conhecimento técnica** (anexos, sem alteração de conteúdo — cada um cobre uma camada distinta do código, gerados por leitura direta do código-fonte em 2026-07-03, TASK-KNOWLEDGE-001; ver pendência sobre desatualização no [README.md](README.md)):
+**Base de conhecimento técnica** (anexos — cada um cobre uma camada distinta do código; ver a ressalva sobre atualidade no [README.md](README.md)):
 
-- anexos/COMPONENTS_MASTER.md
+- [anexos/COLLECTIONS_MASTER.md](anexos/COLLECTIONS_MASTER.md)
 - [anexos/ENGINES_MASTER.md](anexos/ENGINES_MASTER.md)
 - [anexos/FLOWS_MASTER.md](anexos/FLOWS_MASTER.md)
 - [anexos/HOOKS_MASTER.md](anexos/HOOKS_MASTER.md)
+- [anexos/ROUTES_MASTER.md](anexos/ROUTES_MASTER.md)
 - [anexos/SERVICES_MASTER.md](anexos/SERVICES_MASTER.md)
-- anexos/CODIGO_MORTO_E_VIOLACOES.md
-
-- `DATA_ACCESS_LAYER.md`
-- `HOOK_CONTRACTS.md`
-- `COLLECTIONS_MASTER.md` (versão sem o apêndice do inventário)
-- `INVENTARIO_COLECOES.md`

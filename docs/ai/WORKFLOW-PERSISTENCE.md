@@ -1,4 +1,4 @@
-# WORKFLOW PERSISTENCE — Missão 030
+# WORKFLOW PERSISTENCE
 
 ## Problema (RT-001, enunciado §7)
 

@@ -1,4 +1,4 @@
-# TOOL-GOVERNANCE.md — Governança de Tools e Cadeia de Execução (Missão 007, Etapas 2/3)
+# Governança de Tools e Cadeia de Execução
 
 > **IMPLEMENTADO.** Documenta (a) a migração de IOPS/IESC do import direto de Engine para o Tool
 > Registry, e (b) a cadeia obrigatória `AGENT→POLICY→PERMISSION→TOOL→SERVICE/ENGINE→RESULT→AUDIT` já
@@ -83,13 +83,13 @@ wrapper do Tool Registry, porque `rank`/`explic` viravam objetos `Promise` não 
 
 **Corrigido** adicionando `await` antes das duas chamadas em `avaliarTurno` — seguro porque `await` sobre um valor que já não é uma Promise resolve imediatamente para esse valor (sem alterar o comportamento dos testes pré-existentes que usam duplos de teste síncronos). Registrado como **D-028** em `DECISIONS.md`.
 
-## 5. Testes (Etapa 8, cobertura desta etapa)
+## 5. Garantias desta etapa
 
- (8 testes): registro idempotente e isolado por agente;
+Registro idempotente e isolado por agente;
 `chamarTool` fail-closed para tool não registrada; e dois blocos `REGRESSAO ZERO` provando que
 `processarItemFila` (IOPS) e `analisarPacienteData` (IESC) produzem **resultados idênticos** ao
 rodarem com o Engine real direto vs. com o wrapper do Tool Registry — é este segundo bloco que
-capturou o bug do §4. 69/69 testes de `apps/agent-runtime` passando após a correção (verificado nesta
+capturou o bug do §4, corrigido em seguida (verificado nesta
 sessão).
 
 ## 6. O que esta etapa explicitamente NÃO fez

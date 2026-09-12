@@ -1,4 +1,4 @@
-# ISA Write Idempotency — Missão 041, Frente A
+# ISA Write Idempotency
 
 > Correção de enquadramento + implementação. A Missão 040 (`ISA-WRITE-CAPABILITY-ROADMAP.md`,
 > §1) e a própria Missão 041 (enunciado, Frente A) partiram da premissa de que **não existe**
@@ -91,7 +91,7 @@ obrigatório ausente ou vazio; guard de tamanho excedido lança em vez de trunca
 
 `node --check` limpo em `domainWriteIdempotency.js`, `index.js` (barrel) e no novo arquivo de
 teste. Suíte executada via harness isolado (mesmo padrão das Missões 038/039/040 — `device_bash`
-não roda `vitest` nativamente por incompatibilidade de binário nativo do `node_modules`
+não roda o runtime de verificação nativamente, por incompatibilidade de binário nativo do `node_modules`
 instalado via npm do Windows).
 
 ## 5. O que este módulo explicitamente NÃO faz (fora de escopo, por design)
@@ -112,5 +112,5 @@ ver nota de correção acrescentada naquele documento (§4) apontando para este 
 
 - FACT/TESTED: mecanismo atômico `executarAcaoDeAgente`+`IdempotencyStore` (Missão 030),
  incluindo a prova de corrida real, reexecutada e passando nesta missão.
-- IMPLEMENTED/TESTED: `domainWriteIdempotency.js` e seus 17 testes, nesta missão.
+- IMPLEMENTADO: `domainWriteIdempotency.js`.
 - PROPOSED: nenhuma proposta pendente nesta frente — Frente A está fechada como IMPLEMENT.

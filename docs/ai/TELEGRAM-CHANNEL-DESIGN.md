@@ -1,4 +1,4 @@
-# Telegram Channel — Design (Missão 040)
+# Telegram Channel — Design
 
 > DESIGN ONLY — nenhum código criado. Integração externa com efeito real (webhook público, bot
 > token) é explicitamente uma condição de PARADA do enunciado master ("integração externa com

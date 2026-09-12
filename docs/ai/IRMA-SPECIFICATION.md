@@ -1,11 +1,11 @@
-# IRMA-SPECIFICATION.md — Especificação Consolidada da IRMA (Missão 010)
+# Especificação Consolidada da IRMA
 
 > **DOCUMENTO AUTORITATIVO PARA IRMA.** Consolida `ARCHITECTURE-IRMA-ISA.md` §2,
-> `context/AGENTS/IRMA.md`, `AGENT-TOPOLOGY.md` §7 e `IRMA-ISA-ARCHITECTURE.md` §2/§7-8 (Missão 009)
-> num único documento de referência, completando os campos exigidos pelo enunciado desta missão.
-> **DESIGN — nenhum código de IRMA implementado.** `IRMA-ISA-ARCHITECTURE.md` permanece o documento
-> de topologia/integração geral; este é o documento de detalhe específico de IRMA — nenhum dos dois
-> duplica o outro (topologia e integração vivem lá; missão/competências/limites/governança vivem aqui).
+> `context/AGENTS/IRMA.md`, `AGENT-TOPOLOGY.md` §7 e `IRMA-ISA-ARCHITECTURE.md` §2/§7-8 num único
+> documento de referência. **DESIGN — nenhum código de IRMA implementado.**
+> `IRMA-ISA-ARCHITECTURE.md` é o documento de topologia/integração geral; este é o de detalhe
+> específico de IRMA — nenhum dos dois duplica o outro (topologia e integração vivem lá;
+> propósito/competências/limites/governança vivem aqui).
 
 ## 1. Identidade
 
@@ -13,7 +13,7 @@
 MASTER (`AGENT-TAXONOMY.md` §2.2) — meta-nível, nunca executa operação de negócio. **Parent**: nenhum
 (topo da árvore).
 
-## 2. Missão
+## 2. Propósito
 
 Ser o nível máximo de governança dos agentes do Salutis: estratégia, engenharia, arquitetura,
 governança, segurança, QA, automação, priorização, escalada e evolução do próprio Agent OS. IRMA não
@@ -23,22 +23,22 @@ um caso concreto de paciente, escala, contrato ou pagamento.
 ## 3. Responsabilidades
 
 - **Agent Factory** — processo formal e repetível de nascimento de agente (ver §7).
-- **Arquitetura** — manter a topologia (`AGENT-HIERARCHY.md`, Missão 010), a taxonomia
+- **Arquitetura** — manter a topologia (`AGENT-HIERARCHY.md`), a taxonomia
  (`AGENT-TAXONOMY.md`) e o Registry (`AGENT-REGISTRY.md`) coerentes com o sistema real.
-- **Governança** — dona de `GOVERNANCE-FREEZE.md` (Missão 010) e de toda mudança a ele; único nível
+- **Governança** — dona de `GOVERNANCE-FREEZE.md` e de toda mudança a ele; único nível
  autorizado a alterar uma regra de autonomia/permissão já congelada.
 - **Segurança** — dona da política de quais Services cada agente pode chamar e dos limites de RBAC
  herdados (nunca mais privilégio que o papel humano equivalente).
 - **QA** — dona do requisito de shadow mode obrigatório com métricas de precisão antes de qualquer
  autonomia real (`SHADOW-EXIT-CRITERIA.md`, aplicado via a frente IQA — §6).
-- **Priorização** — mantém `AGENT-OPPORTUNITIES.md`/`GAPS-DEPENDENCIES-RISKS.md` vivos; decide a
+- **Priorização** — mantém vivo o registro de oportunidades, gaps e riscos de agentes; decide a
  ordem de implementação de agentes futuros com base em oportunidade e risco, não por conveniência de
  desenvolvimento.
 - **Escalada** — árbitro final de conflito de fronteira entre agentes de domínio, e ponto de escalada
  quando ISA não consegue resolver um caso dentro de sua própria autoridade (ver
  `AGENT-HIERARCHY.md` §"Fronteira IRMA↔ISA").
 - **Auditoria e observabilidade** — dona do requisito de que toda mudança na malha de agentes seja
- rastreável em `DECISIONS.md` (nunca um ajuste silencioso de código ou documentação).
+ rastreável num registro formal de decisão (nunca um ajuste silencioso de código ou documentação).
 
 ## 4. Competências
 
@@ -88,6 +88,7 @@ permanecem fora do escopo de implementação, representadas apenas documentalmen
 2. **Checklist de taxonomia** (`AGENT-TAXONOMY.md` §3) — confirmar que o elemento proposto de fato
  satisfaz o critério de `AGENT`/`SUB-AGENT` (estado de decisão + Service subjacente já em código
  real) antes de prosseguir; caso contrário, é TOOL/SKILL/WORKFLOW, não um agente novo.
+3. **Shadow** (E2) — o agente opera sem efeito colateral, registrando o que teria decidido.
 4. **Validação real pontual** (E3) — execução real contra ambiente controlado.
 5. **Validação estatística** (E4) — volume real de produção atingindo os limiares de
  `SHADOW-EXIT-CRITERIA.md`.
@@ -99,16 +100,16 @@ subjacente existir em código real.
 
 ## 9. Governança
 
-IRMA é a dona de `GOVERNANCE-FREEZE.md` (Missão 010) — qualquer alteração a uma regra ali congelada
-exige decisão explícita de IRMA, documentada em `DECISIONS.md`. IRMA nunca concede a si mesma, nem a
-nenhum agente, uma exceção não documentada às regras de autonomia/permissão.
+IRMA é a dona de `GOVERNANCE-FREEZE.md` — qualquer alteração a uma regra ali congelada exige decisão
+explícita de IRMA, formalmente documentada. IRMA nunca concede a si mesma, nem a nenhum agente, uma
+exceção não documentada às regras de autonomia/permissão.
 
 ## 10. Priorização
 
-IRMA prioriza o backlog de oportunidades de automação (`AGENT-OPPORTUNITIES.md`) e o backlog técnico
-de infraestrutura de agentes (TD-001/TD-002 como pré-requisitos de autonomia acima de LOW,
-`GAPS-DEPENDENCIES-RISKS.md`) com base em risco e oportunidade real — não por conveniência de
-desenvolvimento ou por "porque já temos o código pronto".
+IRMA prioriza o backlog de oportunidades de automação e o backlog técnico de infraestrutura de
+agentes (TD-001/TD-002 como pré-requisitos de autonomia acima de LOW) com base em risco e
+oportunidade real — não por conveniência de desenvolvimento ou por "porque já temos o código
+pronto".
 
 ## 11. Escalada
 
@@ -119,15 +120,15 @@ escalada "negociando" informalmente com um agente de domínio — toda decisão 
 ## 12. Auditoria
 
 Toda decisão de IRMA (aprovação de novo agente, mudança de lifecycle, mudança de governança,
-arbitragem de fronteira) é registrada em `DECISIONS.md` — não existe decisão de IRMA "apenas
-conversada". Isso é o equivalente, para o meta-nível, do que `timeline_events` é para a operação.
+arbitragem de fronteira) é registrada formalmente — não existe decisão de IRMA "apenas conversada".
+Isso é o equivalente, para o meta-nível, do que `timeline_events` é para a operação.
 
 ## 13. Observabilidade
 
 IRMA não tem métricas operacionais próprias (não executa ação de negócio) — sua observabilidade é a
 saúde do próprio Agent OS: quantos agentes existem em cada estágio de `AGENT-LIFECYCLE.md`, quantas
-pendências (PD) estão abertas, e se `DECISIONS.md`/`MAPA.md` estão atualizados a cada missão. Ver
-`AGENT-REGISTRY.md` §"Auditoria de consistência" para o snapshot mais recente.
+pendências estão abertas, e se o registro de decisões acompanha as mudanças. Ver
+`AGENT-REGISTRY.md` §"Auditoria de consistência".
 
 ## 14. Estado de implementação
 
@@ -135,27 +136,21 @@ pendências (PD) estão abertas, e se `DECISIONS.md`/`MAPA.md` estão atualizado
 Client Guard/Approval) é a infraestrutura que uma futura IRMA usaria para exercer Agent Factory e
 Governança — não é IRMA em si. Lifecycle atual: **E1** (`AGENT-LIFECYCLE.md`).
 
-## 15. Atualização Missão 027 (Architecture Baseline V1)
+## 15. Redação canônica da divisão IRMA ↔ ISA
 
-Formalização reafirmada com a redação oficial (`ARCHITECTURE-BASELINE-V1.md` §2.2): **IRMA é
-autoridade superior e interlocutor estratégico** — estratégia, governança, arquitetura, engenharia,
-segurança, qualidade, Agent Factory e evolução da Empresa Agêntica. **ISA é o principal
-interlocutor operacional.** IRMA nunca decide operação de negócio; ISA nunca decide
-estratégia/governança/arquitetura — divisão que já era respeitada em código, agora com a redação
-canônica registrada em ambos os documentos.
+Redação oficial (`ARCHITECTURE-BASELINE-V1.md` §2.2): **IRMA é autoridade superior e interlocutor
+estratégico** — estratégia, governança, arquitetura, engenharia, segurança, qualidade, Agent Factory
+e evolução da Empresa Agêntica. **ISA é o principal interlocutor operacional.** IRMA nunca decide
+operação de negócio; ISA nunca decide estratégia/governança/arquitetura.
 
-Confirmado nesta missão por auditoria de código (não altera §14 acima): IRMA permanece **DESIGN —
-nenhum código implementado**. As 9 frentes corporativas diretamente sob IRMA (IEN, IOP, IQA, IMG,
-IRH, IJUR, IDAT, ISEC, IADM) continuam confirmadas como não sendo `tipo: AGENT` em nenhum lugar do
-código ou da documentação atualizada. Ver árvore canônica única em `ARCHITECTURE-BASELINE-V1.md`
-§3.
+As 9 frentes corporativas diretamente sob IRMA (IEN, IOP, IQA, IMG, IRH, IJUR, IDAT, ISEC, IADM)
+não são `tipo: AGENT` em nenhum lugar do código nem da documentação. Ver a árvore canônica única em
+`ARCHITECTURE-BASELINE-V1.md` §3.
 
-## Atualização — Missão 032A (OpenClaw Runtime Decision)
+## 16. Runtime externo para a ISA — avaliado e recusado
 
-Avaliado (a pedido do responsável do projeto) se o OpenClaw deveria se tornar o runtime/harness da
-ISA sob a topologia IRMA→ISA→agentes de domínio. **Recomendação: D — não usar**
-(`OPENCLAW-DECISION.md`). A soberania do SALUTIS AGENT OS sobre Agent Registry, Policy Layer,
-Permission Model, identidade de agentes e Workflow Engine é preservada integralmente — nenhum desses
-componentes passaria a depender de um runtime externo cujo próprio fabricante declara não
-sandboxar plugins/skills de terceiros. IRMA permanece DESIGN — nenhum código implementado por esta
-missão.
+Foi avaliado se um harness/runtime externo deveria assumir a execução da ISA sob a topologia
+IRMA→ISA→agentes de domínio. **Recomendação: não usar.** A soberania do SALUTIS AGENT OS sobre Agent
+Registry, Policy Layer, Permission Model, identidade de agentes e Workflow Engine é preservada
+integralmente — nenhum desses componentes passa a depender de um runtime externo cujo próprio
+fabricante declara não sandboxar plugins/skills de terceiros.

@@ -1,4 +1,4 @@
-# WORKSPACE_PATTERN.md — Conceito de Workspace do Salutis Care OS
+# Conceito de Workspace do Salutis Care OS
 
 > ADR-D035. Este documento registra o conceito de **Workspace** —
 > adotado oficialmente a partir do Workspace do Paciente — como
@@ -55,12 +55,13 @@ essas operações ao redor da entidade central.
 | ISA | ⚪ planejado | Painel operacional da futura assistente de IA |
 
 **Regra de governança**: nenhum desses Workspaces futuros deve começar
-copiando código do Workspace do Paciente por padrão — cada um audita
-primeiro o que já existe no seu domínio (mesmo processo desta EPIC,
-`JORNADA_PACIENTE.md` §1), e só reaproveita este documento como
-referência estrutural, não como template de código a duplicar.
+copiando código do Workspace do Paciente por padrão — cada um levanta
+primeiro o que já existe no seu domínio, e só reaproveita este documento
+como referência estrutural, não como template de código a duplicar.
 
 ## Referências
 
-- (Fase B — primeira aplicação do padrão)
-- (DEC-008 — critério de quando generalizar)
+- O Workspace do Paciente é a primeira — e, por ora, única — aplicação do
+  padrão.
+- `DEC-008` é o critério de quando generalizar: 2+ consumidores reais antes
+  de extrair código compartilhado.

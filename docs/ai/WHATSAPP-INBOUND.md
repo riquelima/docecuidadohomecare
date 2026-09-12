@@ -1,4 +1,4 @@
-# WHATSAPP-INBOUND.md — Fluxo de Entrada (Missão 013)
+# Fluxo de Entrada
 
 > Enunciado, seção 4. Módulo: `whatsappChannelAdapter.js::processarWebhookEntrada`. Ver também
 > `WHATSAPP-PROVIDER-DECISION.md` §2 (forma do payload), `IWA-SECURITY.md`, `IWA-OBSERVABILITY.md`.

@@ -1,35 +1,31 @@
-# OMNICHANNEL-FOUNDATION.md — Fundação Real de Canais para a ISA (Missão 012)
+# Omnichannel Foundation
 
-> **Missão 012 — OMNICHANNEL FOUNDATION PARA A ISA.** Implementa, pela primeira vez em código, a
-> camada de entrada/saída multicanal desenhada em `OMNICHANNEL-ARCHITECTURE.md` (Missões 005/009,
-> CONGELADA na 010) sobre a fundação real da ISA (`ISA-IMPLEMENTATION.md`, Missão 011) — **sem**
-> criar dependência de canal e **sem** integrar WhatsApp. Ver também: `CHANNEL-CONTRACT.md`,
-> `CHANNEL-ADAPTERS.md`, `SESSION-CONTEXT.md`, `IDENTITY-INTEGRATION.md`,
-> `ISA-CHANNEL-INTEGRATION.md`, `OMNICHANNEL-SECURITY.md`, `OMNICHANNEL-TESTING.md`.
+> A fundação real, em código, da camada de entrada/saída multicanal desenhada em
+> `OMNICHANNEL-ARCHITECTURE.md`, assentada sobre a fundação da ISA
+> (`ISA-IMPLEMENTATION.md`) — **sem** criar dependência de canal. Ver também:
+> `CHANNEL-CONTRACT.md`, `CHANNEL-ADAPTERS.md`, `SESSION-CONTEXT.md`, `IDENTITY-INTEGRATION.md`,
+> `ISA-CHANNEL-INTEGRATION.md`, `OMNICHANNEL-SECURITY.md`.
 >
-> **Atualização Missão 013**: a integração real de WhatsApp, deliberadamente NÃO feita nesta
-> missão (§4 abaixo), foi implementada na Missão 013 (IWA + WhatsApp) como um segundo adaptador
-> real (`apps/agent-runtime/src/isa/channel/whatsapp/`) sobre esta mesma fundação, reutilizando os
-> 7 módulos abaixo sem alteração de comportamento (só 3 extensões aditivas — ver
-> `WHATSAPP-ARCHITECTURE.md` §5). Ver `WHATSAPP-ARCHITECTURE.md`, `IWA-SPECIFICATION.md`.
+> O WhatsApp é o segundo adaptador real (`apps/agent-runtime/src/isa/channel/whatsapp/`) sobre esta
+> mesma fundação, reutilizando os 7 módulos abaixo com apenas 3 extensões aditivas — ver
+> `WHATSAPP-ARCHITECTURE.md` §5 e `IWA-SPECIFICATION.md`.
 
 ## 1. Onde isto se encaixa
 
 ```
-CANAIS → OMNICHANNEL INGRESS → ISA → AGENTES → WORKFLOW/EVENT/TOOL → SALUTIS CORE
- └── Missão 012 ──────┘ └── Missão 011 (inalterada) ──────────────────┘
+CANAIS → OMNICHANNEL INGRESS → ISA → AGENTES → WORKFLOW/EVENT/TOOL → SALUTIS CARE OS
+ └── camada de canal ─┘ └── fundação ISA ────────────────────────────┘
 ```
 
-A fundação ISA da Missão 011 (`INGRESS→IDENTITY→INTENT→CONTEXT→ROUTING→AGENT INVOCATION→RESULT→
-RESPONSE→AUDIT`, `apps/agent-runtime/src/isa/*.js`) permanece **exatamente como estava** — nenhum
-dos 11 módulos daquela missão foi alterado. A Missão 012 acrescenta uma camada estritamente
-ANTERIOR a ela: `apps/agent-runtime/src/isa/channel/` (7 módulos novos), responsável por tudo que é
+A fundação ISA (`INGRESS→IDENTITY→INTENT→CONTEXT→ROUTING→AGENT INVOCATION→RESULT→RESPONSE→AUDIT`,
+`apps/agent-runtime/src/isa/*.js`) não conhece canal nenhum. A camada de canal é estritamente
+ANTERIOR a ela: `apps/agent-runtime/src/isa/channel/` (7 módulos), responsável por tudo que é
 específico de um canal externo (contrato omnichannel, autenticação, rate limiting, idempotência,
 sessão mínima, tradução de saída) — a ISA continua sem saber que canal a originou.
 
-## 2. Decisão de DISCOVER — por que "API/HTTP" (CONFIRMADO, não inferido)
+## 2. Por que o primeiro adaptador é "API/HTTP" (CONFIRMADO, não inferido)
 
-Leitura do repositório real (não suposição):
+Leitura do repositório real:
 
 - **Não existe nenhum framework HTTP (Express/Fastify/etc.) em nenhum `package.json` do monorepo.**
  O único servidor HTTP já em produção é `node:http` puro, em
@@ -37,13 +33,12 @@ Leitura do repositório real (não suposição):
 - Os únicos `routerAdd` (rotas HTTP custom) do projeto vivem em `apps/pocketbase/pb_hooks/*.pb.js`
  (`captcha-validate.pb.js`, `external-dashboard.pb.js`) — rodam no runtime **Goja** do PocketBase,
  sem Node/npm, sem acesso a `agent-os-core`/`isa/*`. Um hook ali **não alcançaria a ISA**.
-- Logo, o adaptador de "baixo risco" verdadeiramente alinhado à arquitetura real é um canal
- **API/HTTP dentro do próprio processo `agent-runtime`**, com o mesmo padrão `node:http` já em
- produção — nunca um novo framework, nunca um hook de PocketBase, nunca WhatsApp (proibido nesta
- missão). Isso preenche a linha "API" de `OMNICHANNEL-ARCHITECTURE.md` §2.1, antes marcada
- **NÃO ESPECIFICADO**.
+- Logo, o adaptador de menor risco alinhado à arquitetura real é um canal **API/HTTP dentro do
+ próprio processo `agent-runtime`**, com o mesmo padrão `node:http` já em produção — nunca um novo
+ framework, nunca um hook de PocketBase. É o que preenche a linha "API" de
+ `OMNICHANNEL-ARCHITECTURE.md` §2.1.
 
-## 3. Módulos novos (`apps/agent-runtime/src/isa/channel/`)
+## 3. Módulos (`apps/agent-runtime/src/isa/channel/`)
 
 | Módulo | Papel |
 |---|---|
@@ -55,19 +50,16 @@ Leitura do repositório real (não suposição):
 | `channelAudit.js` | Auditoria de nível de CANAL — complementa `isa/isaAudit.js` (seção 9). |
 | `index.js` | Barrel — API pública desta camada. |
 
-## 4. O que NÃO foi feito (enunciado, seção 13 — reafirmado)
+## 4. Limites da fundação
 
-Nenhum IWA criado; nenhuma integração real de WhatsApp (o valor `'whatsapp'` já existia como canal
-suportado desde a Missão 011 — continua sendo apenas um VALOR de campo aceito pelo contrato, nunca
-uma integração); nenhum ICRM; nenhuma frente Marketing/RH/Jurídico/Administrativo criada como
-agente; nenhum aumento de autonomia da ISA (o adaptador só chama `isaCore.processarSolicitacao`,
-que já aplica LOW); nenhuma memória conversacional avançada (ver `SESSION-CONTEXT.md`); nenhuma
-engine de negócio alterada; `BPS-005` intocado; nenhuma dependência do Pixel.
+A camada de canal não cria agente de domínio, não cria frente Marketing/RH/Jurídico/Administrativo
+como agente e não aumenta a autonomia da ISA — o adaptador só chama
+`isaCore.processarSolicitacao`, que já aplica LOW. Não há memória conversacional avançada (ver
+`SESSION-CONTEXT.md`), nenhuma engine de negócio é alterada, `BPS-005` fica intocado e nada aqui
+depende do Pixel.
 
 ## 5. Estado de implementação
 
-**Fundação real implementada e testada** — 7 módulos novos, 64 testes novos (7 suítes), zero
-alteração nos 11 módulos da Missão 011, zero regressão nos 197 testes pré-existentes do monorepo
-(agent-runtime + agent-os-core) — total 261 testes verdes. Nenhum processo novo foi colocado em
-produção (nenhum `iniciarServidorApi` é chamado automaticamente por nenhum bootstrap existente) —
-esta missão entrega a CAPACIDADE em código, não um deploy.
+A fundação existe em código: 7 módulos, sem alteração nos módulos da fundação ISA. Nenhum processo
+é colocado em produção por ela — nenhum `iniciarServidorApi` é chamado automaticamente por nenhum
+bootstrap existente. O que existe é a CAPACIDADE em código, não um deploy.

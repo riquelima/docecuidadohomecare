@@ -1,4 +1,4 @@
-# ISA-CONVERSATIONAL-ARCHITECTURE.md — Missão 025 (ISA Conversational Runtime + Session Real)
+# ISA Conversational Architecture
 
 ## 1. Objetivo e arquitetura de ponta a ponta
 
@@ -30,7 +30,7 @@ JÁ EXPOSTAS por `processarSolicitacao` desde as Missões 020/022
 valores para essas mesmas opções, nunca abre um caminho de código novo
 dentro da ISA. Isto reduz drasticamente o risco de regressão sobre um
 pipeline já testado por 4 missões anteriores — confirmado pela suíte
-completa (ver `CONVERSATIONAL-TESTING.md` §4, zero regressão).
+completa.
 
 ## 3. A tensão com `ISA-SPECIFICATION-V2.md` §7 / TD-002, e sua resolução
 

@@ -1,8 +1,6 @@
 # Design Doc — Switch (Família 13)
 
 **Status:** Construído · 2026-07-29
-**Fase:** Data Entry Avançado (construção) — quinta e última das cinco peças
-(DatePicker ✅, CurrencyInput ✅, Checkbox ✅, Radio ✅, **Switch**)
 **Decisão de arquitetura:** [ADR-DS-010](../adrs/ADR_DS_010_CONTROLES_NATIVOS_SEM_RADIX.md)
 (reaplicada pela segunda vez — não uma nova ADR, ver seção 2)
 
@@ -40,8 +38,6 @@ por isso nenhuma ADR nova.
  trilha e o polegar são dois elementos visuais distintos (a caixa do
  Checkbox e o círculo do Radio são um elemento só);
 - `Switch.types.d.ts`, `index.js`, `Switch.docs.md`;
-- `__visual__/Switch.matrix.jsx` — desligado/ligado, desabilitado
- (desligado e ligado), com rótulo pareado;
 - 5 tokens novos de camada 3 (`--ds-switch-*`) — nenhum tom novo (os três
  tokens de cor apontam para `--ds-border-control`, `--ds-brand-primary`,
  `--ds-surface-default`, já existentes), dois literais de geometria
@@ -71,30 +67,10 @@ mede 16px, o mesmo que a caixa do `Checkbox`, então reaproveita
 `--ds-checkbox-size` direto em vez de duplicar o valor sob um nome novo —
 mesma disciplina que `Radio` já aplicou reaproveitando a cor do `Checkbox`.
 
-## 6. Testes adicionados
+## 6. Pendências
 
-Ver seção 3.
+- Migração dos 2 arquivos que ainda usam `components/ui/switch.jsx`.
 
-## 7. Validação
-
-- **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
- históricas + 4 artefato do sandbox), zero regressão — ver resultado
- detalhado no relatório de entrega;
-- **Build:** sucesso;
-- `Switch` não tem `__browser__` spec própria — mesmo status das seis peças anteriores.
-
-## 8. Pendências
-
-- Migração dos 2 arquivos legados — adiada para a fase consolidada já
- combinada (ver §9 abaixo, agora desbloqueada);
-
-## 9. Fase Data Entry Avançado — concluída
-
-`Switch` fecha a quinta e última peça da fase (DatePicker, CurrencyInput,
-Checkbox, Radio, Switch). Com ela pronta, a migração consolidada dos
-arquivos legados de `Empty`/`Skeleton`/`Alert`, represada desde a decisão de
-sequenciamento no início desta fase, e os 14 arquivos de Campos represados
-desde a Wave 7 por falta de máscara de moeda, voltam à mesa — mas essa
-proposta de sequenciamento é o próximo passo a apresentar ao
-usuário/orquestrador, não uma decisão a tomar sozinho aqui.
+`Switch` é a última das cinco peças de Data Entry avançado (`DatePicker`,
+`CurrencyInput`, `Checkbox`, `Radio`, `Switch`): com ela, nenhuma pergunta
+Radix-vs-nativo continua aberta nesse conjunto.

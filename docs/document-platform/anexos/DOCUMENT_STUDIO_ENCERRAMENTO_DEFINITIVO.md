@@ -61,7 +61,7 @@ Homologado formalmente em `HOMOLOGACAO-RBAC-001_RELATORIO_FINAL.md` (2026-08-02)
 
 - Publisher, Registry, Projection, Document API (`lib/sdp/`, `lib/documentos-sdp/registry-persistencia`, `geracao-consumidor`, `publisher`) — nenhuma linha alterada em nenhuma das quatro waves desta consolidação.
 - Coleções `sdp_templates`/`sdp_template_versoes`/`documentos_gerados`/`doc_historico`/`documentos_logicos` — vivas, motor atual.
-- Coleções `templates`/`template_versoes` (registro legado, antecessor do Document Studio) — confirmadamente dormentes (zero consumidor em runtime), mantidas por decisão explícita do PO (ver `SDP_CLEANUP_001_CONSOLIDACAO.md` §4) até uma decisão futura sobre dado histórico; **não fazem parte do escopo desta limpeza** (são dado, não vestígio de código/navegação do fluxo Publicações).
+- Coleções `templates`/`template_versoes` (registro legado, antecessor do Document Studio) — confirmadamente dormentes (zero consumidor em runtime), mantidas por decisão explícita do PO até uma decisão futura sobre dado histórico; **não fazem parte do escopo desta limpeza** (são dado, não vestígio de código/navegação do fluxo Publicações).
 - Rótulos "(legado)" em `lib/moduleRegistry.js`/`ResetSistemaDialog.jsx` para essas duas coleções — permanecem exatamente como estão: são identificação factual e permanente de uma coleção de dados legada, não uma nota de migração transitória.
 
 ---
@@ -80,7 +80,7 @@ Este documento formaliza:
 
 - **Migração encerrada.** Não existe mais trabalho de transição pendente entre "Publicações" e "Modelos" — a transição está concluída.
 - **Consolidação encerrada.** Nomenclatura, navegação e RBAC do Document Studio estão unificados e auditados.
-- **RBAC homologado.** Matriz completa validada com testes automatizados e confirmação do PO (`HOMOLOGACAO-RBAC-001_RELATORIO_FINAL.md`).
+- **RBAC homologado.** Matriz completa validada com testes automatizados e confirmação do PO.
 - **Document Studio estabilizado.** Uma única tela, um único fluxo, uma única arquitetura oficial.
 
 > **Alterações futuras ao Document Studio (RBAC, navegação, capacidades por perfil, novas ações) deverão ser tratadas como evolução funcional — um novo ticket de produto, com sua própria análise de impacto — e não mais como continuação de uma migração.**

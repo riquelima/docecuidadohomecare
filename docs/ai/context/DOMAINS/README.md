@@ -1,7 +1,8 @@
 # DOMAINS — Domínios de Negócio Reais
 
 > Herda de [`SALUTIS`](../SALUTIS/README.md). Fonte de verdade: `docs/ai/AGENT-TOPOLOGY.md` §2
-> (mapa Domínio Real → Agente) + `DISCOVERY-SALUTIS.md` §3-4 (Engines/Services). Cada arquivo aqui é
+> (mapa Domínio Real → Agente), `docs/governanca/ENGINE_BOUNDARIES.md` e
+> `docs/pocketbase/anexos/SERVICES_MASTER.md` (Engines/Services). Cada arquivo aqui é
 > o contexto de UM domínio de negócio — não do agente que o opera (isso é `AGENTS/`).
 
 ## Por que domínio e agente são arquivos separados
@@ -25,4 +26,5 @@ volátil — da especificação do agente.
 
 Domínios sem agente dedicado nesta topologia (Dashboard, Configurações, Segurança/RBAC,
 Autenticação) — motivo em `AGENT-TOPOLOGY.md` §2 — não têm arquivo próprio aqui; permanecem
-documentados apenas em `DISCOVERY-SALUTIS.md` §10.
+documentados nas pastas de domínio de `docs/` (`docs/dashboard/`, `docs/configuracoes/`,
+`docs/seguranca/`, `docs/autenticacao/`).

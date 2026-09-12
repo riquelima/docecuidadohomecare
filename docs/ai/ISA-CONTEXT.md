@@ -1,7 +1,6 @@
-# ISA-CONTEXT.md — Context Resolution (Missão 011)
+# Context Resolution
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaContext.js`. Testes:
-> (6 testes). Implementa o enunciado seção 5, reusando
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaContext.js`. Implementa o enunciado seção 5, reusando
 > o mecanismo já congelado em [`CONTEXT-FOUNDATION.md`](CONTEXT-FOUNDATION.md) e auditado em
 > [`CONTEXT-ARCHITECTURE.md`](CONTEXT-ARCHITECTURE.md).
 

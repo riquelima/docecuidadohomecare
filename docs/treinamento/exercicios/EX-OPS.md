@@ -1,6 +1,6 @@
 # EXERCÍCIOS — Operação (EX-OPS)
 
-| Código / Versão / Data | EX-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) · Ambiente: homologação |
+| Código / Versão / Data | EX-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) · Ambiente: homologação |
 |---|---|
 
 ## EX-OPS-01 — Paciente e Workspace

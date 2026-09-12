@@ -1,4 +1,4 @@
-# ISA-ICON-INTEGRATION.md — Integração ISA ↔ ICON (Missão 015)
+# Integração ISA ↔ ICON
 
 > Mesmo racional de `ISA-CHANNEL-INTEGRATION.md` (Missão 012): mapa exato
 > de como a ISA alcança um agente de domínio SEM alterar nenhum módulo da

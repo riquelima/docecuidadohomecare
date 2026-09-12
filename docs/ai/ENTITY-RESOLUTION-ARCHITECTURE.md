@@ -1,4 +1,4 @@
-# ENTITY-RESOLUTION-ARCHITECTURE.md — Missão 034 (Entity Resolution Foundation)
+# Entity Resolution Architecture
 
 ## 1. Problema
 

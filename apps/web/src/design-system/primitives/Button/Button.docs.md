@@ -1,9 +1,7 @@
 # Button — Família 1
 
-**DS v1.0.0** · Especificação: Biblioteca Cap. 3 · `FASE1_BOTOES.md`
+**DS v1.0.0** · Biblioteca Cap. 3
 Decisões: [ADR-DS-001](../../../../../../docs/design-system/adrs/ADR-DS-001-Component-Library-Tokens-v1.md) — D3, D11, D22, D23, D27
-
-> Esta página é a especificação renderizada com o componente real. A matriz de todos os estados vive em `__visual__/Button.matrix.jsx` e é a mesma consumida pelo snapshot e pela suíte de navegador.
 
 ## Objetivo
 
@@ -87,7 +85,7 @@ A altura vem de `--ds-size-control*` (camada 1): mudar a altura do botão é mud
 ## Acessibilidade
 
 - `<button>` nativo com `type` explícito. Nunca `<div onClick>`.
-- `size="icon"` sem `aria-label` → aviso em desenvolvimento e falha no axe.
+- `size="icon"` sem `aria-label` → aviso em desenvolvimento.
 - `loading` → `aria-busy="true"` e `aria-disabled="true"`, **mantendo o foco no elemento** (não usa `disabled`, que o tiraria do fluxo de tabulação).
 - `disabledReason` vira texto real associado por `aria-describedby` — leitor de tela não vê tooltip.
 - Alvo mínimo 28×28 no desktop, 44×44 no toque.
@@ -123,8 +121,6 @@ O botão consome **exclusivamente** tokens da camada 3 (`--ds-button-*`). Conseq
 - o administrador repinta o botão pelo Theme Global sem tocar em link, foco, filete da interseção ou gráfico — que continuam na cor da marca;
 - trocar `--ds-brand-primary` repinta a cadeia inteira, botão incluído;
 - "Restaurar Tema Oficial" remove os overrides e devolve a identidade congelada.
-
-Os três comportamentos são verificados em navegador real (`__browser__/button.spec.ts`).
 
 ## Impacto UX
 

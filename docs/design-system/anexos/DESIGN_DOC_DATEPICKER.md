@@ -1,8 +1,6 @@
 # Design Doc — DatePicker (Família 10)
 
 **Status:** Construído · 2026-07-29
-**Fase:** Data Entry Avançado (construção) — primeira das cinco peças
-(DatePicker, Currency, Checkbox, Radio, Switch)
 **Decisão de camada:** [ADR-DS-008](../adrs/ADR_DS_008_DATEPICKER_OVERLAY.md)
 
 ## 1. Problema
@@ -59,14 +57,14 @@ abre seu próprio painel por cima do painel do `DatePicker` — cenário que a
 pilha de `useDismiss` (Fase 8, ADR-DS-005) já foi desenhada para suportar
 (`ehCamadaDoTopo`: só a camada mais alta responde a clique-fora/Escape).
 
-### 2.3 Camada flutuante: `position: absolute` simples vs. a infraestrutura de Overlay (Fase 8)
+### 2.3 Camada flutuante: `position: absolute` simples vs. a infraestrutura de Overlay
 
 Construir o painel com posicionamento absoluto simples reintroduziria
-exatamente o defeito que a Fase 8 corrigiu no `Select`: painel recortado por
+exatamente o defeito que a ADR-DS-005 corrigiu no `Select`: painel recortado por
 `overflow: hidden` de um ancestral, ou capturado como conteúdo editável
 dentro do TipTap quando usado em formulários ricos.
 
-**Decisão: reaproveitar a MESMA infraestrutura interna do Select** (`overlay/useOverlay`, `OverlayPortal`, `useAnchoredPosition`, `useDismiss`) — nenhuma segunda implementação de portal, posicionamento ou descarte. Ver esse ADR para o raciocínio completo.
+**Decisão: reaproveitar a MESMA infraestrutura interna do Select** (`overlay/useOverlay`, `OverlayPortal`, `useAnchoredPosition`, `useDismiss`) — nenhuma segunda implementação de portal, posicionamento ou descarte. Ver [ADR-DS-005](../adrs/ADR-DS-005-Infraestrutura-de-Overlay.md) para o raciocínio completo.
 
 ### 2.4 Formato do `onChange`: evento vs. valor
 
@@ -96,8 +94,6 @@ deliberada, não um efeito colateral.
  mesma lógica de "a pista mais forte vence" que `classesDaOpcao` do Select
  já usa);
 - `DatePicker.types.d.ts`, `index.js`, `DatePicker.docs.md`;
-- `__visual__/DatePicker.matrix.jsx` (4 estados: sem valor, com valor,
- desabilitado, faixa de ano restrita);
 - 16 tokens novos de camada 3 (`--ds-datepicker-*`), dois deles literais
  autorizados (`--ds-datepicker-cell-size: 1.45rem`,
  `--ds-datepicker-nav-button-size: 1.5rem`), medidos diretamente do CSS de
@@ -107,15 +103,12 @@ deliberada, não um efeito colateral.
 - `ADR_DS_008_DATEPICKER_OVERLAY.md` — decisão de abrir o portão de camadas
  para esta família.
 
-## 4. Por que construção, não migração — e a verificação de segurança do adiamento
+## 4. Por que a família convive com o legado sem colisão
 
-Por decisão explícita do usuário/orquestrador, os 31 arquivos que hoje usam
-o `DatePicker` legado **não são tocados nesta etapa** — ficam represados
-para a migração consolidada que virá depois de "Fase Data Entry Avançado"
-completa (junto com Empty: 9 · Skeleton: 52 · Alert: 10 · os 14 de Campos
-liberados pela máscara).
+Os 31 arquivos que usam o `DatePicker` legado continuam funcionando sem
+alteração, e isso é uma propriedade da construção, não uma coincidência.
 
-Verificação de que esse adiamento é seguro: `DatePicker.jsx` (Família 10) é
+`DatePicker.jsx` (Família 10) é
 uma família **nova e isolada** — nenhum arquivo legado importa de
 `design-system/primitives/DatePicker/*`, e o `DatePicker` publicado não
 sobrescreve nem reexporta nada do legado (`ui/date-picker.jsx` continua
@@ -124,19 +117,6 @@ Não há colisão de nome no runtime: um é `@/components/ui/date-picker`, o
 outro é `design-system/primitives/DatePicker`. Construir a Família 10 antes
 de migrar os 60 call sites não quebra nenhum deles.
 
-## 6. Validação
+## 5. Pendência
 
-- **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (suíte design-system):** 21 arquivos / 721 testes — todos
- passando;
-- **Build:** `npm run build` — sucesso, artefato verificado
- (`dist/apps/web`);
-- Toda a suíte (122 testes, todas as 8 famílias com spec de navegador — Badge, Button, Card, Dialog, Field, Select, Overlay — **nenhuma delas tocada por este trabalho**) falha uniformemente com `page.addStyleTag: Event`. Isolei a causa: o CSS de produção começa com `@import url(fonts.googleapis.com/...)`, e este container não tem mais saída de rede para esse domínio nesta sessão (confirmado removendo só o `@import` de uma cópia do CSS compilado — o `addStyleTag` passa a funcionar em 32ms). Isto é um artefato de infraestrutura do sandbox, não do código: reproduz de forma idêntica em specs que este trabalho nunca tocou (ex.: `badge.spec.ts`, `card.spec.ts`), então não pode ser uma regressão introduzida pelo `DatePicker`. `DatePicker` também ainda não tem spec de navegador própria — mesmo padrão que `Empty`/`Skeleton`/`Alert` já seguiram (nenhuma das três tem `__browser__/*.spec.ts` dedicado). Recomendo rodar esta suíte num ambiente com saída de rede íntegra para `fonts.googleapis.com` antes do commit final, para confirmar a baseline conhecida (105 passantes / 17 falhas de precisão de cor, artefato já documentado, restrito a Button/Field/Select).
-
-## 7. Pendências
-
-- Migração dos 60 call sites do `DatePicker` legado — **explicitamente
- adiada** para a migração consolidada pós-"Fase Data Entry Avançado";
-- Spec de navegador dedicada para `DatePicker` — mesmo status de pendência
- que `Empty`/`Skeleton`/`Alert`, pode ser resolvida junto quando essa
- lacuna for endereçada para as quatro famílias de uma vez.
+- Migração dos 60 call sites do `DatePicker` legado.

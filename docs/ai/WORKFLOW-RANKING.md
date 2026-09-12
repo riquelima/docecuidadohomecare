@@ -1,4 +1,4 @@
-# WORKFLOW-RANKING.md — Missão 022 (Workflow Decision Engine, PD-50)
+# Workflow Ranking
 
 > Enunciado secão 4: "aplicar ranking determinístico, priorizando:
 > 1. exact intent match; 2. entities; 3. operation; 4. capabilities;

@@ -25,4 +25,4 @@ contratual = HIGH.
 
 ## Estado de implementação
 
-**DESIGN.** Nenhum código implementado nesta missão.
+**DESIGN.** Nenhum código deste agente implementado.

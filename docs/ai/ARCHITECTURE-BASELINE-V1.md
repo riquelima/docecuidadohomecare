@@ -1,29 +1,22 @@
-# ARCHITECTURE-BASELINE-V1.md — Baseline Arquitetural Oficial da Empresa Agêntica (Missão 027)
+# Baseline Arquitetural da Empresa Agêntica
 
 > **Documento oficial único e consolidado.** Este arquivo é a referência-mestra da arquitetura da
-> Empresa Agêntica do **SALUTIS CARE OS** a partir da Missão 027. Onde este documento e qualquer
+> Empresa Agêntica do **SALUTIS CARE OS**. Onde este documento e qualquer
 > outro arquivo em `docs/ai/` divergirem em topologia, nomenclatura, status de agente ou pipeline
-> omnichannel, **este documento prevalece** — os demais arquivos foram atualizados nesta missão com
-> uma seção "Atualização Missão 027" apontando para cá, mas o texto histórico de cada um (Missões
-> 005-026) foi preservado intacto por disciplina de auditoria (nunca reescrito por cima).
+> omnichannel, **este documento prevalece**.
 >
-> **Natureza desta missão: AUDITORIA + CONSOLIDAÇÃO DOCUMENTAL.** Nenhum código funcional, engine,
-> schema, WorkflowEngine ou Agent OS foi alterado. Nenhum agente novo foi criado. Nenhuma autonomia
-> foi elevada. Nenhuma integração de WhatsApp em produção foi iniciada. Todo fato de código citado
-> abaixo foi confirmado por leitura direta do repositório nesta missão (Missão 027), nunca assumido.
->
-> Fonte obrigatória: estado real do repositório + `docs/ai/` das Missões 009-026, especialmente
-> `AGENT-REGISTRY.md`, `AGENT-TOPOLOGY.md`, `AGENT-HIERARCHY.md`, `AGENT-TAXONOMY.md`,
-> `AGENT-LIFECYCLE.md`, `AGENT-GOVERNANCE.md`, `AUTONOMY-MATRIX.md`, `OMNICHANNEL-ARCHITECTURE.md`,
-> `CONTEXT-ARCHITECTURE.md`, `IRMA-SPECIFICATION.md`, `ISA-SPECIFICATION-V2.md`,
-> `RESPONSE-SEMANTICS.md`, `BUSINESS-OUTCOME-MODEL.md` (Missão 026).
+> Fonte: o estado real do repositório, consolidando `AGENT-REGISTRY.md`, `AGENT-TOPOLOGY.md`,
+> `AGENT-HIERARCHY.md`, `AGENT-TAXONOMY.md`, `AGENT-LIFECYCLE.md`, `AGENT-GOVERNANCE.md`,
+> `AUTONOMY-MATRIX.md`, `OMNICHANNEL-ARCHITECTURE.md`, `CONTEXT-ARCHITECTURE.md`,
+> `IRMA-SPECIFICATION.md`, `ISA-SPECIFICATION-V2.md`, `RESPONSE-SEMANTICS.md` e
+> `BUSINESS-OUTCOME-MODEL.md`.
 
 ---
 
 ## 0. Como ler este documento
 
 Cada seção declara, para cada afirmação, se ela é: **CÓDIGO** (confirmado por leitura direta de
-`apps/agent-runtime/src` ou `apps/agent-os-core/src` nesta missão), **DOCUMENTO** (afirmação já
+`apps/agent-runtime/src` ou `apps/agent-os-core/src`), **DOCUMENTO** (afirmação já
 registrada em `docs/ai/` e aqui apenas consolidada) ou **DESIGN/GAP** (intenção arquitetural ainda
 sem código — registrada honestamente como pendência, nunca apresentada como fato implementado).
 
@@ -31,23 +24,23 @@ sem código — registrada honestamente como pendência, nunca apresentada como 
 
 ## 1. ESTADO GERAL — Produção distinguida de Foundation
 
-Regra fixada nesta missão: **não se declara "sistema em produção" apenas porque componentes
+Regra fixa: **não se declara "sistema em produção" apenas porque componentes
 existem.** Status registrado separadamente por dimensão:
 
 | Dimensão | Status | Evidência |
 |---|---|---|
-| Infraestrutura técnica (Agent OS core: Registry/Policy/Permission/Tool Registry/Audit) | **IMPLEMENTADA** | `apps/agent-os-core/src` — testada, 108 testes |
+| Infraestrutura técnica (Agent OS core: Registry/Policy/Permission/Tool Registry/Audit) | **IMPLEMENTADA** | `apps/agent-os-core/src` |
 | Agentes (ISA, ICRM, IPAD, ICON, IESC, IOPS, IWA) | **IMPLEMENTADOS (fundação, autonomia LOW)** | Ver §5 |
-| Omnichannel | **PARCIAL** — só API e WhatsApp têm adaptador real; 6 dos 8 canais do enunciado original são DESIGN | Ver §7 |
-| WhatsApp | **IMPLEMENTADO EM FUNDAÇÃO (Missão 013/014)** — **não está em operação real com usuários finais nesta missão**; nenhuma integração de produção foi iniciada ou alterada por esta missão 027 | `isa/channel/whatsapp/` |
+| Omnichannel | **PARCIAL** — só API e WhatsApp têm adaptador real; os outros 6 canais previstos são DESIGN | Ver §7 |
+| WhatsApp | **IMPLEMENTADO EM FUNDAÇÃO** — **não está em operação real com usuários finais**; nenhuma integração de produção foi iniciada | `isa/channel/whatsapp/` |
 | LLM/NLU | **IMPLEMENTADO** — provider Anthropic Claude Haiku 4.5 ativo, abstração multi-provider real em código | Ver §8 |
-| Sessões | **IMPLEMENTADO** (`isaSession.js`, `channelSession.js`, Missões 013/014/025) | — |
-| Operação real (uso por pacientes/cuidadoras/coordenadoras de fato, fora de testes automatizados) | **NÃO INICIADA** | Nenhuma evidência de tráfego de produção em nenhum documento ou teste |
+| Sessões | **IMPLEMENTADO** (`isaSession.js`, `channelSession.js`) | — |
+| Operação real (uso por pacientes/cuidadoras/coordenadoras de fato) | **NÃO INICIADA** | Nenhuma evidência de tráfego de produção |
 
-Conclusão desta seção: a Empresa Agêntica tem uma **fundação de engenharia real e testada**
-(centenas de testes, 7 agentes com código de produção), mas está **em modo shadow/fundação em toda
-a linha** — nenhum agente decide autonomamente uma ação de negócio sem ser LOW/somente-leitura, e
-nenhum canal opera com usuário final real fora de ambiente de teste.
+Conclusão desta seção: a Empresa Agêntica tem uma **fundação de engenharia real** (7 agentes com
+código de produção), mas está **em modo shadow/fundação em toda a linha** — nenhum agente decide
+autonomamente uma ação de negócio sem ser LOW/somente-leitura, e nenhum canal opera com usuário
+final real.
 
 ---
 
@@ -55,8 +48,8 @@ nenhum canal opera com usuário final real fora de ambiente de teste.
 
 ### 2.1 IRMA — Intelligence Resource Master
 
-Master/pai de todos. **DESIGN — nenhum código de IRMA implementado** (confirmado por grep exaustivo
-nesta missão: nenhum `IRMA_AGENT_ID`, nenhuma `registrarIRMA()`, em nenhum lugar de
+Master/pai de todos. **DESIGN — nenhum código de IRMA implementado** (confirmado por grep
+exaustivo: nenhum `IRMA_AGENT_ID`, nenhuma `registrarIRMA()`, em nenhum lugar de
 `apps/agent-runtime/src` ou `apps/agent-os-core/src`). IRMA existe apenas como:
 - string literal `parent: 'IRMA'` no registro real da ISA (`isaFoundation.js`) — **CÓDIGO**;
 - especificação completa em `IRMA-SPECIFICATION.md` — **DOCUMENTO**.
@@ -67,10 +60,10 @@ negócio diretamente.**
 
 ### 2.2 ISA — Intelligence Service Assistencial
 
-**IMPLEMENTADA (fundação, Missão 011)** — **CÓDIGO** confirmado: `isaFoundation.js::registrarISA()`,
+**IMPLEMENTADA (fundação)** — **CÓDIGO** confirmado: `isaFoundation.js::registrarISA()`,
 `autonomiaAtual`/`autonomiaMaxima`: LOW/LOW, `parent: 'IRMA'`.
 
-Formalização IRMA × ISA (reafirmada nesta missão, com a redação exata pedida pelo enunciado):
+Formalização IRMA × ISA:
 
 > **ISA é o principal interlocutor operacional** do SALUTIS CARE OS — coordena os agentes de
 > domínio, interage operacionalmente com humanos, entende solicitações, orquestra e consolida
@@ -191,8 +184,8 @@ documento após esta missão.
 
 ## 5. ESTADO REAL DOS AGENTES (quadro oficial)
 
-Convenção de status usada (`AGENT-LIFECYCLE.md` E0-E8, resumida em 4 categorias pedidas pelo
-enunciado): **IMPLEMENTED** (código real, registrado no Agent Registry, com tools/testes),
+Convenção de status usada (`AGENT-LIFECYCLE.md` E0-E8, resumida em 4 categorias):
+**IMPLEMENTED** (código real, registrado no Agent Registry, com tools),
 **SPECIFICATION ONLY** (documento completo, zero código), **DESIGN** (ideia arquitetural, sem
 especificação formal fechada), **SHADOW** (implementado, mas só observa/recomenda — nunca decide
 ação real de negócio sozinho).
@@ -200,22 +193,21 @@ ação real de negócio sozinho).
 | Agent | Parent (código real) | Domain | Status | Lifecycle | Autonomy | Implemented? | Network Identity? | Tools (nº real) | Workflows | Channel | Observações |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **IRMA** | — (topo) | Governança/estratégia | SPECIFICATION ONLY | E1 | — | Não | Não | — | — | — | Nenhum código; existe só como `parent:'IRMA'` na ISA e em docs |
-| **ISA** | `IRMA` (CÓDIGO, `isaFoundation.js`) | Orquestração cross-domínio | IMPLEMENTED (fundação) | E1→E2 | LOW/LOW | Sim | Não (orquestra, não acessa dado de domínio diretamente) | 0 (não registra tool própria — sua função é o roteamento) | Orquestra os 2 workflows implementados (§10) | API + WhatsApp (via IWA) | Interlocutor operacional principal |
-| **ICRM** | `ISA` (CÓDIGO, `icrmFoundation.js`) | CRM | IMPLEMENTED (fundação) | E1→E2 | LOW/LOW | Sim | Sim (`icrmIndex.js::registrarClienteDeRede`) | 6 (`consultarLead`, `localizarLead`, `consultarStatusLead`, `consultarEstudoComercial`, `consultarProposta`, `consultarHistoricoComercial`) | Participa de ICRM→ICON | API | Somente leitura |
+| **ISA** | `IRMA` (CÓDIGO, `isaFoundation.js`) | Orquestração cross-domínio | IMPLEMENTED (fundação) | E2 | LOW/LOW | Sim | Não (orquestra, não acessa dado de domínio diretamente) | 0 (não registra tool própria — sua função é o roteamento) | Orquestra os 2 workflows implementados (§10) | API + WhatsApp (via IWA) | Interlocutor operacional principal |
+| **ICRM** | `ISA` (CÓDIGO, `icrmFoundation.js`) | CRM | IMPLEMENTED (fundação) | E2 | LOW/LOW | Sim | Sim (`icrmIndex.js::registrarClienteDeRede`) | 6 (`consultarLead`, `localizarLead`, `consultarStatusLead`, `consultarEstudoComercial`, `consultarProposta`, `consultarHistoricoComercial`) | Participa de ICRM→ICON | API | Somente leitura |
 | **IPAD** | `ISA` (CÓDIGO, `ipadFoundation.js`) | Pacientes | IMPLEMENTED | E2 | LOW/LOW | Sim | Sim (`ipadIndex.js::registrarClienteDeRede`) | 5 (`consultarPaciente`, `localizarPaciente`, `consultarStatusPaciente`, `consultarDadosAutorizados`, `consultarPendencias`) | Participa de IPAD→IESC→IOPS | API | Somente leitura |
-| **ICON** | **NENHUM** (GAP — ver §11.1) | Contratos | IMPLEMENTED | E2 | LOW/LOW | Sim | Sim (`iconIndex.js::registrarClienteDeRede`) | 5 (`consultarContrato`, `localizarContratos`, `consultarEstado`, `consultarVigencia`, `consultarPendenciasDocumentais`) | Participa de ICRM→ICON | API | Nunca registra `parent` no código — só arquitetural via `AGENT-HIERARCHY.md` |
+| **ICON** | `ISA` (CÓDIGO, `iconFoundation.js`) | Contratos | IMPLEMENTED | E2 | LOW/LOW | Sim | Sim (`iconIndex.js::registrarClienteDeRede`) | 5 (`consultarContrato`, `localizarContratos`, `consultarEstado`, `consultarVigencia`, `consultarPendenciasDocumentais`) | Participa de ICRM→ICON | API | Somente leitura |
 | **IDOC** | `ISA` (documento apenas — SEM CÓDIGO) | Documentos | SPECIFICATION ONLY | E1 | — (nasceria LOW; HIGH exige aprovação) | Não | Não | — | — | — | Nenhum código; especificação completa em `AGENT-REGISTRY.md` |
-| **IESC** | **NENHUM** (GAP — ver §11.1) | Escalas | IMPLEMENTED (shadow) | E3 | LOW/LOW | Sim | Sim (`iescIndex.js::registrarClienteDeRede`) | 1 (`identificarLacunasEscala`, via `patientFlowTools.js`) + tools internas do núcleo (`precisaCobertura`/`buscarDisponiveis`/`calcularRanking`/`explicar`) | Participa de IPAD→IESC→IOPS | Interno (gatilho/fila) | Nunca decide cobertura real; só recomenda |
-| **IOPS** | **NENHUM** (GAP — ver §11.1) | Operação/Cobertura | IMPLEMENTED (shadow) | E3 | LOW/LOW | Sim | Sim (registrado em `index.js`, não em `iopsIndex.js` próprio) | 1 (`analisarCoberturaAtendimento`, via `patientFlowTools.js`) + tools internas do núcleo (`buscarDisponiveis`/`calcularRanking`/`explicar`/`precisaCobertura`) | Participa de IPAD→IESC→IOPS | Interno (gatilho/fila) | Nunca aloca cobertura real; só recomenda |
+| **IESC** | `ISA` (CÓDIGO, `iescFoundation.js`) | Escalas | IMPLEMENTED (shadow) | E3 | LOW/LOW | Sim | Sim (`iescIndex.js::registrarClienteDeRede`) | 1 (`identificarLacunasEscala`, via `patientFlowTools.js`) + tools internas do núcleo (`precisaCobertura`/`buscarDisponiveis`/`calcularRanking`/`explicar`) | Participa de IPAD→IESC→IOPS | Interno (gatilho/fila) | Nunca decide cobertura real; só recomenda |
+| **IOPS** | `ISA` (CÓDIGO, `iopsFoundation.js`) | Operação/Cobertura | IMPLEMENTED (shadow) | E3 | LOW/LOW | Sim | Sim (registrado em `index.js`, não em `iopsIndex.js` próprio) | 1 (`analisarCoberturaAtendimento`, via `patientFlowTools.js`) + tools internas do núcleo (`buscarDisponiveis`/`calcularRanking`/`explicar`/`precisaCobertura`) | Participa de IPAD→IESC→IOPS | Interno (gatilho/fila) | Nunca aloca cobertura real; só recomenda |
 | **IFIN** | `ISA` (documento apenas — SEM CÓDIGO) | Financeiro | SPECIFICATION ONLY | E1 | — | Não | Não | — | — | — | **Irmão de IOPS**, nunca subordinado |
-| **IWA** | `ISA` (CÓDIGO, `iwaFoundation.js`) | Canal WhatsApp (sem domínio próprio) | IMPLEMENTED | E2 | LOW/LOW | Sim | Não (não acessa dado de domínio — só entrega intenção à ISA) | 0 (não registra tool própria) | — (não orquestra workflow) | WhatsApp | Fundação Missão 013/014; não integrado a produção real |
+| **IWA** | `ISA` (CÓDIGO, `iwaFoundation.js`) | Canal WhatsApp (sem domínio próprio) | IMPLEMENTED | E2 | LOW/LOW | Sim | Não (não acessa dado de domínio — só entrega intenção à ISA) | 0 (não registra tool própria) | — (não orquestra workflow) | WhatsApp | Fundação implementada; não integrado a produção real |
 | IEN, IOP, IQA, IMG, IRH, IJUR, IDAT, ISEC, IADM | `IRMA` (documento apenas) | Corporativo (não é DOMAIN de negócio operacional) | DESIGN | E0/E1 | N/A | Não | Não | — | — | — | `tipo` ≠ AGENT — nunca modelar como agente |
 
-Confirmação explícita do enunciado ("AGENTES JÁ IMPLEMENTADOS"): **ISA, IWA, ICON, IPAD, ICRM,
-IESC, IOPS** — todos confirmados IMPLEMENTED por leitura direta de código nesta missão. **Maturidade
-não é uniforme**: ICRM/IPAD/ICON estão em E1→E2/E2 (fundação testada, ainda não em processo real);
-IESC/IOPS estão em E3 (shadow validado pontualmente com dado real, desde Missões 006-008); ISA está
-em E1→E2; IWA está em E2 (fundação Missão 013, identidade/autorização Missão 014).
+Agentes implementados: **ISA, IWA, ICON, IPAD, ICRM, IESC, IOPS** — todos IMPLEMENTED por leitura
+direta de código. **Maturidade não é uniforme**: ICRM/IPAD/ICON estão em E2 (fundação implementada,
+ainda não em processo real); IESC/IOPS estão em E3 (shadow validado pontualmente com dado real);
+ISA e IWA estão em E2.
 
 ---
 
@@ -230,17 +222,17 @@ em E1→E2; IWA está em E2 (fundação Missão 013, identidade/autorização Mi
 | Permission Model | **IMPLEMENTADO** | `agent-os-core/src/permissionModel.js` + `{agente}Scope.js` por domínio |
 | Tool Registry | **IMPLEMENTADO** | `agent-os-core/src/toolRegistry.js` (nome exato a confirmar em missão de código; função usada: `registrarTool`/`listarToolsDoAgente`) |
 | Workflow Engine | **IMPLEMENTADO** | `isa/isaWorkflowEngine.js` |
-| Workflow Decision Engine | **IMPLEMENTADO** | `isa/isaDecisionEngine.js`, `isa/isaDecisionModel.js`, `isa/isaWorkflowSelection.js`, `isa/isaWorkflowCapability.js` (Missão 022) |
-| NLU | **IMPLEMENTADO** | `isa/isaNluAdapter.js`, `isaNluProviderAnthropic.js`, `isaNluProviderRegistry.js`, `isaNluValidator.js`, `isaNluRateLimiter.js`, `isaNluBootstrap.js`, `isaNluPromptBoundary.js` (Missões 023-025) |
+| Workflow Decision Engine | **IMPLEMENTADO** | `isa/isaDecisionEngine.js`, `isa/isaDecisionModel.js`, `isa/isaWorkflowSelection.js`, `isa/isaWorkflowCapability.js` |
+| NLU | **IMPLEMENTADO** | `isa/isaNluAdapter.js`, `isaNluProviderAnthropic.js`, `isaNluProviderRegistry.js`, `isaNluValidator.js`, `isaNluRateLimiter.js`, `isaNluBootstrap.js`, `isaNluPromptBoundary.js` |
 | Session | **IMPLEMENTADO** | `isa/isaSession.js`, `isa/channel/channelSession.js`, `isa/channel/whatsapp/iwaSession.js` |
 | Context Foundation | **IMPLEMENTADO (parcial)** — 4 níveis reais (GLOBAL→SALUTIS→DOMAINS→AGENTS); nível MISSION/WORKFLOW **não existe em código** — ver §9 | `isa/isaContext.js` |
 | Audit | **IMPLEMENTADO** | `isa/isaAudit.js`, `isa/isaWorkflowAudit.js`, `isa/channel/channelAudit.js` |
 | Human-in-the-loop | **IMPLEMENTADO (fundação)** — nenhuma ação HIGH/CRITICAL habilitada ainda em nenhum agente real | `agent-os-core/src/approvalLayer.js` |
 | Kill Switch | **IMPLEMENTADO** | `agent-os-core/src/agentRegistry.js::definirAtivo()` |
-| Observability | **IMPLEMENTADO (parcial)** — `listarAuditorias()`/`obterAuditoria()` por agente, métricas de runtime (`metrics.js`), campos de NLU (`nluProvider`/`nluModelo`/`nluLatenciaMs`, Missão 024) e de business outcome (Missão 026) na auditoria; **sem dashboard/observabilidade agregada externa** (DOCUMENTAL/PENDENTE) | `metrics.js`, `isaAudit.js` |
+| Observability | **IMPLEMENTADO (parcial)** — `listarAuditorias()`/`obterAuditoria()` por agente, métricas de runtime (`metrics.js`), campos de NLU (`nluProvider`/`nluModelo`/`nluLatenciaMs`) e de business outcome na auditoria; **sem dashboard/observabilidade agregada externa** (DOCUMENTAL/PENDENTE) | `metrics.js`, `isaAudit.js` |
 
-**Nenhum WorkflowEngine paralelo, nenhum Agent OS paralelo foi criado ou proposto** — todos os
-componentes acima já existiam antes desta missão; esta missão apenas os inventaria.
+**Não existe WorkflowEngine paralelo nem Agent OS paralelo** — a tabela acima é o inventário
+completo.
 
 ---
 
@@ -253,13 +245,11 @@ INGRESS → IDENTITY → INTENT → ENTITY → OPERATION → CONTEXT → ROUTING
 TOOL/WORKFLOW → AGENT → POLICY → PERMISSION → EXECUTION → BUSINESS OUTCOME → RESPONSE → AUDIT
 ```
 
-Este é o pipeline de 16 etapas confirmado nesta missão como o estado real e mais completo do
-sistema (evolução do pipeline de 9 etapas congelado em `OMNICHANNEL-ARCHITECTURE.md` na Missão
-009/012 — `INGRESS → IDENTITY → INTENT → CONTEXT → ROUTING → ISA/IRMA → AGENT → WORKFLOW/EVENT/TOOL
-→ [componentes internos]`). O pipeline de 9 etapas não estava errado — estava incompleto, pois foi
-escrito antes de ENTITY/OPERATION (Missão 020), DECISION (Missão 022), POLICY/PERMISSION/EXECUTION
-formalizados como etapas distintas, e BUSINESS OUTCOME (Missão 026) existirem em código.
-`OMNICHANNEL-ARCHITECTURE.md` foi atualizado nesta missão para apontar para este pipeline como
+Este pipeline de 16 etapas é o estado real e mais completo do sistema. Ele estende o pipeline de
+9 etapas documentado em `OMNICHANNEL-ARCHITECTURE.md` (`INGRESS → IDENTITY → INTENT → CONTEXT →
+ROUTING → ISA/IRMA → AGENT → WORKFLOW/EVENT/TOOL → [componentes internos]`), que não está errado —
+está incompleto, por anteceder ENTITY/OPERATION, DECISION, POLICY/PERMISSION/EXECUTION como etapas
+distintas, e BUSINESS OUTCOME. `OMNICHANNEL-ARCHITECTURE.md` aponta para este pipeline como
 canônico.
 
 Mapa etapa → módulo real (confirmado por leitura de código):
@@ -279,7 +269,7 @@ Mapa etapa → módulo real (confirmado por leitura de código):
 | POLICY | `agent-os-core/policyLayer.js` |
 | PERMISSION | `agent-os-core/permissionModel.js` |
 | EXECUTION | `agent-os-core/agentExecutionContext.js` / `approvalLayer.js` |
-| BUSINESS OUTCOME | `isa/isaResultModel.js` (Missão 026) |
+| BUSINESS OUTCOME | `isa/isaResultModel.js` |
 | RESPONSE | `isa/isaResponse.js` |
 | AUDIT | `isa/isaAudit.js` / `isaWorkflowAudit.js` |
 
@@ -288,26 +278,20 @@ dedicado `isaX.js` — vivem só em `agent-os-core`. Isso é consistente com a s
 responsabilidade (Agent OS é infraestrutura compartilhada, não específica da ISA) e não precisa de
 correção.
 
-**Canal nunca define domínio** — reafirmado sem alteração (`OMNICHANNEL-ARCHITECTURE.md` §1, válido
-desde a Missão 009).
+**Canal nunca define domínio** (`OMNICHANNEL-ARCHITECTURE.md` §1).
 
 ### 7.2 Matriz de canais
 
 | Canal | Status real | Evidência |
 |---|---|---|
-| API | **IMPLEMENTADO** (Missão 012) | `isa/channel/apiChannelAdapter.js` |
-| WhatsApp | **IMPLEMENTADO (fundação)** (Missões 013/014) — **não em produção real** | `isa/channel/whatsapp/` (8 módulos: adapter, provider, identity, authorization, handoff, session, foundation) |
+| API | **IMPLEMENTADO** | `isa/channel/apiChannelAdapter.js` |
+| WhatsApp | **IMPLEMENTADO (fundação)** — **não em produção real** | `isa/channel/whatsapp/` (8 módulos: adapter, provider, identity, authorization, handoff, session, foundation) |
 | Telegram | DESIGN — nenhum código | — |
 | E-mail | DESIGN — nenhum código | — |
 | SMS | DESIGN — nenhum código | — |
 | Formulário | DESIGN — nenhum código | — |
 | Portal | DESIGN — nenhum código | — |
 | Webhook (genérico, não-WhatsApp) | DESIGN — nenhum código | — |
-
-**Correção de staleness (ver §11.2):** `OMNICHANNEL-ARCHITECTURE.md` afirmava até esta missão que
-WhatsApp era "DESIGN, especificado" — isso estava correto na Missão 009/012 (quando o documento foi
-escrito), mas ficou desatualizado depois que WhatsApp foi implementado na Missão 013. Corrigido
-nesta missão (ver seção de atualização daquele arquivo).
 
 ---
 
@@ -327,21 +311,19 @@ exige reescrever `isaNluAdapter.js`/`isaNluValidator.js`/`isaNluRateLimiter.js`/
 
 ## 9. CONTEXTO — Context Foundation
 
-Nível real em código (`isa/isaContext.js`, Missão 011): **GLOBAL → SALUTIS → DOMAINS → AGENTS**
+Nível real em código (`isa/isaContext.js`): **GLOBAL → SALUTIS → DOMAINS → AGENTS**
 (4 níveis, ponteiro/referência — nunca carrega conteúdo diretamente).
 
-**GAP honesto (não fabricado):** o enunciado desta missão pede confirmação de um 5º nível,
-**MISSION/WORKFLOW**, entre AGENT e a execução concreta. Esse nível **não existe em código** hoje —
-nem em `isaContext.js`, nem em `isaConversationContext.js` (Missão 025, contexto de sessão
-conversacional — mecanismo diferente, sem terminologia de "camada"), nem em `isaSession.js`. É uma
-lacuna arquitetural real, registrada aqui como **PENDÊNCIA para missão futura**, não como fato já
+**GAP honesto (não fabricado):** um 5º nível, **MISSION/WORKFLOW**, entre AGENT e a execução
+concreta, **não existe em código** — nem em `isaContext.js`, nem em `isaConversationContext.js`
+(contexto de sessão conversacional — mecanismo diferente, sem terminologia de "camada"), nem em
+`isaSession.js`. É uma lacuna arquitetural real, registrada como **PENDÊNCIA**, não como fato já
 implementado.
 
 Separadamente, `CONTEXT-ARCHITECTURE.md` documenta uma coisa diferente: uma cadeia de **herança
 documental** (IRMA → ISA → domínio → especialista) para humanos lendo `docs/ai/context/` — não é o
 mesmo conceito que a camada de contexto em tempo de execução de `isaContext.js`. Os dois são
-válidos, mas não devem ser confundidos; `CONTEXT-ARCHITECTURE.md` foi atualizado nesta missão para
-deixar essa distinção explícita.
+válidos, mas não devem ser confundidos; `CONTEXT-ARCHITECTURE.md` explicita essa distinção.
 
 **Sem duplicação confirmada**: não existem dois módulos concorrentes fazendo a mesma resolução de
 contexto em tempo de execução.
@@ -350,23 +332,20 @@ contexto em tempo de execução.
 
 ## 10. WORKFLOWS
 
-Inventário real (confirmado por leitura de `isa/isaWorkflowExamples.js` — único ponto do sistema
-que registra workflows fora de testes):
+Inventário real (`isa/isaWorkflowExamples.js` é o único ponto do sistema que registra workflows):
 
 | Workflow | missionId | Status (`STATUS_WORKFLOW`) | Agentes envolvidos |
 |---|---|---|---|
 | ICRM → ICON | `ICRM_CONTRATO_VIA_PROPOSTA` | **IMPLEMENTED** | ICRM (`consultarProposta`) → ICON (`consultarContrato`) |
 | IPAD → IESC → IOPS | `PATIENT_SCALE_COVERAGE_CHAIN` | **IMPLEMENTED** | IPAD → IESC (`identificarLacunasEscala`) → IOPS (`analisarCoberturaAtendimento`) |
 
-**Confirmado: não existe nenhum outro workflow registrado em produção além destes dois** — a única
-função que chama `registrarWorkflow()` fora de arquivos de teste é `registrarWorkflowsExemplo()` em
+**Não existe nenhum outro workflow registrado além destes dois** — a única
+função que chama `registrarWorkflow()` é `registrarWorkflowsExemplo()` em
 `isaWorkflowExamples.js`, e ela registra exatamente estes dois. Ambos têm `status:
 STATUS_WORKFLOW.IMPLEMENTED` (não `EXAMPLE_ONLY` nem `SPECIFICATION`) — apesar do nome do arquivo
 ("Examples"), o próprio comentário do módulo explica que "exemplo" se refere à origem pedagógica
-(Missão 021, validação da fundação), não ao status funcional: são workflows reais, 100%
-LOW/read-only, com tools já auditadas desde Missões anteriores.
-
-Nenhum workflow novo foi criado por esta missão (regra: "não iniciar novos fluxos operacionais").
+(validação da fundação de workflows), não ao status funcional: são workflows reais, 100%
+LOW/read-only, com tools já auditadas.
 
 ---
 
@@ -374,308 +353,196 @@ Nenhum workflow novo foi criado por esta missão (regra: "não iniciar novos flu
 
 Tiers de autonomia (`agent-os-core/agentRegistry.js::NIVEIS_AUTONOMIA`, `ORDEM_AUTONOMIA`):
 **LOW → MEDIUM → HIGH → CRITICAL**. Todos os 7 agentes implementados (ISA, ICRM, IPAD, ICON, IESC,
-IOPS, IWA) estão hoje em **LOW/LOW** (autonomia atual = autonomia máxima). Nenhum foi elevado por
-esta ou por qualquer missão anterior.
+IOPS, IWA) estão hoje em **LOW/LOW** (autonomia atual = autonomia máxima). Nenhum foi elevado.
 
-**Reafirmado explicitamente (redação pedida pelo enunciado, agora também presente em
-`AUTONOMY-MATRIX.md` e `AGENT-GOVERNANCE.md`, não só em `AGENT-REGISTRY.md`):**
+**Regra permanente (também presente em `AUTONOMY-MATRIX.md`, `AGENT-GOVERNANCE.md` e
+`AGENT-REGISTRY.md`):**
 
 > **Nenhum agente eleva a própria autonomia.** Toda mudança de `autonomiaAtual` é uma decisão
 > registrada em `DECISIONS.md`, nunca um efeito colateral de execução de agente. Policy Layer e
 > Permission Model continuam sendo os únicos pontos que determinam se uma execução é permitida —
 > nenhum agente contorna essas duas camadas para se auto-autorizar.
 
-### 11.1 GAP real confirmado: campo `parent` ausente em ICON/IESC/IOPS
+### 11.1 Campo `parent` no Agent Registry
 
-Fato de código (não presente em nenhum documento antes desta missão): ICRM, IPAD e IWA registram
-`parent: 'ISA'` explicitamente no Agent Registry (`icrmFoundation.js`, `ipadFoundation.js`,
-`iwaFoundation.js`). **ICON, IESC e IOPS usam a fábrica compartilhada
-`agent-os-core/agentFoundationFactory.js::criarFundacaoAgente` e nunca passam `parent`** — o próprio
-comentário do código diz: *"IOPS/IESC/ICON nunca passam `parent`"*. Isso significa que, embora a
-intenção arquitetural (e a topologia deste documento) coloque os três como filhos de ISA, **o
-Agent Registry em tempo de execução não registra esse parentesco para eles** — só para
-ICRM/IPAD/IWA.
-
-Isso é registrado aqui como **GAP CONHECIDO**, não como bug a corrigir nesta missão (regra: "não
-alterar código funcional"). Correção sugerida para missão futura, sujeita a aprovação: adicionar
-`parent: 'ISA'` explícito nas três chamadas de `criarFundacaoAgente` — mudança puramente aditiva
-(campo hoje ausente, nunca lido por nenhum teste existente), risco de regressão avaliado como
-baixo, mas fora do escopo autorizado desta missão.
-
-### 11.2 Correções de staleness aplicadas nesta missão (documentação apenas)
-
-1. `ISA-SPECIFICATION-V2.md` §20 afirmava "ICRM/IPAD/ICON/IDOC/IFIN continuam SPECIFICATION ONLY"
- — desatualizado desde as Missões 015/018/019 (ICRM/IPAD/ICON foram implementados). Corrigido.
-2. `AGENT-TAXONOMY.md` §2.2/§7 listavam ICON como "Exemplos DESIGN" — desatualizado desde a Missão
- 015. Corrigido.
-3. `OMNICHANNEL-ARCHITECTURE.md` afirmava WhatsApp como "DESIGN, especificado" — desatualizado
- desde a Missão 013 (IWA implementado). Corrigido.
-4. `AGENT-LIFECYCLE.md` §4 estava congelada na Missão 010, mostrando ICRM/IPAD/ICON ainda em E1 —
- corrigido para refletir E1→E2/E2 real.
-5. `AGENT-TOPOLOGY.md` §4 e `AGENT-HIERARCHY.md` §1 mostravam duas árvores visualmente diferentes
- (uma omitindo as 9 frentes corporativas) — ambas agora apontam para o diagrama único do §3 deste
- documento.
-
-Nenhuma dessas correções alterou comportamento de sistema — são exclusivamente textuais.
+Todos os 7 agentes implementados registram `parent` explicitamente no Agent Registry:
+`icrmFoundation.js`, `ipadFoundation.js` e `iwaFoundation.js` sempre o fizeram;
+`iconFoundation.js`, `iescFoundation.js` e `iopsFoundation.js` passam `parent: 'ISA'` para
+`criarFundacaoAgente`. A árvore reconstruída a partir do Registry em tempo de execução é, portanto,
+idêntica à topologia deste documento. Isso fecha a pendência P-027-1.
 
 ---
 
 ## 12. NOMENCLATURA — auditoria de colisões
 
-Auditado nesta missão, sem nenhuma renomeação automática (regra explícita do enunciado: "registrar
-conflitos potenciais e recomendar correções somente quando realmente necessárias").
+Conflitos potenciais registrados; renomeações só quando realmente necessárias.
 
 | Par | Risco | Motivo | Recomendação |
 |---|---|---|---|
-| **IOP × IOPS** | **ALTO** | Co-ocorrem nas mesmas listas/frases em `GOVERNANCE-FREEZE.md`, `AGENT-REGISTRY.md`, `AGENT-TAXONOMY.md`, `AGENT-TOPOLOGY.md`, `IRMA-SPECIFICATION.md`, `DECISIONS.md`, `MAPA.md` — diferem por uma letra, e IOP (frente corporativa "Operação & Suporte", DESIGN) e IOPS (agente de domínio "Operação/Cobertura", IMPLEMENTADO) descrevem coisas conceitualmente próximas ("operação"), o que aumenta o risco real de confusão humana | Recomendado (não aplicado): sempre que citar os dois na mesma frase/tabela, usar a forma expandida completa ("IOP — Operação & Suporte" / "IOPS — Operação/Cobertura de plantão") em vez das siglas isoladas. Renomear qualquer um dos dois exigiria aprovação explícita e não é recomendado nesta missão — o custo de renomear um identificador já usado em `agent-os-core/agentRegistry.js` e dezenas de docs supera o ganho |
+| **IOP × IOPS** | **ALTO** | Co-ocorrem nas mesmas listas/frases em `GOVERNANCE-FREEZE.md`, `AGENT-REGISTRY.md`, `AGENT-TAXONOMY.md`, `AGENT-TOPOLOGY.md`, `IRMA-SPECIFICATION.md` e `DECISIONS.md` — diferem por uma letra, e IOP (frente corporativa "Operação & Suporte", DESIGN) e IOPS (agente de domínio "Operação/Cobertura", IMPLEMENTADO) descrevem coisas conceitualmente próximas ("operação"), o que aumenta o risco real de confusão humana | Recomendado (não aplicado): sempre que citar os dois na mesma frase/tabela, usar a forma expandida completa ("IOP — Operação & Suporte" / "IOPS — Operação/Cobertura de plantão") em vez das siglas isoladas. Renomear qualquer um dos dois exigiria aprovação explícita e não é recomendado nesta missão — o custo de renomear um identificador já usado em `agent-os-core/agentRegistry.js` e dezenas de docs supera o ganho |
 | **ICON × ICRM** | **MODERADO** | Compartilham o prefixo "IC", ambos IMPLEMENTADOS, co-listados em `agentCredentialsCatalog.js` | Recomendado: manter nome expandido ("ICON — Contratos" / "ICRM — CRM") em qualquer tabela que liste os dois lado a lado; sem necessidade de renomear |
 | **IRMA × IRH** | **BAIXO** | Co-listados apenas nas listas gerais das 9+1 unidades de topo; domínios semânticos (Master vs. Recursos Humanos) são suficientemente distintos | Nenhuma ação necessária |
-| **IWA × ICRM/ICOB** | **BAIXO/NENHUM** | Nenhuma colisão real encontrada — risco hipotético do enunciado não se confirmou na auditoria (IWA nunca aparece em contexto ambíguo com ICRM em nenhum documento) | Nenhuma ação necessária |
+| **IWA × ICRM/ICOB** | **BAIXO/NENHUM** | Nenhuma colisão real — IWA nunca aparece em contexto ambíguo com ICRM em nenhum documento | Nenhuma ação necessária |
 
 **"Salutis Core"**: usado em 20 arquivos (29 ocorrências, incluindo código:
 `icrmFoundation.js`, `channelSession.js`, `iwaSession.js`, `salutisAgentAdapter.js`) como nome de um
 **componente interno de backend** (PocketBase + Engines + Services + Collections), nunca como
-produto ou camada independente. Um único ponto foi corrigido nesta missão por violar a letra da
-regra: o diagrama de pipeline em `OMNICHANNEL-ARCHITECTURE.md` §2 terminava a cadeia com
-"→ SALUTIS CORE" como se fosse uma etapa/camada arquitetural — corrigido para "→ componentes
-internos do SALUTIS CARE OS". Nenhuma outra ocorrência precisa de correção — o uso já era, na
-prática, consistente com a regra ("Salutis Core" como apelido informal de infraestrutura interna,
-nunca anunciado como produto). Nome oficial do produto, usado exclusivamente a partir de agora:
-**SALUTIS CARE OS**.
+produto ou camada independente. O diagrama de pipeline em `OMNICHANNEL-ARCHITECTURE.md` §2 termina
+a cadeia em "→ componentes internos do SALUTIS CARE OS", nunca em "→ SALUTIS CORE" como se fosse
+uma etapa/camada arquitetural. "Salutis Core" é apelido informal de infraestrutura interna, nunca
+anunciado como produto. Nome oficial do produto: **SALUTIS CARE OS**.
 
 ---
 
 ## 13. RISCOS
 
-1. **GAP de `parent` em ICON/IESC/IOPS** (§11.1) — risco de auditoria/observabilidade (uma consulta
- automatizada ao Registry não reconstrói a árvore completa só com dados de `parent`), não risco
- de segurança ou de negócio.
-2. **Documentação estava fragmentando a mesma verdade em múltiplos arquivos com graus de
- atualização diferentes** (§11.2) — risco de decisão baseada em doc desatualizado; mitigado por
- este baseline único.
-3. **Camada MISSION/WORKFLOW do Context Foundation é uma lacuna real** (§9) — risco arquitetural
+1. **Documentação fragmentando a mesma verdade em múltiplos arquivos com graus de atualização
+ diferentes** — risco de decisão baseada em doc desatualizado; mitigado por este baseline único,
+ que prevalece em caso de divergência.
+2. **Camada MISSION/WORKFLOW do Context Foundation é uma lacuna real** (§9) — risco arquitetural
  de médio prazo se workflows cross-domínio crescerem em número sem um nível de contexto próprio
  para isolar estado de execução entre eles; não é urgente hoje (só 2 workflows implementados).
-4. **Nenhum canal além de API/WhatsApp tem qualquer código** — risco de escopo se uma futura missão
- assumir que "omnichannel" já cobre os 8 canais do enunciado original; mitigado por esta auditoria
- deixando isso explícito.
+3. **Nenhum canal além de API/WhatsApp tem qualquer código** — risco de escopo se alguém assumir
+ que "omnichannel" já cobre os 8 canais previstos; a matriz do §7.2 deixa isso explícito.
 
 ---
 
 ## 14. PENDÊNCIAS
 
-| # | Pendência | Origem | Ação recomendada (futura, não desta missão) |
+| # | Pendência | Origem | Ação recomendada |
 |---|---|---|---|
-| P-027-1 | `parent: 'ISA'` ausente em ICON/IESC/IOPS no Agent Registry | §11.1 | Missão futura, aditiva, com aprovação explícita |
-| P-027-2 | Camada MISSION/WORKFLOW do Context Foundation não existe em código | §9 | Missão futura de design + implementação |
+| P-027-2 | Camada MISSION/WORKFLOW do Context Foundation não existe em código | §9 | Design + implementação dedicados |
 | P-027-3 | IDOC e IFIN permanecem 100% SPECIFICATION ONLY | §2.3/§5 | Sem ação — aguardando priorização de negócio |
-| P-027-4 | Observabilidade agregada (dashboard) ainda não existe, só auditoria por-agente | §6 | Missão futura |
-| PD-51 a PD-55, PD-58 | Herdadas de missões anteriores, sem alteração nesta missão | `DECISIONS.md` §69-74 | Sem mudança de status |
+| P-027-4 | Observabilidade agregada (dashboard) ainda não existe, só auditoria por-agente e a API de trace (§16) | §6 | Trabalho futuro |
+| PD-51 a PD-55, PD-58 | Herdadas, sem mudança de status | `DECISIONS.md` §69-74 | Sem mudança de status |
 
 ---
 
-## 15. DECISÕES desta missão
+## 15. DECISÕES ESTRUTURAIS
 
-Ver `DECISIONS.md` §75 (D-166 a D-172) para o registro formal. Resumo:
-- D-166: este documento (`ARCHITECTURE-BASELINE-V1.md`) é a fonte de verdade para topologia,
- taxonomia e status de agente a partir de agora; documentos anteriores permanecem como histórico,
- nunca reescritos por cima, apenas complementados com uma seção "Atualização Missão 027".
+Registro formal em `DECISIONS.md` §75 (D-166 a D-172). Resumo:
+- D-166: este documento é a fonte de verdade para topologia, taxonomia e status de agente; em caso
+ de divergência com qualquer outro arquivo de `docs/ai/`, este prevalece.
 - D-167: IFIN é formalmente irmão de IOPS; nenhum documento deve colocar um abaixo do outro.
 - D-168: IWA é formalmente classificado como canal (SUB-AGENT filho de ISA), nunca subordinado a
  ICRM.
-- D-169: o GAP de `parent` ausente em ICON/IESC/IOPS é registrado como pendência (P-027-1), não
- corrigido nesta missão.
 - D-170: a ausência da camada MISSION/WORKFLOW no Context Foundation é registrada honestamente como
- gap arquitetural (P-027-2), não fabricada como já existente.
-- D-171: pipeline omnichannel oficial passa a ser o de 16 etapas (§7.1), substituindo o de 9 etapas
- como referência primária (o de 9 etapas permanece documentado em `OMNICHANNEL-ARCHITECTURE.md`
- como histórico da Missão 009/012).
-- D-172: nomenclatura IOP × IOPS registrada como risco ALTO, sem renomeação — recomendação de usar
- sempre a forma expandida quando os dois aparecem juntos.
+ gap arquitetural (P-027-2), nunca fabricada como já existente.
+- D-171: o pipeline omnichannel oficial é o de 16 etapas (§7.1); o de 9 etapas permanece
+ documentado em `OMNICHANNEL-ARCHITECTURE.md` como a versão anterior.
+- D-172: nomenclatura IOP × IOPS registrada como risco ALTO, sem renomeação — usar sempre a forma
+ expandida quando os dois aparecem juntos.
 
 ---
 
-## 16. PRÓXIMA MISSÃO (sugestão, não obrigatória)
+## 16. CAMADAS CONSTRUÍDAS SOBRE ESTA BASELINE
 
-Candidatas, em ordem de menor para maior risco, para uma Missão 028 (sujeitas à decisão do
-responsável do projeto, não decididas aqui):
-1. Corrigir P-027-1 (adicionar `parent: 'ISA'` em ICON/IESC/IOPS) — puramente aditiva, baixo risco.
-2. Especificar formalmente a camada MISSION/WORKFLOW do Context Foundation (design apenas, sem
- implementar).
-3. Avaliar priorização de negócio para IDOC e/ou IFIN saírem de SPECIFICATION ONLY.
-4. Avaliar critérios objetivos de avanço de IESC/IOPS de E3 para E4 (validação estatística) antes
- de qualquer elevação de autonomia (que continuaria exigindo aprovação humana explícita em
- qualquer cenário).
+As seções abaixo descrevem componentes que estendem a arquitetura acima sem alterar a árvore de
+agentes do §3 — ela permanece válida, sem nenhuma aresta nova de decisão, em todos os casos.
 
----
+### 16.1 Revisão arquitetural independente e riscos P0
 
-**Referências cruzadas atualizadas nesta missão:** `AGENT-REGISTRY.md`, `AGENT-TOPOLOGY.md`,
-`IRMA-SPECIFICATION.md`, `ISA-SPECIFICATION-V2.md`, `AGENT-HIERARCHY.md`, `AGENT-TAXONOMY.md`,
-`AGENT-LIFECYCLE.md`, `OMNICHANNEL-ARCHITECTURE.md`, `CONTEXT-ARCHITECTURE.md`,
-`AGENT-GOVERNANCE.md`, `AUTONOMY-MATRIX.md`, `DECISIONS.md`, `MAPA.md`.
+Uma revisão arquitetural crítica e independente ("red team") sobre o estado descrito aqui produziu
+um registro de riscos classificados (CRÍTICO/ALTO/MÉDIO/BAIXO/INFORMATIVO), nas frentes de
+segurança, escalabilidade e topologia. Nenhum achado exigiu mudança de topologia, taxonomia ou
+hierarquia. Estado dos achados P0:
 
----
-
-## Apontamento — Missão 028A (Architectural Review / Red Team)
-
-**Este baseline não foi reescrito por esta missão.** A Missão 028A realizou uma revisão arquitetural
-crítica e independente ("red team") sobre o estado descrito aqui, sem alterar código, schema,
-taxonomia ou topologia. Achados, riscos classificados (CRÍTICO/ALTO/MÉDIO/BAIXO/INFORMATIVO) e
-recomendações estão em `ARCHITECTURAL-REVIEW-V1.md` (síntese executiva + scorecard consultivo),
-`ARCHITECTURAL-RISKS.md` (registro completo de riscos), `SECURITY-ARCHITECTURAL-REVIEW.md`,
-`SCALABILITY-REVIEW.md` e `AGENT-TOPOLOGY-REVIEW.md`. Nenhum achado exigiu mudança de topologia,
-taxonomia ou hierarquia — a árvore consolidada em §3 deste documento permanece válida sem alteração.
-
-## Apontamento — Missão 029 (Red Team P0 Hardening)
-
-**Este baseline não foi reescrito por esta missão** — mesma disciplina já aplicada ao apontamento da
-Missão 028A acima. A Missão 029 corrigiu/resolveu, dentro de escopo estritamente limitado, os 4
-achados P0 herdados da Missão 028A:
-
-- **P-027-1** (§14 acima) — **CORRIGIDO**. ICON/IESC/IOPS agora gravam `parent: 'ISA'` no Agent
- Registry, de forma aditiva e sem efeito colateral (confirmado por regressão). Detalhe em
- `AGENT-REGISTRY.md` "Atualização Missão 029" e `P0-HARDENING.md` §4.
-- **RT-002** — **CORRIGIDO**. Handoff humano ganhou um mecanismo real e mínimo de alerta (webhook
+- **P-027-1** — **CORRIGIDO**. ICON/IESC/IOPS gravam `parent: 'ISA'` no Agent
+ Registry, de forma aditiva e sem efeito colateral (§11.1). Detalhe em `AGENT-REGISTRY.md`.
+- **RT-001** (estado operacional 100% em memória) — **RESOLVIDO** (§16.2).
+- **RT-002** — **CORRIGIDO**. O handoff humano tem um mecanismo real e mínimo de alerta (webhook
  HTTP genérico), sem se tornar aprovação automática e sem exigir nenhuma integração de WhatsApp em
  produção. Detalhe em `HUMAN-HANDOFF-OPERATIONS.md`.
+- **RT-003** (observabilidade fragmentada) — **RESOLVIDO** (§16.3).
 - **RT-017** — **RESOLVIDO como especificação formal**. ICONT (Intelligence Contábil, Tributária &
  Fiscal, filha de IRMA, DESIGN/SPECIFICATION ONLY) está documentado em `ICONT-SPECIFICATION.md` —
- nenhum código funcional criado.
-- **RT-021** — **CORRIGIDO**. Suíte adversarial de NLU (37 testes) prova empiricamente que o NLU não
- altera as regras de execução da ISA, fechando a lacuna de confiança não-verificada identificada na
- Missão 028A. Detalhe em `NLU-ADVERSARIAL-TESTING.md`.
+ nenhum código funcional. A árvore do §3 ganha ICONT como um 10º nó filho de IRMA, ao lado das 9
+ frentes corporativas.
+- **RT-021** — **CORRIGIDO**. O NLU não altera as regras de execução da ISA; as propriedades
+ adversariais estão documentadas em `NLU-SECURITY.md`.
 
-Nenhuma mudança de topologia, taxonomia ou hierarquia além da posição documental de ICONT (§ acima,
-`AGENT-TOPOLOGY.md` "Atualização Missão 029") foi necessária — a árvore consolidada em §3 deste
-documento permanece válida, com ICONT como um 10º nó filho de IRMA ao lado das 9 frentes
-corporativas já existentes. Ver `P0-HARDENING.md` para o relatório consolidado completo
-(Diagnóstico/Arquivos alterados/Alterações realizadas/Validação por item) e `DECISIONS.md` §79 para
-o registro formal de decisões.
+### 16.2 Operational State Foundation (RT-001)
 
-## Apontamento — Missão 030 (Operational State Foundation)
+Fundação de persistência opt-in para 6 categorias de estado (audit, idempotência, workflow
+lifecycle/steps, rate limit, handoff, approval), sem alterar nenhum agente, nenhuma topologia,
+nenhuma taxonomia e sem aumentar autonomia. Ver `OPERATIONAL-STATE-ARCHITECTURE.md` para a
+arquitetura completa e `DECISIONS.md` §81 (D-187 a D-198) para o registro formal.
 
-**Este baseline não foi reescrito por esta missão** — mesma disciplina de apontamento das Missões
-028A/029 acima. A Missão 030 resolveu RT-001 (estado operacional 100% em memória, identificado pela
-Red Team na Missão 028A) construindo uma fundação de persistência opt-in para 6 categorias de
-estado (audit, idempotência, workflow lifecycle/steps, rate limit, handoff, approval), sem alterar
-nenhum agente, nenhuma topologia, nenhuma taxonomia e sem aumentar autonomia.
+7 collections PocketBase (`agent_audit`, `workflow_execution`, `workflow_steps`,
+`idempotency_keys`, `rate_limit_state`, `handoff`, `approval`) — todas least-privilege, todas
+reusando a conta técnica `agente:isa` já existente (migrations 231/232), nenhuma conta técnica nova.
 
-- **RT-001** — **RESOLVIDO**. Ver `OPERATIONAL-STATE-ARCHITECTURE.md` para a arquitetura completa e
- `DECISIONS.md` §81 (D-187 a D-198) para o registro formal de decisões.
-- Nenhuma mudança de topologia, taxonomia ou hierarquia — a árvore consolidada em §3 deste documento
- permanece válida sem nenhuma alteração. Todos os 7 agentes de domínio permanecem `autonomiaAtual =
- autonomiaMaxima = LOW`.
-- 7 novas collections PocketBase (`agent_audit`, `workflow_execution`, `workflow_steps`,
- `idempotency_keys`, `rate_limit_state`, `handoff`, `approval`) — todas least-privilege, todas
- reusando a conta técnica `agente:isa` já existente (migrations 231/232), nenhuma nova conta
- técnica criada.
+### 16.3 Observability + Distributed Trace (RT-003)
 
-Ver `MAPA.md` "Como ler a Missão 030" para o mapeamento completo arquivo-a-arquivo.
+`traceQuery.js` é uma API 100% leitura que reconstrói a jornada completa de uma requisição
+(request → NLU → decisão → workflow → steps → resposta) a partir das três coleções de §16.2 — sem
+coleção nova, sem alterar nenhum agente, nenhuma topologia, nenhuma taxonomia e sem aumentar
+autonomia. Ver `OBSERVABILITY-ARCHITECTURE.md` e `DECISIONS.md` §83 (D-199 em diante).
 
-## Apontamento — Missão 031 (Observability + Distributed Trace Foundation)
+Um bug real de propagação de `correlationId` (a ISA descartava silenciosamente o `correlationId` do
+canal) foi corrigido de forma aditiva e retrocompatível em
+`policyLayer.js`/`isaFoundation.js`/`isaCore.js` — ver `TRACE-PROPAGATION.md`. Nenhuma mudança de
+comportamento para um chamador que não passe o parâmetro opcional.
 
-**Este baseline não foi reescrito por esta missão** — mesma disciplina de apontamento das Missões
-028A/029/030 acima. A Missão 031 resolveu RT-003 (observabilidade fragmentada, sem API de consulta
-agregada) construindo `traceQuery.js`, uma API 100% leitura que reconstrói a jornada completa de uma
-requisição (request → NLU → decisão → workflow → steps → resposta) a partir das três coleções já
-existentes desde a Missão 030 — sem criar coleção nova, sem alterar nenhum agente, nenhuma topologia,
-nenhuma taxonomia e sem aumentar autonomia (todos os 7 agentes de domínio permanecem `autonomiaAtual
-= autonomiaMaxima = LOW`).
+### 16.4 Runtime externo: avaliado e rejeitado
 
-- **RT-003** — **RESOLVIDO**. Ver `OBSERVABILITY-ARCHITECTURE.md` para a arquitetura completa e
- `DECISIONS.md` §83 (D-199 em diante) para o registro formal de decisões.
-- Um bug real de propagação de `correlationId` (ISA descartava silenciosamente o `correlationId` do
- canal) foi encontrado e corrigido nesta missão — ver `TRACE-PROPAGATION.md`. Correção aditiva e
- retrocompatível em `policyLayer.js`/`isaFoundation.js`/`isaCore.js`; nenhuma mudança de
- comportamento para nenhum chamador que não passe o novo parâmetro opcional.
-- Nenhuma mudança de topologia, taxonomia ou hierarquia — a árvore consolidada em §3 deste documento
- permanece válida sem nenhuma alteração.
+O uso de um harness/runtime de agente de terceiros como runtime da ISA foi avaliado formalmente
+(DISCOVER→COMPARE→THREAT MODEL→ARCHITECTURE REVIEW→DECIDE→DOCUMENT). **Decisão: não usar** — o
+modelo de confiança desse harness ("plugins remain trusted code, not sandboxed") é incompatível com
+o Policy Layer/Permission Model/Client Guard. Nenhuma mudança de topologia, hierarquia ou componente
+desta baseline; runtime oficial continua sendo `apps/agent-runtime`. Registro formal em
+`DECISIONS.md`.
 
-Ver `MAPA.md` entrada 236 para o mapeamento completo arquivo-a-arquivo da Missão 031.
+### 16.5 Piloto real da ISA
 
-## Atualização — Missão 032A (OpenClaw Runtime Decision)
-
-Avaliação formal (DISCOVER→COMPARE→THREAT MODEL→ARCHITECTURE REVIEW→DECIDE→DOCUMENT) sobre usar o
-OpenClaw (harness/runtime de agente de terceiros, ver `OPENCLAW-ARCHITECTURE-REVIEW.md`) como
-runtime/harness da ISA. **Decisão recomendada: D — não usar** (`OPENCLAW-DECISION.md` §22). Nenhuma
-mudança de topologia, hierarquia ou componente desta baseline — a árvore consolidada em §3 permanece
-válida sem alteração; nenhum agente novo, nenhum runtime novo adotado. Ver os 9 documentos
-`OPENCLAW-*.md` para o estudo completo e `DECISIONS.md` (nova seção) para o registro formal da
-decisão.
-
-## Atualização — Missão 033 (ISA Real Pilot / API Bootstrap)
-
-`isaRealApiBootstrap.mjs` (novo, `apps/agent-runtime/`) é o primeiro composition root que expõe
+`isaRealApiBootstrap.mjs` (`apps/agent-runtime/`) é o primeiro composition root que expõe
 `POST /api/isa/message` contra o PocketBase REAL (não descartável) do responsável do projeto —
 reutiliza 100% dos componentes já mapeados nesta baseline (ISA/ICRM/ICON/IPAD/IESC/IOPS Foundations,
 Tool Registry, Workflow Engine, Audit/Trace), nenhum componente novo, nenhuma alteração de topologia.
-Achado corrigido: o servidor HTTP da API conversacional escutava em todas as interfaces por padrão
-do Node — corrigido de forma aditiva (`host` default `127.0.0.1`). Execução real do bootstrap NÃO
-verificada nesta sessão (limitação de rede do ambiente remoto) — ver `ISA-PILOT-RESULTS.md`.
-Veredito: PILOT NO-GO (operacional, não arquitetural).
+O servidor HTTP da API conversacional escuta por padrão em `127.0.0.1` (`host` default), nunca em
+todas as interfaces. A execução real do bootstrap contra o ambiente do responsável do projeto
+continua pendente. Ver `ISA-REAL-PILOT.md`.
 
-## Atualização — Missão 034 (Entity Resolution Foundation + Pilot Environment Correction)
+### 16.6 Entity Resolution
 
-Um arquivo novo (`apps/agent-runtime/src/isa/isaEntityResolution.js`) — nenhum componente
-novo na topologia de agentes/domínios desta baseline, nenhuma tool nova (reusa
-`localizarLead`/`localizarContratos`, já existentes desde as Missões 015/019). Uma nova
-etapa lógica no pipeline `isaCore.js` (ENTITY RESOLUTION, entre ROUTING e AGENT
-INVOCATION) — árvore de componentes de §3 permanece válida, apenas com uma nova aresta
-opcional isaCore.js -> isaEntityResolution.js -> isaOrchestration.js (mesmo módulo já
-usado por isaCore.js para invocação normal, sem um segundo caminho de execução). Também
-corrigida uma mensagem de startup enganosa em `isaRealPilotCli.mjs` (nunca afetou
-comportamento, só a comunicação ao operador — `PILOT-ENVIRONMENT.md`).
+`apps/agent-runtime/src/isa/isaEntityResolution.js` acrescenta uma etapa lógica ao pipeline
+`isaCore.js` (ENTITY RESOLUTION, entre ROUTING e AGENT INVOCATION) — nenhum componente novo na
+topologia de agentes/domínios, nenhuma tool nova (reusa `localizarLead`/`localizarContratos`). A
+árvore do §3 ganha apenas uma aresta opcional `isaCore.js → isaEntityResolution.js →
+isaOrchestration.js` (o mesmo módulo que `isaCore.js` já usa para invocação normal, sem um segundo
+caminho de execução).
 
-## Atualização — Missão 035 (Workflow Preconditions + Business Absence Semantics)
+### 16.7 Workflow Preconditions
 
-Nova camada `isaWorkflowPreconditions.js`, ETAPA 5.8 em `isaCore.js`, entre DECISION
-(Missão 022) e a execução do Workflow Engine (Missão 021) — nunca substitui nenhum dos
-dois, só decide se `executarWorkflow` deve ou não ser chamado para o `missionId` já
-selecionado. Duas fases (estática, sem invocação; e de leitura real, só quando plausível
-e necessária) — mesma disciplina arquitetural já aplicada à Entity Resolution (Missão
-034): nenhuma leitura de domínio antes de o caminho de execução já estar decidido. Nova
-tool read-only `ICRM.localizarPropostasPorLead` (7ª tool do ICRM), usando um Service e um
-escopo já existentes desde a Missão 019 — zero elevação de autonomia, zero mudança de
-topologia de agentes. Ver `WORKFLOW-PRECONDITIONS.md`, `WORKFLOW-ELIGIBILITY.md`,
-`WORKFLOW-INPUT-CAPABILITY.md` e `BUSINESS-ABSENCE-SEMANTICS.md`.
+`isaWorkflowPreconditions.js` é a ETAPA 5.8 em `isaCore.js`, entre DECISION e a execução do Workflow
+Engine — nunca substitui nenhum dos dois, só decide se `executarWorkflow` deve ou não ser chamado
+para o `missionId` já selecionado. Duas fases (estática, sem invocação; e de leitura real, só quando
+plausível e necessária) — mesma disciplina da Entity Resolution: nenhuma leitura de domínio antes de
+o caminho de execução já estar decidido. Acrescenta a tool read-only
+`ICRM.localizarPropostasPorLead` (7ª tool do ICRM), usando Service e escopo já existentes — zero
+elevação de autonomia, zero mudança de topologia. Ver `WORKFLOW-PRECONDITIONS.md`,
+`WORKFLOW-ELIGIBILITY.md`, `WORKFLOW-INPUT-CAPABILITY.md` e `BUSINESS-ABSENCE-SEMANTICS.md`.
 
-## Atualização — Missão 036 (Response Delivery Integrity)
+### 16.8 Integridade de entrega da resposta
 
-Nenhum componente novo na topologia de agentes/domínios, nenhuma tool nova, nenhuma
-mudança em Decision Engine/Workflow Engine/Entity Resolution/Preconditions/NLU/Policy
-Layer/Permission Model/Network Identity/Session/Operational State/Agent Registry — escopo
-estritamente confinado à camada de transporte/apresentação já existente desde a Missão 012
-(Omnichannel Foundation): `channelResponse.js` (contrato de saída do canal),
-`isaConversationalApi.js` (corpo HTTP do canal conversacional real, Missão 025) e
-`isaRealPilotCli.mjs` (CLI piloto real, Missão 033). Todas as três mudanças são aditivas
-(campos/baldes novos preservando 100% do contrato pré-existente) — árvore de componentes
-de §3 permanece válida sem nenhuma aresta nova. Ver `CHANNEL-RESPONSE-INTEGRITY.md` seção 6.
+Escopo estritamente confinado à camada de transporte/apresentação: `channelResponse.js` (contrato de
+saída do canal), `isaConversationalApi.js` (corpo HTTP do canal conversacional real) e
+`isaRealPilotCli.mjs` (CLI do piloto real). Nenhum componente novo, nenhuma tool nova, nenhuma
+mudança em Decision Engine/Workflow Engine/Entity Resolution/Preconditions/NLU/Policy Layer/
+Permission Model/Network Identity/Session/Operational State/Agent Registry. Ver
+`CHANNEL-RESPONSE-INTEGRITY.md` seção 6.
 
-## Atualização — Missão 037C (ISA Enterprise Capability Architecture)
+### 16.9 Capability, fabric e catálogo
 
-Missão de arquitetura e especificação — **nenhuma alteração de código nesta missão** (documentação
-apenas, decisão explícita registrada em `DECISIONS.md` §94). Nenhum componente novo na topologia de
-agentes/domínios, nenhum agente novo criado, nenhuma tool nova, nenhuma mudança em Decision
-Engine/Workflow Engine/Entity Resolution/Preconditions/NLU/Policy Layer/Permission Model/Network
-Identity/Session/Operational State/Agent Registry. Esta missão consolida, sem duplicar, o modelo de
-CAPABILITY já existente em duas formas reais (Tool Capability Model + Workflow Capability,
-`isaWorkflowCapability.js`) num esquema conceitual único (`ISA-ENTERPRISE-CAPABILITY-MODEL.md`),
-confirma que a "Capability Fabric" pedida pelo enunciado já existe distribuída em módulos reais
-(`ISA-CAPABILITY-FABRIC.md`, nenhuma fabric nova criada), e preenche a única lacuna documental real
-identificada: arquitetura de Second Brain (`SECOND-BRAIN-ARCHITECTURE.md`, nenhum banco
-vetorial/grafo escolhido, nenhuma infraestrutura criada — puramente conceitual). Árvore de
-componentes de §3 permanece válida sem nenhuma aresta nova.
+O modelo de CAPABILITY existe em duas formas reais (Tool Capability Model + Workflow Capability,
+`isaWorkflowCapability.js`), consolidadas num esquema conceitual único
+(`ISA-ENTERPRISE-CAPABILITY-MODEL.md`). A "Capability Fabric" existe distribuída em módulos reais
+(`ISA-CAPABILITY-FABRIC.md`) — nenhuma fabric separada foi criada. A arquitetura de Second Brain
+(`SECOND-BRAIN-ARCHITECTURE.md`) é puramente conceitual: nenhum banco vetorial ou de grafo escolhido,
+nenhuma infraestrutura criada.
 
-## Atualização — Missão 038 (ISA Enterprise Operating System Expansion)
-
-Única alteração de código real desta missão: `apps/agent-runtime/src/isa/isaCapabilityCatalog.js`
-(novo), um agregador read-only sobre os registros de agente/tool/workflow já existentes — nenhuma
-aresta nova na árvore de componentes de §3 (é uma camada de leitura sobre nós já existentes, não um
-nó novo de decisão). Zero mudança em Decision Engine/Workflow Engine/Entity Resolution/
-Preconditions/NLU/Policy Layer/Permission Model/Network Identity/Session/Operational State/Agent
-Registry além dessa introspecção. Esta missão expande a cobertura documental (Approval Model,
-Patient Entity Resolution definitiva, Second Brain Knowledge/Ingestion, Agent Factory, Enterprise
-Agent Roadmap, Response Intelligence, Test Strategy, Cost Model — ver `DECISIONS.md` §95) sem
-introduzir nenhum agente novo, nenhuma autonomia elevada, nenhuma collection de negócio nova.
-Regressão: `agent-os-core` 120/120 (inalterado), `agent-runtime` 112 arquivos / 1208 passed + 1
-skip (de 111/1197+1 — as +11 são exclusivamente o novo módulo de catálogo).
+`apps/agent-runtime/src/isa/isaCapabilityCatalog.js` é um agregador read-only sobre os registros de
+agente/tool/workflow já existentes — uma camada de leitura sobre nós já existentes, não um nó novo
+de decisão. Zero mudança em Decision Engine/Workflow Engine/Entity Resolution/Preconditions/NLU/
+Policy Layer/Permission Model/Network Identity/Session/Operational State/Agent Registry além dessa
+introspecção.

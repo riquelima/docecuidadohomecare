@@ -1,4 +1,4 @@
-# AGENT AUDIT PERSISTENCE — Missão 030
+# Agent Audit Persistence
 
 ## Problema (RT-001)
 

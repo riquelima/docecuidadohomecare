@@ -1,6 +1,6 @@
 # FAQ — Perguntas Frequentes · Salutis Care OS
 
-| Código / Versão / Data | TRAIN-FAQ-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-FAQ-001 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 |---|---|
 
 ## Acesso e navegação
@@ -135,5 +135,5 @@ A Saúde audita **dados** (17 checks de integridade), não infraestrutura. Servi
 backup são rotina própria do administrador.
 
 **27. Como sei o que mudou no sistema/treinamento?**
-Treinamento: changelog. Sistema: comunicados da
+Treinamento: a versão no cabeçalho de cada documento. Sistema: comunicados da
 gestão + versão no rodapé.

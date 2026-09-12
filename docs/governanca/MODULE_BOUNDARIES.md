@@ -1,25 +1,16 @@
-# MODULE_BOUNDARIES.md — fronteiras dos 7 apps do monorepo
+# fronteiras dos 7 apps do monorepo
 
-> ✅ **ESTADO VERIFICADO — Fase 7, 11/09/2026 (HEAD `228556a`).**
-> A regra de sentido único descrita aqui foi **medida, não presumida**:
-> varredura dos **1.772 arquivos de código de `apps/web`** procurando qualquer
-> import de `apps/agent-os-core` ou `apps/agent-runtime` devolveu
-> **zero violações**. `apps/web` é folha no grafo entre apps.
+> Este documento **descreve e congela fronteiras que já existem no código** —
+> não propõe reorganização.
 >
-> As arestas que existem, medidas nas duas pontas: `apps/agent-runtime` →
-> `apps/web` (36 ocorrências, 32 arestas distintas, via `src/aliasLoader.mjs`);
+> A regra de sentido único vale nos dois sentidos do grafo: nenhum dos
+> **1.772 arquivos de código de `apps/web`** importa `apps/agent-os-core` ou
+> `apps/agent-runtime`. `apps/web` é folha no grafo entre apps.
+>
+> As arestas que existem são duas: `apps/agent-runtime` → `apps/web`
+> (36 ocorrências, 32 arestas distintas, via `src/aliasLoader.mjs`) e
 > `apps/design-docs` → `apps/web` (17, via o alias `@ds`). `apps/site`,
-> `apps/pocketbase` e
-> `apps/agent-os-core` estão **fora** do grafo de imports.
->
-> Inventário completo: REESTRUTURACAO_FASE7_2026-09.md §Q e §Y.
-
-> Criado na Fase 3 da reestruturação (11/09/2026), depois do merge `83d9a43`
-> que trouxe Salutis Care OS e Salutis Agent OS para uma linha só.
->
-> Este documento **descreve e congela fronteiras que já existiam no código** —
-> não propõe reorganização. A separação estava certa; o que faltava era estar
-> escrita em algum lugar.
+> `apps/pocketbase` e `apps/agent-os-core` estão **fora** do grafo de imports.
 
 ---
 
@@ -84,9 +75,9 @@ services reais do ERP em vez de duplicar lógica de negócio. Duplicar seria pio
 | `@/services/timelineService.js` | ICRM |
 | `@/services/contratoDocumentoService.js` | ICON |
 
-> A descrição em `apps/agent-runtime/package.json` dizia apenas
-> "reusa coverageEngine/escalaEngine" — a superfície real inclui **Services de
-> domínio**, não só engines. Corrigido na Fase 3.
+> Atenção ao ler `apps/agent-runtime/package.json`: a superfície real que o
+> runtime consome inclui **Services de domínio**, não só os engines de
+> cobertura e escala.
 
 ### 3.1 O desvio do cliente PocketBase é parte do contrato
 
@@ -103,13 +94,13 @@ deve conter um caso que falhe se o desvio for apagado.
 Hoje o alias `@/` é um **catch-all sem allowlist**: qualquer caminho sob
 `apps/web/src` resolve — `components/`, `pages/`, `contexts/`, `hooks/`,
 `design-system/` inclusive. Nada impede um agente de importar um componente
-React por acidente, e nenhum teste reprovaria.
+React por acidente.
 
 Correção proposta (dentro de `apps/agent-runtime`, nada em `apps/web` muda):
 uma constante congelada `PREFIXOS_PERMITIDOS` com exatamente os prefixos da
-tabela acima, e um erro nomeado quando o especificador não casar. O modelo a
-copiar já existe no repositório: declara
-uma fronteira em prosa **e** a executa como assert.
+tabela acima, e um erro nomeado quando o especificador não casar — de modo
+que a fronteira deixe de existir só em prosa e passe a ser recusada pelo
+carregador.
 
 ### 3.3 Os engines consumidos não são puros — e está tudo bem
 
@@ -135,17 +126,15 @@ plataforma de agentes **não tem banco próprio**, por desenho (Opção C, Híbr
 
 ## 5. Alcance dos scripts da raiz
 
-Depois da Fase 3:
-
 | Verbo | Alcança |
 |---|---|
 | `dev` | web + pocketbase |
 | `build` | web + site |
 | `start` | pocketbase |
 | `lint` | web |
-| `test` | **web + agentes + site** |
-| `test:agents` | agent-os-core + agent-runtime |
-| `test:agent-core` · `test:agent-runtime` | individuais |
+| `verificar` · `validar` | portão de validação da raiz (`tools/portao/validar.mjs`) |
+| `hooks:instalar` | aponta `core.hooksPath` para `.githooks` |
+| `site:dev` · `site:build` | site |
 | `salutis*` | Launcher (ecossistema completo, com health check) |
 
 **Lacunas conhecidas, não fechadas:** `build` e `lint` não alcançam
@@ -164,9 +153,9 @@ health check.
 tem. O que vale registrar é qual é o ambiente de referência: **o Launcher**, para
 subir o ecossistema; os scripts npm, para tarefas pontuais de um app só.
 
-## 6. Hipóteses testadas que NÃO se confirmaram
+## 6. Acoplamentos que as pessoas supõem existir, e não existem
 
-Registradas para que a próxima auditoria não gaste esforço:
+Registrados para que ninguém gaste esforço procurando de novo:
 
 - **"`apps/web` consome o runtime da ISA por HTTP"** — não confirmada. Busca por
  `8095`, `ISA_`, `/isa` em `apps/web/src` só retorna comentários prospectivos e

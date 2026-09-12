@@ -1,7 +1,8 @@
-# ICRM-TOOLS.md — Missão 019 (ICRM Foundation), Tool Registry
+# Tools do ICRM
 
-Todas as 6 tools: `modo: 'read'`, `recebeIdentidade: true`. Nenhuma escreve, nenhuma existe como
-stub de escrita.
+As 7 tools de leitura do ICRM: `modo: 'read'`, `recebeIdentidade: true`. Nenhuma delas escreve.
+A única tool de escrita do agente (`atualizarObservacoesLead`, 8ª tool) é descrita em
+`ISA-GOVERNED-WRITE.md`.
 
 ## 1. `consultarLead({ identidade, leadId })`
 
@@ -50,9 +51,16 @@ canal lateral para contornar `icrmAuthorization.js`). Devolve apenas uma CONTAGE
 (`totalEventos`), nunca o conteúdo textual dos eventos — mesma decisão de least privilege de
 `ipadAgent.js::consultarPendencias`.
 
-## 7. Collections deliberadamente fora do escopo
+## 7. `localizarPropostasPorLead({ identidade, leadId })`
+
+Service real: `proposalsService.propostas.listar({ filter })`. Expõe, via Tool Registry, uma
+consulta que o Service já suportava — nenhuma collection nova, nenhum Service novo, nenhuma
+elevação de autonomia (`propostas: ['read']` já está no escopo). **Restrita a identidade interna**,
+pelo mesmo motivo de `localizarLead`: `propostas.lead_id` é texto livre, não uma relation indexada
+a nenhuma identidade externa.
+
+## 8. Collections deliberadamente fora do escopo
 
 `leads_catalogos` (catálogo de validação, não precisa ser lido para um resumo); `proposta_itens`
-(itens de linha — nenhuma tool expõe detalhe de item); `clientes`/`contratos` (domínio do ICON/
-futuro domínio de Clientes — enunciado, seção 12, "não alterar cliente"; por extensão de least
-privilege, nem ler).
+(itens de linha — nenhuma tool expõe detalhe de item); `clientes`/`contratos` (domínio do ICON e
+do futuro domínio de Clientes — o ICRM não altera cliente e, por least privilege, nem o lê).

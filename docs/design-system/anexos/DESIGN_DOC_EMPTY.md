@@ -1,22 +1,15 @@
-# Design Doc curto — família `Empty` (Fase Feedback, construção)
+# Design Doc — família `Empty`
 
 **Data:** 2026-07-29
-**Tipo:** construção — família nova na Component Library (não existia antes)
-**Autorização:** usuário autorizou o início da Fase Feedback (Skeleton/Alert/Empty) após o
-fechamento da Wave 8b; ao apresentar o levantamento inicial, o usuário escolheu começar por
-`Empty` e usar Design Doc curto por família (em vez de ADR completo) neste primeiro passo.
-**Status:** implementado e validado em sandbox de nuvem, pré-commit. **Pendente:**
-ratificação formal em `docs/design-system/anexos/EMENDAS_FUNDACAO.md` — esse arquivo não está
-disponível neste sandbox (mesma situação já registrada no
-[Design Doc do `interactive`](DESIGN_DOC_CARD_INTERACTIVE.md)); a entrada formal fica para
-quando este trabalho for revisado no repositório real.
+**Tipo:** família nova na Component Library (não existia antes)
+**Pendente:** ratificação formal em
+[`EMENDAS_FUNDACAO.md`](EMENDAS_FUNDACAO.md).
 
 ---
 
 ## 1. Problema
 
-A família Feedback (Skeleton, Alert, Empty) ainda não existe na Component Library — é
-construção, não migração mecânica. `Empty` foi o ponto de partida escolhido. Antes de
+A família Feedback (Skeleton, Alert, Empty) não existia na Component Library. Antes de
 desenhar a API, foi feito um levantamento do `Empty` **legado**
 (`@/components/ui/empty`, 9 arquivos) e do que a Component Library já tinha:
 
@@ -82,11 +75,10 @@ Um componente novo, `Empty` (família 7):
 
 ## 4. Por que é construção, não extensão
 
-Diferente do `interactive` do Card (Wave 8b, uma prop nova num componente congelado),
-`Empty` é uma família **inteiramente nova** na superfície pública — por isso o processo
-formal (Design Doc, e futuramente ADR/emenda) se aplica com mais peso aqui: um componente
-novo define um vocabulário que vai valer para toda migração futura da família Feedback, não
-só resolve um bloqueio pontual.
+Diferente do `interactive` do Card (uma prop nova num componente congelado), `Empty` é uma
+família **inteiramente nova** na superfície pública — por isso o processo formal (Design
+Doc, e futuramente ADR/emenda) pesa mais aqui: um componente novo define um vocabulário que
+vale para toda migração futura da família Feedback, não só resolve um bloqueio pontual.
 
 - Nenhum componente existente mudou. `EmptyCard`, `CardSkeleton` e todo o resto da família
  Cards continuam intactos.
@@ -96,26 +88,17 @@ só resolve um bloqueio pontual.
  permanece em 41 (não bridgeados, mesmo raciocínio do `interactive`: geometria e tom
  fixos, não identidade de marca).
 
-## 5. Testes adicionados
+## 5. Arquivos da família
 
-- `Empty.classes.js`, `Empty.jsx`, `Empty.types.d.ts`, `Empty.docs.md` — componente novo,
- família 7.
-- `Empty.matrix.jsx` — 4 linhas (sem ícone/ação · com descrição · com ação · tom crítico).
-- `components.js`/`components.css` — 6 tokens novos (`--ds-empty-icon-*`).
+- `Empty.classes.js`, `Empty.jsx`, `Empty.types.d.ts`, `Empty.docs.md` — família 7.
+- `components.js`/`components.css` — 6 tokens (`--ds-empty-icon-*`).
 - `tailwind.config.js` — 4 entradas de cor em `ds-empty` + 2 de geometria (altura/largura e
  raio do chip do ícone).
-- `gerarManifesto.js` — `Empty` adicionado a `FAMILIAS`; `api.manifest.json` regenerado
- (`npm run ds:api`).
+- `gerarManifesto.js` — `Empty` consta de `FAMILIAS`; `api.manifest.json` é regenerado por
+ `npm run ds:api`.
 - `design-system/index.js` — `export { Empty }` na superfície pública.
 
-Nenhum teste existente foi enfraquecido ou removido para este trabalho passar.
+## 6. Pendência
 
-## 6. Pendências e próximo passo
-
-A construção de `Empty` **não inclui a migração** dos 9 arquivos legados — este documento
-registra o componente pronto para uso; a migração real (trocar `@/components/ui/empty` por
-`@/design-system` nos 9 arquivos) é trabalho de uma wave/leva futura, análoga às Waves 6-9,
-a ser proposta e aprovada separadamente. Seguem no roteiro da Fase Feedback: `Skeleton`
-(maior alavanca, 52 arquivos, exige preservar o delay de 200ms do `BUG-024`) e `Alert`
-(10 arquivos, e a decisão pendente do filete de 3px — E-02 — que `Card.docs.md` já registra
-como previsto também para `Alert`/`Toast`).
+O componente existe; os 9 arquivos que ainda usam `@/components/ui/empty` continuam por
+migrar — trocar o import por `@/design-system`.

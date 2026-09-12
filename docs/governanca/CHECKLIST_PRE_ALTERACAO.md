@@ -56,17 +56,13 @@ Informar:
 
 ---
 
-## 6. Sessões Simultâneas (múltiplas instâncias Claude)
-
-_Adicionado em 03/08/2026 (GOVERNANCE-001)._
+## 6. Sessões Simultâneas
 
 Se houver mais de uma sessão de IA ativa simultaneamente no repositório:
 
-- Consultar `WORK_LOCKS.md` e `ACTIVE_WAVES.md` antes de editar.
-- Seguir `PROTOCOLO_CONCORRENCIA_CLAUDE.md` integralmente.
+- Verificar o que as outras sessões já estão editando antes de abrir um arquivo.
+- Trabalhar em partições de arquivos que não se sobreponham.
 - Nunca usar alterações de outra sessão (ex.: de UI/UX) como base para decisão fora do próprio domínio.
-
-Ver também: `PROTOCOLO_EXECUCAO_CLAUDE.md`.
 
 ---
 

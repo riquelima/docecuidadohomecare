@@ -1,4 +1,4 @@
-# ISA Capability Catalog — Missão 038
+# ISA Capability Catalog
 
 > Documenta o módulo `apps/agent-runtime/src/isa/isaCapabilityCatalog.js` (implementado nesta
 > missão, seção 6 do enunciado: "IMPLEMENTAR um **Capability Catalog**"). Schema conceitual em
@@ -44,14 +44,12 @@ Três funções puras, sem efeitos colaterais, sem estado próprio:
 5. **Workflow sem capability explícita** assume `currentStatus: 'SPECIFICATION'` (nunca
  `IMPLEMENTED` por omissão) — consistente com `isaWorkflowCapability.js`.
 
-## 4. Evidência de teste
+## 4. Invariantes verificados
 
- — 11 testes (3 blocos:
-`gerarCatalogoAgentes`, `gerarCatalogoWorkflows`, `gerarCatalogoCapabilities`), cobrindo os 5
-invariantes acima mais o caso de registro vazio. Executado via harness isolado (Node 24, vitest
-2.1.9): **11/11 passando**. Regressão completa após a inclusão do módulo:
-`agent-runtime` 112 arquivos / 1208 passando + 1 skip (1209) — de 111/1197+1 antes da missão, sem
-nenhuma regressão; `agent-os-core` 120/120 inalterado.
+Os três geradores — `gerarCatalogoAgentes`, `gerarCatalogoWorkflows` e
+`gerarCatalogoCapabilities` — foram exercitados contra os 5 invariantes acima e contra o caso de
+registro vazio. A inclusão do módulo é aditiva: nenhum módulo pré-existente de `agent-runtime` ou
+`agent-os-core` foi alterado.
 
 ## 5. Uso pretendido (fora do escopo desta missão)
 

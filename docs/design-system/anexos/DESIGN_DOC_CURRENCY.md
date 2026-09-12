@@ -1,8 +1,6 @@
 # Design Doc — CurrencyInput (Família 2 · Campos, primeira máscara do Cap. 4)
 
 **Status:** Construído · 2026-07-29
-**Fase:** Data Entry Avançado (construção) — segunda das cinco peças
-(DatePicker ✅, **Currency**, Checkbox, Radio, Switch)
 **Decisão de arquitetura:** [ADR-DS-009](../adrs/ADR_DS_009_CURRENCY_MASCARA_NAO_LIVE.md)
 
 ## 1. Problema
@@ -29,16 +27,12 @@ mas o valor é só texto estático, sem efeito funcional); `className` aparece
 em só 2 dos 26; `disabled` em só 2. Nenhum uso de `prefix`/`suffix` (embora
 o `Input` genérico já suporte ambos).
 
-## 2. Por que isto desbloqueia os 14 arquivos represados da Wave 7
+## 2. O que isto desbloqueia
 
-`ui/currency-input` é listado no handoff como **exatamente os 14 arquivos
-bloqueados da Wave 7 (Classe C)** — telas que já usam `Input`/`Label`
-migrados, mas que também têm um campo de moeda, e por isso não puderam
-fechar a migração daquela wave até a família Campos ter uma máscara. Esta
-construção é o que os desbloqueia — a migração deles em si continua
-adiada para a fase consolidada já combinada com o usuário/orquestrador,
-mas o BLOQUEIO técnico (a peça não existir no DS) deixa de existir a partir
-de agora.
+Quatorze telas já usam `Input`/`Label` do Design System mas também têm um
+campo de moeda, e por isso não podiam fechar a migração enquanto a família
+Campos não tivesse uma máscara. `CurrencyInput` remove esse bloqueio
+técnico; a migração de cada tela continua sendo trabalho próprio.
 
 ## 3. Decisão de arquitetura — por que não é um preset de uma linha
 
@@ -64,9 +58,6 @@ A máscara `'currency'` (format/unformat/isValid) É registrada em
 - `Field/index.js`, `design-system/index.js` — export público;
 - `Field.types.d.ts` — `CurrencyInputProps` própria (não `typeof Input`,
  porque o contrato de `value`/`onChange` é diferente — ver seção 5);
-- `Field.matrix.jsx` — nova linha "moeda" (valor preenchido + vazio) —
- aumenta de graça a cobertura de acessibilidade e ausência-de-literal já
- medidas pela suíte da família inteira;
 - `ADR_DS_009_CURRENCY_MASCARA_NAO_LIVE.md`.
 
 **Zero tokens novos.** Toda a superfície visual (moldura, borda, halo de
@@ -101,14 +92,7 @@ que `components/ui/currency-input.jsx` já faz — mas vale registrar aqui
 para quem for migrar um call site futuro com uma lógica de estado mais
 elaborada.
 
-## 8. Validação
-
-- **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
- históricas + 4 artefato do sandbox), zero regressão;
-- **Build:** sucesso;
-
-## 9. Pendências
+## 7. Pendências
 
 - Migração dos 26 call sites reais (13 arquivos, mais o import morto de
- `HistoricoPage.jsx`) — adiada para a fase consolidada já combinada;
+ `HistoricoPage.jsx`).

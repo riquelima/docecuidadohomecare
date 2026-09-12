@@ -1,4 +1,4 @@
-# IWA-IDENTITY.md — Identidade Segura wa_id → Entidade Salutis (Missão 014)
+# Identidade Segura wa_id → Entidade Salutis
 
 > Enunciado, seção 1 (IDENTITY) + seção 2 (AUTORIZAÇÃO). Módulos:
 > `apps/agent-runtime/src/isa/channel/whatsapp/iwaIdentity.js`,

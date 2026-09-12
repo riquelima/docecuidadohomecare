@@ -3,9 +3,8 @@
 > **Documentos relacionados (assunto próprio, não fundidos aqui — ver `anexos/`):**
 > - [anexos/COVERAGE_ENGINE.md](anexos/COVERAGE_ENGINE.md) — arquitetura do Coverage Engine (cálculo de cobertura/conflitos).
 > - [anexos/ESCALA_VALIDATOR.md](anexos/ESCALA_VALIDATOR.md) — arquitetura do EscalaValidator (camada de validação).
-> - [anexos/ARQUITETURA_GERACAO_ESCALA_A_PARTIR_DO_PLANO.md](anexos/ARQUITETURA_GERACAO_ESCALA_A_PARTIR_DO_PLANO.md) — arquitetura de geração de escala a partir do Plano Assistencial (PA-3). apesar do rótulo "proposta, não implementada" no documento original, o código confirma que PA-3 já está implementado** — `escalaEngine/generator.js::gerarPayloadsAtendimentoPorPlano`, `useGerarEscala.js::gerarEscalaPorPlano`, workflow `GERACAO_ESCALA_PLANO`, usado em `GerarEscalaModal.jsx` (ver `docs/operacao/ARCHITECTURE.md` §1 para o detalhamento completo).
+> - [anexos/ARQUITETURA_GERACAO_ESCALA_A_PARTIR_DO_PLANO.md](anexos/ARQUITETURA_GERACAO_ESCALA_A_PARTIR_DO_PLANO.md) — arquitetura de geração de escala a partir do Plano Assistencial. A geração de plantões pelo plano vigente está implementada — `escalaEngine/generator.js::gerarPayloadsAtendimentoPorPlano`, `useGerarEscala.js::gerarEscalaPorPlano`, workflow `GERACAO_ESCALA_PLANO`, acionada em `GerarEscalaModal.jsx` (detalhamento em [../operacao/ARCHITECTURE.md](../operacao/ARCHITECTURE.md) §1).
 
-**Sprint M1 — 26/06/2026**
 **Status:** Implementado e operacional
 
 ---
@@ -14,9 +13,9 @@
 
 O Motor de Escalas Configurável transforma as regras de escala do Doce Cuidado de mapeamentos hardcoded (constantes JS) em uma engine parametrizável, cujas configurações vivem no banco de dados e podem ser editadas pela coordenação sem deploy.
 
-**Antes do M1:** Toda regra de escala estava em constantes JS espalhadas em 3 arquivos (`escalaShared.js`, `modalidadeAtendimento.js`, `useGerarEscala.js`), com duplicações e sem possibilidade de customização via UI.
+**De onde veio:** toda regra de escala vivia em constantes JS espalhadas por 3 arquivos (`escalaShared.js`, `modalidadeAtendimento.js`, `useGerarEscala.js`), com duplicações e sem possibilidade de customização via UI.
 
-**Depois do M1:** As regras vivem em 4 collections PocketBase, gerenciadas via interface administrativa em Configurações → Motor de Escalas. O código legado permanece como fallback automático — zero risco de regressão.
+**Como é hoje:** as regras vivem em 4 collections PocketBase, gerenciadas via interface administrativa em Configurações → Motor de Escalas. O código legado permanece como fallback automático — zero risco de regressão.
 
 ---
 
@@ -66,7 +65,7 @@ Catálogo de turnos de trabalho.
 | ordem | number | Ordem de exibição |
 | cor, icone, descricao, observacoes | text | Metadados visuais |
 
-**Seeds M1:** diurno_12h, noturno_12h, integral_24h, manha_6h, tarde_6h, noite_6h, personalizado
+**Seeds:** diurno_12h, noturno_12h, integral_24h, manha_6h, tarde_6h, noite_6h, personalizado
 
 ### 3.2 `tipos_atendimento`
 Catálogo de tipos de atendimento contratados pelos pacientes.
@@ -81,7 +80,7 @@ Catálogo de tipos de atendimento contratados pelos pacientes.
 | ativo | bool | Se exibido em formulários |
 | campos padrão | - | ordem, cor, icone, descricao, observacoes |
 
-**Seeds M1:** 12 tipos ativos (diurno_todos_dias, noturno_todos_dias, 24_horas, seg_sex, fins_semana, 12x36_diurno, 12x36_noturno, 3_dias, 4_dias, 5_dias, avulsos, personalizado) + 10 tipos legados (ativo=false, retrocompatibilidade).
+**Seeds:** 12 tipos ativos (diurno_todos_dias, noturno_todos_dias, 24_horas, seg_sex, fins_semana, 12x36_diurno, 12x36_noturno, 3_dias, 4_dias, 5_dias, avulsos, personalizado) + 10 tipos legados (ativo=false, retrocompatibilidade).
 
 **Retrocompatibilidade:** Os códigos são idênticos ao campo `tipo_atendimento` já em uso nos registros de pacientes. Nenhuma migração de dados necessária.
 
@@ -100,7 +99,7 @@ Catálogo de padrões de escala de trabalho.
 | vigencia_inicio / vigencia_fim | date | Período de vigência |
 | campos padrão | - | ordem, cor, icone, descricao, observacoes, ativo |
 
-**Seeds M1:** 12x36, 24x24, 24x48, 5x2, 6x1, rotativo, fixo, personalizado.
+**Seeds:** 12x36, 24x24, 24x48, 5x2, 6x1, rotativo, fixo, personalizado.
 
 ### 3.4 `regras_escala`
 Vincula tipo_atendimento × tipo_escala × turnos, com metadados operacionais.
@@ -115,7 +114,7 @@ Vincula tipo_atendimento × tipo_escala × turnos, com metadados operacionais.
 | cobertura_obrigatoria | bool | Se deve alertar quando descoberto |
 | versao, vigencia_inicio, vigencia_fim | - | Auditoria |
 
-**Seeds M1:** 10 regras cobrindo todas as combinações atuais do sistema.
+**Seeds:** 10 regras cobrindo todas as combinações atuais do sistema.
 
 ---
 
@@ -147,7 +146,7 @@ Valida dados antes de persistir em cada collection:
 - `validarRegraEscala(dados)` → `{ valido, erros, avisos }`
 - `verificarExcecaoPaciente(paciente)` → `{ suspenso, tipo, motivo }`
 
-**Arquitetura de exceções** (dados prontos, UI futura — Sprint M2):
+**Arquitetura de exceções** (dados prontos, UI ainda não construída):
 ```js
 export const TIPOS_EXCECAO = {
  SUSPENSAO_TEMPORARIA: 'suspensao_temporaria',
@@ -251,7 +250,7 @@ const { tiposAtendimento, turnos, tiposEscala, loading } = useEscalaCatalogos({
 
 ---
 
-## 8. Perguntas de Validação (Aprovação M1)
+## 8. Perguntas frequentes
 
 **Q: Quais regras foram eliminadas do código hardcoded?**
 R: `DIAS_POR_MODALIDADE` e `TURNOS_POR_MODALIDADE` — definições duplicadas em `escalaShared.js` e `modalidadeAtendimento.js` foram removidas. Agora vivem em `legadoFallback.js` (1 lugar) e no banco (fonte primária).
@@ -282,7 +281,7 @@ R: `useGerarEscala.js` (geração de escala) — usa `getGradeDoPacienteAsync()`
 
 ---
 
-## 10. Roadmap Sprint M2
+## 10. Evolução prevista
 
 - [ ] UI de exceções (suspensão, hospitalização, férias, viagem do paciente)
 - [ ] Visualizador de impacto: "quantos pacientes são afetados por esta mudança?"

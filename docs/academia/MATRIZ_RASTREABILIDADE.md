@@ -9,7 +9,8 @@ reais do produto) e o catálogo em `lib/academy/catalog/` (o conteúdo).
 **Como ler:** cada linha é uma funcionalidade REAL do sistema, identificada por um
 Feature ID estável. As colunas dizem onde o aluno aprende aquilo e como isso é
 verificado. Uma linha sem aula seria conteúdo faltando; uma aula sem Feature ID
-seria conteúdo órfão — o teste de integridade do catálogo falha nos dois casos.
+seria conteúdo órfão — a validação de integridade referencial de
+`catalog/index.js` recusa os dois casos na carga do módulo.
 
 **Cobertura desta versão: 38 de 38 funcionalidades com conteúdo (100%).**
 

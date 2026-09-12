@@ -1,4 +1,4 @@
-# HUMAN-HANDOFF-OPERATIONS.md — Alerta Real de Handoff Humano (Missão 029, RT-002)
+# Alerta Real de Handoff Humano
 
 > **DOCUMENTO AUTORITATIVO PARA A OPERAÇÃO DO HANDOFF HUMANO.** Fecha RT-002
 > (`ARCHITECTURAL-RISKS.md`, ALTO — "handoff humano sem notificação real") registrado na Missão
@@ -116,9 +116,9 @@ AGENT → HANDOFF (solicitarHandoff) → PENDING (ESTADOS_HANDOFF.ABERTO)
 | `apps/agent-runtime/src/isa/channel/whatsapp/iwaHandoffAlert.js` | Novo — dispatcher de alerta real (webhook HTTP genérico) |
 | `apps/agent-runtime/src/isa/channel/whatsapp/whatsappChannelAdapter.js` | Ponto de integração — dispara o alerta logo após abrir o handoff |
 | `apps/agent-runtime/src/isa/channel/whatsapp/index.js` | Exports públicos atualizados |
-| | Novo — 8 testes do dispatcher isolado |
-| | Estendido — 8 testes novos do registro (`agentId`/`alertaStatus`/`resolucao`) |
-| | Estendido — 3 testes novos de integração ponta a ponta |
+| | Novo — dispatcher isolado |
+| | Estendido — registro de `agentId`/`alertaStatus`/`resolucao` |
+| | Estendido — integração ponta a ponta |
 
 ## 7. Como validar
 

@@ -8,7 +8,7 @@
 | Público | Administração (perfil admin — a tela é exclusiva dele) |
 | Curso | `TRAIN-ADM-01` |
 | Aulas | `aula.adm.criar_usuario`, `aula.adm.menor_privilegio` |
-| Pré-requisitos | VIDEO-ADM-010 — As sete abas de Configurações |
+| Pré-requisitos | VIDEO-ADM-010 — As oito abas de Configurações |
 | Rotas | `/configuracoes` |
 
 A voz carrega o **porquê**; a tela já mostra o **como** (§44). Não leia o que

@@ -1,4 +1,4 @@
-# SESSION-PRIVACY.md — Missão 025 (ISA Conversational Runtime + Session Real)
+# Session Privacy
 
 ## 1. O que a sessão armazena (e o que nunca armazena)
 

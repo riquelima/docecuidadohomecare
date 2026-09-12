@@ -1,4 +1,4 @@
-# IWA-RESPONSE-INTEGRATION.md — Missão 026 (Response Integrity + Business Outcome Semantics)
+# IWA Response Integration
 
 Como a correção de PD-56/PD-57 alcança o canal WhatsApp (IWA —
 `iwaFoundation.js`/`whatsappChannelAdapter.js`) **sem nenhuma alteração

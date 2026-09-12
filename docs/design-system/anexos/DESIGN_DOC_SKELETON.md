@@ -1,22 +1,17 @@
-# Design Doc curto — família `Skeleton` (Fase Feedback, construção)
+# Design Doc — família `Skeleton`
 
 **Data:** 2026-07-29
-**Tipo:** construção — família nova na Component Library (não existia antes, autônoma)
-**Autorização:** usuário/orquestrador decidiu a sequência da Fase Feedback após validar
-Wave 8b e `Empty` no repositório real: Skeleton primeiro (52 arquivos, maior alavanca),
-depois Alert. Mesmo rigor combinado: Design Doc curto, sem esperar nova autorização entre
-peças salvo bloqueio real.
-**Status:** implementado e validado em sandbox de nuvem, pré-commit. **Pendente:**
-ratificação formal em `docs/design-system/anexos/EMENDAS_FUNDACAO.md` — mesma situação já registrada
-para `interactive` (Card) e `Empty`; esse arquivo não está disponível neste sandbox.
+**Tipo:** família nova na Component Library (não existia antes, autônoma)
+**Pendente:** ratificação formal em
+[`EMENDAS_FUNDACAO.md`](EMENDAS_FUNDACAO.md).
 
 ---
 
 ## 1. Problema
 
-`Skeleton` legado (`@/components/ui/skeleton`, 52 arquivos) é o maior arquivo restante de
-qualquer família da migração. Ao investigar o componente antes de desenhar a API, achei algo
-que não é estilo — é lógica de negócio:
+`Skeleton` legado (`@/components/ui/skeleton`, 52 arquivos) é o maior consumidor restante de
+qualquer família da migração. O componente traz algo que não é estilo — é lógica de
+comportamento:
 
 ```js
 // BUG-024 FIX: delay de 200ms antes de exibir o skeleton.
@@ -26,9 +21,9 @@ que não é estilo — é lógica de negócio:
 
 Um `Skeleton` novo que só copiasse a aparência (pulso, cor, raio) e perdesse esse delay
 reintroduziria o "véu cinza" que o BUG-024 já corrigiu — uma regressão de UX real, não visual.
-Por isso a causa raiz do trabalho aqui não é "recriar o pulso" (isso já existe: `CardSkeleton`,
-família Cards, usa exatamente o mesmo `SKELETON_BASE` desde a Fase 5) — é "extrair o pulso
-para um componente autônomo **sem perder o temporizador**".
+Por isso o problema não é "recriar o pulso" (isso já existe: `CardSkeleton`, família Cards,
+usa exatamente o mesmo `SKELETON_BASE`) — é "extrair o pulso para um componente autônomo
+**sem perder o temporizador**".
 
 Medindo os 52 usos reais: a média esmagadora é um retângulo puro, tamanho e raio vindos do
 `className` de quem chama (`h-4 w-24`, `h-10 rounded-lg`, etc.) — sem variantes de forma
@@ -42,9 +37,8 @@ há um gate externo" já é intencional no legado, não um acidente a limpar.
 ## 2. Alternativas consideradas
 
 1. **Duplicar `SKELETON_BASE` num novo arquivo, deixando a cópia do Card como está.** Rejeitada
- — duas fontes de verdade para a mesma string de classes é exatamente o tipo de duplicação
- que o CT-DS-02 (uma única classe por propriedade) existe para prevenir; um ajuste futura no
- pulso (ex.: mudar a duração) exigiria lembrar de mudar dois lugares.
+ — duas fontes de verdade para a mesma string de classes; um ajuste futuro no pulso
+ (ex.: mudar a duração) exigiria lembrar de mudar dois lugares.
 2. **Adicionar variantes de forma (`variant="text"|"circle"|"rect"`).** Rejeitada para este
  momento — nenhum dos 52 usos reais precisa disso; a geometria já é resolvida por
  `className`, e adicionar uma API que ninguém usa é o oposto do princípio "medir antes de
@@ -62,7 +56,7 @@ Um componente novo, `Skeleton` (família 8):
 <Skeleton delay={0} className="h-10 w-10 rounded-full" /> {/* já dentro de um gate externo */}
 ```
 
-- **`delay` (número, default 200)** — preserva o BUG-024 byte a byte na lógica: `useState` +
+- **`delay` (número, default 200)** — preserva a lógica do legado byte a byte: `useState` +
  `useEffect` com `setTimeout`, retorna `null` até o temporizador disparar. `delay={0}` pula
  o efeito e renderiza de imediato.
 - **`aria-hidden="true"` sempre** — decorativo por natureza; quem hospeda anuncia o
@@ -93,25 +87,20 @@ Confirmado seguro antes de mover:
 - `Skeleton` soma à superfície pública (`export { Skeleton }`) — mudança MINOR (componente
  novo), não MAJOR.
 
-## 5. Testes adicionados
+## 5. Arquivos da família
 
 - `Skeleton.classes.js`, `Skeleton.jsx`, `Skeleton.types.d.ts`, `Skeleton.docs.md` —
- componente novo, família 8.
-- `Skeleton.matrix.jsx` — 4 linhas (linha de texto · bloco · avatar circular · parágrafo com
- larguras irregulares).
-- `Card.classes.js` — `SKELETON_BASE` agora reexportado de `Skeleton.classes.js` (era
- definido ali).
-- `gerarManifesto.js` — `Skeleton` adicionado a `FAMILIAS`; `api.manifest.json` regenerado.
+ família 8.
+- `Card.classes.js` — `SKELETON_BASE` é reexportado de `Skeleton.classes.js` (era definido
+ ali).
+- `gerarManifesto.js` — `Skeleton` consta de `FAMILIAS`; `api.manifest.json` é regenerado
+ por `npm run ds:api`.
 - `design-system/index.js` — `export { Skeleton }` na superfície pública.
 
-Nenhum teste existente foi enfraquecido, removido ou precisou de correção de comportamento
-para este trabalho passar — os 4 arquivos que referenciavam `SKELETON_BASE` continuaram
-verdes sem edição, confirmando que o refactor interno foi mesmo transparente.
+Os 4 arquivos que referenciavam `SKELETON_BASE` não precisaram de edição: o refactor
+interno é transparente para eles.
 
-## 6. Pendências e próximo passo
+## 6. Pendência
 
-Mesma nota do `Empty`: este passo constrói o componente, **não migra os 52 arquivos
-legados** — essa migração é trabalho futuro, a propor separadamente. Sequência decidida:
-depois deste, `Alert` (10 arquivos) — com o filete de 3px da E-02 já ratificado desde
-27/07/2026 (Fase 5.2, confirmado pelo usuário/orquestrador no repositório real), então sem
-decisão de arquitetura pendente para aplicar o mesmo dispositivo que `WarningCard` já usa.
+O componente existe; os 52 arquivos que ainda usam `@/components/ui/skeleton` continuam por
+migrar.

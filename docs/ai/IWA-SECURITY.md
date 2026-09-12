@@ -1,4 +1,4 @@
-# IWA-SECURITY.md — Segurança do Canal WhatsApp (Missão 013, atualizado na 014)
+# Segurança do Canal WhatsApp
 
 > Enunciado (Missão 013), seção 8: assinatura do webhook, autenticação, autorização, secrets, replay
 > protection, rate limiting, LGPD, exposição de dados, isolamento por identidade, auditoria. Mesma

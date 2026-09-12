@@ -1,10 +1,10 @@
-# WORKFLOW.md — Pipeline Comercial e Máquinas de Estado
+# Pipeline Comercial e Máquinas de Estado
 
 > **Nota de reconciliação (fusão real, não apenas concatenação):** as
 > Seções 1 e 2 são as fontes de verdade **vigentes** (datadas de
 > 2026-07-06 e 2026-07-13 respectivamente, states do Lead com 8 códigos:
 > `novo_lead → contato_inicial → estudo_comercial → proposta_enviada →
-> negociacao → ganho/perdido/cancelado`). A Seção 3 (`STATE_MACHINE_CRM.md`,
+> negociacao → ganho/perdido/cancelado`). A Seção 3 (desenho original,
 > 2026-07-05) é **anterior** a ambas e descreve um desenho de Lead
 > **diferente e superado** (10 estados: `novo → em_pre_triagem →
 > qualificado →...`), nunca implementado dessa forma — o pipeline real
@@ -19,7 +19,7 @@
 > **Atualização — Programa de Implementação ADR-CRM-004 (2026-08-16):** a
 > contradição registrada acima entre esta nota (8 estados) e o corpo da
 > Seção 1 abaixo (que ainda cita `proposta_rascunho` como estado do Lead,
-> preservado verbatim do `COMMERCIAL_STATE_MACHINE.md` original) foi
+> preservado verbatim do texto original de 2026-07-13) foi
 > investigada e resolvida a favor dos **8 estados**: `proposta_rascunho`,
 > `contrato_rascunho` e `contrato_vigente` eram estados emprestados de
 > Proposta/Contrato, gravados em `leads.status` por workflows de outros
@@ -34,21 +34,19 @@
 
 ## Seção 1 — Máquina de Estados Oficial do Comercial (vigente)
 
-> Fonte original: `COMMERCIAL_STATE_MACHINE.md` — cobre Lead, Estudo
-> Comercial, Cenário Comercial, Proposta e Contrato. **Esta é a fonte de
-> verdade para o estado atual de cada entidade da cadeia comercial.**
+> Cobre Lead, Estudo Comercial, Cenário Comercial, Proposta e Contrato.
+> **Esta é a fonte de verdade para o estado atual de cada entidade da
+> cadeia comercial.**
 
-# COMMERCIAL_STATE_MACHINE.md — Máquina de Estados oficial do Comercial
-
-> 2026-07-13 (E2.2) · Documento ÚNICO das máquinas de estado da cadeia Lead → EC → Cenário → Proposta → Contrato. Fontes de verdade no código: `leadEngine`, `estudoComercialService`, `simulacaoEngine` (Cenário), `propostaVersioningEngine`, `contratosShared`/`useContratos`. Alterar qualquer transição = revisão deste documento + teste correspondente.
+> 2026-07-13 (E2.2) · Registro ÚNICO das máquinas de estado da cadeia Lead → EC → Cenário → Proposta → Contrato. Fontes de verdade no código: `leadEngine`, `estudoComercialService`, `simulacaoEngine` (Cenário), `propostaVersioningEngine`, `contratosShared`/`useContratos`. Alterar qualquer transição exige revisão desta seção.
 
 ---
 
 ## 1. LEAD (pipeline CRM)
 
 > **⚠️ Nota pontual — Programa de Implementação ADR-CRM-004 (2026-08-16):**
-> a linha "Estados" abaixo é o texto original do `COMMERCIAL_STATE_MACHINE.md`
-> (2026-07-13), preservado verbatim por política de fusão deste documento
+> a linha "Estados" abaixo é o texto original desta seção
+> (2026-07-13), preservado verbatim por política de consolidação deste documento
 > (ver nota no topo do arquivo). Ela cita `proposta_rascunho` como estado do
 > Lead e `GERAR_PROPOSTA_RASCUNHO → proposta_rascunho` como gatilho — **isso
 > deixou de ser verdade em 2026-08-16**: `proposta_rascunho` era um estado
@@ -81,7 +79,7 @@ rascunho → calculado → em_negociacao → enviado → selecionado → aprovad
 **Transições válidas (superset, `simulacaoEngine.TRANSICOES_VALIDAS`):** rascunho→{calculado, arquivado}; calculado→{em_negociacao, selecionado, aprovado, rascunho, arquivado}; em_negociacao→{enviado, selecionado, aprovado, rascunho, arquivado}; enviado→{selecionado, aprovado, arquivado}; selecionado→{aprovado, enviado, arquivado}; aprovado→{arquivado}.
 **Eventos (timeline `entity_type='cenario'`):** criado · duplicado_de · preco_alterado · comentario · nova_versao · aprovado (com `decision_id`) · arquivado.
 **Regras:** favorito = só visual (R4.3, nunca decide); Base = mais antigo sem linhagem, nunca some; versão nova exige motivo (SM010); exclusão só rascunho/calculado, nunca o Base, e converte-se em arquivamento se houver registros de trabalho (R4.4).
-**Bloqueios (imutabilidade R2.2):** enviado/selecionado/aprovado/arquivado nunca são editados — alteração = duplicar/nova versão. **Invariantes:** vencedor único; favorito único; Base único (testados).
+**Bloqueios (imutabilidade R2.2):** enviado/selecionado/aprovado/arquivado nunca são editados — alteração = duplicar/nova versão. **Invariantes:** vencedor único; favorito único; Base único.
 
 ## 4. PROPOSTA
 
@@ -123,28 +121,26 @@ Pendentes de fase: snapshot da negociação (`opcoes[]`, E2.3) · consumo downst
 
 ## Seção 2 — Pipeline Comercial: detalhamento dos 8 estados do Lead
 
-> Fonte original: `PIPELINE_COMERCIAL.md` — complementa a Seção 1
-> com o diagrama completo, transições automáticas/manuais e a regra
-> de congelamento do Lead.
-
-# PIPELINE_COMERCIAL.md — Máquina de Estados do Lead (Pipeline CRM)
+> Complementa a Seção 1 com o diagrama completo, transições
+> automáticas/manuais e a regra de congelamento do Lead.
 
 > **EPIC-CRM-002 — Consolidação do Fluxo Comercial Oficial**
 >
-> Este documento define os estados oficiais do Pipeline Comercial
+> Esta seção define os estados oficiais do Pipeline Comercial
 > (`leads.status`), suas transições (automáticas e manuais), a regra do
 > Lead congelado e onde cada estado é consumido (Kanban, Dashboard).
 >
 > Versão: 2.0.0 · Criado em: 2026-07-05 · Revisado em: 2026-07-06
-> Status: ATIVO — sincronizado com `DOMAIN_MODEL_CRM.md` v1.1.0
+> Status: ATIVO — sincronizado com o modelo de domínio do CRM
+> (`ARCHITECTURE.md` §Seção 2, v1.1.0)
 >
-> **Revisão 2.0.0 (EPIC-CRM-002)**: reescrito para refletir a máquina de
+> **Revisão 2.0.0 (EPIC-CRM-002)**: reescrita para refletir a máquina de
 > estados aprovada. Mudanças vs. v1.0.0:
 > - Removidos estados intermediários sem uso real (`em_atendimento`,
 > `pre_triagem`, `qualificado`) — pipeline simplificado para 8 estados.
 > - Adicionada regra de **congelamento** do Lead ao atingir `ganho`.
 > - Adicionadas **transições automáticas** (domínio decide, Kanban reflete).
-> - Fonte de verdade: `DOMAIN_MODEL_CRM.md` §6.1.
+> - Fonte de verdade: `ARCHITECTURE.md` §Seção 2, §6.1.
 
 ---
 
@@ -286,16 +282,16 @@ mudança de campo na Proposta.
 
 ## Referências
 
-- — **fonte de verdade** (§6.1)
+- `docs/crm/ARCHITECTURE.md` §Seção 2, §6.1 — **fonte de verdade** do modelo de domínio
 - `docs/crm/anexos/LEADS_ARCHITECTURE.md` — schema real de Lead
-- — visão geral do domínio
+- `docs/crm/ARCHITECTURE.md` §Seção 1 — visão geral do domínio
 - `apps/pocketbase/pb_migrations/1782500015_038_created_leads_catalogos.js` — seeds do catálogo
 
 ---
 
 ## Seção 3 — Anexo histórico: desenho original das máquinas de estado (E1, 2026-07-05)
 
-> ⚠️ **PARCIALMENTE SUPERADO.** Fonte original:.
+> ⚠️ **PARCIALMENTE SUPERADO.**
 > As subseções "1. Lead" e "2. Proposta" abaixo descrevem um desenho
 > **anterior** e **diferente** do que está vigente nas Seções 1/2 acima —
 > mantidas apenas como registro histórico do desenho original (EPIC-DES-001).
@@ -305,10 +301,8 @@ mudança de campo na Proposta.
 > Implantação" continua **⚪ planejada** — nenhum outro documento oficial
 > do CRM cobre esse desenho ainda.
 
-# STATE_MACHINE_CRM.md — Estados e Transições da Jornada Comercial e Operacional
-
 > **EPIC-DES-001**. Modelagem de estados — nenhuma collection ou
-> `operationalStateEngine` alterado por este documento. Onde já existe um
+> `operationalStateEngine` alterado por esta seção. Onde já existe um
 > catálogo de estados real (Contrato, Plano Assistencial), este documento
 > **reaproveita exatamente o que já existe**; onde não existe (Lead,
 > Proposta formal, Implantação), propõe o desenho para implementação futura.
@@ -393,8 +387,8 @@ stateDiagram-v2
 ```
 
 **Gap registrado** (não corrigido nesta EPIC): sem tabela formal de
-transições nem `motivo_perda`/`motivo_revisao` — ver `USER_JOURNEYS.md` §8
-e `ROADMAP_CRM.md`.
+transições nem `motivo_perda`/`motivo_revisao` — ver
+`anexos/USER_JOURNEYS.md` §8.
 
 ## 3. Plano Assistencial 🟢 já implementado (reaproveitado sem alteração)
 
@@ -469,8 +463,8 @@ stateDiagram-v2
 
 ## 6. Estados operacionais já existentes (referência, sem alteração)
 
-Paciente (9), Escala (6), Atendimento (6) — ver `MASTER_ARCHITECTURE.md`
-§4.2 e migration `1782300000_025_operational_state_collections.js`. A
+Paciente (9), Escala (6), Atendimento (6) — definidos na migration
+`1782300000_025_operational_state_collections.js`. A
 jornada nova entrega o Paciente Oficial já no estado inicial `ativo`
 (`estados_paciente`), consistente com o fluxo atual de
 `AssistenteImplantacaoPage.jsx`/`PacienteFormModal.jsx`.
@@ -478,6 +472,6 @@ jornada nova entrega o Paciente Oficial já no estado inicial `ativo`
 ## Referências
 
 - `docs/crm/anexos/USER_JOURNEYS.md` — jornada e status de implementação de cada etapa.
-- — eventos disparados em cada transição.
+- `docs/crm/ARCHITECTURE.md` §Seção 3 — eventos disparados em cada transição.
 - `docs/crm/anexos/AUTOMATION_BLUEPRINT.md` — automações acionadas por transição.
 - `apps/web/src/lib/operationalStateEngine/` — mecanismo real hoje (Contrato/Plano/Paciente/Escala/Atendimento).

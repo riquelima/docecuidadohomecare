@@ -1,4 +1,4 @@
-# ISA-IPAD-INTEGRATION.md — Integração ISA ↔ IPAD (Missão 018)
+# Integração ISA ↔ IPAD
 
 > Mesmo racional de `ISA-ICON-INTEGRATION.md` (Missão 015): mapa exato de
 > como a ISA alcança o IPAD SEM alterar nenhum módulo da fundação (Missão

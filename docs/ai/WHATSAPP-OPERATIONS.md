@@ -1,4 +1,4 @@
-# WHATSAPP-OPERATIONS.md — Observabilidade Operacional (Missão 014)
+# Observabilidade Operacional
 
 > Enunciado, seção 9. Complementa `IWA-OBSERVABILITY.md` (Missão 013) com
 > o que é específico desta missão (identidade, sessão, handoff).

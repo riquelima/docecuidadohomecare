@@ -1,4 +1,4 @@
-# EVENT-AND-WORKFLOW-MAP.md — Catálogo de Eventos, Workflows e Pontos de Extensão
+# Catálogo de Eventos, Workflows e Pontos de Extensão
 
 > Base factual em `DISCOVERY-SALUTIS.md` §6-7. Este documento detalha o catálogo para uso direto por
 > quem for implementar o gateway de agentes (`ARCHITECTURE-IRMA-ISA.md` §4).
@@ -99,7 +99,7 @@ para 3 componentes administrativos, não deve crescer para incluir agentes).
 
 ## 5. Recomendação de Extensão (não implementada, apenas indicada)
 
-Para o piloto de Escalas (`PILOT-ESCALAS.md`) funcionar em modo "watcher" (detectar lacuna sem um
+Para o piloto de Escalas funcionar em modo "watcher" (detectar lacuna sem um
 humano com a tela aberta), a opção de menor risco é um **novo `pb_hook`** que, a cada mutação
 relevante em `atendimentos` (create/update de status), publique um evento em uma nova collection de
 "fila de análise" — consumida de forma assíncrona por um processo de agente (Opção A/C de

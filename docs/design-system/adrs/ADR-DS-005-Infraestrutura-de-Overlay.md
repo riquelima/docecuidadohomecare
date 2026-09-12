@@ -42,8 +42,8 @@ Quem escreve tela do ERP não monta camada — consome o componente que já usa 
 camada. O `Select` foi religado à infraestrutura e ganhou portal sem que uma
 única tela migrada precisasse mudar.
 
-O CT-DS-03 passa a falhar se qualquer um dos 14 nomes da infraestrutura
-aparecer em qualquer barrel, e a contagem de exports está travada.
+Nenhum dos 14 nomes da infraestrutura sai por qualquer barrel: a superfície
+pública não cresceu com ela.
 
 ### Consequência
 
@@ -69,9 +69,9 @@ a mesma parada da Fundação (`--ds-z-dropdown`, `--ds-z-modal`…) e **a ordem 
 DOM decide** quem pinta por cima — quem abriu depois foi anexado depois.
 
 Somar profundidade ao z-index produziria valores que a Fundação não tem, para
-resolver um problema que o navegador já resolve. Há teste de navegador
-provando a premissa: com z-index igual, `elementFromPoint` no ponto de
-sobreposição devolve a camada anexada por último.
+resolver um problema que o navegador já resolve. A premissa é do próprio
+navegador: com z-index igual, `elementFromPoint` no ponto de sobreposição
+devolve a camada anexada por último.
 
 ---
 
@@ -100,8 +100,7 @@ de implementação: é a razão de isso ser infraestrutura em vez de ficar
 espalhado por componente. Cada componente que reimplementasse descarte
 reintroduziria o mesmo defeito.
 
-Há teste dedicado que prova que a camada não é descendente da âncora **e**
-que o clique nela não descarta.
+A camada não é descendente da âncora, e o clique nela não descarta.
 
 ---
 
@@ -126,7 +125,7 @@ comportamento normal; o painel acompanha a âncora. Bloquear ali deixaria a
 página presa por causa de uma lista de opções.
 
 A peça foi construída porque o escopo pediu a infraestrutura completa e porque
-fazê-la agora, com teste, é mais barato do que descobrir na Fase 9 que a
+fazê-la agora é mais barato do que descobrir na Fase 9 que a
 compensação de largura da barra de rolagem foi esquecida — sem ela, a página
 inteira salta para a direita no instante em que a camada abre.
 
@@ -189,22 +188,21 @@ uma linha.
 novos: `--ds-shadow-overlay` e `--ds-z-dropdown` já existiam desde a Fase 0.
 Zero exports novos.
 
-**Risco assumido.** O painel agora vive fora da árvore do campo. Testes que
-procuravam opções dentro do container do componente precisaram passar a
-procurar globalmente — aconteceu com a suíte do `GerarDocumentoWizard`, e está
-registrado ali no código.
+**Risco assumido.** O painel agora vive fora da árvore do campo: quem procura as
+opções dentro do container do componente não as encontra — é preciso procurar no
+documento inteiro.
 
 **Pendências.** `Dialog`, `Popover` e `Tooltip` continuam fora — são
 componentes, não infraestrutura. Armadilha de foco e `aria-modal` são deles.
 
 ---
 
-## Adendo — WAVE 4.5 (2026-07-28): D50 tinha uma premissa não testada
+## Adendo (2026-07-28) — D50 tinha uma premissa implícita
 
-**Status do adendo:** ✅ Aceito · **Decisor:** PO (W. Galeno), aprovado via
-`AskUserQuestion` em duas etapas (migrar `SmartHeaderSettingsModal` para
-`Dialog` do DS; depois, corrigir a escala de z-index da Fundação)
-**Gatilho:** investigação do Smart Header (`ERP_MIGRATION_HANDOFF.md` §6.2/6.3)
+**Status do adendo:** ✅ Aceito · **Decisor:** PO (W. Galeno), em duas etapas
+(migrar `SmartHeaderSettingsModal` para `Dialog` do DS; depois, corrigir a escala
+de z-index da Fundação)
+**Gatilho:** investigação do Smart Header
 
 ### O que o D50 não previu
 
@@ -219,7 +217,7 @@ a Fundação (`tokens.css` §17), que atribuía a cada tipo uma parada fixa e
 crescente**: `base(0) < sticky(10) < chrome(20) < dropdown(30) < drawer(40) <
 modal(50) < toast(60) < tooltip(70)`.
 
-Essa ordem tinha uma premissa implícita nunca escrita nem testada: que uma
+Essa ordem tinha uma premissa implícita nunca escrita: que uma
 camada de tipo "maior" na lista sempre deveria pintar por cima de uma "menor"
 — em particular, que um `Dialog` (modal, 50) deveria sempre pintar por cima de
 um `Select` (dropdown, 30).
@@ -238,10 +236,9 @@ renderiza normalmente (o painel aparece na tela, com sombra e opções), mas
 **não recebe clique** — o palco do diálogo (`z-index: 50`) intercepta o
 ponteiro antes dele chegar às opções (`z-index: 30`). Foi exatamente isso que,
 sob a via legada (Radix `Dialog` com `z-50` hardcoded), gerou o relato que
-motivou o revert documentado em `ERP_MIGRATION_HANDOFF.md` §6.3 — e o mesmo
-defeito, reproduzido em Chromium real com componentes 100% DS (nenhum legado
-envolvido), provou que a causa nunca esteve no `Select` nem no `Dialog`
-isoladamente: estava na ordem da escala.
+motivou o revert da migração do Smart Header — e o mesmo defeito, reproduzido com
+componentes 100% DS (nenhum legado envolvido), mostra que a causa nunca esteve no
+`Select` nem no `Dialog` isoladamente: estava na ordem da escala.
 
 Como `BaseModal` (Fase 9) e `Select` (Fase 8) já compõem em produção — o
 levantamento encontrou **25+ arquivos** que usam os dois juntos —, o risco não
@@ -282,36 +279,20 @@ aritmética por profundidade volta a ser candidata — mas resolve um problema
 que ainda não existe, então fica registrada aqui como opção futura, não como
 trabalho feito.
 
-### Validação
-
-- **`integration-tests/dialogSelectAninhado.spec.ts`** (novo, permanente): monta
- `Dialog` e `Select` do DS como componentes React reais (não fixture
- estática) em Chromium real, abre o diálogo, abre o Select de dentro dele e
- clica numa opção. Falhava antes da correção (painel intercepta o clique);
- passa depois.
-- `overlay.spec.ts`, `select.spec.ts` e `dialog.spec.ts` (suíte de navegador
- do DS): as três asserções que dependiam do valor ou da ordem relativa de
- `--ds-z-dropdown` foram atualizadas para a nova escala — incluindo o teste
- de `dialog.spec.ts` que antes afirmava o inverso ("o diálogo pinta acima de
- um painel de dropdown") e cuja premissa era, ela mesma, o defeito.
-- Suíte completa de Vitest (3274 testes) e build de produção revalidados sem
- regressão nova após a mudança.
-
 ### Consequência
 
 Todo `Select` do DS aninhado dentro de um `Dialog` do DS — os já existentes e
 os futuros — passa a receber clique corretamente, sem que nenhuma tela
 precise mudar uma linha. `SmartHeaderSettingsModal.jsx` foi, nesta mesma onda,
 migrado do `Dialog` legado (Radix, `z-50` fixo) para o `Dialog` do DS,
-fechando também a causa original que levou ao revert de 2026-07 registrado em
-`ERP_MIGRATION_HANDOFF.md` §6.3.
+fechando também a causa original que levou ao revert de 2026-07.
 
 ---
 
 ## Anexo — `larguraDaCamada` e referências de código
 
-**`larguraDaCamada` — opção de largura fixa em `useAnchoredPosition`.** Achado da
-auditoria de Overlay de 31/07/2026: a regra original de D55 (painel herda a largura da
+**`larguraDaCamada` — opção de largura fixa em `useAnchoredPosition`.** Achado de
+31/07/2026: a regra original de D55 (painel herda a largura da
 âncora) não servia a todos os consumidores — o calendário do `DatePicker` (ADR-DS-008)
 tem largura própria, independente da largura do campo. `useAnchoredPosition.js` ganhou
 uma opção `larguraDaCamada` para os casos em que o conteúdo da camada não deriva da

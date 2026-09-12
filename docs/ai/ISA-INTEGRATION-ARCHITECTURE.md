@@ -1,4 +1,4 @@
-# ISA-INTEGRATION-ARCHITECTURE.md — Missão 037C
+# ISA Integration Architecture
 
 > **CONSOLIDAÇÃO + EXTENSÃO.** Duas categorias de integração do enunciado (seção 16) já têm
 > arquitetura real e madura — este documento não as reescreve, aponta para elas — e formaliza o

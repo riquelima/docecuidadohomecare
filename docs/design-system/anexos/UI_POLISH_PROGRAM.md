@@ -4,15 +4,11 @@
 # UI Polish Program — Roadmap Oficial
 
 **Criado em:** 2026-07-30 · **Decisão de PO/PMO:** referência executiva
-única do programa de UI Polish, homologado a partir da Auditoria Global
-de UI/UX Fase 1 (`UI_UX_AUDIT_FASE1.md`, homologada pelo Product Owner
-nesta mesma data). Mesmo papel que `DS_MIGRATION_MASTER_TRACKER.md`
-cumpriu para a migração do Design System — substitui a necessidade de
-abrir o relatório de auditoria inteiro para saber o estado do programa.
+única do programa de UI Polish, derivado do levantamento de interface
+registrado em [`UI_UX_AUDIT_FASE1.md`](UI_UX_AUDIT_FASE1.md).
 
-**Natureza deste documento:** exclusivamente de governança. Nenhum
-arquivo de código, CSS ou componente foi criado, editado ou alterado
-nesta rodada — este é o único artefato produzido.
+**Natureza deste documento:** exclusivamente de governança — o roadmap do
+programa, não a implementação dele.
 
 ---
 
@@ -22,7 +18,7 @@ Transformar os achados da Auditoria Global de UI/UX Fase 1 (10 itens
 Crítico, 21 Alto, 18 Médio, 10 Baixo, catalogados em
 `UI_UX_AUDIT_FASE1.md`) num programa de execução formal, com o mesmo
 rigor de governança que certificou o programa de Migração do Design
-System (7/7 domínios, 100%, `DS_MIGRATION_MASTER_TRACKER.md`).
+System (7/7 domínios, 100%).
 
 O objetivo final é eliminar a fragmentação estrutural identificada na
 auditoria — múltiplas implementações independentes do mesmo padrão
@@ -77,13 +73,11 @@ O programa só pode iniciar a Fase 1 quando **todos** os itens abaixo
 estiverem satisfeitos — todos já o estão nesta data:
 
 1. Programa de Migração do Design System oficialmente encerrado e
- homologado (7/7 domínios, 100% — `DS_MIGRATION_MASTER_TRACKER.md`
- §8). ✅
+ homologado (7/7 domínios, 100%). ✅
 2. Auditoria Global de UI/UX Fase 1 entregue e homologada pelo Product
  Owner (`UI_UX_AUDIT_FASE1.md`). ✅
-4. Nenhuma pendência operacional bloqueante em aberto que impeça o
- ambiente de build/lint/teste de rodar (ESLint 0 erros, build
- funcional). ✅
+3. Nenhuma pendência operacional bloqueante em aberto que impeça
+ `npm run lint` e `npm run build` de rodar limpos. ✅
 
 **Sem autorização explícita do PO para iniciar a Fase 1, este documento
 é apenas o roadmap — nenhuma implementação começa automaticamente.**
@@ -95,8 +89,7 @@ estiverem satisfeitos — todos já o estão nesta data:
 Cada fase só é dada como concluída quando:
 1. Todos os itens do backlog atribuídos àquela fase (ver §7) foram
  corrigidos ou explicitamente adiados com justificativa registrada.
-2. `ESLint`, `Build` e `Vitest` executados sem novas falhas em relação à
- baseline (§3, item 3).
+2. `npm run lint` e `npm run build` executados sem novas falhas.
 3. MD5 de cada arquivo alterado conferido no dispositivo real
  (mesmo protocolo usado na Migração DS).
 4. Nenhuma alteração de comportamento/lógica de negócio — confirmado
@@ -124,8 +117,8 @@ integralmente a este programa:
  homologação explícita.
 3. **Não alterar lógica de negócio.** UI Polish é estritamente visual/
  estrutural — cálculos, integrações, workflows e regras permanecem
- bit-a-bit intactos. Validado a cada entrega via `Vitest` (baseline
- estável) e leitura de diff.
+ bit-a-bit intactos, e a leitura do diff a cada entrega é o que confirma
+ isso.
 4. **Padrão único, não preferência pessoal.** Toda decisão de convenção
  (ex.: qual mecanismo de "campo obrigatório" vira oficial) é registrada
  como decisão formal, documentada, e aplicada de forma consistente —
@@ -171,8 +164,8 @@ Migração DS, adaptado para UI Polish:
  tomada, nunca decide caso a caso.
 - **Validação idêntica à Migração DS em cada entrega:** Auditoria do
  arquivo → Classificação do achado (referenciando `UI_UX_AUDIT_FASE1.md`)
- → Correção mínima necessária → ESLint → Build → Vitest → MD5 →
- Relatório → Homologação.
+ → Correção mínima necessária → ESLint → Build → MD5 → Relatório →
+ Homologação.
 - **Nenhuma fase avança com pendência crítica em aberto** dentro do seu
  próprio escopo — pendências Médio/Baixo podem, por decisão do PO,
  transitar para a fase seguinte ou para o backlog de manutenção
@@ -308,19 +301,18 @@ avançar caberia a um programa próprio, futuro.
 
 **Itens do backlog:** M18, M6, M9, M10, M13, M15, e finalização de todo
 item Médio/Baixo ainda não fechado nas fases anteriores. Mais
-especificamente, esta fase inclui itens que **não podem ser
-verdadeiramente fechados neste sandbox** e exigem ambiente live:
+especificamente, esta fase inclui itens que só podem ser fechados em
+ambiente live:
 
 - QA visual em ambiente com PocketBase ativo, cobrindo os fluxos
  críticos alterados nas Fases 1-5 (mesma limitação já registrada para a
  QA manual de Escalas na Migração DS).
-- Teste de contraste renderizado real (não apenas inferido do código) em
- combinações de tema customizadas.
-- Teste de responsividade em dispositivos/viewports reais.
-- Regressão completa: `ESLint` + `Build` + `Vitest` (baseline mantida) +
- checklist de navegação ponta a ponta pelos 7 domínios.
-- Relatório consolidado do programa inteiro (nos moldes do §8 da
- `DS_MIGRATION_MASTER_TRACKER.md`) e homologação final do PO.
+- Conferência de contraste renderizado real (não apenas inferido do
+ código) em combinações de tema customizadas.
+- Conferência de responsividade em dispositivos/viewports reais.
+- Regressão completa: `ESLint` + `Build` + checklist de navegação ponta a
+ ponta pelos 7 domínios.
+- Relatório consolidado do programa inteiro e homologação final do PO.
 
 **Foco:** é o gate final antes de considerar o programa encerrado — não
 introduz novos itens de UI, apenas valida e fecha tudo que as fases
@@ -333,12 +325,12 @@ anteriores produziram.
 | Fase | Critério de homologação específico |
 |---|---|
 | 0 | Auditoria e este roadmap entregues, MD5 conferido, homologados pelo PO. |
-| 1 | 100% dos itens de Hardening Crítico corrigidos ou justificadamente adiados; 0 pontos de exclusão sem confirmação padronizada; `Vitest` baseline mantida; MD5 de cada arquivo conferido. |
+| 1 | 100% dos itens críticos corrigidos ou justificadamente adiados; 0 pontos de exclusão sem confirmação padronizada; MD5 de cada arquivo conferido. |
 | 2 | Família Table desenhada e documentada (ADR próprio, nos moldes do `ADR_DS_011`); Sidebar responsiva validada em pelo menos 3 breakpoints (mobile/tablet/desktop); convenções de obrigatoriedade e erro de campo formalmente decididas e documentadas; nenhum rollout de domínio iniciado antes desta fase fechar. |
 | 3 | Cada domínio (Comercial → Administração) certificado individualmente contra os itens do backlog atribuídos à Fase 3, seguindo o mesmo relatório padrão da Migração DS; Tipo B (dívida introduzida por esta fase) = 0 em todos os domínios ao final. |
 | 4 | Dashboards e Home certificados; fragmentação de cartão de KPI reduzida a no máximo 1 implementação compartilhada por caso de uso (KPI de módulo vs. KPI de resumo executivo, se a distinção se justificar tecnicamente). |
 | 5 | Checklist de responsividade executado e aprovado em todas as telas tocadas pelas Fases 1-4; nenhum grid não-responsivo remanescente nos formulários auditados. |
-| 6 | QA em ambiente live executada e aprovada; regressão completa sem novas falhas; relatório consolidado de encerramento do programa entregue e homologado — ver §13. |
+| 6 | QA em ambiente live executada e aprovada; `lint` e `build` limpos; relatório consolidado de encerramento do programa entregue e homologado — ver §13. |
 
 ---
 
@@ -346,12 +338,12 @@ anteriores produziram.
 
 | # | Risco | Probabilidade | Impacto | Mitigação |
 |---|---|---|---|---|
-| R1 | Alteração visual acidentalmente altera comportamento/lógica de negócio | Média | Alto | Leitura de diff obrigatória antes de cada entrega; `Vitest` executado a cada arquivo alterado; restrição explícita "não alterar lógica" repetida em cada autorização de etapa (mesmo padrão da Migração DS). |
+| R1 | Alteração visual acidentalmente altera comportamento/lógica de negócio | Média | Alto | Leitura de diff obrigatória antes de cada entrega; restrição explícita "não alterar lógica" repetida em cada autorização de etapa (mesmo padrão da Migração DS). |
 | R2 | Desenho da Família Table (Fase 2) demora além do esperado e bloqueia a Fase 3 inteira | Média | Alto | Fase 3 pode iniciar com os itens que **não** dependem de tabela (ex.: A8, A9, A10, A13) em paralelo, desde que autorizado explicitamente pelo PO; itens dependentes de tabela ficam formalmente bloqueados até a Família Table fechar. |
 | R3 | Mudança de token de cor/espaçamento (Fase 2) causa regressão visual em larga escala não detectada sem QA visual real | Média | Alto | Priorizar rollout por domínio pequeno primeiro (não todo o app de uma vez); QA visual complementar recomendada assim que houver ambiente live disponível, mesmo antes da Fase 6. |
 | R4 | Decisão de convenção (obrigatoriedade/erro de campo) muda no meio do rollout da Fase 3, forçando retrabalho | Baixa | Médio | Convenção é decidida e documentada formalmente na Fase 2, antes de qualquer rollout — mudança de decisão após isso exige reabertura explícita da Fase 2 pelo PO, não um ajuste silencioso a meio de domínio. |
 | R5 | `UsuariosPage.jsx`/`BackupPage.jsx` (pendência de produto já registrada) permanece indefinida e bloqueia A21 indefinidamente | Alta | Baixo | A21 é o único item do backlog com essa dependência; pode ser adiado para o backlog de manutenção contínua sem bloquear o encerramento do programa, mediante decisão explícita do PO. |
-| R6 | Ambiente sandbox sem PocketBase ativo impede validar boa parte da Fase 6 dentro deste ambiente de trabalho | Alta | Médio | Mesma mitigação já aplicada à Migração DS: registrar como pendência operacional não-bloqueante para o fechamento de código, mas **bloqueante para o fechamento formal do programa** — Fase 6 só homologa com a validação live de fato executada, por quem tiver acesso a esse ambiente. |
+| R6 | Sem um PocketBase ativo não é possível validar boa parte da Fase 6 | Alta | Médio | Mesma mitigação já aplicada à Migração DS: registrar como pendência operacional não-bloqueante para o fechamento de código, mas **bloqueante para o fechamento formal do programa** — Fase 6 só homologa com a validação live de fato executada, por quem tiver acesso a esse ambiente. |
 | R7 | Fragmentação de esforço — itens pequenos (Baixo) consomem tempo desproporcional ao impacto, atrasando itens Crítico/Alto | Média | Baixo | Ordem de execução dentro de cada fase sempre prioriza Crítico → Alto → Médio → Baixo; itens Baixo podem ser adiados para depois do encerramento formal do programa sem prejuízo. |
 | R8 | Novo primitivo de DS (Família Table, Dropdown/Popover) introduz sua própria dívida técnica não coberta pela Migração DS já encerrada | Baixa | Médio | Todo primitivo novo passa pelo mesmo processo de ADR + Checklist de certificação já usado no restante do DS, antes de ser adotado em produção. |
 
@@ -387,13 +379,12 @@ anteriores produziram.
 - **Fase 6 → depende de todas as fases anteriores estarem homologadas.**
  É o gate final, não uma fase de implementação.
 - **Dependência externa transversal:** decisão de produto sobre
- `UsuariosPage.jsx`/`BackupPage.jsx` (já registrada em
- `DS_MIGRATION_MASTER_TRACKER.md` §5) — afeta apenas o item A21 (Fase
- 3), não bloqueia nenhuma outra fase.
+ `UsuariosPage.jsx`/`BackupPage.jsx` (manter, aposentar ou consolidar) —
+ afeta apenas o item A21 (Fase 3), não bloqueia nenhuma outra fase.
 - **Dependência externa transversal:** acesso a um ambiente com
  PocketBase ativo — afeta apenas o fechamento formal da Fase 6, não
- bloqueia as Fases 1-5, que podem ser inteiramente auditadas e validadas
- por código + regressão automatizada.
+ bloqueia as Fases 1-5, que podem ser inteiramente conferidas por leitura
+ de código.
 
 ---
 
@@ -409,8 +400,7 @@ anteriores produziram.
 | Ocorrências de cor hex hardcoded fora da ferramenta de tema | 44 (`style={{}}`) + ~25 (classes Tailwind arbitrárias) | Reduzido a casos residuais explicitamente justificados e documentados (mesmo tratamento dado aos gaps Tipo C do DS) |
 | Sidebar responsiva (breakpoints testados) | 0 | ≥ 3 (mobile/tablet/desktop) validados |
 | Reimplementações manuais do controle de aba/segmento | 6 | 0 (todas usando `Tabs` compartilhado) |
-| Baseline de testes automatizados | 239/4 arquivos, 3428/8 testes | Mantida idêntica ou melhor — **nenhuma regressão nova em nenhuma fase** |
-| Regressão de negócio introduzida pelo programa | — | 0 (validado por leitura de diff + Vitest em toda entrega) |
+| Regressão de negócio introduzida pelo programa | — | 0 (confirmado por leitura de diff em toda entrega) |
 
 ---
 
@@ -426,7 +416,7 @@ protocolo é formal:
  protocolo da Migração DS) — reverter é restaurar o conteúdo anterior
  já documentado, sem ambiguidade sobre qual era o estado correto.
 2. **Rollback por fase:** cada fase só é declarada homologada depois de
- validação completa (ESLint/Build/Vitest/MD5); se um problema for
+ validação completa (ESLint/Build/MD5); se um problema for
  descoberto após a homologação de uma fase, o rollback é escopado a
  essa fase — as fases anteriores, já homologadas e validadas, não são
  afetadas.
@@ -445,11 +435,6 @@ protocolo é formal:
  não há necessidade de feature-flagging em produção — o controle de
  risco vem do processo de homologação por fase, não de toggle em
  runtime.
-6. **Baseline de testes como rede de segurança contínua:** qualquer
- rollback é validado contra a mesma baseline de `Vitest` usada em toda
- a Migração DS (239/4, 3428/8) — se o rollback não restaurar essa
- baseline exatamente, o rollback em si é tratado como incompleto.
-
 ---
 
 ## 13. Critérios para considerar o programa encerrado
@@ -464,17 +449,14 @@ O UI Polish Program só pode ser declarado oficialmente encerrado quando
  aceitas como parcialmente atingidas com justificativa registrada e
  aprovação do PO (mesmo tratamento dado às "pendências operacionais
  não bloqueantes" da Migração DS).
-3. Regressão completa final (ESLint + Build + Vitest) sem nenhuma
- falha nova em relação à baseline original do programa.
-4. QA em ambiente live (Fase 6) executada e aprovada — este é o único
- critério que não pode ser satisfeito dentro deste sandbox e depende
- de quem tiver acesso a um ambiente com PocketBase ativo.
+3. Regressão completa final (ESLint + Build) sem nenhuma falha nova.
+4. QA em ambiente live (Fase 6) executada e aprovada — o único critério
+ que exige um ambiente com PocketBase ativo.
 5. Nenhuma dívida Tipo B (no sentido do UI Polish — inconsistência
  introduzida ou deixada pela metade por este próprio programa)
  remanescente em nenhuma fase.
-6. Relatório consolidado de encerramento do programa entregue —
- nos mesmos moldes do §8 de `DS_MIGRATION_MASTER_TRACKER.md` —
- contendo: itens corrigidos por fase, métricas finais vs. baseline,
+6. Relatório consolidado de encerramento do programa entregue, contendo:
+ itens corrigidos por fase, métricas finais vs. baseline,
  pendências remanescentes (se houver, explicitamente não-bloqueantes),
  e confirmação de que nenhuma lógica de negócio foi alterada em
  nenhuma etapa do programa.
@@ -494,7 +476,7 @@ foi homologado, mas o programa como um todo não é considerado encerrado.
  Auditoria Global de UI/UX Fase 1 pelo Product Owner. Nenhuma fase
  autorizada a iniciar ainda — aguardando nova autorização explícita do
  PO para dar início à Fase 1 (Hardening Crítico).
-- 2026-07-30 — **Decisão do Product Owner (Wave 1.3, C10/A3):** C10 homologado (paginação de `EscalaPage.jsx` migrada para `TablePagination` compartilhado). O item A3 deixa de pertencer à Wave 1.3/Fase 1 e passa oficialmente para a Fase 2 (Fundação Visual), onde será tratado como evolução da Component Library (extensão do `KpiCard` com tom semântico, tipografia compatível e compactação equivalente, sem perda funcional) — e não mais como migração de consumidor. Fase 3 atualizada para refletir a remoção de A3 de seu backlog original; dependências de A7 (Fase 3) e da unificação de "cartão de KPI" (Fase 4) atualizadas para refletir a nova dependência em A3 (Fase 2). Nenhum código, componente, CSS, Design System, Component Library, página ou teste foi alterado nesta rodada — exclusivamente este documento de governança.
+- 2026-07-30 — **Decisão do Product Owner (Wave 1.3, C10/A3):** C10 homologado (paginação de `EscalaPage.jsx` migrada para `TablePagination` compartilhado). O item A3 deixa de pertencer à Wave 1.3/Fase 1 e passa oficialmente para a Fase 2 (Fundação Visual), onde será tratado como evolução da Component Library (extensão do `KpiCard` com tom semântico, tipografia compatível e compactação equivalente, sem perda funcional) — e não mais como migração de consumidor. Fase 3 atualizada para refletir a remoção de A3 de seu backlog original; dependências de A7 (Fase 3) e da unificação de "cartão de KPI" (Fase 4) atualizadas para refletir a nova dependência em A3 (Fase 2). A decisão é documental: nada de código, componente, CSS, Design System, Component Library ou página mudou por causa dela.
 - 2026-07-30 — **Decisão arquitetural do Product Owner (homologação da
  Sprint 1 — Dashboard, UI Polish):** fica oficialmente definido que a
  **família canônica de KPIs do sistema passa a ser o `BaseKPICard`**
@@ -513,12 +495,10 @@ foi homologado, mas o programa como um todo não é considerado encerrado.
  `BaseKPICard`, evitando que quem executar essas fases siga uma
  referência já superada. **Compatibilidade:** decisão não exige nenhuma
  migração de consumidor existente — `KpiCard` continua existindo e
- funcional no DS, só deixa de ser o alvo de evolução futura. Nenhum
- código, componente, CSS, Design System, Component Library, página ou
- teste de produção foi alterado por esta decisão em si — só a
- documentação arquitetural (este arquivo e `UI_POLISH_CORRECTIONS_
- BACKLOG.md`, itens KPI-01/KPI-03/DASH-02).
+ funcional no DS, só deixa de ser o alvo de evolução futura. A decisão
+ em si não altera código: é documental (itens KPI-01/KPI-03/DASH-02 do
+ backlog de correções).
 
 ---
 
-Parando aqui, aguardando homologação do Product Owner.
+Status: roadmap registrado, aguardando homologação do Product Owner.

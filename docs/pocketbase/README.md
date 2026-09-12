@@ -1,3 +1,4 @@
+# PocketBase
 
 ## Objetivo
 
@@ -6,7 +7,7 @@ Camada de acesso a dados (DAL), coleções, hooks e conhecimento estrutural do b
 ## Arquitetura
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) — master de arquitetura do módulo: Fluxo Oficial de Acesso a Dados (DAL) + Contratos de Dados PB → Services → Hooks → UI.
-- [anexos/COLLECTIONS_MASTER.md](anexos/COLLECTIONS_MASTER.md), anexos/COMPONENTS_MASTER.md, [anexos/ENGINES_MASTER.md](anexos/ENGINES_MASTER.md), [anexos/FLOWS_MASTER.md](anexos/FLOWS_MASTER.md), [anexos/HOOKS_MASTER.md](anexos/HOOKS_MASTER.md), [anexos/ROUTES_MASTER.md](anexos/ROUTES_MASTER.md), [anexos/SERVICES_MASTER.md](anexos/SERVICES_MASTER.md) — base de conhecimento técnica por camada (TASK-KNOWLEDGE-001, 03/07/2026), referenciada por `ARCHITECTURE.md`. Ver PENDÊNCIAS abaixo sobre desatualização.
+- [anexos/COLLECTIONS_MASTER.md](anexos/COLLECTIONS_MASTER.md), [anexos/ENGINES_MASTER.md](anexos/ENGINES_MASTER.md), [anexos/FLOWS_MASTER.md](anexos/FLOWS_MASTER.md), [anexos/HOOKS_MASTER.md](anexos/HOOKS_MASTER.md), [anexos/ROUTES_MASTER.md](anexos/ROUTES_MASTER.md), [anexos/SERVICES_MASTER.md](anexos/SERVICES_MASTER.md) — base de conhecimento técnica por camada, referenciada por `ARCHITECTURE.md`.
 
 ## Fluxos
 
@@ -19,7 +20,7 @@ Camada de acesso a dados (DAL), coleções, hooks e conhecimento estrutural do b
 
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
-**Anexos — base de conhecimento técnica** (conteúdo original preservado sem alteração de substância; `COLLECTIONS_MASTER.md` recebeu um apêndice mecânico do `INVENTARIO_COLECOES.md`, mesmo assunto, sem reconciliação de conteúdo):
+**Anexos — base de conhecimento técnica.** Cada anexo foi reconstruído por leitura direta do código-fonte e descreve uma camada. O código evolui mais rápido que estes inventários: trate-os como mapa de orientação, não como fonte normativa — a fonte normativa é `ARCHITECTURE.md` mais o próprio código.
 
 - [anexos/COLLECTIONS_MASTER.md](anexos/COLLECTIONS_MASTER.md)
 - [anexos/ENGINES_MASTER.md](anexos/ENGINES_MASTER.md)

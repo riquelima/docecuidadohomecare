@@ -1,10 +1,10 @@
 # ADR-DS-010 — Controles booleanos/de escolha nativos, sem envolver Radix
 
 **Status:** Aceita · 2026-07-29
-**Contexto:** Fase Data Entry Avançado (construção) · Design System v1.0.0
+**Contexto:** Design System v1.0.0
 **Aplica-se a:** `Checkbox` (Família 11, decisão original desta ADR),
 **reaplicada sem alteração** a `Radio` (Família 12) e `Switch` (Família 13)
-— as três peças da fase que enfrentam a mesma pergunta nativo-vs-Radix,
+— as três peças que enfrentam a mesma pergunta nativo-vs-Radix,
 todas respondidas da mesma forma. Nenhuma das duas reaplicações abriu uma
 ADR nova: ver §"Aplicação subsequente" abaixo.
 
@@ -102,7 +102,7 @@ um comentário perdido no componente.
 seleção de graça, nenhuma família construída até aqui envolve Radix. Ver
 [Design Doc do Radio](../anexos/DESIGN_DOC_RADIO.md) §2.
 
-**`Switch` (Família 13, 2026-07-29, última peça da fase):** mesma pergunta,
+**`Switch` (Família 13, 2026-07-29):** mesma pergunta,
 mesma resposta — `<input type="checkbox" role="switch">` nativo (o padrão
 de acessibilidade WAI-ARIA recomendado para um toggle, sem precisar de um
 elemento HTML que não existe) resolve teclado/foco/formulário/leitor de
@@ -113,6 +113,6 @@ Nenhuma das duas reaplicações registrou uma ADR nova porque não houve
 decisão estrutural nova a tomar — a pergunta já tinha resposta, e reabrir
 uma ADR para repetir a mesma resposta com um número diferente destruiria o
 propósito de uma ADR (registrar uma decisão, não repetir um raciocínio já
-registrado). As três famílias (`Checkbox`, `Radio`, `Switch`) da Fase Data
-Entry Avançado com equivalente nativo de HTML estão, com esta reaplicação,
-completas — nenhuma pergunta nativo-vs-Radix pendente na fase.
+registrado). As três famílias (`Checkbox`, `Radio`, `Switch`) com equivalente
+nativo de HTML estão, com esta reaplicação, completas — nenhuma pergunta
+nativo-vs-Radix pendente.

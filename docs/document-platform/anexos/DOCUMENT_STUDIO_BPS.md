@@ -149,7 +149,7 @@ Transversal a todos os níveis, paginada. Campos: nome, código, categoria, fam�
 
 ## 12. Backlog aprovado
 
-Backlog original da arquitetura funcional (`SDP-5_DOCUMENT_STUDIO.md` §15), não alterado por esta formalização:
+Backlog original da arquitetura funcional, não alterado por esta formalização:
 
 | ID | Feature | Impacto | Esforço | Prioridade |
 |---|---|---|---|---|

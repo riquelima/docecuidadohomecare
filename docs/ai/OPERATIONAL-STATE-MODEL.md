@@ -1,8 +1,8 @@
-# OPERATIONAL STATE MODEL — Missão 030
+# Operational State Model
 
-Schema real das 7 collections novas (migrations 234-240, `apps/pocketbase/pb_migrations/`). Todas
-reusam a conta técnica `agente:isa` (migrations 231/232, Missão 025) — nenhuma conta técnica nova
-criada, per enunciado §3 ("reutilizar estruturas existentes").
+Schema real das 7 collections de estado operacional (migrations 234-240,
+`apps/pocketbase/pb_migrations/`). Todas reusam a conta técnica `agente:isa` (migrations 231/232) —
+nenhuma conta técnica é criada para elas.
 
 ## agent_audit (`pbc_agent_audit`, migration 234)
 
@@ -67,20 +67,20 @@ ao contrário de `agent_audit`): um step re-tentado reescreve o mesmo registro.
 | janela_inicio | date | início da janela fixa atual |
 | contagem | number (onlyInt, min 0) | incrementado via modificador nativo `contagem+` (atômico no SQLite) |
 
-Índice único composto (`chave`, `janela_inicio`) — única collection desta missão com `deleteRule`
+Índice único composto (`chave`, `janela_inicio`) — única destas collections com `deleteRule`
 não-nulo (linhas antigas são podáveis).
 
 ## handoff (`pbc_handoff`, migration 239)
 
-Espelha `iwaHandoff.js` (Missão 014) + o alerta real da Missão 029 (RT-002). Ver
-`HANDOFF-PERSISTENCE.md` para o mapeamento completo de vocabulário de status.
+Espelha `iwaHandoff.js` + a camada de alerta real (RT-002). Ver `HUMAN-HANDOFF.md` §2 para o
+vocabulário de status da conversa e `HUMAN-HANDOFF-OPERATIONS.md` para o alerta.
 
 | Campo | Tipo | Notas |
 |---|---|---|
 | handoff_id | text, único | |
 | correlation_id | text, obrigatório | |
-| agent_id, motivo, prioridade (select), estado_conversa (select), agente_responsavel, resolucao | | modelo REAL de `iwaHandoff.js`, não o sugerido pelo enunciado |
-| alerta_status (select NAO_CONFIGURADO/ENVIADO/FALHA), alerta_detalhe | | Missão 029 |
+| agent_id, motivo, prioridade (select), estado_conversa (select), agente_responsavel, resolucao | | modelo real de `iwaHandoff.js` |
+| alerta_status (select NAO_CONFIGURADO/ENVIADO/FALHA), alerta_detalhe | | camada de alerta |
 | canal, wa_id | | |
 | criado_em, atualizado_em | date | |
 
@@ -88,13 +88,13 @@ Espelha `iwaHandoff.js` (Missão 014) + o alerta real da Missão 029 (RT-002). V
 
 ## approval (`pbc_approval`, migration 240)
 
-Espelha `approvalLayer.js` (Missão 007) — **puramente informativa**, nunca autoriza nada.
+Espelha `approvalLayer.js` — **puramente informativa**, nunca autoriza nada.
 
 | Campo | Tipo | Notas |
 |---|---|---|
 | approval_id | text, único | |
 | agent_id, acao, motivo | text, obrigatórios | |
-| dados_relevantes | json (max 2000) | responsabilidade do chamador não incluir PII bruta (mesma disciplina já implícita desde a Missão 007) |
+| dados_relevantes | json (max 2000) | é responsabilidade do chamador não incluir PII bruta |
 | risco | select (HIGH/CRITICAL) | |
 | status | select (PENDENTE/APROVADO/REJEITADO/EXPIRADO) | mesmo enum de `ESTADOS_APROVACAO` |
 | aprovador_id, decisao_em, criado_em, expira_em | | |
@@ -106,5 +106,5 @@ Espelha `approvalLayer.js` (Missão 007) — **puramente informativa**, nunca au
 `listRule`/`viewRule`/`createRule`/`updateRule` = `@request.auth.is_agente_isa = true` (exceto
 `agent_audit`, `handoff`, `approval` que têm `updateRule`/`deleteRule: null` onde apropriado —
 append-only ou histórico imutável). Nenhuma collection é acessível por nenhuma outra conta técnica
-(IOPS/IESC/futuras), nem por usuários humanos. Ver `OPERATIONAL-STATE-SECURITY.md` para a prova
-empírica de isolamento cross-agent.
+(IOPS/IESC/futuras), nem por usuários humanos. Ver `OPERATIONAL-STATE-SECURITY.md` para o
+isolamento cross-agent.

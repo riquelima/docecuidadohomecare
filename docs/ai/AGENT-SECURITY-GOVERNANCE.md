@@ -1,13 +1,13 @@
-# AGENT-SECURITY-GOVERNANCE.md — Segurança e Governança de Agentes
+# Segurança e Governança de Agentes
 
-> Missão 003. Consolida e aprofunda `ARCHITECTURE-IRMA-ISA.md` §5/§6 e `AUTONOMY-GOVERNANCE.md` §6
+> Consolida e aprofunda `ARCHITECTURE-IRMA-ISA.md` §5/§6 e `AUTONOMY-GOVERNANCE.md` §6
 > em regras concretas de segurança para o runtime decidido (`RUNTIME-DECISION.md`). Aplica-se a todo
 > agente futuro, não só ao IOPS.
 
 ## 1. Princípio Central: Identidade Própria, Nunca Herdada
 
 Nenhum agente deve autenticar-se como um usuário humano ou como o superusuário do PocketBase — a
-mesma classe de risco do achado histórico S-001 (senha admin comprometida, `DISCOVERY-SALUTIS.md` §8)
+mesma classe de risco do achado histórico S-001 (senha administrativa do PocketBase comprometida)
 não deve ser reintroduzida pela porta dos fundos ao dar a um agente uma credencial de conveniência.
 Cada agente (ou, no mínimo, cada domínio de agente) tem uma conta técnica própria, com API Rules
 explícitas por collection — nunca uma regra genérica `@request.auth.id != ""`.
@@ -60,7 +60,7 @@ de ser uma pendência teórica e passa a ser um bloqueador real antes de produç
 
 ## 5. Postura Fail-Closed
 
-Mesmo padrão já em produção no `captchaService.js` (S-005, `DISCOVERY-SALUTIS.md` §8): qualquer falha
+Mesmo padrão já em produção no `captchaService.js` (S-005): qualquer falha
 de comunicação entre o Agent Runtime e o Salutis Core (timeout, erro de autenticação, resposta
 inesperada) resulta em **nenhuma ação**, nunca em uma ação default otimista. Para o IOPS shadow, uma
 falha simplesmente significa "essa decisão não foi registrada desta vez" — sem consequência
@@ -91,7 +91,7 @@ atinge HIGH/CRITICAL).
  operacional direta.
 - Qualquer ação HIGH/CRITICAL executada sem aprovação humana explícita e registrada.
 
-## 9. Missão 004 — Verificação Real de Cada Camada
+## 9. Verificação Real de Cada Camada (piloto IOPS)
 
 - **§1 (Identidade própria)** — confirmado: `agentes_tecnicos` é uma collection auth separada de
  `users`; a conta `agente:iops` nunca herda credencial humana nem de superusuário.
@@ -99,17 +99,17 @@ atinge HIGH/CRITICAL).
  explícitas previa: as camadas 1 (Policy) e 2 (Tool Registry como módulo/gateway) **não existem como
  componentes de código separados** nesta v0 — a garantia de escopo vem da estrutura do próprio código
  (`iopsAgent.js` só importa `escalaEngine`/`coverageEngine`, nunca chama escrita fora das 3
- collections permitidas) mais teste automatizado (GATE 4). As camadas 3 (API Rules) e 4 (`pb_hooks`
- de bloqueio, N/A aqui pois não há escrita operacional) seguem valendo e foram verificadas por teste
- real de acesso (VIEW negado com 404 para collection fora do escopo). Isto é registrado como gap real
- (**G-11**, `GAPS-DEPENDENCIES-RISKS.md` §6) a resolver antes de um 2º agente de domínio, não como uma
- falha desta implementação — para 1 agente único, a garantia estrutural + testes + API Rules já cobre
+ collections permitidas). As camadas 3 (API Rules) e 4 (`pb_hooks`
+ de bloqueio, N/A aqui pois não há escrita operacional) seguem valendo e foram verificadas contra o
+ banco real (VIEW negado com 404 para collection fora do escopo). Isto é registrado como gap real
+ (**G-11**) a resolver antes de um 2º agente de domínio, não como uma
+ falha desta implementação — para 1 agente único, a garantia estrutural mais as API Rules já cobrem
  o requisito de segurança do piloto.
 - **§4 (LGPD/minimização)** — confirmado: `agent_decisoes_cobertura` guarda só IDs, score numérico e
  o texto de `ce.explicar()`, nunca prontuário.
 - **§5 (Fail-closed)** — confirmado: qualquer erro do `coverageEngine` ou de rede resulta em
  `marcarFalha` (retry ou terminal) — nunca numa ação otimista; o item de fila simplesmente não avança.
-- **§6 (Kill switch)** — implementado e testado em 2 níveis independentes (flag `ativo` bloqueando
+- **§6 (Kill switch)** — implementado em 2 níveis independentes (flag `ativo` bloqueando
  login/rules + checagem ativa no loop do worker) — ver `docs/ai/IOPS-IMPLEMENTATION.md` §9 para o
  procedimento completo.
 - **§8 (Lista de guarda)** — nenhum item da lista foi violado; o item "sem forma de ser desligado sem

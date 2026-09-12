@@ -1,6 +1,6 @@
 # Badges — Família 3
 
-**DS v1.0.0** · Especificação: Biblioteca Cap. 7 · `API_REFERENCE.md` §3
+**DS v1.0.0** · Biblioteca Cap. 7
 Decisões: [ADR-DS-002](../../../../../../docs/design-system/adrs/ADR-DS-002-Theme-Global-Como-Editor-de-Tokens.md) — D22, D23, D32
 
 ## Regra dura
@@ -30,7 +30,7 @@ Os cinco papéis semânticos da Fundação, com o par fundo/tinta **sempre fixo*
 | `info` | `#E0EAF5` | `#1E40AF` | em processamento, automático |
 | `neutral` | `#EEF2F6` | `#5A6B7D` | rascunho, arquivado, sem juízo |
 
-Todos verificados em ≥ 4,5:1 por teste automatizado, e o par pintado é conferido em navegador real.
+Todos os pares ficam em ≥ 4,5:1 de contraste.
 
 ## Vocabulário fechado
 
@@ -45,7 +45,7 @@ Todos verificados em ≥ 4,5:1 por teste automatizado, e o par pintado é confer
 | Escala | COBERTO · EM ABERTO · FALTA · TROCA |
 | Prioridade/risco | `StatusDot` + rótulo: Alto · Médio · Baixo |
 
-> **Pendência 3 do handoff:** os termos são os propostos pelo design e ainda não foram confirmados contra o que o negócio usa ("suspenso" vs "inativo"). O mapa está travado por contrato para que a confirmação seja a alteração de uma linha.
+> **Pendência:** os termos são os propostos pelo design e ainda não foram confirmados contra o que o negócio usa ("suspenso" vs "inativo"). O mapa fica num arquivo único (`badgeVocabulary.js`) para que a confirmação seja a alteração de uma linha.
 
 **Forma recomendada de uso** — deixa o tom com o vocabulário, não com o chamador:
 
@@ -70,7 +70,7 @@ StatusDot tone?: Tone = 'neutral' label: string (obrigatório)
 - badge e chip são `<span>` — sem papel interativo;
 - o botão de remover do chip é `<button>` real, com rótulo acessível derivado do texto ("Remover Bairro: Boa Viagem") e alcançável por teclado;
 - o ponto do `StatusDot` é `aria-hidden`; **o rótulo é obrigatório e sempre renderizado** — cor nunca é canal único (Cap. 14);
-- contraste ≥ 4,5:1 nos cinco tons, verificado por teste.
+- contraste ≥ 4,5:1 nos cinco tons.
 
 ## Correto / incorreto
 
@@ -81,8 +81,6 @@ StatusDot tone?: Tone = 'neutral' label: string (obrigatório)
 ## Personalização (Theme Global)
 
 Os badges consomem a camada 3 (`--ds-badge-*`, `--ds-chip-*`, `--ds-counter-*`, `--ds-dot-*`), que por padrão espelha os papéis semânticos. Isso dá dois níveis de controle: trocar `--ds-semantic-critical-bg` repinta badge, campo em erro e alerta juntos; trocar `--ds-badge-critical-bg` repinta só o badge.
-
-Ambos verificados em navegador real (`__browser__/badge.spec.ts`).
 
 ## Impacto UX
 

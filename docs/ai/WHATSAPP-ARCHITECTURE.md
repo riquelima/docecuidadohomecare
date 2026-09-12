@@ -1,4 +1,4 @@
-# WHATSAPP-ARCHITECTURE.md — Arquitetura do Canal WhatsApp (Missão 013)
+# Arquitetura do Canal WhatsApp
 
 > Implementa, pela primeira vez em código, o canal WhatsApp real sobre o Channel Adapter genérico
 > da Missão 012 (`CHANNEL-ADAPTERS.md`) e a fundação ISA da Missão 011 (`ISA-IMPLEMENTATION.md`) —
@@ -92,8 +92,6 @@ Nenhuma outra linha de nenhum dos 7 módulos da Missão 012 foi tocada.
 
 ## 6. Estado de implementação
 
-Fundação real implementada e testada — 3 módulos novos (`iwaFoundation.js`, `whatsappProvider.js`,
-`whatsappChannelAdapter.js`) + 3 extensões aditivas em 2 módulos pré-existentes, 62 testes novos (5
-suítes), zero alteração de comportamento nos 11 módulos da Missão 011 e nos 7 módulos da Missão
-012, zero regressão nos 261 testes pré-existentes do monorepo — total 323 testes verdes (ver
-`IWA-TESTING.md`).
+Fundação real implementada — 3 módulos novos (`iwaFoundation.js`, `whatsappProvider.js`,
+`whatsappChannelAdapter.js`) mais 3 extensões aditivas em 2 módulos pré-existentes, sem nenhuma
+alteração de comportamento nos módulos que já existiam.

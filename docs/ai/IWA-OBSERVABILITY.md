@@ -1,4 +1,4 @@
-# IWA-OBSERVABILITY.md — Observabilidade do Canal WhatsApp (Missão 013)
+# Observabilidade do Canal WhatsApp
 
 > Enunciado, seção 9: mensagens recebidas; mensagens processadas; duplicidades; falhas; latência;
 > status de envio; correlationId; agentId; provider; route; resultado.

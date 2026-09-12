@@ -1,31 +1,17 @@
-# Família Table — Componentes (C7, Etapa 2.2)
+# Família Table — Componentes
 
-**Criado em:** 2026-07-30 · **Etapa:** Fase 2 (Fundação Visual) → Etapa 2.2
-— implementação dos primitivos novos, autorizada pelo Product Owner após a
-homologação de `FAMILIA_TABLE_AUDITORIA.md` (Etapa 2.1 / C7).
+**Criado em:** 2026-07-30
 
-**Natureza deste documento:** referência da API de cada componente novo
-(ou formalizado) da Família Table. Documenta exclusivamente o que foi
-implementado nesta etapa — a arquitetura, as decisões de escopo e a
-justificativa de cada peça (inclusive as que **não** foram construídas)
-continuam em §4-§5, que
-permanece a referência oficial das decisões arquiteturais.
+**Natureza deste documento:** referência da API de cada componente da Família
+Table: `BaseTable`, `TableToolbar`, `TableEmptyState`, `TableLoading` e
+`TableSelection` (`useTableSelection`/`TableSelectionCell`/
+`TableSelectionHeaderCell`), mais `TableActions`, que é o alias oficial de
+`RowActionsCell` — mesma referência de função, nenhum comportamento próprio.
 
-**O que esta etapa implementou:** `BaseTable`, `TableToolbar`,
-`TableEmptyState`, `TableLoading`, `TableSelection`
-(`useTableSelection`/`TableSelectionCell`/`TableSelectionHeaderCell`) —
-todos NOVOS — e `TableActions`, formalizado como alias oficial de
-`RowActionsCell` (nenhum componente novo, nenhuma mudança de
-comportamento). `TablePagination`, `SortIcon` e `ClickableRow` foram
-mantidos exatamente como estavam — nenhuma linha alterada.
-
-**O que esta etapa NÃO fez:** nenhum consumidor foi migrado; nenhuma
-página, regra de negócio, consulta, filtro, Dashboard, Escalas ou
-DocumentCenter foi alterado; nenhum componente existente foi modificado
-além do estritamente necessário para expor os novos primitivos
-(`clickable-row.jsx` recebeu apenas uma linha de export adicional — ver
-§6). A migração de consumidores é a Etapa 2.3, futura, sujeita a nova
-autorização explícita do Product Owner.
+`TablePagination`, `SortIcon` e `ClickableRow` pertencem à mesma família e são
+documentados em §7. Os padrões de tela que esses componentes servem estão em
+[`UI_TABLE_PATTERNS.md`](UI_TABLE_PATTERNS.md) e
+[`DATATABLE_DESIGN_SYSTEM.md`](DATATABLE_DESIGN_SYSTEM.md).
 
 ---
 
@@ -54,10 +40,10 @@ de cabeçalho fixo.
 `BaseTable.Header`, `.Body`, `.Row`, `.Head`, `.Cell`, `.Footer`,
 `.Caption` são exportados como propriedades estáticas. Todos, exceto
 `.Header`, são exatamente os primitivos originais (mesma referência de
-função — confirmado por teste). `BaseTable.Header` aceita uma prop extra
+função). `BaseTable.Header` aceita uma prop extra
 `sticky` (`boolean`, padrão `false`) que aplica `sticky top-0 z-10 bg-card`
 — sem Context implícito com o `stickyHeader` de `BaseTable`, por decisão
-explícita de manter cada peça independentemente legível e testável.
+explícita de manter cada peça independentemente legível.
 
 ### Uso
 
@@ -77,13 +63,6 @@ explícita de manter cada peça independentemente legível e testável.
  </BaseTable.Body>
 </BaseTable>
 ```
-
-### Testes
-
- — 8 casos: identidade dos
-primitivos estáticos, container padrão, `bare`, `containerClassName`/
-`className`, `stickyHeader` (wrapper + `maxHeight`), `Header sticky`
-isolado, `Header` sem `sticky` preserva o padrão de `table.jsx`.
 
 ---
 
@@ -131,13 +110,6 @@ mais comum e totalmente válida.
 </TableToolbar>
 ```
 
-### Testes
-
- — 6 casos: uso básico
-sem props de controle, layout flex sem marcação extra por filho,
-`className`, coexistência dos slots, `flex-1` em `.Filters`, `shrink-0`
-em `.Actions`.
-
 ---
 
 ## 3. `TableEmptyState`
@@ -170,13 +142,6 @@ de título/descrição/ícone/ação/aviso-de-dev do `Empty`.
 </Table>
 ```
 
-### Testes
-
- — 4 casos: `as="row"`
-com colSpan correto, repasse de `icon`/`description`/`action` ao `Empty`,
-preservação do aviso de dev do `Empty` para títulos que nomeiam a
-ausência, `as="block"` sem nenhuma marcação de tabela.
-
 ---
 
 ## 4. `TableLoading`
@@ -198,8 +163,8 @@ um `<tbody>` — formaliza o padrão hoje repetido 15+ vezes como
 
 `Skeleton` é sempre chamado com `delay={0}`: quando `TableLoading`
 renderiza, o chamador já decidiu `loading === true` — o debounce de
-200ms do `Skeleton` (BUG-024) não se aplica aqui (mesmo racional já
-documentado em `Skeleton.jsx` para `BaseKPICardSkeleton`).
+200ms do `Skeleton` não se aplica aqui (mesmo racional já documentado em
+`Skeleton.jsx` para `BaseKPICardSkeleton`).
 
 ### Uso
 
@@ -211,20 +176,13 @@ documentado em `Skeleton.jsx` para `BaseKPICardSkeleton`).
 </Table>
 ```
 
-### Testes
-
- — 5 casos: geometria
-`rows × columns`, padrão `5 × 4`, presença de `Skeleton` com
-`aria-hidden`, `cellClassName` aplicado a todas as colunas,
-`columnClassNames` sobrescrevendo por índice sem afetar as demais.
-
 ---
 
 ## 5. `TableSelection` (`useTableSelection` + `TableSelectionCell` + `TableSelectionHeaderCell`)
 
 **Arquivo:** `apps/web/src/components/ui/TableSelection.jsx`
 
-Maior gap real identificado pela auditoria — generaliza o padrão de `Set`
+Maior gap real identificado no levantamento — generaliza o padrão de `Set`
 de ids já usado artesanalmente em `DocumentCenterList.jsx` e
 `EscalaPage.jsx`. Não acopla a nenhuma ação de negócio específica (excluir,
 exportar, etc.) — só o estado de seleção.
@@ -277,26 +235,16 @@ const selecao = useTableSelection(dados);
 ))}
 ```
 
-### Testes
-
- — 12 casos: estado
-inicial vazio, toggle individual, indeterminado com seleção parcial,
-`toggleAll` (marcar/limpar), `clear`, `getId` customizado,
-`TableSelectionHeaderCell` marcado + `onCheckedChange`,
-`TableSelectionCell` com `stopPropagation` confirmado dentro de uma
-`TableRow` clicável.
-
 ---
 
 ## 6. `TableActions` (alias formal de `RowActionsCell`)
 
-**Arquivo alterado:** `apps/web/src/components/ui/clickable-row.jsx`
-(único arquivo pré-existente tocado nesta etapa — uma linha de export
-adicional, nenhuma mudança de comportamento).
+**Arquivo:** `apps/web/src/components/ui/clickable-row.jsx` (uma linha de
+export adicional, nenhum comportamento próprio).
 
-O problema identificado pela auditoria não era a ausência deste
+O problema identificado no levantamento não era a ausência deste
 componente — `RowActionsCell` já resolve corretamente 20 dos 32 arquivos
-auditados — e sim a adoção inconsistente (6 arquivos reimplementam
+levantados — e sim a adoção inconsistente (6 arquivos reimplementam
 manualmente o mesmo botão-com-`stopPropagation`). `RowActionsCell`
 continua exportado com o mesmo nome (retrocompatibilidade com os 20
 arquivos que já o importam assim); `TableActions` é a MESMA função,
@@ -319,19 +267,11 @@ nova a partir de agora:
 </ClickableRow>
 ```
 
-### Testes
-
- — 2
-casos: `TableActions` é a mesma referência de `RowActionsCell` (sem
-reimplementação), comportamento de `stopPropagation` preservado dentro de
-uma `ClickableRow`.
-
 ---
 
-## 7. `TablePagination`, `SortIcon`, `ClickableRow` — mantidos
+## 7. `TablePagination`, `SortIcon`, `ClickableRow`
 
-Conforme escopo autorizado, nenhuma linha destes três arquivos foi
-alterada nesta etapa:
+Três peças da família que já existiam e não foram reescritas:
 
 - `apps/web/src/components/ui/TablePagination.jsx`
 - `apps/web/src/components/ui/sort-icon.jsx`
@@ -346,17 +286,11 @@ alterada nesta etapa:
 
 | Arquivo | Papel |
 |---|---|
-| `apps/web/src/components/ui/BaseTable.jsx` | Componente novo |
-| | Teste (8 casos) |
-| `apps/web/src/components/ui/TableToolbar.jsx` | Componente novo |
-| | Teste (6 casos) |
-| `apps/web/src/components/ui/TableEmptyState.jsx` | Componente novo |
-| | Teste (4 casos) |
-| `apps/web/src/components/ui/TableLoading.jsx` | Componente novo |
-| | Teste (5 casos) |
-| `apps/web/src/components/ui/TableSelection.jsx` | Componente novo (hook + 2 células) |
-| | Teste (12 casos) |
-| | Teste do alias `TableActions` (2 casos) |
+| `apps/web/src/components/ui/BaseTable.jsx` | Componente |
+| `apps/web/src/components/ui/TableToolbar.jsx` | Componente |
+| `apps/web/src/components/ui/TableEmptyState.jsx` | Componente |
+| `apps/web/src/components/ui/TableLoading.jsx` | Componente |
+| `apps/web/src/components/ui/TableSelection.jsx` | Hook + 2 células |
 | `docs/design-system/anexos/FAMILIA_TABLE_COMPONENTES.md` | Este documento |
 
 ### Alterados
@@ -365,20 +299,14 @@ alterada nesta etapa:
 |---|---|
 | `apps/web/src/components/ui/clickable-row.jsx` | +1 export (`TableActions` como alias de `RowActionsCell`) + comentário explicativo. Nenhuma linha de comportamento alterada. |
 
-### Não tocados (confirmação explícita)
+### Não tocados
 
-Nenhuma página, nenhum consumidor, nenhuma regra de negócio, nenhum
-arquivo de `useDataTableController.js`, `table.jsx`,
-`TablePagination.jsx`, `sort-icon.jsx` — todos permanecem byte a byte
-como estavam antes desta etapa.
+`useDataTableController.js`, `table.jsx`, `TablePagination.jsx` e
+`sort-icon.jsx` não foram alterados pela introdução destes componentes.
 
 ---
 
 ## Histórico de atualizações
 
-- 2026-07-30 — criação do documento, junto com a implementação dos 5
- primitivos novos + formalização de `TableActions`, autorizada pelo
- Product Owner na Etapa 2.2 (C7 — Família Table) da Fase 2 (Fundação
- Visual) do UI Polish Program. 35 testes novos (todos passando). Nenhum
- consumidor migrado — aguardando homologação do Product Owner antes da
- Etapa 2.3.
+- 2026-07-30 — criação do documento, junto com os 5 primitivos e a
+ formalização de `TableActions`. Nenhum consumidor migrado.

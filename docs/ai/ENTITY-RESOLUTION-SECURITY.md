@@ -1,4 +1,4 @@
-# ENTITY-RESOLUTION-SECURITY.md — Missão 034 (Entity Resolution Foundation)
+# Entity Resolution Security
 
 Prova, propriedade por propriedade, das 5 garantias de segurança exigidas pelo
 enunciado da Missão 034 (seção correspondente do pedido original) para o novo mecanismo

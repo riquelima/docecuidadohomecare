@@ -20,7 +20,7 @@ Uma tela/funcionalidade do Document Center só é considerada **pronta** quando 
 - [ ] Não altera Semantic Tree, Smart Layout Engine, Component Library, DocumentBuilder, Render Engine, Placeholder Engine ou Template Registry.
 - [ ] Não altera o Publisher oficial (`documentos-sdp/publisher/`).
 - [ ] Não cria um segundo caminho de publicação de template — publicar/atualizar template continua exclusivo do Document Studio/Publisher (ADR-DC-02, ADR-DC-06).
-- [ ] Não toca no DocumentEngine legado nem nos 5 consumidores aceitos (`B13_ENCERRAMENTO.md`).
+- [ ] Não toca no DocumentEngine legado nem nos 5 consumidores aceitos.
 - [ ] Qualquer necessidade que pareça exigir um dos itens acima é primeiro um ponto de discussão, não uma implementação — mesma disciplina já usada em toda a SDP (analisar → causa raiz → propor → aprovar → só então alterar).
 
 ## DoD-03 — Funcional

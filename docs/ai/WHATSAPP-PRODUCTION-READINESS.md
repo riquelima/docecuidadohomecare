@@ -1,4 +1,4 @@
-# WHATSAPP-PRODUCTION-READINESS.md — Gates de Produção (Missão 014)
+# Gates de Produção
 
 > Enunciado, seção 6 (checklist) + seção 10 (GATES). "Não colocar secrets
 > no repositório." Decisão de GO/NO-GO no relatório final desta missão
@@ -44,7 +44,7 @@ dados/produto, fora do escopo técnico puro.
 | **G5 — human handoff** | Contrato completo, testado | **VERIFIED** (contrato — não infraestrutura real de atendimento, fora do escopo por definição do próprio enunciado) |
 | **G6 — auditoria** | Trilha completa, nunca grava conteúdo sensível | **VERIFIED** |
 | **G7 — rollback/kill switch** | `sincronizarAtivo(false)` continua funcionando e é checado antes de qualquer novo gate desta missão | **VERIFIED** |
-| **G8 — E2E** | Suíte completa cobrindo identidade/autorização/sessão/handoff/webhook/segurança, zero regressão | **VERIFIED** (372 testes, 372 verdes) |
+| **G8 — cobertura de ponta a ponta** | Identidade, autorização, sessão, handoff, webhook e segurança exercitados de ponta a ponta, sem regressão | **VERIFICADO** |
 
 ## 4. Decisão
 

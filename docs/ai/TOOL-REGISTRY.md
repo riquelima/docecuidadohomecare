@@ -1,7 +1,6 @@
-# TOOL-REGISTRY.md — Referência do Tool Registry (`agent-os-core`)
+# Referência do Tool Registry (`agent-os-core`)
 
-> **IMPLEMENTADO.** Código: `apps/agent-os-core/src/toolRegistry.js`. Testes:
-> (14 testes).
+> **IMPLEMENTADO.** Código: `apps/agent-os-core/src/toolRegistry.js`.
 
 ## Princípio central
 

@@ -1,4 +1,4 @@
-# SESSION-CONTEXT.md — Mecanismo Mínimo de Sessão (Missão 012)
+# Mecanismo Mínimo de Sessão
 
 > Módulo: `apps/agent-runtime/src/isa/channel/channelSession.js`. Avaliação de TD-002 exigida pelo enunciado, seção 5.
 

@@ -1,6 +1,6 @@
 # Campos — Família 2
 
-**DS v1.0.0** · Especificação: Biblioteca Cap. 4 · `API_REFERENCE.md` §2
+**DS v1.0.0** · Biblioteca Cap. 4
 Decisões: [ADR-DS-001](../../../../../../docs/design-system/adrs/ADR-DS-001-Component-Library-Tokens-v1.md) · [ADR-DS-002](../../../../../../docs/design-system/adrs/ADR-DS-002-Theme-Global-Como-Editor-de-Tokens.md) — D11, D22, D23, D31
 
 ## Objetivo
@@ -101,9 +101,8 @@ A mensagem diz o que fazer: "CPF inválido — confira os dígitos", nunca "Camp
 ## Máscaras — arquitetura pronta, uma implementada
 
 `masks.js` traz o registro e as sete máscaras previstas no Cap. 4 (`cpf`,
-`cnpj`, `phone`, `cep`, `date`, `time`, `currency`). **`currency` foi
-implementada na Fase Data Entry Avançado** (ver `CurrencyInput` abaixo) — as
-outras seis continuam pendentes (`PRESETS_PENDENTES`).
+`cnpj`, `phone`, `cep`, `date`, `time`, `currency`). **`currency` está
+implementada** (ver `CurrencyInput` abaixo) — as outras seis continuam pendentes (`PRESETS_PENDENTES`).
 
 Enquanto uma máscara não é registrada, o campo funciona como texto e avisa em desenvolvimento. As seis restantes nascem de uma linha cada, quando chegar a vez:
 
@@ -113,7 +112,7 @@ export const CepInput = criarPreset('CepInput', { mask: 'cep', inputMode: 'numer
 ```
 
 `currency` e `number` já alinham à direita mesmo sem máscara registrada
-(atalho hardcoded em `alinhamentoDe()`, Fase 2).
+(atalho hardcoded em `alinhamentoDe()`).
 
 ### `CurrencyInput` — a primeira máscara implementada (ADR-DS-009)
 
@@ -145,8 +144,6 @@ import. Zero tokens novos: toda a superfície visual já existe em
 - `disabledReason` vira texto real em `sr-only`: leitor de tela não vê tooltip;
 - `loadingLabel` é anunciado em `aria-live="polite"`.
 
-Verificado com jest-axe em todas as variantes e todos os estados.
-
 ## Exemplos reais
 
 ```jsx
@@ -175,8 +172,6 @@ Verificado com jest-axe em todas as variantes e todos os estados.
 ## Personalização (Theme Global)
 
 Os campos consomem **exclusivamente** a camada 3 (`--ds-field-*`). O administrador repinta campo sem tocar em botão, link ou gráfico. Trocar `--ds-brand-primary` repinta o foco. "Restaurar Tema Oficial" devolve a identidade congelada.
-
-Os três comportamentos são verificados em navegador real (`__browser__/field.spec.ts`).
 
 ## Impacto UX
 

@@ -1,4 +1,4 @@
-# ISA-NLU-ARCHITECTURE.md — Missão 023 (ISA Natural Language Understanding Foundation)
+# ISA NLU Architecture
 
 > Cria a fundação de compreensão de linguagem natural da ISA. Antes desta
 > missão, TODA classificação de mensagem (`isaIntent.js`/`isaEntity.js`/

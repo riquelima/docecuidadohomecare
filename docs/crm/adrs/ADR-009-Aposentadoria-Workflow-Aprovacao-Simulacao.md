@@ -3,7 +3,7 @@
 - **Status**: Aprovada — **Revisão 2 (2026-07-13)**: por diretriz de governança do product owner, a remoção física foi substituída por **DEPRECATED com preservação do código até o pós-Go-Live**. A Revisão 1 (remoção física) chegou a ser aplicada e foi revertida na mesma data.
 - **Data**: 2026-07-13
 - **Decisores**: William (product owner) + auditoria técnica
-- **Referências**: (achado C1), `AUDITORIA_COMERCIAL_PROPOSTA_2026.md`, DOMAIN_MODEL_CRM.md §"Simulação 1:1 Proposta"
+- **Referências**: `docs/crm/ARCHITECTURE.md` §Seção 2, §4 ("Uma Simulação aprovada gera exatamente uma Proposta?")
 
 ## Contexto
 
@@ -37,6 +37,6 @@ Os dois handlers de criação de Proposta (`criarPropostaRascunhoWF` × `criarPr
 ## Consequências
 
 - O fluxo paralelo fica inexecutável (WFE001) sem perda de código — elimina o risco de uso/divergência mantendo a reversibilidade máxima até o Go-Live.
-- /`DOMAIN_MODEL_CRM.md` continuam válidos (o WF-020 não constava do fluxo oficial §5).
+- O fluxo comercial oficial e o modelo de domínio (`docs/crm/ARCHITECTURE.md` §Seção 2) continuam válidos — o WF-020 não constava do fluxo oficial (§5).
 - Nenhum dado é afetado: o workflow nunca gravou nada em produção (zero execuções).
 - Custo residual aceito conscientemente: os handlers preservados continuam contando como código não-executável até a remoção física (registrado para a Etapa 12).

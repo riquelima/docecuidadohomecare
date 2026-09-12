@@ -430,12 +430,15 @@ estava identificada como iniciativa própria na Fase 1 (ver
  tempo. Mitigação: `DataTable` deve produzir exatamente a mesma
  marcação/classe que as tabelas manuais já produzem hoje (não introduzir
  um terceiro visual) — isso também resolve, de brinde, a divergência de
- hover/zebra/empty-state já identificada na auditoria da Fase 1.
-3. **Migração `client`→`server` do Kanban (2D)** — já sinalizado na Fase 1
- como o item de maior risco arquitetural; pode exigir mudança na forma
+ hover/zebra/empty-state já identificada em
+ [`UI_UX_AUDIT_FASE1.md`](UI_UX_AUDIT_FASE1.md).
+3. **Migração `client`→`server` do Kanban (2D)** — o item de maior risco
+ arquitetural do levantamento de interface; pode exigir mudança na forma
  como Kanban busca/agrupa dados (por status paginado), fora do escopo
  deste documento.
-4. **Ausência de cobertura de teste automatizado** — hoje só existe; migrar 9+ tabelas para um componente novo sem nenhum teste de regressão de UI é um risco real de quebra silenciosa.
+4. **Ausência de rede de regressão de UI** — migrar 9+ tabelas para um
+ componente novo sem nenhuma conferência sistemática da marcação
+ resultante é um risco real de quebra silenciosa.
 5. **Escopo de `ExportButton`/`QuickFilters` (2C) colidir com soluções
  ad-hoc existentes** (ex. `ExcelExportAdiantamentos`) — mitigação:
  `ExportButton` deve ser posicionado como "exportar o que está na tela"
@@ -488,7 +491,6 @@ de **Nível 3 — Padronizada** (veredito da auditoria de 2026-07-13, ver
  "não quebrar".
 - Eliminar a duplicação Usuários × Configurações/aba Usuários (já
  identificada) — usando `DataTable` para as duas, de uma vez.
-- Alcançar cobertura de teste automatizado mínima (ver Risco 4).
 
 **Para Nível 5 — Plataforma:**
 - Completar a Fase 2D (virtualização, server-side completo, cache,

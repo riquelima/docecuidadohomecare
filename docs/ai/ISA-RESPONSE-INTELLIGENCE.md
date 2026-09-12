@@ -1,4 +1,4 @@
-# ISA Response Intelligence — Missão 038
+# ISA Response Intelligence
 
 > Consolida `RESPONSE-SEMANTICS.md`/`BUSINESS-OUTCOME-MODEL.md` (Missão 026, PD-56/PD-57) contra a
 > moldura TECHNICAL-vs-BUSINESS e os 7 casos exigidos pelo enunciado (seção 15). **Achado central:

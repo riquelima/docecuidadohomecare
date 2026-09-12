@@ -1,10 +1,8 @@
-# IPAD-SPECIFICATION.md — Especificação do Agente IPAD (Missão 018)
+# Especificação do Agente IPAD
 
-> Enunciado da Missão 018. Segundo agente de domínio real sob a ISA (depois
-> de ICON, Missão 015) — e o primeiro cujo objetivo declarado, desde o
-> início, é servir de insumo para um fluxo multiagente dependente (ver
-> `MULTIAGENT-PATIENT-SCALE-FLOW.md`), não apenas responder sozinho a uma
-> consulta da ISA.
+> Agente de domínio sob a ISA, desenhado para servir de insumo a um fluxo
+> multiagente dependente (ver `MULTIAGENT-PATIENT-SCALE-FLOW.md`), não
+> apenas para responder sozinho a uma consulta da ISA.
 
 ## 1. Identidade
 
@@ -15,23 +13,20 @@
 | camada | `dominio` (`CAMADAS_AGENTE.DOMINIO`, agent-os-core) |
 | parent | ISA |
 | domínio | Pacientes (`PATIENTS`) — cadastro, status, documentos vinculados |
-| autonomiaAtual / autonomiaMaxima | **LOW / LOW** (enunciado, seção 2 — "Autonomia inicial: LOW, READ-ONLY") |
+| autonomiaAtual / autonomiaMaxima | **LOW / LOW** (READ-ONLY) |
 | ativo | `true` (kill switch em memória, mesmo padrão de IOPS/IESC/ICON/IWA) |
 | actorId | `agente:ipad` |
 | papelRbac | `agente_sistema` |
 | escopo | `ipadScope.js` — `pacientes` e `documento_vinculos`, ambas `['read']` (ver `IPAD-SECURITY.md` §1) |
-| versão | Missão 018 |
 
 Registrado através da MESMA fábrica compartilhada usada por IOPS/IESC/
-ICON/IWA (`agent-os-core::criarFundacaoAgente`, Missão 016, estendida na
-Missão 017) — nenhuma fundação própria foi criada (enunciado, seção 2:
-"usar a fundação compartilhada... não criar foundation própria").
+ICON/IWA (`agent-os-core::criarFundacaoAgente`) — sem fundação própria.
 
-## 2. Responsabilidades (enunciado, seção 5)
+## 2. Responsabilidades
 
 1. Consultar paciente (`consultarPaciente`) — resumo não-sensível.
 2. Localizar paciente (`localizarPaciente`) — restrito a `pacienteId` já
- resolvido (nunca nome/telefone/CPF/texto, enunciado seção 4).
+ resolvido (nunca nome/telefone/CPF/texto).
 3. Consultar status do paciente (`consultarStatusPaciente`).
 4. Consultar dados autorizados (`consultarDadosAutorizados`) — subconjunto
  ligeiramente maior, ainda não-sensível (data de nascimento, número/
@@ -41,9 +36,9 @@ Missão 017) — nenhuma fundação própria foi criada (enunciado, seção 2:
  para o domínio Pacientes (ver `IPAD-TOOLS.md` §5).
 
 Todas as 5 tools são `modo: 'read'` — nenhuma escrita, nem como stub
-inerte (NÃO FAZER, enunciado seção 14).
+inerte.
 
-## 3. Domain Contract (enunciado, seção 5/6)
+## 3. Domain Contract
 
 ```
 INPUT -> { identidade, pacienteId } ou { identidade, criterio }
@@ -53,7 +48,7 @@ PROCESSING -> Policy Layer (autonomia do IPAD, agent-os-core) já validado
  (ipadAgent.js)
  -> ipadAuthorization.js decide, por REGISTRO, se esta
  identidade pode ver ESTE paciente (nunca por agente, nunca
- por nome/telefone/CPF/texto — enunciado seção 4)
+ por nome/telefone/CPF/texto)
  -> Service real (pacientesService.js / documentoVinculosService.js
  — nunca PocketBase direto, nunca reimplementado)
 OUTPUT -> resultado ESTRUTURADO para a ISA: { ok, estado,...dados }
@@ -61,7 +56,7 @@ OUTPUT -> resultado ESTRUTURADO para a ISA: { ok, estado,...dados }
  autorizado (mesma filosofia de toda a fundação ISA)
 ```
 
-## 4. DISCOVERY do domínio Pacientes (CONFIRMADO por leitura direta de migrations/Services)
+## 4. O domínio Pacientes (CONFIRMADO por leitura direta de migrations/Services)
 
 - **Collection `pacientes`** (migration `001_created_pacientes` + várias
  expansões, a mais recente `175_expandir_status_pacientes`): campos base
@@ -73,20 +68,18 @@ OUTPUT -> resultado ESTRUTURADO para a ISA: { ok, estado,...dados }
  `equipamentos_locados`, `historico_alteracoes`.
 - **`status`**: `ativo, inativo, alta, obito, suspenso, internado` —
  CONFIRMADO por migration, nunca inventado.
-- **API Rules**: `@request.auth.id != ''` para todo CRUD — já
- suficientemente ampla para qualquer conta técnica de agente autenticada;
- nenhuma migration nova de banco foi necessária para o IPAD.
+- **API Rules**: `@request.auth.id != ''` para todo CRUD — suficientemente
+ ampla para qualquer conta técnica de agente autenticada; o IPAD não
+ exige migration de banco própria.
 - **Sem "pendência" formal de checklist** (diferente do "documento vivo"
  do ICON) — o dado real mais próximo é o vínculo genérico de documentos
  (`documento_vinculos`, `entidade_colecao = "pacientes"`), reutilizado via
  `documentoVinculosService.listarPorEntidade` (ver `IPAD-TOOLS.md` §5).
-- **`clientes` sem relation indexada para `pacientes`** — mesmo achado já
- documentado pelo ICON (Missão 015, `ICON-SECURITY.md` §3), reafirmado e
- NÃO reinvestigado nesta missão (enunciado: "não duplicar regras") — por
- isso identidade tipo `cliente` é negada por padrão pelo IPAD, pela mesma
- razão.
+- **`clientes` sem relation indexada para `pacientes`** — mesmo achado
+ documentado pelo ICON (`ICON-SECURITY.md` §3). Por isso identidade tipo
+ `cliente` é negada por padrão pelo IPAD, pela mesma razão.
 
-## 5. Autonomia (enunciado, seções 2/14)
+## 5. Autonomia
 
 IPAD pode SOMENTE: consultar, localizar (por id já resolvido), consultar
 status/dados autorizados/pendências. Nunca: alterar cadastro de paciente,

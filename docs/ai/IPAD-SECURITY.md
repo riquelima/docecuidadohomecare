@@ -1,8 +1,8 @@
-# IPAD-SECURITY.md — Segurança do Agente IPAD (Missão 018)
+# Segurança do Agente IPAD
 
-> Enunciado, seções 6, 12. Mesma estrutura de `ICON-SECURITY.md` (Missão
-> 015), adaptada para um agente cujo domínio é dado pessoal sensível
-> (paciente) e que participa de um fluxo multiagente dependente.
+> Mesma estrutura de `ICON-SECURITY.md`, adaptada para um agente cujo
+> domínio é dado pessoal sensível (paciente) e que participa de um fluxo
+> multiagente dependente.
 
 ## 1. Least privilege (Client Guard)
 
@@ -26,20 +26,20 @@ tools (mesmo para identidade `INTERNO`, já autorizada):
  pessoal de terceiro
 - todo campo financeiro (`valor_diario`, `valor_*`, `tipo_cobranca`, etc.)
 
-`consultarDadosAutorizados` acrescenta apenas 3 campos NÃO-clínicos/NÃO- financeiros (data de nascimento, número/status de contrato) — continua excluindo os itens acima. Nenhuma tool desta missão expõe dado clínico ou financeiro do paciente — decisão explícita, não uma omissão (ver `IPAD-SPECIFICATION.md` §2, item 5, e `DECISIONS.md`).
+`consultarDadosAutorizados` acrescenta apenas 3 campos NÃO-clínicos/NÃO-financeiros (data de nascimento, número/status de contrato) — continua excluindo os itens acima. Nenhuma tool do IPAD expõe dado clínico ou financeiro do paciente — decisão explícita, não uma omissão (ver `IPAD-SPECIFICATION.md` §2, item 5).
 
 ## 5. Busca (`localizarPaciente`) — proteção contra "fishing"
 
 Aceita SOMENTE `pacienteId` já resolvido — nunca nome/telefone/CPF/texto
-livre (enunciado, seção 4, requisito mais estrito que o do ICON, que ao
-menos aceita `numero` de contrato como identificador não-pessoal). Exige
-identidade `CONFIRMADO`; nega busca de paciente de terceiro mesmo para
-identidade tipo `paciente`.
+livre. É um requisito mais estrito que o do ICON, que ao menos aceita
+`numero` de contrato como identificador não-pessoal. Exige identidade
+`CONFIRMADO`; nega busca de paciente de terceiro mesmo para identidade
+tipo `paciente`.
 
 ## 7. Auditoria
 
 Cada invocação do IPAD via ISA deixa, na trilha de nível ISA
-(`isaAudit.js`, inalterado) e no `timeline` do fluxo multiagente
+(`isaAudit.js`) e no `timeline` do fluxo multiagente
 (`isa/isaPatientScaleFlow.js`): `correlationId` próprio (`corr:IPAD:...`),
 `actorId` (`agente:ipad`), a tool usada, e o resultado consolidado —
 **nunca o conteúdo sensível do paciente**.
@@ -52,18 +52,17 @@ O gate de entidade (`ipadAuthorization.js`) roda DEPOIS do Policy Layer mas SEMP
 
 Idêntico ao padrão de IOPS/IESC/ICON/IWA: `sincronizarAtivo(false)` desativa o IPAD imediatamente (em memória) — próxima chamada a `autorizarExecucaoIpad` lança `PolicyDenyError` antes de qualquer tool ser chamada, e, na cadeia multiagente, interrompe o fluxo inteiro em `FALHA_IPAD` sem que IESC/IOPS sejam sequer invocados.
 
-## 10. LGPD — resumo de conformidade desta missão
+## 10. LGPD — resumo de conformidade
 
 | Requisito | Como é atendido |
 |---|---|
 | Minimização de dados | `resumirPaciente()` — nunca expõe diagnóstico/CPF/financeiro |
 | Vínculo/autorização comprovável | `ipadAuthorization.js` — nunca por nome/telefone/CPF/texto |
 | Auditoria | `isaAudit.js` + `timeline` do fluxo multiagente — nunca conteúdo sensível |
-| Least privilege de rede | `ipadScope.js` — 2 collections, ambas `read` |
-| Least privilege de rede (camada de identidade) | conta técnica própria (`IPAD-IDENTITY.md` §2), provisionamento real PENDENTE (PD-46) |
+| Least privilege de escopo | `ipadScope.js` — 2 collections, ambas `read` |
+| Least privilege de rede (camada de identidade) | conta técnica própria (`IPAD-IDENTITY.md` §2), provisionamento real PENDENTE |
 
 ## 11. Estado de implementação
 
-Todos os itens da seção 12 (Segurança) do enunciado implementados e
-testados. Ver `AUTONOMY-MATRIX.md` §9 e `DECISIONS.md` §52 para as
-decisões desta missão.
+Todos os controles de segurança descritos acima estão implementados. Ver
+`AUTONOMY-MATRIX.md` §9 para o enquadramento de autonomia do IPAD.

@@ -2,7 +2,7 @@
 
 > Herda de [`GLOBAL`](../GLOBAL/README.md). Fonte de verdade: `docs/ai/AUTONOMY-GOVERNANCE.md`,
 > `docs/ai/AUTONOMY-MATRIX.md`, `docs/ai/AGENT-SECURITY-GOVERNANCE.md`, `docs/ai/AGENT-GOVERNANCE.md`
-> (síntese consolidada, Missão 005). Este README não duplica os 4 documentos — aponta e resume o
+> (síntese consolidada). Este README não duplica os 4 documentos — aponta e resume o
 > mínimo que qualquer agente, em qualquer camada, deve saber sem exceção.
 
 ## Os 4 níveis de autonomia (definição completa em `AUTONOMY-GOVERNANCE.md` §1)
@@ -18,7 +18,7 @@ agente sobe de nível sem os 4 pré-requisitos de infraestrutura resolvidos**
 (`AUTONOMY-GOVERNANCE.md` §2): TD-001 (idempotência do WorkflowEngine), TD-002 (histórico
 persistido), gap de execução backend fora do navegador, e 9º papel RBAC dedicado a agente
 (`agente_sistema`). Isso é aplicado em código, não apenas em documento, pelo **Policy Layer**
-(`agent-os-core/src/policyLayer.js`, Missão 005) — uma ação cujo `nivelAcao` excede a
+(`agent-os-core/src/policyLayer.js`) — uma ação cujo `nivelAcao` excede a
 `autonomiaAtual` do agente é recusada estruturalmente, mesmo que o código do agente tente executá-la.
 
 ## Least privilege
@@ -27,7 +27,7 @@ Cada agente herda um subconjunto do papel `agente_sistema`, nunca o superconjunt
 tem permissão de escrita em `pacientes`) — aplicado em código pelo **Permission Model**
 (`agent-os-core/src/permissionModel.js`) e pelo **Client Guard**
 (`agent-os-core/src/clientGuard.js`, proxy fail-closed sobre o cliente PocketBase). Ver caso real em
-[`../AGENTS/IOPS.md`](../AGENTS/IOPS.md) §"Adaptação à fundação".
+[`../AGENTS/IOPS.md`](../AGENTS/IOPS.md) §"Adaptação à fundação multiagente".
 
 ## Human-in-the-loop
 
@@ -55,6 +55,6 @@ Agent OS em si e passa por IRMA/Agent Factory — nunca um agente se auto-modifi
 
 ## Observabilidade
 
-Ver `docs/ai/AGENT-OS-FOUNDATION.md` §Observabilidade — métricas mínimas (execuções, negações de
-Policy/Permission, decisões registradas) já existentes em `apps/agent-runtime/src/metrics.js` desde
-a Missão 004, reaproveitadas (não duplicadas) pela fundação.
+Ver `docs/ai/AGENT-OS-FOUNDATION.md` §Observabilidade — as métricas mínimas (execuções, negações de
+Policy/Permission, decisões registradas) vivem em `apps/agent-runtime/src/metrics.js` e são
+reaproveitadas pela fundação, nunca duplicadas nela.

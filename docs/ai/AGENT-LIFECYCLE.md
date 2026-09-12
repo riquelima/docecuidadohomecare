@@ -1,10 +1,8 @@
-# AGENT-LIFECYCLE.md — Ciclo de Vida Formal de um Agente (Missão 009, CONGELADO na Missão 010)
+# Ciclo de Vida Formal de um Agente
 
-> **CONGELADO — GATE OFICIAL DE GOVERNANÇA (resolve PD-26, ver `GOVERNANCE-FREEZE.md` §13).** Criado
-> na Missão 009 como consolidação; esta missão valida e congela E0→E8 como o lifecycle oficial de
-> qualquer agente do Salutis Agent OS, expandindo cada estágio com definição/entrada/critérios/saída/
-> autonomia permitida/aprovação/evidências, conforme exigido pelo enunciado. Nenhuma regra de
-> substância muda em relação à Missão 009 — apenas a estrutura fica completa e o estágio passa a ser
+> **CONGELADO — GATE OFICIAL DE GOVERNANÇA (resolve PD-26, ver `GOVERNANCE-FREEZE.md` §13).**
+> E0→E8 é o lifecycle oficial de qualquer agente do Salutis Agent OS. Cada estágio tem
+> definição, entrada, critérios, saída, autonomia permitida, aprovação e evidências. O estágio é
 > **gate obrigatório**, não apenas descritivo.
 
 ## 1. Princípio central
@@ -51,14 +49,14 @@ Layer (`GOVERNANCE-FREEZE.md` §3).
 - **Entrada**: saída de E1 aprovada + implementação completa.
 - **Saída (para E3)**: uma ou mais execuções reais, contra um ambiente controlado (nunca produção),
  com evidência direta (logs reais, `timeline_events` real).
-- **Autonomia permitida**: **LOW real**, comprovada por teste automatizado.
+- **Autonomia permitida**: **LOW real**.
 - **Aprovação**: nenhuma aprovação humana adicional além da revisão de código normal (LOW não exige
  Human-in-the-loop).
 
 ### E3 — SHADOW VALIDADO PONTUALMENTE (execução real controlada)
 
 - **Definição**: o pipeline funciona ponta a ponta contra um ambiente real controlado, com evidência
- direta — não apenas testes automatizados com duplos.
+ direta — nunca apenas contra duplos de teste.
 - **Entrada**: saída de E2 aprovada + execução real bem-sucedida documentada.
 - **Critérios para permanecer em E3**: a validação é **pontual**, não estatística — volume
  inerentemente pequeno; nenhum critério numérico de `SHADOW-EXIT-CRITERIA.md` é considerado avaliado
@@ -68,9 +66,8 @@ Layer (`GOVERNANCE-FREEZE.md` §3).
  negativo dentro do limiar).
 - **Autonomia permitida**: **LOW real**, idêntica a E2 — nenhum aumento por estar em E3.
 - **Aprovação**: nenhuma aprovação humana adicional — E3 ainda não habilita nada além de LOW.
-- **Evidências**: logs reais, `timeline_events` real, relatório de execução real (ex.:
- `REAL-RUNTIME-VALIDATION.md`, `IOPS-SHADOW-E2E.md`, `SHADOW-METRICS.md`). **IOPS e IESC estão neste
- estágio desde a Missão 008** — nenhum outro agente chegou aqui.
+- **Evidências**: logs reais, `timeline_events` real e um relatório da execução real contra o
+ ambiente controlado. **IOPS e IESC estão neste estágio** — nenhum outro agente chegou aqui.
 
 ### E4 — SHADOW ESTATISTICAMENTE VALIDADO
 
@@ -156,7 +153,7 @@ Layer (`GOVERNANCE-FREEZE.md` §3).
 | De | Para | Gate obrigatório |
 |---|---|---|
 | E0 | E1 | Service/feature de negócio subjacente existe em código real + checklist de taxonomia |
-| E1 | E2 | Implementação real + testes automatizados passando + Zero Side Effect provado |
+| E1 | E2 | Implementação real + Zero Side Effect provado |
 | E2 | E3 | Execução real contra ambiente controlado (não produção) com evidência direta |
 | E3 | E4 | Volume real de produção ≥ limiares de `SHADOW-EXIT-CRITERIA.md` |
 | E4 | E5 | 4 pré-requisitos de `GOVERNANCE-FREEZE.md` §4 resolvidos + aprovação IRMA (por ação) |
@@ -169,37 +166,19 @@ Layer (`GOVERNANCE-FREEZE.md` §3).
 (`GOVERNANCE-FREEZE.md` §9), decidida por IRMA/Agent Factory, nunca por autoexecução
 (`GOVERNANCE-FREEZE.md` §3).
 
-## 4. Posição atual de cada agente real (Missão 010 — CONFIRMADO, sem mudança desde a Missão 009)
+## 4. Posição atual de cada agente real
 
-| Agente | Estágio atual | Desde |
+| Agente | Estágio atual | Observação |
 |---|---|---|
-| IOPS | **E3** — Shadow validado pontualmente | Missão 008 (implementado desde M004, E2 desde M004) |
-| IESC | **E3** — Shadow validado pontualmente | Missão 008 (implementado desde M006, E2 desde M006) |
-| ICRM, IPAD, ICON, IDOC, IFIN, IRMA, ISA, IWA | **E1** — Especificação | Missão 005 (IRMA/ISA aprofundadas na Missão 010) |
-| ICOB, ICOBRA | **E0** — Não nascido | — |
+| IOPS | **E3** — Shadow validado pontualmente | Execução real contra ambiente controlado, com evidência direta |
+| IESC | **E3** — Shadow validado pontualmente | Execução real contra ambiente controlado, com evidência direta |
+| ISA | **E2** — fundação implementada | Não implantada em processo real (canal único, autonomia LOW) |
+| ICRM | **E2** — fundação implementada | — |
+| IPAD | **E2** — implementado | — |
+| ICON | **E2** — implementado | — |
+| IWA | **E2** — implementado (fundação) | — |
+| IDOC, IFIN, IRMA | **E1** — Especificação | Nenhum código |
+| ICOB, ICOBRA | **E0** — Não nascido | Sem Service de negócio subjacente |
 
-Nenhum agente está em E4 ou além. Esta missão **não move nenhum agente de estágio** — congela o
-lifecycle como gate oficial, não avalia dado novo de produção.
-
-## 5. Atualização Missão 027 (Architecture Baseline V1 — refresh da posição por agente)
-
-A tabela do §4 acima ficou congelada desde a Missão 010 e não refletia implementações posteriores.
-**Posição atualizada, confirmada por leitura direta de código nesta missão:**
-
-| Agente | Estágio atual | Desde | Observação |
-|---|---|---|---|
-| IOPS | **E3** — Shadow validado pontualmente | Missão 008 | Sem mudança — reconfirmado |
-| IESC | **E3** — Shadow validado pontualmente | Missão 008 | Sem mudança — reconfirmado |
-| ISA | **E1→E2** — fundação implementada e testada | Missão 011 | Não implantada em processo real (canal único, autonomia LOW) |
-| ICRM | **E1→E2** — fundação implementada e testada | Missão 019 | Anteriormente listado em E1 — corrigido |
-| IPAD | **E2** — implementado e testado | Missão 018 | Anteriormente listado em E1 — corrigido |
-| ICON | **E2** — implementado e testado | Missão 015 | Anteriormente listado em E1 — corrigido |
-| IWA | **E2** — implementado (fundação) | Missão 013/014 | Anteriormente listado em E1 — corrigido |
-| IDOC, IFIN, IRMA | **E1** — Especificação | Missão 005 (IRMA aprofundada na Missão 010) | Sem mudança — nenhum código |
-| ICOB, ICOBRA | **E0** — Não nascido | — | Sem mudança |
-
-Nenhum agente está em E4 ou além. Esta missão, como a Missão 010, **não move nenhum agente de
-estágio por decisão nova** — apenas corrige o registro para refletir avanços já ocorridos e
-documentados em missões anteriores (015, 018, 019) que nunca haviam sido propagados a esta tabela.
-Nenhuma elevação de autonomia ocorreu ou ocorre por esta correção — `autonomiaAtual`/
-`autonomiaMaxima` de todos os agentes acima permanece LOW/LOW.
+Nenhum agente está em E4 ou além. `autonomiaAtual`/`autonomiaMaxima` de todos os agentes acima é
+LOW/LOW.

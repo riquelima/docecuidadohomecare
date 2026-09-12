@@ -1,6 +1,5 @@
 # EscalaValidator — Arquitetura e Referência
 
-**Sprint M2 — 27/06/2026**
 **Status:** Implementado e operacional
 
 ---
@@ -270,7 +269,7 @@ if (!valPac.valido) return { erro: primeiroErroMensagem(valPac.erros) };
 
 ---
 
-## 10. Arquitetura de Exceções (dados prontos — UI Sprint M3)
+## 10. Arquitetura de Exceções (dados prontos — UI ainda não construída)
 
 ```js
 // TIPOS_EXCECAO disponíveis em validator.js:
@@ -282,19 +281,19 @@ VIAGEM_PACIENTE // paciente viajou
 RESCISAO_CONTRATO // contrato encerrado — suspende escala
 ```
 
-`verificarExcecaoPaciente(paciente)` já reconhece os campos `paciente.excecao_ativa`, `paciente.excecao_tipo` e `paciente.excecao_motivo`. Quando a UI de exceções for implementada na Sprint M3, zero alteração no Validator será necessária.
+`verificarExcecaoPaciente(paciente)` já reconhece os campos `paciente.excecao_ativa`, `paciente.excecao_tipo` e `paciente.excecao_motivo`. Quando a UI de exceções for construída, o Validator não precisará de nenhuma alteração.
 
 ---
 
 ## 11. Retrocompatibilidade
 
-- Todas as funções do Sprint M1 (`validarTipoAtendimento`, `validarTurno`, `validarTipoEscala`, `validarRegraEscala`, `verificarExcecaoPaciente`) foram mantidas com a mesma assinatura externa.
+- As funções originais (`validarTipoAtendimento`, `validarTurno`, `validarTipoEscala`, `validarRegraEscala`, `verificarExcecaoPaciente`) mantêm a mesma assinatura externa.
 - A estrutura de retorno evoluiu de `{ erros: string[] }` para `{ erros: ValidacaoErro[] }`, mas `formatarMensagemErro(erro)` converte qualquer formato para string.
 - O MotorEscalasAdmin agora exibe erros e avisos estruturados com código, descrição e sugestão.
 
 ---
 
-## 12. Roadmap Sprint M3
+## 12. Evolução prevista
 
 - [ ] UI de exceções: suspender paciente, registrar hospitalização, férias de cuidadora
 - [ ] Simulador visual: preview de grade mensal antes de salvar mudança de tipo_atendimento

@@ -1,11 +1,9 @@
 # IOPS — Intelligence Operações/Cobertura
 
 > **Herda de**: [ISA](ISA.md) (que herda de [IRMA](IRMA.md)). Domínio:
-> [`DOMAINS/COBERTURA.md`](../DOMAINS/COBERTURA.md). Implementado na Missão 004, preservado e
-> adaptado — não expandido — na Missão 005. **Desde a Missão 006 não é mais o único agente real** —
-> ver domínio irmão [IESC](IESC.md), que invoca diretamente o núcleo puro do IOPS para simular
-> recomendações (`docs/ai/IESC-IOPS-INTEGRATION.md`), sem que isso altere nem aumente a autonomia do
-> IOPS.
+> [`DOMAINS/COBERTURA.md`](../DOMAINS/COBERTURA.md). Ver o domínio irmão [IESC](IESC.md), que invoca
+> diretamente o núcleo puro do IOPS para simular recomendações
+> (`docs/ai/IESC-IOPS-INTEGRATION.md`), sem que isso altere nem aumente a autonomia do IOPS.
 
 ## Domínio
 
@@ -14,72 +12,73 @@ domínio irmão [IESC](IESC.md) (planejamento).
 
 ## Tools (Services)
 
-Escrita: `coverageService` (via `coverageEngine`/`ranking.js`). Leitura cross-domínio permitida:
-`pacientesService` (estado do paciente), `financeiroAdapter` (custo, nunca decisão de valor).
+Decisão: `coverageService` (via `coverageEngine`/`ranking.js`) — a chamada produz a recomendação,
+nunca a grava numa collection operacional. A escrita autorizada em `iopsScope.js` é apenas
+`agent_fila_analise` (read/update), `agent_decisoes_cobertura` (read/create) e `timeline_events`
+(create). Leitura cross-domínio permitida: `pacientesService` (estado do paciente),
+`financeiroAdapter` (custo, nunca decisão de valor).
 
 ## Fronteiras específicas
 
 Nunca decide valor financeiro (isso é [IFIN](IFIN.md)). Nunca cancela/encerra atendimento sozinho
-(ação HIGH, fora do escopo do piloto). Identificação de plantão sempre `Cuidadora + Data + Turno`
+(ação HIGH, fora do escopo atual). Identificação de plantão sempre `Cuidadora + Data + Turno`
 — nunca conta registro de paciente como plantão (regra de negócio herdada das instruções gerais do
 projeto).
 
-## Implementação real (Missão 004 — `docs/ai/IOPS-IMPLEMENTATION.md`)
+## Implementação real (`docs/ai/IOPS-IMPLEMENTATION.md`)
 
 Fluxo: `pb_hooks` (gatilho de evento) → fila (`agent_fila_analise`) → Agent Runtime
 (`apps/agent-runtime`) → `coverageEngine` real via Service → decisão registrada em
 `agent_decisoes_cobertura` (nunca em `atendimentos`) → auditoria em `timeline_events`. Modo
 **SHADOW**: zero side effect, zero LLM, idempotente, com retry e 4 GATES obrigatórios (Fila, Conta
-Técnica, Isolamento Shadow, Zero Side Effect). 20 testes originais (Missão 004), todos preservados
-sem alteração nesta missão.
+Técnica, Isolamento Shadow, Zero Side Effect).
 
-## Adaptação à fundação multiagente (Missão 005)
+## Adaptação à fundação multiagente
 
-`iopsAgent.js` (núcleo GATE-4) **não foi alterado**. A adaptação vive inteiramente nas bordas, em
+`iopsAgent.js` (núcleo GATE-4) não participa dessa adaptação: ela vive inteiramente nas bordas, em
 `apps/agent-runtime/src/iopsFoundation.js`:
 
 - Registra IOPS no `agent-os-core` (`agentRegistry`) com `camada: DOMINIO`,
  `autonomiaAtual = autonomiaMaxima = LOW`.
-- Define o escopo real de permissão (`iopsScope.js`) espelhando exatamente as migrations 219-221
- (leitura em `atendimentos/pacientes/cuidadoras/...`, escrita apenas em `agent_fila_analise`
- (read/update), `agent_decisoes_cobertura` (create), `timeline_events` (create)).
+- Define o escopo real de permissão (`iopsScope.js`) espelhando as migrations 219-221: leitura nas
+ 8 collections de domínio (`atendimentos`, `pacientes`, `cuidadoras`, `profissional_clientes`,
+ `turnos`, `tipos_atendimento`, `tipos_escala`, `regras_escala`) e acesso apenas a
+ `agent_fila_analise` (read/update), `agent_decisoes_cobertura` (read/create) e `timeline_events`
+ (create).
 - Envolve o cliente PocketBase (`protegerClienteIops`) num proxy fail-closed do Permission Model
  antes de ele ser passado ao código já existente.
 - Exige `autorizarExecucaoIops()` (Policy Layer) como primeiro passo de toda execução, antes de
  qualquer I/O — gera `correlationId`/`actorId` e recusa execução se o agente estiver inativo ou a
  ação exceder o nível de autonomia registrado.
 
-## Correção de escopo (Missão 006 — D-023)
+## Escopo de leitura em `agent_decisoes_cobertura` (D-023)
 
-`iopsScope.js` concedia apenas `agent_decisoes_cobertura: ['create']`, mas a checagem de idempotência
-real (D-011) dentro de `processarItemFila` também faz uma **leitura** (`.getFirstListItem`) nessa
-mesma collection — nunca antes exercitado por um teste de ponta a ponta através do Client Guard real.
-Corrigido para `['read', 'create']`, com teste de regressão. Ver `docs/ai/AGENT-GOVERNANCE.md` §10 e
-`docs/governanca/DECISIONS.md` D-023 para o relato completo do achado.
+A checagem de idempotência (D-011) dentro de `processarItemFila` faz uma **leitura**
+(`.getFirstListItem`) em `agent_decisoes_cobertura`, além da escrita. Por isso `iopsScope.js` concede
+`['read', 'create']` nessa collection, e não apenas `create` — conceder só `create` faz o Client
+Guard recusar a própria checagem de idempotência do agente. Ver `docs/ai/AGENT-GOVERNANCE.md` §10
+(achado D-023) e o registro correspondente em `docs/ai/AGENT-REGISTRY.md`.
 
-## Tool Registry (Missão 007)
+## Tool Registry
 
-`buscarDisponiveis`/`calcularRanking`/`explicar`/`precisaCobertura` deixaram de ser chamadas por
-`import` direto do bootstrap para o Engine real — agora são tools registradas
-(`IOPS::<nome>`, `apps/agent-runtime/src/engineTools.js`) chamadas via `chamarTool()`.
-**`iopsAgent.js` não foi alterado** para esta migração (mesmo padrão de bordas de D-018/Missão 005) —
-exceto pela correção pontual do achado D-028 (mismatch síncrono/assíncrono entre o Tool Registry,
-sempre `async`, e chamadas sem `await` em `avaliarTurno()`, corrigido com um `await` mínimo). Ver
+`buscarDisponiveis`/`calcularRanking`/`explicar`/`precisaCobertura` não são chamadas por `import`
+direto do bootstrap para o Engine real: são tools registradas (`IOPS::<nome>`,
+`apps/agent-runtime/src/engineTools.js`) invocadas via `chamarTool()`. O Tool Registry é sempre
+`async` (D-028) — toda chamada a uma tool a partir de `avaliarTurno()` precisa de `await`. Ver
 `docs/ai/TOOL-GOVERNANCE.md`.
 
-## RBAC formal (Missão 007)
+## RBAC formal
 
-A conta técnica do IOPS agora carrega `papel_rbac="agente_sistema"` e `agent_id="IOPS"`
-(`agentes_tecnicos`, migration 226) — metadado explícito que espelha o `papelRbac` também presente no
-registro do Agent Registry desde esta missão (`iopsFoundation.js::registrarIOPS()`). O mecanismo real
-de enforcement (`is_agente_iops`) não mudou. Ver `docs/ai/AGENT-RBAC.md`.
+A conta técnica do IOPS carrega `papel_rbac="agente_sistema"` e `agent_id="IOPS"`
+(`agentes_tecnicos`, migration 226) — metadado explícito que espelha o `papelRbac` do registro no
+Agent Registry (`iopsFoundation.js::registrarIOPS()`). O mecanismo de enforcement é
+`is_agente_iops`. Ver `docs/ai/AGENT-RBAC.md`.
 
 ## Autonomia atual
 
-**LOW (shadow)** — inalterada desde a Missão 004. Nenhum aumento de autonomia nesta missão (proibido
-explicitamente pelo enunciado). `docs/ai/SHADOW-EXIT-CRITERIA.md` (Missão 007) define os limiares
-numéricos de saída do Shadow — ainda não avaliados com dado real.
+**LOW (shadow)**. `docs/ai/SHADOW-EXIT-CRITERIA.md` define os limiares numéricos de saída do
+Shadow — ainda não avaliados com dado real.
 
 ## Estado de implementação
 
-**IMPLEMENTADO** (único caso real). Ver `docs/ai/IOPS-IMPLEMENTATION.md` para detalhe completo.
+**IMPLEMENTADO** (shadow). Ver `docs/ai/IOPS-IMPLEMENTATION.md` para detalhe completo.

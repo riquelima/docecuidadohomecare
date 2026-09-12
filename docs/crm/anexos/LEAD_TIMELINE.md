@@ -1,4 +1,4 @@
-# LEAD_TIMELINE.md — Timeline Compartilhada (Lead e além)
+# Timeline Compartilhada (Lead e além)
 
 > **EPIC-CRM-001**. Documenta o formato único de entrada de Timeline e a
 > extração de `timelineShared` como módulo reutilizável — Melhoria

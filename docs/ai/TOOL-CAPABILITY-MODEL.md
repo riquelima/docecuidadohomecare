@@ -1,4 +1,4 @@
-# TOOL-CAPABILITY-MODEL.md — Tool Capability Model (Missão 020)
+# Tool Capability Model
 
 > **NOVO.** Código: `apps/agent-os-core/src/toolRegistry.js` (metadados),
 > `apps/agent-runtime/src/isa/isaEntity.js`, `apps/agent-runtime/src/isa/isaOperation.js`

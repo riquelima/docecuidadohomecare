@@ -1,8 +1,8 @@
-# AUTONOMY-GOVERNANCE.md — Modelo de Autonomia e Governança do Agent OS
+# Modelo de Autonomia e Governança do Agent OS
 
-> DESIGN. Modelo pedido pela missão (LOW/MEDIUM/HIGH/CRITICAL), aplicado a ações concretas dos
+> DESIGN. Os quatro níveis (LOW/MEDIUM/HIGH/CRITICAL) aplicados a ações concretas dos
 > agentes definidos em `AGENT-TOPOLOGY.md`, com pré-requisitos de infraestrutura amarrados aos gaps
-> reais descobertos (`GAPS-DEPENDENCIES-RISKS.md`).
+> reais do repositório.
 
 ## 1. Definição dos Níveis
 
@@ -22,7 +22,7 @@ ação CRITICAL que falhou (sempre volta para fila humana, nunca retry automáti
 ## 2. Pré-requisitos de Governança Antes de Qualquer Autonomia Acima de LOW
 
 **CONFIRMADO como bloqueadores reais** (não avaliação subjetiva — evidência em
-`DISCOVERY-SALUTIS.md`):
+o repositório:
 
 1. **TD-001 (WorkflowEngine sem idempotência nativa)** — sem isso, MEDIUM/HIGH/CRITICAL correm risco
  real de duplicação de ação (paciente, contrato, escala, pagamento) em caso de retry de agente.
@@ -33,11 +33,11 @@ ação CRITICAL que falhou (sempre volta para fila humana, nunca retry automáti
  (watcher) nem tomar decisão MEDIUM+ sem depender de uma aba aberta.
 4. **9º papel RBAC dedicado a agente** (`ARCHITECTURE-IRMA-ISA.md` §5) — sem isso, qualquer ação de
  agente herdaria credenciais humanas ou de superusuário, repetindo a classe de risco do achado
- S-001 (`DISCOVERY-SALUTIS.md` §8).
+ S-001 (senha administrativa do PocketBase).
 
 **Recomendação**: nenhum agente deve operar acima de LOW (modo shadow/observador) até os 4 itens
-acima estarem resolvidos. Isso não bloqueia o início do piloto (`PILOT-ESCALAS.md` propõe começar em
-shadow), apenas define o teto de autonomia enquanto os pré-requisitos não avançam.
+acima estarem resolvidos. Isso não bloqueia o início de um piloto em shadow — apenas define o teto
+de autonomia enquanto os pré-requisitos não avançam.
 
 ## 3. Matriz de Autonomia por Ação (exemplos concretos, não exaustivo)
 
@@ -61,7 +61,7 @@ shadow), apenas define o teto de autonomia enquanto os pré-requisitos não avan
 
 ## 4. Aplicação ao Piloto (Escalas/Cobertura)
 
-Ver `PILOT-ESCALAS.md` §10 para a sequência recomendada — reafirmada aqui em termos de nível de
+Sequência recomendada, em termos de nível de
 autonomia: **Fase 1 = LOW (shadow)** → **Fase 2 = MEDIUM com aprovação humana obrigatória por item**
 (tecnicamente ainda HIGH na prática, pois toda ação exige aprovação — a diferença para MEDIUM real só
 se justifica após métrica de precisão coletada) → **Fase 3 (condicional, só após TD-001/TD-002
@@ -71,8 +71,8 @@ menor risco**.
 ## 5. Auditoria e Reversibilidade
 
 Toda ação MEDIUM+ deve gerar registro em `timeline_events` (append-only) com o `envelope canônico`
-(`type/version/aggregate/aggregateId/occurredAt/actorId/correlationId/source`, `EVENT-AND-WORKFLOW-
-MAP.md` §1) — nunca apenas um log de aplicação. Toda ação HIGH/CRITICAL deve ter um "botão de
+(`type/version/aggregate/aggregateId/occurredAt/actorId/correlationId/source`,
+`EVENT-AND-WORKFLOW-MAP.md` §1) — nunca apenas um log de aplicação. Toda ação HIGH/CRITICAL deve ter um "botão de
 desfazer" explícito sempre que a operação subjacente já suportar rollback (vários workflows já
 declaram `temRollback: true` — reaproveitar, não recriar). Onde o rollback não existir
 (`APROVACAO_SIMULACAO`, hoje deprecado, é um lembrete de que nem todo workflow tem esse cuidado),
@@ -82,6 +82,6 @@ a ação correspondente não deveria ser elegível a autonomia MEDIUM+ até o ro
 
 Nenhum agente deve expor dado de saúde/pessoal de paciente por um canal externo (WhatsApp, e-mail)
 sem que isso tenha sido avaliado por responsável jurídico/DPO do produto — **PENDENTE**, fora do
-escopo técnico desta missão. Recomenda-se que qualquer payload de agente que trafegue externamente
-seja auditado quanto a campos sensíveis antes de qualquer piloto com IWA (ver `PILOT-ESCALAS.md` §9,
-mesmo risco identificado ali para explicação de cobertura).
+escopo técnico. Recomenda-se que qualquer payload de agente que trafegue externamente
+seja auditado quanto a campos sensíveis antes de qualquer piloto com IWA — o mesmo risco vale para
+o texto de explicação de cobertura, que é gerado a partir de dado operacional real.

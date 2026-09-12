@@ -1,11 +1,11 @@
-# MULTI-TURN-CONTEXT.md — Missão 025 (ISA Conversational Runtime + Session Real)
+# Multi-Turn Context
 
-## 1. Objetivo (enunciado secão 2/3)
+## 1. Objetivo
 
 Permitir referências como "a proposta da Maria" → resultado → "e o
 contrato dela?" sem: inferir identidade sem evidência; carregar contexto
-de outro usuário; misturar sessões; ou criar memória semântica/RAG
-(enunciado secão 3 — explicitamente proibido nesta missão).
+de outro usuário; misturar sessões; ou criar memória semântica/RAG —
+memória semântica é explicitamente proibida neste subsistema.
 
 ## 2. O que É uma referência de contexto
 
@@ -31,8 +31,7 @@ const CAMINHOS_EXTRACAO = {
 Uma tool/agente NÃO listada aqui simplesmente nunca contribui para o
 contexto — nenhuma capacidade nova é "inventada" por este módulo. A
 dupla extração de `ICRM.consultarProposta` (PROPOSTA + CONTRATO derivado
-de `propostas.contrato_id`, já uma relação real e pré-existente desde a
-Missão 019) é o que torna "a proposta da Maria" → "e o contrato dela?"
+de `propostas.contrato_id`, uma relação real do schema) é o que torna "a proposta da Maria" → "e o contrato dela?"
 possível sem NENHUMA capacidade de busca por nome — o ICRM continua
 nunca localizando por nome (`icrmAgent.js::localizarLead`).
 
@@ -58,15 +57,12 @@ usuário ter digitado `'ctr-1'` neste turno — a chamada resultante passa
 pelo MESMO `executarAcaoDeAgente` → Policy Layer → `buscarEAutorizar` de
 sempre. Nenhum atalho de autorização existe para dados de sessão.
 
-## 6. Limitação conhecida, documentada por desenho: roteamento é
- por palavra-chave do turno ATUAL, nunca da sessão
+## 6. Limitação conhecida, por desenho: roteamento é por palavra-chave do turno ATUAL, nunca da sessão
 
 `isaRouting.js`/`isaEntity.js` são puramente léxicos sobre a mensagem do
-turno atual (propriedade de segurança "zero bypass" já verificada e
-preservada — nenhum turno pode rotear para um domínio que a própria
-mensagem não menciona). Consequência prática, confirmada por script
-`node -e` contra o classificador real ANTES de escrever os testes desta
-missão: cada turno ainda precisa conter a(s) palavra(s)-chave de domínio
+turno atual — propriedade de segurança "zero bypass": nenhum turno pode
+rotear para um domínio que a própria mensagem não menciona. Consequência
+prática: cada turno ainda precisa conter a(s) palavra(s)-chave de domínio
 correspondente(s) (ex.: "contrato", "paciente", "escala"/"cobertura"),
 mesmo quando o IDENTIFICADOR específico vem do contexto de sessão, nunca
 do texto. "E o contrato dela?" funciona (menciona "contrato"); "E ele?"
@@ -81,10 +77,13 @@ vence — nunca duas referências do mesmo tipo simultaneamente, o que
 eliminaria ambiguidade de "qual proposta" ao reusar), capado em
 `MAX_REFERENCIAS = 5` (as mais antigas são descartadas primeiro).
 
-## 8. Cenários obrigatórios (enunciado secão 11) — status
+## 8. Cenários de referência
 
-- **Cenário A** (proposta → contrato → status assinatura): 3 turnos, 1 sessão, `PR-001`→`CT-001` provados via instrumentação do serviço fake (não via corpo de resposta — ver `CONVERSATIONAL-TESTING.md` §3).
+- **Cenário A** (proposta → contrato → status de assinatura): 3 turnos em
+ 1 sessão. A referência `PR-001` extraída do turno 1 leva a `CT-001` no
+ turno 2, que por sua vez sustenta a consulta de assinatura no turno 3 —
+ o identificador nunca precisa ser redigitado.
 - **Cenário B** (paciente → cobertura de escala, IPAD→IESC→IOPS): 2
- turnos, o segundo aciona o workflow `PATIENT_SCALE_COVERAGE_CHAIN`
- (Missão 022) via `entradaWorkflow.pacienteId` injetado do turno 1 —
- todos os 3 steps completam com o MESMO `pacienteId`. Mesmo arquivo.
+ turnos, o segundo aciona o workflow `PATIENT_SCALE_COVERAGE_CHAIN` via
+ `entradaWorkflow.pacienteId` injetado do turno 1 — os 3 steps completam
+ com o MESMO `pacienteId`.

@@ -1,10 +1,10 @@
 # SERVICES_MASTER — Base de Conhecimento dos Services
 
 > Documento de conhecimento gerado por leitura direta de `apps/web/src/services/*.js`.
-> Nenhum arquivo de código foi alterado. Origem: TASK-KNOWLEDGE-001, 2026-07-03.
-> **Estado atual do código.** `apps/web/src/services/` tem hoje 56 arquivos de service (excluindo testes/`_to_delete/`), contra as 14 entradas abaixo (~25% de cobertura) — dezenas de services novos não documentados aqui (ex. `leadService.js`, `clienteService.js`, `comercialService.js`, a família `competencia*Service.js` — 8 arquivos —, `documentCenterService.js`, `documentGenerationService.js`, `coverageService.js`, `workflowService.js`, `financialService.js`, `dashboardService.js`, `permissionsService.js`, entre outros). Uma entrada documentada foi confirmada **removida** (ver `templatesService.js` abaixo).
+> Nenhum arquivo de código foi alterado para produzi-lo.
+> **Cobertura parcial:** `apps/web/src/services/` tem hoje mais de 60 arquivos de service (excluindo `_to_delete/`), contra as 14 entradas abaixo. Ficam de fora desta base, entre outros, `leadService.js`, `clienteService.js`, `comercialService.js`, a família `competencia*Service.js`, `documentCenterService.js`, `documentGenerationService.js`, `coverageService.js`, `workflowService.js`, `financialService.js`, `dashboardService.js` e `permissionsService.js`. Uma entrada descrita abaixo já não existe no código (ver `templatesService.js`).
 
-## Padrão arquitetural (A0.3 — DAL enforcement)
+## Padrão arquitetural — DAL enforcement
 
 Confirmado por cabeçalho idêntico em quase todos os arquivos: **"Sem regras de negócio
 — apenas queries PocketBase tipadas."** Os services são a **camada de acesso a dados
@@ -66,12 +66,11 @@ Quase todos os services usam os helpers genéricos de `lib/pbClient.js`
 - **Responsabilidade:** `propostas`, `proposta_itens` — exportado como 2 objetos namespaced.
 - **Consumidores:** `usePropostas.js`, `useConverterProposta.js`, `PropostaFormModal.jsx`, `PropostaViewModal.jsx`, `PropostaConverterModal.jsx`.
 
-## `templatesService.js` **[REMOVIDO — confirmado 04/08/2026]**
-- Arquivo não existe mais em `apps/web/src/services/`. Consistente com `useTemplates.js`
- e `TemplateFormModal.jsx` (seus únicos consumidores documentados) também terem
- sido confirmados removidos — ver `HOOKS_MASTER.md`/`COMPONENTS_MASTER.md`. Fluxo
- de templates hoje é Document Studio/SDP (`sdp_templates`), não coberto por
- nenhum service documentado nesta base.
+## `templatesService.js` **[REMOVIDO]**
+- Arquivo não existe mais em `apps/web/src/services/`. Seus únicos consumidores
+ conhecidos, `useTemplates.js` e `TemplateFormModal.jsx`, também não existem mais
+ (ver [HOOKS_MASTER.md](HOOKS_MASTER.md)). O fluxo de templates hoje é o Document
+ Studio/SDP (`sdp_templates`), que nenhum service desta base descreve.
 
 ## `alertasService.js`
 - **Responsabilidade:** `alertas` (registros são criados por `pb_hooks` server-side, não por este service — este service é só leitura/atualização de status pelo lado do cliente).

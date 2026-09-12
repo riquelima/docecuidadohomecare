@@ -1,8 +1,9 @@
-# AGENT-OS-ARCHITECTURE.md — Arquitetura Técnica do Agent OS
+# Arquitetura Técnica do Agent OS
 
-> Missão 003. Detalha os componentes técnicos do runtime decidido em `RUNTIME-DECISION.md` (Opção C —
+> Detalha os componentes técnicos do runtime decidido em `RUNTIME-DECISION.md` (Opção C —
 > Híbrido). Cada componente é mapeado contra o que já existe no Salutis (reuso) versus o que precisa
-> ser criado (novo). DESIGN — nenhum código implementado.
+> ser criado (novo). O desenho abaixo é a proposta original; o estado real do que foi construído
+> está na tabela ao final.
 
 ## Visão Geral dos Componentes
 
@@ -50,8 +51,8 @@ comunicam por chamada direta de função (não por rede), mantendo a hierarquia 
 complexidade operacional para o estágio atual do projeto).
 
 ### 2. Agent Registry
-**NOVO**, modelado no padrão já real do `workflowRegistry.js` (registro em código, não em banco,
-`DISCOVERY-SALUTIS.md` §7). Cada agente é uma entrada com: `id`, `dominio`, `agenteResponsavel`
+**NOVO**, modelado no padrão já real do `workflowRegistry.js` — registro em código, não em banco.
+Cada agente é uma entrada com: `id`, `dominio`, `agenteResponsavel`
 (IRMA/ISA/domínio/especialista), `nivelAutonomiaAtual`, `toolsPermitidas` (aponta para o Tool
 Registry), `ativo`. Recomenda-se começar como registro em código (simples, versionado com o próprio
 runtime) e só promover para uma collection do PocketBase quando a Agent Factory (IRMA) precisar
@@ -135,23 +136,23 @@ como **LATER**, fora do escopo do piloto IOPS.
 | Observability | Não dedicado | Sim, mínimo (consultas diretas), Fase 1 |
 | Memory/Context | N/A para este piloto | LATER, fora de escopo |
 
-## Missão 004 — Estado Real Após Implementação
+## Estado Real Após a Implementação do Piloto IOPS
 
 | Componente | Estado real |
 |---|---|
 | Agent Runtime | **Implementado** — `apps/agent-runtime`, processo Node único, workspace npm novo |
 | Agent Registry | **Não construído** — 1 agente referenciado diretamente em `index.js`, sem registro genérico. Gap G-11. |
-| Tool Registry | **Não construído como módulo/gateway** — escopo imposto pelas API Rules do banco + estrutura do código-fonte (nunca importa nada além de `escalaEngine`/`coverageEngine`), verificado por teste (GATE 4). Gap G-11. |
+| Tool Registry | **Não construído como módulo/gateway** — escopo imposto pelas API Rules do banco + estrutura do código-fonte (nunca importa nada além de `escalaEngine`/`coverageEngine`). Gap G-11. |
 | Workflow Orchestrator | Inalterado — shadow não dispara workflow, como previsto |
 | Event Integration | **Implementado com desvio**: hook novo confirmado; consumo por **polling**, não Realtime (`IOPS-SHADOW-DESIGN.md` §9) |
 | State Persistence | **Implementado** — as 2 collections novas, exatamente como desenhado (+ conta técnica, `agentes_tecnicos`) |
-| Policy/Permission Layer | **Não construído como componente separado** — `correlationId` gerado inline no bootstrap; nenhuma barreira de runtime que "recusa e registra" uma chamada fora de escopo (a defesa real está nas API Rules + testes). Gap G-11. |
+| Policy/Permission Layer | **Não construído como componente separado** — `correlationId` gerado inline no bootstrap; nenhuma barreira de runtime que "recusa e registra" uma chamada fora de escopo (a defesa real está nas API Rules). Gap G-11. |
 | Human Approval | Inalterado — não relevante à Fase 1 |
 | Audit | **Implementado** — `timeline_events` (schema real confirmado) + `agent_decisoes_cobertura` |
 | Observability | **Implementado** — contadores em memória + endpoint HTTP `GET /metrics`, mais concreto que "consulta direta" mas mesma filosofia MVP |
 | Memory/Context | Inalterado — N/A |
 
-**G-11 (novo, `GAPS-DEPENDENCIES-RISKS.md` §6)**: Agent Registry, Tool Registry (gateway) e Policy
+**G-11**: Agent Registry, Tool Registry (gateway) e Policy
 Layer permanecem implícitos no código-fonte de um único agente. Aceitável para 1 agente; deveria
 deixar de ser implícito antes de um 2º agente de domínio nascer, para não repetir por cópia-e-cola o
 mesmo padrão de segurança embutido em cada novo pacote de agente.

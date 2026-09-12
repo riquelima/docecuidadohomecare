@@ -1,4 +1,4 @@
-# WORKFLOW-ENGINEERING.md — Missão 021 (Multi-Agent Workflow Foundation)
+# Workflow Engineering
 
 > Documento técnico principal desta missão: DISCOVERY completo (o que já existia, classificado
 > CONFIRMADO por leitura direta de código), a decisão arquitetural de não generalizar o

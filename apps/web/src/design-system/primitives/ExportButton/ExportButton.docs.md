@@ -2,8 +2,6 @@
 
 **DS v1.0.0** · Especificação: "PADRONIZAÇÃO GLOBAL DOS BOTÕES DE EXPORTAÇÃO (EXPORT ACTIONS)" (2026-08-01, a pedido do usuário)
 
-> Esta página é a especificação renderizada com o componente real. A matriz de todos os estados vive em `__visual__/ExportButton.matrix.jsx` e é a mesma consumida pelos testes.
-
 ## Objetivo
 
 Dar a cada ação de exportação uma identidade visual reconhecível pelo **formato** — o usuário deve reconhecer Excel/PDF/Word/CSV/Imprimir pelo ícone antes mesmo de ler o texto. Substitui o padrão anterior, em que cada tela montava seu próprio botão "Exportar" com ícone genérico (`Download`) e nenhuma distinção visual entre formatos.
@@ -56,7 +54,7 @@ Desktop/tablet: botão completo (`[ Ícone Excel ]`). Abaixo do breakpoint `sm` 
 
 ## Ordem padrão
 
-`EXPORT_TYPES = ['excel', 'pdf', 'word', 'csv', 'print']` — exportado pelo componente para quem quiser validar a ordem numa tela ou teste. `ExportButtonGroup` NÃO reordena os filhos automaticamente (reordenar em runtime esconderia um erro de ordem em vez de sinalizá-lo) — a disciplina de ordem é responsabilidade de quem monta a tela, e cada tela migrada tem um teste de conteúdo conferindo a sequência real do JSX.
+`EXPORT_TYPES = ['excel', 'pdf', 'word', 'csv', 'print']` — exportado pelo componente para quem quiser validar a ordem numa tela. `ExportButtonGroup` NÃO reordena os filhos automaticamente (reordenar em runtime esconderia um erro de ordem em vez de sinalizá-lo) — a disciplina de ordem é responsabilidade de quem monta a tela.
 
 ## Props
 

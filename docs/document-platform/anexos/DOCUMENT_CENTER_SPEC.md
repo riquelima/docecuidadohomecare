@@ -8,7 +8,7 @@
 
 ## 0. Document Center não é Document Studio — distinção obrigatória
 
-Existe hoje uma proposta de design já registrada para um módulo de nome parecido (`DDS2_DOCUMENT_STUDIO_SPEC.md`, mesma pasta), formalizada em **[ADR-015 — Document Studio](../adrs/ADR-015-document-studio.md)** e **[DOCUMENT_STUDIO_BPS.md](DOCUMENT_STUDIO_BPS.md)** (Baseline SDP-5 congelada). Antes de especificar qualquer tela nova, é preciso deixar explícito que **Document Center** e **Document Studio** são dois módulos distintos, com públicos e dados diferentes — do contrário este documento duplicaria conceitos já especificados.
+Existe hoje uma proposta de design já registrada para um módulo de nome parecido, formalizada em **[ADR-015 — Document Studio](../adrs/ADR-015-document-studio.md)** e **[DOCUMENT_STUDIO_BPS.md](DOCUMENT_STUDIO_BPS.md)** (Baseline SDP-5 congelada). Antes de especificar qualquer tela nova, é preciso deixar explícito que **Document Center** e **Document Studio** são dois módulos distintos, com públicos e dados diferentes — do contrário este documento duplicaria conceitos já especificados.
 
 | | **Document Studio** (já especificado) | **Document Center** (este documento) |
 |---|---|---|
@@ -20,7 +20,7 @@ Existe hoje uma proposta de design já registrada para um módulo de nome pareci
 Duas outras telas já existentes também precisam ficar fora de escopo, para não colidir nome nem responsabilidade:
 
 - `DocumentosPage.jsx` (rota `/documentos`) — repositório de **anexos pessoais** (RG, CPF, digitalizações por cuidadora/profissional). Não gera documentos. Mantém-se onde está.
-- `GestaoDocumentosPage.jsx` (rota `/gestao-documentos`, "Modelos") — ferramenta legada que hoje concentra CRUD de templates + geração via `GerarDocumentoModal` + tabela de documentos gerados + anexos, tudo em um só lugar, sem distinção de público. É o motor que atende os 5 consumidores legados aceitos (`B13_ENCERRAMENTO.md`) e **continua existindo** — o Document Center não a substitui, é uma camada de experiência nova por cima dos mesmos dados/serviços, para quem hoje não tem nenhuma tela adequada (Comercial e Enfermagem, por exemplo, não têm rota para `/gestao-documentos` — ver §6).
+- `GestaoDocumentosPage.jsx` (rota `/gestao-documentos`, "Modelos") — ferramenta legada que hoje concentra CRUD de templates + geração via `GerarDocumentoModal` + tabela de documentos gerados + anexos, tudo em um só lugar, sem distinção de público. É o motor que atende os 5 consumidores legados aceitos e **continua existindo** — o Document Center não a substitui, é uma camada de experiência nova por cima dos mesmos dados/serviços, para quem hoje não tem nenhuma tela adequada (Comercial e Enfermagem, por exemplo, não têm rota para `/gestao-documentos` — ver §6).
 
 **Regra prática desta especificação**: toda vez que uma jornada do Document Center tocar em "publicar novo template", a resposta é um atalho para o Document Studio, nunca uma funcionalidade paralela.
 
@@ -73,7 +73,7 @@ Cada jornada foi confrontada com o estado real do backend (SDP + `documentos_ger
 |---|---|---|
 | **Gerar Contrato** | ✅ Pronto — `gerarDocumentoViaSdp('contrato-particular-servicos',...)`, Smart Layout v1.2 (pós-Gate de homologação) | Formulário estruturado (paciente/contrato já vinculados, sem JSON colado) → preview → confirmar |
 | **Gerar Proposta** | ✅ Pronto — `gerarDocumentoViaSdp('piloto-proposta-comercial',...)`, Smart Layout v1.2 | Idem, vinculado a Lead/Cliente |
-| **Gerar PAD** | ❌ Não existe hoje — `PlanoAssistencialPage`/`PlanoFormModal` são CRUD clínico puro, sem nenhuma geração de documento (nem via SDP, nem via legado). Migração de template pendente (ver `AUDITORIA_INTEGRACAO_SDP.md`) | Jornada especificada como **preparada, não implementável ainda** — depende de decisão de produto sobre o template do PAD, fora do escopo da SDP atual. Backlog, não Sprint imediata (ver §10) |
+| **Gerar PAD** | ❌ Não existe hoje — `PlanoAssistencialPage`/`PlanoFormModal` são CRUD clínico puro, sem nenhuma geração de documento (nem via SDP, nem via legado). Migração de template pendente | Jornada especificada como **preparada, não implementável ainda** — depende de decisão de produto sobre o template do PAD, fora do escopo da SDP atual. Backlog, não Sprint imediata (ver §10) |
 | **Visualizar documento** | ✅ Pronto — mesmo padrão de `ContratoViewModal`/`PropostaViewModal` (HTML renderizado via `SDP.preview`) | Painel de preview dedicado (ver wireframe §4.3) |
 | **Exportar PDF** | ✅ Pronto — `documentExportService.exportarDocumentoPDF`, Export Engine da SDP (`pdf.js`, `implementado: true`) | Botão de exportação dentro do preview |
 | **Exportar Word** | ⚠️ Funciona, com limitação conhecida — `documentExportService.exportarDocumentoDOCX` gera `.doc` compatível (técnica HTML+namespaces do Word), não OOXML real (, item 25). O exportador `docx.js` da própria SDP está **não implementado** (`implementado: false`, gate G-AR15) — hoje quem exporta Word é o serviço legado, não a SDP | Botão visível e funcional, com um aviso curto ("compatível com Word; edição avançada pode variar") — nunca escondido, mesma recomendação já registrada em `DDS2_DOCUMENT_STUDIO_SPEC.md` Etapa 8 |
@@ -327,7 +327,7 @@ Consolida, em formato de ADR autônomo, a decisão já estabelecida em §0 e ADR
 - **Contexto**: existia o risco de concentrar geração de documentos (uso operacional diário) e administração de templates (autoria/versionamento/publicação, uso técnico/administrativo) na mesma interface, criando um módulo "Frankenstein" com dois públicos e dois modelos de dado incompatíveis.
 - **Decisão**: separar em dois módulos independentes.
  - **Document Center** (este documento): geração de documentos, preview, exportação, histórico do documento gerado, compartilhamento (escopo limitado, ADR-DC-03). Opera sobre `documentos_gerados` — a instância, para um paciente/contrato real.
- - **Document Studio** (`DDS2_DOCUMENT_STUDIO_SPEC.md`): criação de templates, versionamento, publicação, biblioteca de componentes/cláusulas, administração da plataforma documental. Opera sobre `sdp_templates`/`sdp_template_versoes` — a definição reutilizável.
+ - **Document Studio**: criação de templates, versionamento, publicação, biblioteca de componentes/cláusulas, administração da plataforma documental. Opera sobre `sdp_templates`/`sdp_template_versoes` — a definição reutilizável.
 - **Consequências**:
  - Usuários operacionais (Comercial, Financeiro, Enfermagem, Coordenação no dia a dia) nunca visualizam conceitos técnicos da SDP (UX-08) — só interagem com documentos e modelos, em linguagem de negócio.
  - Administradores/mantenedores de template têm uma interface própria (Document Studio) para publicação e versionamento, sem competir por espaço de tela com o fluxo operacional.

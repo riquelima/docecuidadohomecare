@@ -1,12 +1,8 @@
-> **Conteúdo consolidado em:** BACKLOG.md. Este arquivo é preservado apenas para rastreabilidade/histórico — não é mais fonte oficial.
+# Catálogo de Documentos — Doce Cuidado Home Care
 
-# CATÁLOGO OFICIAL DE DOCUMENTOS — Doce Cuidado Home Care
+Inventário da Biblioteca Documental do Salutis Care OS: as seis bibliotecas em que os documentos da operação estão organizados, os documentos de cada uma e o estado de cada template na plataforma.
 
-> Controle de status da Biblioteca Documental do Salutis Care OS.
-> Atualizar este arquivo a cada sprint documental.
-
-**Última atualização:** 2026-07-10
-**Sprint atual:** Document Studio — Homologação
+A organização em seis bibliotecas é a mesma de `categorias_documento` no banco. Cada linha das tabelas abaixo corresponde a um tipo documental; o estado indica até onde o template daquele tipo chegou.
 
 ---
 
@@ -25,12 +21,12 @@
 
 | # | Documento | Status | Seed | Homologado | Produção | Observação |
 |---|-----------|--------|------|------------|----------|------------|
-| 1 | Proposta Comercial | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado — revisar conteúdo com William |
+| 1 | Proposta Comercial | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado — conteúdo pendente de revisão |
 | 2 | Estudo Comercial | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
-| 3 | Simulação Financeira | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 4 | Carta de Apresentação | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 5 | Escopo de Atendimento | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 6 | Orçamento Simplificado | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
+| 3 | Simulação Financeira | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 4 | Carta de Apresentação | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 5 | Escopo de Atendimento | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 6 | Orçamento Simplificado | 🔴 | ❌ | ❌ | ❌ | Sem template |
 
 ---
 
@@ -40,13 +36,13 @@
 |---|-----------|--------|------|------------|----------|------------|
 | 1 | Contrato Particular | ⚙️ | ✅ | ❌ | ❌ | Aguarda contrato real da Doce Cuidado para revisão |
 | 2 | Aditivo Contratual | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
-| 3 | Contrato Convênio | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 4 | Contrato PJ | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 5 | Distrato | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 6 | Renovação | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 7 | Reajuste | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 8 | Termo de Responsabilidade | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 9 | Procuração | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
+| 3 | Contrato Convênio | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 4 | Contrato PJ | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 5 | Distrato | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 6 | Renovação | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 7 | Reajuste | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 8 | Termo de Responsabilidade | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 9 | Procuração | 🔴 | ❌ | ❌ | ❌ | Sem template |
 
 ---
 
@@ -58,12 +54,12 @@
 | 2 | Avaliação Inicial de Enfermagem | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
 | 3 | Evolução de Enfermagem | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
 | 4 | Relatório Mensal | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
-| 5 | Alta | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 6 | Relatório de Enfermagem | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 7 | Intercorrência | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 8 | Visita Técnica | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 9 | Checklist Assistencial | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 10 | Plano Terapêutico | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
+| 5 | Alta | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 6 | Relatório de Enfermagem | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 7 | Intercorrência | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 8 | Visita Técnica | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 9 | Checklist Assistencial | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 10 | Plano Terapêutico | 🔴 | ❌ | ❌ | ❌ | Sem template |
 
 ---
 
@@ -72,10 +68,10 @@
 | # | Documento | Status | Seed | Homologado | Produção | Observação |
 |---|-----------|--------|------|------------|----------|------------|
 | 1 | Recibo de Pagamento | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
-| 2 | Demonstrativo | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 3 | Fatura | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 4 | Cobrança | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 5 | Prestação de Contas | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
+| 2 | Demonstrativo | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 3 | Fatura | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 4 | Cobrança | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 5 | Prestação de Contas | 🔴 | ❌ | ❌ | ❌ | Sem template |
 
 ---
 
@@ -83,12 +79,12 @@
 
 | # | Documento | Status | Seed | Homologado | Produção | Observação |
 |---|-----------|--------|------|------------|----------|------------|
-| 1 | Contrato de Prestador | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 2 | Termo de Sigilo | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 3 | LGPD — Consentimento | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 4 | Advertência | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 5 | Declaração | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 6 | Avaliação de Desempenho | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
+| 1 | Contrato de Prestador | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 2 | Termo de Sigilo | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 3 | LGPD — Consentimento | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 4 | Advertência | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 5 | Declaração | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 6 | Avaliação de Desempenho | 🔴 | ❌ | ❌ | ❌ | Sem template |
 
 ---
 
@@ -97,56 +93,36 @@
 | # | Documento | Status | Seed | Homologado | Produção | Observação |
 |---|-----------|--------|------|------------|----------|------------|
 | 1 | Declaração de Prestação de Serviços | ⚙️ | ✅ | ❌ | ❌ | Template inicial criado |
-| 2 | Ofício | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 3 | Comunicação ao Cliente | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 4 | Ata de Reunião | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
-| 5 | Registro de Ocorrência | 🔴 | ❌ | ❌ | ❌ | Sprint 3 |
+| 2 | Ofício | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 3 | Comunicação ao Cliente | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 4 | Ata de Reunião | 🔴 | ❌ | ❌ | ❌ | Sem template |
+| 5 | Registro de Ocorrência | 🔴 | ❌ | ❌ | ❌ | Sem template |
 
 ---
 
-## CHECKLIST DE HOMOLOGAÇÃO (por documento)
+## Critérios de homologação de um documento
 
-Para cada documento ser marcado como ✅ Homologado, deve passar por:
+Um template só passa de ⚙️ (seed) para 🟢 (homologado) quando cumpre todos os critérios abaixo:
 
-- [ ] Conteúdo revisado por William
-- [ ] Placeholders mapeados e testados
-- [ ] Preview gerado e validado visualmente
-- [ ] PDF gerado sem erros de layout
-- [ ] Cabeçalho e rodapé corretos
-- [ ] Dados de exemplo coerentes no preview
-- [ ] Revisão jurídica (contratos e termos)
-- [ ] Aprovação final de William
-
----
-
-## CHECKLIST DE INFRAESTRUTURA (Sprint Document Studio)
-
-- [x] Migration 066 — `categorias_documento` (6 bibliotecas)
-- [x] Migration 067 — `placeholder_catalog` (62 variáveis)
-- [x] Migration 068 — `layouts_documento` (layout padrão Doce Cuidado)
-- [x] Migration 069 — `templates` evoluído (categoria_id + layout_id)
-- [x] Migration 070 — 10 templates Go-Live seedados
-- [x] `RichTextEditor.jsx` — Editor TipTap completo
-- [x] `TemplateFormModal.jsx` — Atualizado com TipTap + categorias DB + layout
-- [x] `categoriasService.js` + `useCategorias.js`
-- [x] `placeholderCatalogService.js` + `usePlaceholderCatalog.js`
-- [x] `layoutsDocumentoService.js`
-- [ ] TipTap instalado localmente (`npm install @tiptap/react @tiptap/pm @tiptap/starter-kit...`)
-- [ ] Migrations aplicadas (reiniciar PocketBase)
-- [ ] Layout padrão validado (cabeçalho, rodapé, PDF A4)
-- [ ] Placeholders testados em template real
+- Conteúdo revisado pelo responsável do documento.
+- Placeholders mapeados e resolvidos com dados reais.
+- Preview gerado e conferido visualmente.
+- PDF gerado sem erro de layout.
+- Cabeçalho e rodapé corretos em todas as páginas.
+- Dados de exemplo coerentes no preview.
+- Revisão jurídica, quando o documento for contrato ou termo.
+- Aprovação final do responsável do documento.
 
 ---
 
-## PRÓXIMA SPRINT
+## Infraestrutura que sustenta o catálogo
 
-**Sprint 2 — Biblioteca Oficial de Documentos da Doce Cuidado**
+As bibliotecas, os placeholders e o layout de página são dados de banco, não código:
 
-Foco: conteúdo, não infraestrutura.
+- Migration 066 — `categorias_documento`: as seis bibliotecas.
+- Migration 067 — `placeholder_catalog`: 62 variáveis disponíveis aos templates.
+- Migration 068 — `layouts_documento`: layout padrão Doce Cuidado.
+- Migration 069 — `templates` com `categoria_id` e `layout_id`.
+- Migration 070 — os 10 templates de go-live seedados.
 
-Ordem de prioridade:
-1. Proposta Comercial (revisão + ajuste fino com William)
-2. Contrato Particular (baseado no contrato real da Doce Cuidado)
-3. Plano Assistencial (revisão com equipe de enfermagem)
-
-**Pré-requisito:** homologação da infraestrutura desta sprint.
+Do lado da aplicação, a autoria dos templates é atendida por `RichTextEditor.jsx` (editor TipTap), `TemplateFormModal.jsx` (categorias vindas do banco e seleção de layout) e pelos serviços `categoriasService.js`/`useCategorias.js`, `placeholderCatalogService.js`/`usePlaceholderCatalog.js` e `layoutsDocumentoService.js`.

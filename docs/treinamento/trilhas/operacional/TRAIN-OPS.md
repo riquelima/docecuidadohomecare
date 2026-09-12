@@ -2,7 +2,7 @@
 
 | Metadados | |
 |---|---|
-| Código / Versão / Data | TRAIN-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 | Perfil | coordenacao (executa) · admin |
 | Pré-requisitos | Trilha 00 (Onboarding) |
 | Eixo | [Jornada Operacional fim a fim](../../jornadas/operacional-fim-a-fim.md) |

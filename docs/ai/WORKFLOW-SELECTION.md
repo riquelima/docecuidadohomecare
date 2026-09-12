@@ -1,4 +1,4 @@
-# WORKFLOW-SELECTION.md — Missão 022 (Workflow Decision Engine, PD-50)
+# Workflow Selection
 
 > Enunciado secão 4 (SELECTION): "usar INTENT+ENTITY+OPERATION+CONTEXT.
 > Gerar candidatos. Aplicar ranking determinístico." Implementado em

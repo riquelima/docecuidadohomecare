@@ -2,7 +2,7 @@
 
 | Metadados | |
 |---|---|
-| Código / Versão / Data | TRAIN-ONB-04 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-ONB-04 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 | Perfil | Todos · Nível: introdutório · Carga: 45 min |
 | Pré-requisito | TRAIN-ONB-02 |
 | Vídeo | VIDEO-ONB-003 |
@@ -68,5 +68,4 @@ cada etapa entrega um resultado **congelado** para a próxima:
 O Salutis Care OS está em **homologação final** (pré-Go-Live): a base funcional é
 certificada, e existe uma lista curta e conhecida de comportamentos com ressalva —
 sempre sinalizados neste treinamento com ⚠️ e o contorno correto. Quando uma
-ressalva for corrigida, o material é atualizado (ver
-CHANGELOG).
+ressalva for corrigida, o material é atualizado e a versão do documento sobe.

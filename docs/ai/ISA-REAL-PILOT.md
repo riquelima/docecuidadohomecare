@@ -1,4 +1,4 @@
-# ISA-REAL-PILOT.md — Missão 033 (ISA Real Pilot / API Bootstrap)
+# ISA Real Pilot
 
 > Este NÃO é go-live. Este NÃO é produção aberta. Usuário inicial: o responsável do projeto.
 > Autonomia: LOW/READ-ONLY em todos os agentes, sem exceção.
@@ -38,7 +38,7 @@ Ver tabela completa de status item-a-item em `ISA-PILOT-RESULTS.md`. Resumo: ite
 (configuração, contas, RBAC, bootstrap, código) **CONFIRMADOS** por evidência direta nesta sessão;
 itens 11–22 (execução ao vivo dos casos, trace real, kill switch ao vivo, métricas, UX) **NOT
 VERIFIED** — dependem de uma execução real no ambiente do responsável do projeto, que esta sessão
-não alcança pela rede (ver `ISA-PILOT-RESULTS.md`).
+não alcança pela rede.
 
 ## Documentos desta missão
 

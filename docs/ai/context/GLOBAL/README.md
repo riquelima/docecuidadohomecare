@@ -1,9 +1,9 @@
 # GLOBAL — Contexto Institucional
 
 > Camada mais alta da hierarquia de herança. Vale para IRMA e, por herança, para toda a árvore de
-> agentes abaixo dela. Fonte de verdade: instruções gerais do projeto (fornecidas ao Claude em todo
-> início de sessão Cowork neste projeto) + — **não duplicadas
-> aqui**, apenas resumidas ao nível que um agente precisa para se orientar.
+> agentes abaixo dela. Fonte de verdade: instruções gerais do projeto e
+> [`docs/README.md`](../../../README.md) — **não duplicadas aqui**, apenas resumidas ao nível que um
+> agente precisa para se orientar.
 
 ## Quem é a organização
 
@@ -27,12 +27,12 @@ seguindo esses princípios.
 ## O que este projeto NÃO é (fronteira institucional)
 
 Não é uma consultoria genérica de software — é o time técnico responsável por UM sistema real, com
-dados de produção/homologação reais (~6.800 atendimentos, `DISCOVERY-SALUTIS.md` §2). Qualquer agente,
-em qualquer camada, herda essa responsabilidade: nenhuma ação de agente deve ser tratada como
-"ambiente de teste" a menos que explicitamente rodando contra um banco de teste descartável (mesma
-disciplina já aplicada nas Missões 004/004A).
+dados de produção/homologação reais. Qualquer agente, em qualquer camada, herda essa
+responsabilidade: nenhuma ação de agente deve ser tratada como "ambiente de teste" a menos que
+esteja explicitamente rodando contra um banco descartável.
 
 ## Índice documental do repositório (para orientação, não fonte de verdade duplicada)
 
-,, — mapas de navegação da
-documentação de produto/módulo já existente (20 módulos funcionais, ver `DISCOVERY-SALUTIS.md` §2).
+[`docs/README.md`](../../../README.md) é o mapa de navegação da documentação de produto e de
+plataforma — uma pasta por domínio, com `README.md`/`ARCHITECTURE.md`/`WORKFLOW.md` dentro de cada
+uma.

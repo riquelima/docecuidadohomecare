@@ -5,7 +5,7 @@
 
 Define o que é `VERSAO_CATALOGO`, onde ela é gravada, quando incrementar cada
 dígito, o efeito de uma nova versão sobre certificados já emitidos e como tudo
-isso se articula com o changelog do treinamento já existente.
+isso se articula com o material de treinamento em `docs/treinamento/`.
 
 Documentos irmãos: [ARQUITETURA.md](ARQUITETURA.md) (`ACAD-ARQ-001`),
 [DATA_MODEL.md](DATA_MODEL.md) (`ACAD-DM-001`),
@@ -61,7 +61,7 @@ resposta verificável:
  quem concluiu aquela aula ainda na v1.x — e, portanto, quem precisa de
  reciclagem.
 2. **Sobre o que foi a prova.** `versao_avaliacao` na tentativa: enunciados,
- alternativas e gabarito das 82 questões vivem no catálogo e podem mudar. Uma
+ alternativas e gabarito das 84 questões vivem no catálogo e podem mudar. Uma
  nota 90 só significa algo junto da versão em que foi obtida.
 3. **O que o certificado atesta.** `versao_catalogo` é campo **obrigatório** de
  `academia_certificados`, e compõe o índice único `(usuario_id, trilha_id,
@@ -90,12 +90,11 @@ Semântica `MAJOR.MINOR.PATCH`. A pergunta que decide o dígito é sempre:
 Incremente MAJOR (`1.0.0` → `2.0.0`) quando o material passa a ensinar coisa
 diferente da que ensinava. Exemplos concretos deste produto:
 
-- **Uma ressalva ativa foi corrigida e o passo a passo mudou.** O changelog do
- treinamento já cataloga esses gatilhos: a correção de `GL002-FIN-001` (P0 do
+- **Uma ressalva ativa foi corrigida e o passo a passo mudou.** Os gatilhos
+ conhecidos estão catalogados em §4.2: a correção de `GL002-FIN-001` (P0 do
  valor fixo) altera `TRAIN-FIN-02`, `GUIA-FIN-003`, `VIDEO-FIN-003`, a Jornada
- Financeira e a FAQ 18, e está marcada **"Sim (financeiro)"** na coluna de
- reciclagem. Quem foi certificado com o contorno antigo aprendeu um procedimento
- que já não é o correto.
+ Financeira e a FAQ 18, e exige reciclagem no financeiro. Quem foi certificado
+ com o contorno antigo aprendeu um procedimento que já não é o correto.
 - **A tela mudou de comportamento.** Bloqueios server-side de paciente inativo ou
  em óbito (`GL002-OPS-002/003`) mudam o que a Operação deve fazer, não como se
  descreve o que ela faz.
@@ -106,8 +105,8 @@ diferente da que ensinava. Exemplos concretos deste produto:
  elegibilidade a certificado.
 - **Uma feature foi descontinuada** e o conteúdo que a ensinava saiu do currículo.
 
-Toda mudança MAJOR **exige reciclagem** e deve ser registrada com essa marca no
-changelog do treinamento (§4).
+Toda mudança MAJOR **exige reciclagem** e o pull request que a introduz declara
+essa marca (§4).
 
 ### 2.2 MINOR — conteúdo novo, aditivo
 
@@ -118,7 +117,7 @@ já se ensinava:
 - **Curso novo** numa trilha, ou **trilha nova** — por exemplo, a trilha do perfil
  `cuidador`, que hoje recebe só o Onboarding porque o módulo próprio do
  profissional está planejado e não implementado. Quando ele existir, é MINOR
- para quem já estudava, e público novo no changelog.
+ para quem já estudava, e um público novo no currículo.
 - **Exercício novo** não obrigatório, ou vídeo finalmente **gravado e publicado**
  (`ready_for_recording` → `publicado`) para um `videoCodigo` que a aula já
  referenciava.
@@ -157,8 +156,8 @@ ninguém era obrigado a usar é MINOR.
 2. No **mesmo pull request** do conteúdo alterado — a versão e o conteúdo que ela
  nomeia precisam entrar juntos, senão registros passam a ser gravados com uma
  versão que não corresponde ao que está publicado.
-3. Registre no changelog do treinamento (§4), marcando **"reciclagem exigida"**
- quando for MAJOR.
+3. Declare **"reciclagem exigida"** na descrição do pull request quando for
+ MAJOR (§4).
 4. Se a mudança nasceu de uma correção do produto, feche o ciclo da fila de
  revisão: [GOVERNANCA.md](GOVERNANCA.md) §4.3.
 
@@ -212,7 +211,7 @@ tenha o catálogo mudado ou não nesse intervalo.
 "reciclagem anual" e remete a `docs/treinamento/CURRICULO.md §Reciclagem` — mas
 esse documento recomenda reciclagem **semestral** (reler as jornadas do perfil e
 refazer o quiz da trilha), com reciclagem **obrigatória imediata** quando o
-changelog marcar o módulo como *"reciclagem exigida"*. Os dois números convivem
+módulo é marcado como *"reciclagem exigida"*. Os dois números convivem
 sem conflito operacional — 12 meses é a **validade do certificado**, 6 meses é a
 **recomendação de estudo** —, mas o comentário do código sugere que são a mesma
 coisa. Registrado para que a próxima revisão alinhe o texto, não o valor.
@@ -257,13 +256,13 @@ no cliente.
 
 O sistema **não bloqueia** ninguém por ter certificado de versão antiga. Quem
 cobra a reciclagem é a governança do treinamento, com base na marca **"reciclagem
-exigida"** do changelog e no relatório da aba *Progresso da equipe*. Esta é uma
+exigida"** da mudança de versão e no relatório da aba *Progresso da equipe*. Esta é uma
 limitação declarada, não um esquecimento: não existe hoje alerta automático de
 "seu certificado é de uma versão anterior".
 
 ---
 
-## 4. Relação com
+## 4. Relação com o material em `docs/treinamento/`
 
 ### 4.1 Dois artefatos, uma verdade
 
@@ -273,8 +272,7 @@ O treinamento existe em duas formas, produzidas na mesma auditoria:
 |---|---|---|
 | **Onde** | `docs/treinamento/` | `apps/web/src/lib/academy/catalog/` |
 | **O que é** | trilhas, guias, roteiros de vídeo, exercícios, quizzes, jornadas, FAQ, glossário | a transcrição navegável desse material dentro do produto |
-| **Versão** | `[1.0.0] — 21/08/2026`, em `changelog/CHANGELOG.md` | `VERSAO_CATALOGO = '1.0.0'` |
-| **Changelog** | | o mesmo arquivo |
+| **Versão** | cabeçalho `Código / Versão / Data` de cada documento | `VERSAO_CATALOGO = '1.0.0'` |
 
 As duas começam em **1.0.0 por construção**: os arquivos do catálogo declaram, nos
 seus cabeçalhos, que enunciados, gabaritos, tarefas e critérios são transcrição do
@@ -282,26 +280,19 @@ material auditado de 21/08/2026, "sem reescrita". `avaliacoes.js` e `exercicios.
 nomeiam os documentos de origem (`AVAL-*`, `EX-*`) e os códigos preservados.
 
 **A regra é manter as duas em passo.** Uma mudança de conteúdo altera os dois
-lados e recebe **um único número**, registrado no changelog. Dois números
-divergindo significaria que o aluno lê no produto uma coisa e a documentação
-afirma outra — exatamente o problema que a governança existe para evitar.
+lados e recebe **um único número**. Dois números divergindo significaria que o
+aluno lê no produto uma coisa e a documentação afirma outra — exatamente o
+problema que a governança existe para evitar.
 
-### 4.2 O changelog é a fonte da reciclagem
+A marca que decide a reciclagem é a mesma linha divisória do **MAJOR** (§2.1):
+**"reciclagem exigida"** quando a mudança altera procedimento já ensinado. Na
+prática, quem escreve a mudança responde a uma pergunta: se ela exige reciclagem,
+`VERSAO_CATALOGO` sobe de MAJOR; se não exige, é MINOR ou PATCH.
 
-O cabeçalho do changelog já estabelece a regra que este documento adota:
+### 4.2 Gatilhos de atualização já conhecidos
 
-> Marque **"reciclagem exigida"** quando a mudança alterar procedimento já
-> ensinado.
-
-É a mesma linha divisória do **MAJOR** (§2.1). Na prática: se a entrada do
-changelog diz "reciclagem exigida", `VERSAO_CATALOGO` sobe de MAJOR. Se não diz,
-é MINOR ou PATCH.
-
-### 4.3 O changelog já prevê os gatilhos
-
-A versão 1.0.0 do changelog fecha com a tabela **"Gatilhos de atualização já
-conhecidos (para a v1.1)"** — evento no sistema → materiais a atualizar →
-reciclagem sim/não. Ela é o insumo direto da fila de revisão da Academia:
+Evento no sistema → reciclagem sim/não → efeito na versão do catálogo. É o insumo
+direto da fila de revisão da Academia:
 
 | Evento no sistema | Reciclagem? | Efeito em `VERSAO_CATALOGO` |
 |---|---|---|
@@ -313,7 +304,7 @@ reciclagem sim/não. Ela é o insumo direto da fila de revisão da Academia:
 | Módulo do profissional (`cuidador`) lançado | Sim (novo público) | MINOR (conteúdo novo) com trilha nova |
 | Go-Live em produção | Não | PATCH |
 
-### 4.4 O ciclo completo, de ponta a ponta
+### 4.3 O ciclo completo, de ponta a ponta
 
 ```
  1. o produto muda
@@ -332,6 +323,7 @@ reciclagem sim/não. Ela é o insumo direto da fila de revisão da Academia:
  ▼
  4. PR reescrevendo o conteúdo em lib/academy/catalog/
  + incremento de VERSAO_CATALOGO no mesmo PR [§2.5]
+ + marca "reciclagem exigida" quando MAJOR [§4.1]
  │
  ▼
  5. deploy
@@ -341,18 +333,14 @@ reciclagem sim/não. Ela é o insumo direto da fila de revisão da Academia:
  → volta a `published`, grava `revisado_em` [GOVERNANCA.md §4.3]
  │
  ▼
- 7. entrada em docs/treinamento/changelog/CHANGELOG.md
- com "reciclagem exigida" quando MAJOR [§4.2]
- │
- ▼
- 8. novos registros de progresso, tentativa e certificado
+ 7. novos registros de progresso, tentativa e certificado
  passam a nascer com a versão nova [§1.1]
  — e a trilha volta a ser certificável para quem
  já tinha certificado da versão anterior [§3.2]
 ```
 
 Cada passo tem um artefato verificável: a matriz, o registro em
-`academia_conteudo_status`, o PR, a entrada no changelog e o campo de versão no
+`academia_conteudo_status`, o PR e o campo de versão no
 próprio dado do aluno. É esse encadeamento que permite responder, dois anos
 depois, o que a pessoa estudou, sobre o que foi avaliada e por quê o material está
 hoje diferente do que ela viu.

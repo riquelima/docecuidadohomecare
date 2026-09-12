@@ -1,6 +1,6 @@
 # Golden Flow Comercial — referência oficial
 
-> Teste permanente:. Se ele quebra, a release do Comercial NÃO sai — sem exceções (ver `RELEASE_CHECKLIST_COMERCIAL.md`).
+> Caminho comercial oficial, ponta a ponta: Lead → Estudo Comercial/Cenário/Proposta → Contrato → Ativação → Paciente + PAD. Qualquer alteração no domínio Comercial tem de preservar este caminho — ele é o critério de release do módulo.
 
 ## Passo a passo (estado atual, 2026-07-21)
 
@@ -23,17 +23,12 @@
 11. **Ativar** — cria Cliente + Paciente + PAD + Config de Faturamento.
 12. **Paciente** — nasce do cenário aprovado.
 13. **Care Plan** — PAD nasce do cenário aprovado.
-14. **Escala** / **Competência** — `test.fixme` (aguardam suíte base de Escalas/Financeiro; degrau mantido de propósito, nunca remover o fixme sem implementar).
+14. **Escala** / **Competência** — degraus seguintes da cadeia, fora do escopo comercial: dependem da operação de Escalas e do ciclo Financeiro, e por isso não são detalhados neste roteiro.
 
 ## Nota de adaptação (idealizado vs. real)
 
-O roteiro original pede "Estudo Comercial → Criar Cenário →... → Salvar → Reabrir → **Gerar Proposta**" como degraus separados — como se existisse uma tela de Cenário isolada, anterior à Proposta. Na arquitetura real (EPIC CRM-002), o CRUD de Cenário vive **dentro** do mesmo modal de Proposta (`CenariosSection` em `PropostaFormModal.jsx`): não existe uma tela de Cenário sem uma Proposta (ainda que em memória) por trás. O Golden Flow foi adaptado para a ordem que a UI real permite, preservando todos os verbos pedidos (criar, duplicar, editar, excluir, salvar, reabrir) — só a ordem textual mudou, nunca a cobertura.
+O roteiro original pede "Estudo Comercial → Criar Cenário →... → Salvar → Reabrir → **Gerar Proposta**" como degraus separados — como se existisse uma tela de Cenário isolada, anterior à Proposta. Na arquitetura real (EPIC CRM-002), o CRUD de Cenário vive **dentro** do mesmo modal de Proposta (`CenariosSection` em `PropostaFormModal.jsx`): não existe uma tela de Cenário sem uma Proposta (ainda que em memória) por trás. O Golden Flow foi adaptado para a ordem que a UI real permite, preservando todos os verbos pedidos (criar, duplicar, editar, excluir, salvar, reabrir) — só a ordem textual mudou, nunca o conjunto de operações percorridas.
 
-## Cobertura explícita de bugs corrigidos nesta janela de trabalho
+## Pré-requisitos para percorrer o fluxo
 
-- Item 1 (CPF sem máscara) — coberto por unit test (`inputFormatters` já tinha `formatCPF`/`isCPFValido` testados indiretamente; falta E2E dedicado, ver `TEST_MATRIX.md`).
-- Item 5/7/8 (Cenário não persistia / Duplicar preso em disabled) —.
-
-## Execução
-
-Exige `apps/web/.env.e2e` preenchido (ver `apps/web/.env.e2e.example`) e PocketBase local com as migrations aplicadas. **Nunca executado neste ambiente de trabalho (sandbox) — ver `HOMOLOGACAO_COMERCIAL.md`, seção 1.**
+PocketBase local com as migrations aplicadas e um Lead novo (nome + telefone). A máscara de CPF do cadastro usa `formatCPF`/`isCPFValido` (`inputFormatters`).

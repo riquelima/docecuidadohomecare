@@ -2,7 +2,7 @@
 
 | Metadados | |
 |---|---|
-| Código / Versão / Data | TRAIN-ONB-02 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| Código / Versão / Data | TRAIN-ONB-02 · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 | Perfil | Todos · Nível: introdutório · Carga: 45 min |
 | Pré-requisito | TRAIN-ONB-01 |
 | Referência completa | [Glossário oficial](../../glossario/GLOSSARIO.md) |

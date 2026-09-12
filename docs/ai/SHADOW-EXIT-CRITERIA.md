@@ -1,4 +1,4 @@
-# SHADOW-EXIT-CRITERIA.md — Critérios Numéricos de Saída do Shadow (Missão 007, Etapa 7)
+# Critérios Numéricos de Saída do Shadow
 
 > **CRITÉRIOS DEFINIDOS, NENHUMA AUTONOMIA ALTERADA.** Resolve PD-09 (Missão 002/003, nunca antes
 > quantificado: "período de calendário e taxa de concordância mínima para sair da Fase Shadow") e

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Código / Versão / Data** | TRAIN-JOR-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003 — ver changelog) |
+| **Código / Versão / Data** | TRAIN-JOR-OPS · 1.1.0 · 28/08/2026 (correção ACAD-CONT-001/002/003) |
 | **Perfis** | coordenacao (executa) · enfermagem (PAD/Reabilitação) · admin |
 | **Trilha** | TRAIN-OPS (01–07) + TRAIN-ASS · Simulação [SIM-A](../simulacoes/SIM-A_novo_cliente.md)/[SIM-B](../simulacoes/SIM-B_cobertura_falta.md) |
 | **Regra de ouro (vale para TODA a jornada)** | **1 plantão = Cuidadora + Data + Turno.** O registro `atendimento` é "1 paciente × 1 dia" com até 2 turnos. Vários pacientes atendidos pela mesma cuidadora no mesmo dia/turno continuam sendo 1 plantão da cuidadora. Nunca conte plantões por registros de paciente |

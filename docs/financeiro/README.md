@@ -1,3 +1,4 @@
+# Financeiro
 
 ## Objetivo
 
@@ -5,19 +6,16 @@ Motor financeiro, competências, faturamento e pagamento.
 
 ## Arquitetura
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — documento mestre. Funde, em seções `##`: o motor
+- [ARCHITECTURE.md](ARCHITECTURE.md) — documento mestre. Reúne, em seções `##`: o motor
  de cálculo `FinancialEngine` (implementado), a proposta original de reestruturação do
- financeiro, a matriz de regras de cobrança/pagamento (5 dimensões) e a arquitetura
- definitiva do módulo de Competências. Também referencia, em `anexos/`, o histórico de
- implementação fase a fase (EPIC-FIN-002 a 004, EPIC-COMP-001, TASK-FIN-021 a 026) e as
- especificações curtas dos documentos financeiros gerados (Fatura, Recibo, Relatório
- Financeiro).
+ financeiro, a matriz de regras de cobrança/pagamento (5 dimensões), a arquitetura
+ definitiva do módulo de Competências e o resumo das fases em que essa arquitetura foi
+ implementada.
 
 ## Fluxos
 
-- [WORKFLOW.md](WORKFLOW.md) — documento mestre. Funde BPS-006 (Faturamento) e BPS-007
+- [WORKFLOW.md](WORKFLOW.md) — documento mestre. Reúne BPS-006 (Faturamento) e BPS-007
  (Pagamento), os dois processos que juntos formam o ciclo financeiro completo.
- — detalhe da migração do Fluxo de Caixa para o modelo de Competências.
 
 ## Documentação Oficial
 
@@ -26,10 +24,10 @@ Motor financeiro, competências, faturamento e pagamento.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — arquitetura do financeiro (motor de cálculo,
  proposta original, matriz de regras, arquitetura definitiva de Competências).
 - [WORKFLOW.md](WORKFLOW.md) — workflows de Faturamento (BPS-006) e Pagamento (BPS-007).
- `MVP_FINANCEIRO.md`, mesmo conteúdo).
 
-**Anexos (14)** — material de referência/detalhe, não alterado, referenciado pelos
-documentos mestre acima: ver [`anexos/`](anexos/).
+**Anexos (2)** — especificações dos documentos financeiros gerados, referenciadas pelos
+documentos mestre acima: [`anexos/FATURA.md`](anexos/FATURA.md) e
+[`anexos/RECIBO.md`](anexos/RECIBO.md).
 
 ## BPS
 

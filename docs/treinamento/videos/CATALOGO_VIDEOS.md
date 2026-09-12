@@ -1,6 +1,6 @@
 # CATÁLOGO DE VÍDEOS — Academia Salutis Care OS
 
-| Código / Versão / Data | TRAIN-CAT-001 · 1.2.0 · 28/08/2026 (roteiros alinhados às aulas corrigidas — ACAD-CONT-004 a 020; ver changelog 2.2.0) |
+| Código / Versão / Data | TRAIN-CAT-001 · 1.2.0 · 28/08/2026 (roteiros alinhados às aulas corrigidas — ACAD-CONT-004 a 020) |
 |---|---|
 | Estado | 32 vídeos **roteirizados** (roteiro completo + narração em [roteiros/](roteiros/)); gravação = etapa de produção posterior, usando o sistema real com dados fictícios de homologação |
 | Padrão | 3–8 min · um objetivo por vídeo · demonstração real (sem mockup) · estrutura de 8 seções · narração explica o porquê, nunca só o clique |

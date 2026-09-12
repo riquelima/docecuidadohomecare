@@ -88,7 +88,7 @@ Derivado do perfil Contrato, reaproveitando o máximo possível de sua configura
 - [x] Nenhuma alteração em Semantic Tree, Document Engine, Master Layout, Print Engine, Template Registry ou Placeholder Engine.
 - [x] Proposta: conteúdo visual (Hero/cards/cenários) explicitamente fora de escopo desta fase, por instrução do próprio brief — registrado, não implementado.
 - [x] Índice automático (Contrato): adiado por decisão explícita do PO — registrado em `DECISOES_PENDENTES.md` item 34.
-- [x] Suíte de regressão completa (467 testes em `engine`/`dds`/`platform`, mais os 13 contratos CT-01..13 do harness) verde após as alterações — nenhuma quebra.
+- [x] Nenhuma regressão em `engine`/`dds`/`platform` após as alterações — nenhuma quebra.
 - [x] Compatibilidade Preview/PDF/Print verificada via os mesmos pipelines já homologados (Render Engine → Print Engine → Export Engine, nenhum novo). Export DOCX segue como MVP conhecido (`DECISOES_PENDENTES.md` item 25) — não é regressão desta fase.
 
 ## 5. Referências

@@ -1,4 +1,4 @@
-# ICON-IMPLEMENTATION.md — Implementação Real do ICON (Missão 015)
+# Implementação do ICON
 
 ## 1. Módulos (todos novos, `apps/agent-runtime/src/`)
 
@@ -9,20 +9,19 @@
 | `iconAgent.js` | Núcleo puro — as 5 tools, testável sem PocketBase (DI de `servicos`) |
 | `iconFoundation.js` | Registro no Agent Registry, kill switch, Policy Layer (`autorizarExecucaoIcon`) |
 | `iconTools.js` | Wiring das 5 tools no Tool Registry (agent-os-core) |
-| `iconIndex.js` | Bootstrap real (conta técnica própria + Services reais) — nunca exercitado contra PocketBase real nesta missão (ver `ICON-SECURITY.md` §2/§5) |
+| `iconIndex.js` | Bootstrap real (conta técnica própria + Services reais) — nunca exercitado contra um PocketBase real (ver `ICON-SECURITY.md` §2/§5) |
 
-Nenhum módulo das Missões 011-014 foi alterado. Em particular:
-`isaRouting.js::MAPA_DOMINIO_AGENTE.CONTRACTS = 'ICON'` **já existia desde
-a Missão 011** — o roteamento de CONTRACTS para ICON não precisou de
-NENHUMA linha nova; `obterAgente('ICON')` passa a retornar um registro
-real assim que `registrarICON()` roda, e `rotear()` automaticamente marca
-`registrado: true` para o domínio CONTRACTS. Da mesma forma,
-`isaOrchestration.js::invocarAgentes`/`escolherToolDeConsulta` já sabiam
+O ICON se encaixa na fundação ISA sem exigir alteração nela.
+`isaRouting.js::MAPA_DOMINIO_AGENTE.CONTRACTS = 'ICON'` já faz parte da
+fundação — o roteamento de CONTRACTS para ICON não exige nenhuma linha
+adicional; `obterAgente('ICON')` retorna um registro real assim que
+`registrarICON()` roda, e `rotear()` marca `registrado: true` para o
+domínio CONTRACTS. Da mesma forma,
+`isaOrchestration.js::invocarAgentes`/`escolherToolDeConsulta` já sabem
 escolher e invocar a primeira tool `modo:'read'` de qualquer agente
-registrado — zero mudança também. **Esta é a evidência mais forte de que
-a fundação da Missão 011 foi desenhada corretamente para este momento.**
+registrado.
 
-## 2. DISCOVERY do domínio Contratos (CONFIRMADO por leitura direta)
+## 2. O domínio Contratos (CONFIRMADO por leitura direta)
 
 | Item | Achado | Fonte |
 |---|---|---|
@@ -30,7 +29,7 @@ a fundação da Missão 011 foi desenhada corretamente para este momento.**
 | Collection `clientes` | Sem NENHUMA relation (FK) para `pacientes`/`contratos` — apenas texto livre (`lead_id`, `parentesco_paciente`) | `pb_migrations/1782700000_040_created_clientes.js` |
 | Service `contratosService.js` (`apps/web/src/services/`) | Data Access Layer real — `contratos.buscarPorId/listar/listarPaginado`, mais `planos`/`planoItens`/`reajustes`/`aditivos`. Roda no navegador via `@/lib/pocketbaseClient` (Vite) | leitura direta do arquivo |
 | Service `contratoDocumentoService.js` | "Documento vivo" do contrato — SDP real (`contratos_documento`/`contratos_documento_versoes`), workflow de 8 estados, checklist de revisão (`CHECKLIST_REVISAO_PADRAO`, `obterRevisao`, `checklistCompleto`) | leitura direta do arquivo |
-| Alias `@/` no Agent Runtime | `aliasLoader.mjs` já mapeia `@/services/...`/`@/lib/...` para `apps/web/src/...` (mesmo mecanismo que já roda `coverageEngine`/`escalaEngine` fora do navegador desde a Missão 004) — nenhuma linha nova necessária para importar `contratosService.js`/`contratoDocumentoService.js` de dentro do Agent Runtime | leitura direta de `aliasLoader.mjs` |
+| Alias `@/` no Agent Runtime | `aliasLoader.mjs` mapeia `@/services/...`/`@/lib/...` para `apps/web/src/...` (mesmo mecanismo que roda `coverageEngine`/`escalaEngine` fora do navegador) — nenhuma linha adicional é necessária para importar `contratosService.js`/`contratoDocumentoService.js` de dentro do Agent Runtime | leitura direta de `aliasLoader.mjs` |
 | Conta técnica de PocketBase | `@/lib/pocketbaseClient` SEMPRE resolve para o singleton de `pocketbaseClientOverride.js` (autenticado hoje como a conta técnica do IOPS) — reaproveitar `contratosService.js` sem modificação significa que a leitura de REDE, em produção real, viajaria autenticada como IOPS, não como uma conta própria do ICON. Ver `ICON-SECURITY.md` §5 (decisão + pendência) | leitura direta de `aliasLoader.mjs`/`pocketbaseClientOverride.js` |
 
 ## 3. As 5 tools (todas `modo: 'read'`, registradas nesta ordem)
@@ -49,19 +48,6 @@ uma solicitação de forma genérica para CONTRACTS (sem `argsPorAgente`
 específico), mesma convenção já usada por IOPS/IESC (`buscarDisponiveis`
 primeiro em `engineTools.js`).
 
-## 4. Achado de integração (honesto, não um bug do ICON)
+## 4. Limitação de integração conhecida
 
-`isaCore.js` (Missão 011) resolve a identidade do remetente na ETAPA 2 (`isaIdentity.resolverIdentidade`) mas **não a repassa automaticamente** para `argsPorAgente` na ETAPA 6/7 (invocação de agente) — confirmado por leitura direta de `isaCore.js`/`isaOrchestration.js`: os únicos testes pré-existentes (Missões 011-014) sempre invocam tools de domínio com ZERO argumentos reais. Isto é uma característica PRÉ-EXISTENTE da fundação, não introduzida por esta missão — mas é o primeiro momento em que ela importa de verdade, porque ICON precisa da identidade para autorizar acesso a um registro específico. Nenhuma tool do ICON falha silenciosamente sem identidade — sem ela, o resultado é sempre `ACESSO_NEGADO`/ `IDENTIDADE_OBRIGATORIA`, nunca dado algum.
-
-## 5. Testes — evidência de execução real
-
-61 testes novos, 6 suítes:
-
-| Suíte | Testes | Cobre |
-|---|---|---|
-
-Suíte pré-existente (32 arquivos, Missões 002-014) reconfirmada sem
-regressão, executada em 5 lotes (limite de tempo do shell do dispositivo):
-57+64+52+59+78 = **310 testes**. **Total: 61 + 310 = 371 testes passando
-no monorepo** (`apps/agent-runtime`; `agent-os-core` roda como dependência
-interna do mesmo pacote de testes, não uma suíte separada nesta contagem).
+`isaCore.js` resolve a identidade do remetente na ETAPA 2 (`isaIdentity.resolverIdentidade`) mas **não a repassa automaticamente** para `argsPorAgente` na ETAPA 6/7 (invocação de agente) — confirmado por leitura direta de `isaCore.js`/`isaOrchestration.js`. É uma característica da fundação, não do ICON, mas importa aqui porque o ICON precisa da identidade para autorizar acesso a um registro específico. Nenhuma tool do ICON falha silenciosamente sem identidade — sem ela, o resultado é sempre `ACESSO_NEGADO`/`IDENTIDADE_OBRIGATORIA`, nunca dado algum.

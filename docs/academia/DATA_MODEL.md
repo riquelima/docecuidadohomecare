@@ -45,7 +45,7 @@ Convenções comuns às 6 coleções:
 
 ## 2. `academia_matriculas`
 
-**ID interno:** `pbc_acad_matriculas` · **Migration:** 212
+**ID interno:** `pbc_acad_matriculas` · **Migration:** 228
 
 Uma linha por (usuário, trilha). É o vínculo formal do colaborador com uma
 trilha — a "Minha Trilha" do aluno e o que a certificação consulta.
@@ -94,7 +94,7 @@ existe, está correta, e o caminho de escrita ainda não foi ligado.
 
 ## 3. `academia_progresso`
 
-**ID interno:** `pbc_acad_progresso` · **Migration:** 212
+**ID interno:** `pbc_acad_progresso` · **Migration:** 228
 
 Uma linha por (usuário, conteúdo). É a coleção mais movimentada do módulo: um
 aluno tem no máximo ~102 registros (uma por aula), mais os exercícios que
@@ -141,7 +141,7 @@ equipe. Ficando aqui, sobrevive a refresh, a troca de dispositivo e a nova sess�
 
 ## 4. `academia_avaliacao_tentativas`
 
-**ID interno:** `pbc_acad_tentativas` · **Migration:** 212
+**ID interno:** `pbc_acad_tentativas` · **Migration:** 228
 
 Histórico **imutável** de tentativas: cada tentativa é uma linha nova, nunca uma
 sobrescrita da anterior — mesmo princípio de `historico_pagamentos` e dos
@@ -187,7 +187,7 @@ alguém precisar "refazer" uma tentativa, o caminho correto é uma nova tentativ
 
 ## 5. `academia_certificados`
 
-**ID interno:** `pbc_acad_certificados` · **Migration:** 212
+**ID interno:** `pbc_acad_certificados` · **Migration:** 228
 
 Emitido apenas quando o `certificationEngine` confirma elegibilidade: trilha
 concluída + avaliação(ões) aprovada(s) + exercícios obrigatórios registrados.
@@ -250,7 +250,7 @@ a trilha foi cumprida; o que muda é o rótulo.
 
 ## 6. `academia_assets`
 
-**ID interno:** `pbc_acad_assets` · **Migration:** 213
+**ID interno:** `pbc_acad_assets` · **Migration:** 229
 
 Vídeo e material de apoio: **metadados no banco, binário no storage**
 (ADR-ACAD-003).
@@ -298,7 +298,7 @@ player quebrado.
 
 ## 7. `academia_conteudo_status`
 
-**ID interno:** `pbc_acad_cont_status` · **Migration:** 213
+**ID interno:** `pbc_acad_cont_status` · **Migration:** 229
 
 Guarda **apenas o estado** de cada `conteudo_id` do catálogo — nunca o conteúdo em
 si. É o override que permite publicar, despublicar, arquivar e marcar como
@@ -422,7 +422,7 @@ questão, alternativa, gabarito ou exercício. Nada disso é tabela.
 | 9 trilhas (currículo por perfil) | `lib/academy/catalog/trilhas.js` |
 | 32 cursos e sua estrutura de módulos | `lib/academy/catalog/cursos/*.js` |
 | 102 aulas, com seus blocos de conteúdo tipados | idem |
-| 9 avaliações, 82 questões, alternativas e **gabarito** | `lib/academy/catalog/avaliacoes.js` |
+| 9 avaliações, 84 questões, alternativas e **gabarito** | `lib/academy/catalog/avaliacoes.js` |
 | 26 exercícios, com tarefas e critérios | `lib/academy/catalog/exercicios.js` |
 | 38 Feature IDs e o mapeamento para rotas | `lib/academy/featureRegistry.js` |
 | Notas mínimas e limite de tentativas por avaliação | nós `avaliacao()` do catálogo |
@@ -462,4 +462,4 @@ Nenhuma das 6 coleções guarda, referencia ou consulta paciente, contrato, plan
 prontuário ou profissional assistido. O único dado pessoal aqui é o do
 **colaborador em treinamento**: `usuario_id`, e — no certificado — `usuario_nome`
 e `perfil` congelados no momento da emissão. A política que sustenta isso está em
-[GOVERNANCA.md](GOVERNANCA.md) §5.
+[GOVERNANCA.md](GOVERNANCA.md) §6.

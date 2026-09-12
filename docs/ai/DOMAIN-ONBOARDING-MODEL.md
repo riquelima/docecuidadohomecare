@@ -1,4 +1,4 @@
-# Domain Onboarding Model — Missão 047
+# Domain Onboarding Model
 
 > Processo padronizado e reutilizável para incorporar qualquer novo domínio de negócio (ou nova
 > capability dentro de um domínio já existente) à fundação ISA/IRMA. Não é um documento teórico:
@@ -91,7 +91,7 @@ onboarding — é uma decisão de produto futura e separada, com seu próprio ga
 Toda capability de escrita usa `domainWriteIdempotency.js::construirIdempotencyKeyEscrita` (a
 mesma função para qualquer domínio, nunca uma chave própria por agente) — este mecanismo só existe
 desde a Missão 041 (Frente A) e foi identificado, antes disso, como o gap bloqueador nº1 para
-qualquer escrita real (`ISA-MASTER-ROADMAP.md`, Missão 040). Capability somente leitura: não se
+qualquer escrita real. Capability somente leitura: não se
 aplica, declarar explicitamente.
 
 ### 10. AUDIT

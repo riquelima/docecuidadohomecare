@@ -14,7 +14,7 @@ A Wave 1 migrou duas telas do ERP para o Design System e, ao fazê-lo, encontrou
 quatro lacunas. Nenhuma delas veio de revisão de especificação: todas apareceram
 porque alguém tentou usar o sistema numa tela real e ele não cobriu o caso.
 
-Esta fase não continua a migração. Ela fecha o que a migração abriu — e só isso.
+Este ADR não continua a migração. Ele fecha o que a migração abriu — e só isso.
 As decisões abaixo estão numeradas em continuidade a D37.
 
 ---
@@ -30,8 +30,8 @@ vigente, ativo, pago, aprovado.
 
 Mapear categoria em tom produziria afirmações falsas. `Badge tone="critical"`
 sobre o grupo "Financeiro" diz *este grupo está em estado crítico*. Não está —
-ele só é o grupo Financeiro. Foi por isso que a Wave 1 deixou esses badges em
-legado, e a decisão está registrada no próprio arquivo.
+ele só é o grupo Financeiro. Foi por isso que esses badges ficaram em
+legado.
 
 ### A decisão
 
@@ -64,8 +64,8 @@ excede oito e diz o que fazer: **agrupar categorias**, não criar o nono degrau.
 O modo white-label deriva a paleta de `--ds-brand-primary`. Oito matizes
 distinguíveis **não podem** ser derivados de uma cor só sem colapsar a distinção
 que é todo o propósito da escala. A escala categórica, portanto, não entra no
-bloco derivado nem no alcance do Theme Global — e isso está travado por
-contrato, com a justificativa escrita no próprio teste.
+bloco derivado nem no alcance do Theme Global — é decisão de fundação, não
+algo que o editor de tema alcance.
 
 Cada par continua sobrescritível individualmente. A saída existe; ela só não é
 o editor de tema.
@@ -98,9 +98,9 @@ D37 fechou o vocabulário em `tone` × `state` × `signal` e escreveu: *nenhuma
 quarta sem ADR*. Este é o ADR. `category` entra pelo caminho previsto, e é a
 única das quatro que **classifica** em vez de qualificar.
 
-CT-DS-03 passa a exigir que os vocabulários de `tone` e `category` não tenham
-nenhum termo em comum. Se algum dia tiverem, "o que significa" e "a que grupo
-pertence" voltaram a ser a mesma pergunta — e o build quebra.
+Os vocabulários de `tone` e `category` não podem ter nenhum termo em comum. Se
+algum dia tiverem, "o que significa" e "a que grupo pertence" voltaram a ser a
+mesma pergunta.
 
 ---
 
@@ -126,16 +126,14 @@ com description duas linhas, altura própria ← forma nova
 ### Por que isto não viola a anatomia congelada
 
 A faixa de 36 continua sendo a anatomia do cabeçalho **simples**. Nada nela
-mudou: sem `description`, a marcação e as classes são as de antes, byte a byte —
-verificado por teste, não por inspeção.
+mudou: sem `description`, a marcação e as classes são as de antes, byte a byte.
 
 As duas formas são **alternativas e nunca se compõem**. Altura fixa e padding
-vertical jamais aparecem na mesma string de classes, o que mantém o CT-DS-02
-satisfeito por construção e torna a retrocompatibilidade uma propriedade do
-código, não uma promessa.
+vertical jamais aparecem na mesma string de classes, o que torna a
+retrocompatibilidade uma propriedade do código, não uma promessa.
 
 `InfoCard` **não muda**: sua `description` continua no corpo. Alterá-lo
-repintaria telas existentes, e a Fase 6.0 não migra nem altera tela.
+repintaria telas existentes, e este ADR não migra nem altera tela.
 
 Registrado como emenda [E-04](../anexos/EMENDAS_FUNDACAO.md#e-04).
 
@@ -192,13 +190,13 @@ existe.
 
 O âmbar era hesitação do legado diante de uma ação destrutiva, não um papel
 ausente no sistema. O Design System, ao não oferecer o meio-termo, força a
-classificação correta. A recomendação para a Wave 2 é usar `danger` ali — e
+classificação correta. A recomendação é usar `danger` ali — e
 essa recomendação vale mais que a variante que não foi criada.
 
-### Travado por contrato
+### A regra que decorre
 
-CT-DS-03 passa a verificar que nenhum termo de `DS_TONES` aparece em
-`DS_BUTTON_VARIANTS`. A decisão deixou de depender de quem se lembra dela.
+Nenhum termo de `DS_TONES` pode aparecer em `DS_BUTTON_VARIANTS`: tom semântico
+e variante de botão são vocabulários separados, e continuam separados.
 
 ---
 
@@ -228,15 +226,15 @@ Implementado, com três restrições que preservam o Cap. 14:
  tipografia do badge move os dois juntos.
 
 O `gap` entrou na classe base e é inerte sem ícone: badge de um filho só
-renderiza exatamente como antes, o que o snapshot de DOM confirma.
+renderiza exatamente como antes.
 
 ---
 
 ## Consequências
 
 **Ganho.** As quatro lacunas que a Wave 1 mediu estão fechadas ou decididas com
-justificativa. Duas viraram capacidade nova; duas viraram decisão registrada e
-travada por contrato — que, para um sistema de design, vale o mesmo.
+justificativa. Duas viraram capacidade nova; duas viraram decisão registrada —
+que, para um sistema de design, vale o mesmo.
 
 **Custo.** A família Badges tem cinco formas em vez de quatro, e o vocabulário
 de qualificação tem quatro props em vez de três. Ambos os números estão
@@ -254,8 +252,7 @@ de token à mão. É o preço de manter os grupos distinguíveis, e é reversív
 
 - `apps/web/src/design-system/vocabulary.js` (`DS_QUALIFIERS`, `DS_QUALIFIER_PROPS`) —
  vocabulário fechado como parte da API pública congelada.
-- — importa
- `DS_QUALIFIERS`/`DS_QUALIFIER_PROPS` diretamente de `vocabulary.js`.
+- `apps/web/src/design-system/index.js` — reexporta
+ `DS_QUALIFIERS`/`DS_QUALIFIER_PROPS` a partir de `vocabulary.js`.
 - `apps/web/src/design-system/primitives/Badge/Badge.jsx` (D32) — badge é sempre
  um-por-linha e nunca comunica status só por cor.
-- — consumidor citado como origem do achado (D38).

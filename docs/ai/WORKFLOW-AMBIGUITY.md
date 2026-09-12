@@ -1,4 +1,4 @@
-# WORKFLOW-AMBIGUITY.md — Missão 022 (Workflow Decision Engine, PD-50)
+# Workflow Ambiguity
 
 > Enunciado secão 6: "quando houver mais de UMA alternativa relevante →
 > NEEDS_CLARIFICATION. Registrar candidatas, motivo, score/ranking,

@@ -1,8 +1,6 @@
 # Design Doc — Checkbox (Família 11)
 
 **Status:** Construído · 2026-07-29
-**Fase:** Data Entry Avançado (construção) — terceira das cinco peças
-(DatePicker ✅, CurrencyInput ✅, **Checkbox**, Radio, Switch)
 **Decisão de arquitetura:** [ADR-DS-010](../adrs/ADR_DS_010_CONTROLES_NATIVOS_SEM_RADIX.md)
 
 ## 1. Problema
@@ -36,8 +34,6 @@ nada, só decide não usá-la na construção nova.
  mesma precedência que `classesDoDia` (DatePicker) já usa: uma única
  classe resolvida por estado;
 - `Checkbox.types.d.ts`, `index.js`, `Checkbox.docs.md`;
-- `__visual__/Checkbox.matrix.jsx` — desmarcado/marcado/indeterminado,
- desabilitado (marcado e desmarcado), com rótulo pareado;
 - 7 tokens novos de camada 3 (`--ds-checkbox-*`) — nenhum tom novo (os
  quatro tokens de cor apontam para `--ds-border-control`,
  `--ds-brand-primary`, `--ds-text-color-inverse`, já existentes), dois
@@ -61,22 +57,8 @@ zero (`elemento.indeterminate = checked === 'indeterminate'`, um `useEffect`
 de uma linha) — diferente de construir algo especulativo, é aproveitar uma
 capacidade que o HTML já dá de graça.
 
-## 6. Testes adicionados
+## 6. Pendências
 
-Ver seção 3.
-
-## 7. Validação
-
-- **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
- históricas + 4 artefato do sandbox), zero regressão;
-- **Build:** sucesso;
-- `Checkbox` não tem `__browser__` spec própria — mesmo status de `Empty`/`Skeleton`/`Alert`/`DatePicker`/`CurrencyInput`.
-
-## 8. Pendências
-
-- Migração dos 10 arquivos legados — adiada para a fase consolidada já
- combinada;
-- `Radio` e `Switch` (próximas peças) enfrentam a mesma pergunta
- Radix-vs-nativo que este ADR respondeu para `Checkbox` — cada um decide
- no seu próprio Design Doc, aplicando o mesmo raciocínio-padrão.
+- Migração dos 10 arquivos que ainda usam `components/ui/checkbox.jsx`;
+- `Radio` e `Switch` enfrentam a mesma pergunta Radix-vs-nativo que a
+ ADR-DS-010 respondeu para `Checkbox`, e a respondem da mesma forma.

@@ -1,14 +1,14 @@
-# CONTEXT-FOUNDATION.md — Especificação da Estrutura de Contexto (Missão 005)
+# Especificação da Estrutura de Contexto
 
 > **IMPLEMENTADO** (estrutura documental completa, `docs/ai/context/`). Este arquivo é a
 > especificação do mecanismo; o conteúdo em si vive em `context/` e não é duplicado aqui.
 
 ## 1. Problema que resolve
 
-Antes desta missão, o contexto que um agente (ou um IRMA humano) precisaria para operar estava
-espalhado por ~20 documentos de `docs/ai/*.md` sem uma ordem de leitura ou hierarquia de herança
-explícita — cada novo agente exigiria releitura completa de todos eles para separar "regra geral"
-de "regra específica do meu domínio". Isso não escala com o número de agentes.
+Sem esta estrutura, o contexto que um agente (ou um IRMA humano) precisa para operar fica
+espalhado por dezenas de documentos de `docs/ai/*.md`, sem ordem de leitura nem hierarquia de
+herança explícita — cada novo agente exigiria releitura completa de todos eles para separar "regra
+geral" de "regra específica do meu domínio". Isso não escala com o número de agentes.
 
 ## 2. Estrutura
 
@@ -27,7 +27,7 @@ que processe texto), não um sistema de resolução automática de herança em t
 leitor de `IOPS.md` precisa seguir manualmente a cadeia até `ISA.md`/`IRMA.md` para ter o contexto
 completo — não há "merge" automático de campos. Formalizar isso como resolução automática (ex.: um
 serviço que resolve `AGENT.escopo_efetivo = merge(escopo_proprio, escopo_herdado)`) é candidato a
-trabalho de missão futura, não desta.
+trabalho futuro.
 
 ## 4. Regra de fonte única
 
@@ -38,11 +38,13 @@ fonte de verdade (não existe em nenhum outro lugar de forma consolidada).
 
 ## 5. Convenção CONFIRMADO/INFERIDO/PENDENTE
 
-Idêntica à de `MAPA.md` desde a Missão 002, aplicada em todos os arquivos de `context/`.
+Todo fato registrado em `context/` é marcado como **CONFIRMADO** (verificado por leitura direta de
+código real), **INFERIDO** (deduzido do que existe, mas não verificado ponto a ponto) ou
+**PENDENTE** (ainda não resolvido). A convenção vale para todos os arquivos de `context/`.
 
 ## 6. Como estender
 
 Novo domínio → um arquivo em `DOMAINS/`. Novo agente → um arquivo em `AGENTS/` com `Herda de`
 apontando para o pai correto na topologia (ver `AGENT-TOPOLOGY.md`). Nova regra de governança global
-→ `GOVERNANCE/README.md` (nunca duplicada em cada agente). Nova missão concluída → uma seção em
+→ `GOVERNANCE/README.md` (nunca duplicada em cada agente). Marco concluído → uma seção em
 `HISTORY/README.md`.

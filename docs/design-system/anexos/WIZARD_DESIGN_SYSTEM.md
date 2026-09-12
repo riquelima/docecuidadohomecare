@@ -1,13 +1,12 @@
-# WIZARD_DESIGN_SYSTEM.md — Padrão Oficial de Wizards do Salutis Care OS
+# Padrão Oficial de Wizards do Salutis Care OS
 
-> Sprint "Refatoração e Padronização do Sistema de Wizards — Módulo Leads"
-> (2026-07-14). Fase de **arquitetura e redesenho** — nenhum código foi
-> alterado por este documento. Implementação depende de aprovação explícita
-> (ver §9 e a resposta em chat que acompanha este documento).
+> Documento de **arquitetura e redesenho** do sistema de Wizards
+> (2026-07-14) — registra o padrão, não a implementação dele.
 >
-> Decisões formalizadas a partir daqui: `ADR-011` (WizardLayout como padrão
-> oficial) e `DEC-007` (adiamento da modelagem Pessoa/papéis). Ver
-> `ADR_INDEX.md`.
+> Decisões formalizadas a partir daqui:
+> [`ADR-011`](../adrs/ADR-011-Wizard-Layout-Padrao-Oficial.md) (WizardLayout
+> como padrão oficial) e `DEC-007` (adiamento da modelagem Pessoa/papéis).
+> Ver [`ADR_INDEX.md`](../ADR_INDEX.md).
 
 ---
 
@@ -215,8 +214,8 @@ Paciente, Responsável, Financeiro, Solicitante).
 
 ### 5.2 O que a arquitetura já decide sobre isso (evidência, não opinião)
 
-Levantei o `ADR_INDEX.md` e `DOMAIN_MODEL_CRM.md` — esta área já tem
-decisões formais e explícitas, tomadas com deliberação (não por omissão):
+Esta área já tem decisões formais e explícitas, tomadas com deliberação
+(não por omissão):
 
 - **ADR-D027 — Princípio da Fonte Oficial Única**: nenhuma informação pode
  ter duas Fontes Oficiais; cópias são Snapshots explícitos, nunca uma
@@ -235,8 +234,8 @@ decisões formais e explícitas, tomadas com deliberação (não por omissão):
 - **ADR-D028 — governança**: nenhuma nova collection pode ser criada sem
  EPIC de arquitetura previamente aprovada.
 - **Já existe planejamento formal para "papéis"**, só que com escopo mais
- estreito e deliberadamente adiado: `DOMAIN_MODEL_CRM.md` já prevê uma
- futura collection `relacionamentos` (`entity_a`, `entity_b`, `tipo`,
+ estreito e deliberadamente adiado: o modelo de domínio do CRM já prevê
+ uma futura collection `relacionamentos` (`entity_a`, `entity_b`, `tipo`,
  `papel_a`, `papel_b`) para estruturar parentesco — hoje resolvido por um
  campo texto solto (`parentesco_cliente` em `pacientes`).
 
@@ -269,9 +268,9 @@ Etapa 1, que consulta por CPF/telefone/nome nas collections já existentes
 usuário confirma ou edita, e o valor salvo continua sendo o Snapshot normal
 do Lead, exatamente como hoje. Resolve a redigitação (o problema real citado
 no pedido) sem criar relação, sem nova collection, sem tocar em nenhum ADR
-existente. A collection `relacionamentos` já prevista em
-`DOMAIN_MODEL_CRM.md` continua sendo o caminho correto para parentesco
-estruturado no futuro — mas como EPIC própria, não dentro desta.
+existente. A collection `relacionamentos` já prevista no modelo de domínio
+do CRM continua sendo o caminho correto para parentesco estruturado no
+futuro — mas como trabalho próprio, não dentro deste padrão.
 
 ---
 
@@ -315,7 +314,7 @@ modal) e não precisam de migração agora. Ficam catalogados aqui como
 candidatos a usar `WizardLayout` no dia em que crescerem o suficiente para
 precisar de múltiplos passos — não antes.
 
-**Somente documentado nesta rodada, não implementado**: migração de
+**Documentado, não implementado**: a migração de
 `PacienteFormModal.jsx`/`VisitaTecnicaWizard.jsx` para o novo padrão.
 
 ---
@@ -418,14 +417,14 @@ reorganização de front-end sobre os campos que já existem.
 | Reimplementar do zero? | Não — generalizar o `VisitaTecnicaWizard` já existente |
 | Mexer no `BaseModal` para todo mundo? | Não — nova prop opt-in `fixedHeight`, default preserva comportamento atual |
 | Criar entidade `Pessoa` com papéis agora? | Não — impacto alto, contraria ADR-D021/D027/D028; solução intermediária: busca "já é conhecido?" sem nova collection |
-| Quantos módulos migram nesta EPIC? | 1 (Leads) — os demais (Contratos/Propostas/Plano/Financeiro/Usuários) não são wizards hoje; `PacienteFormModal` fica documentado como próximo candidato |
+| Quantos módulos migram de imediato? | 1 (Leads) — os demais (Contratos/Propostas/Plano/Financeiro/Usuários) não são wizards hoje; `PacienteFormModal` fica documentado como próximo candidato |
 | Precisa de migration de banco? | Não |
 
 ---
 
 ## Fase 2 — Decomposição, evolução e segundo consumidor real (2026-07-14)
 
-Resumo (detalhe completo no histórico de commits/chat da sprint, não duplicado aqui):
+Resumo (o detalhe completo está no histórico de commits):
 
 - `WizardLayout.jsx` (arquivo único da Fase 1) foi decomposto em
  `components/wizard/*`: `WizardHeader`, `WizardProgress`, `WizardNavigation`,
@@ -484,7 +483,7 @@ Resumo (detalhe completo no histórico de commits/chat da sprint, não duplicado
 
 ### 3. Arquitetura aprovada (resultado da análise crítica)
 
-**Nenhuma das 9 abstrações entra nesta fase.** A única mudança de código é
+**Nenhuma das 9 abstrações entra.** A única mudança de código é
 consolidar a prop redundante `disabled`+`loading` → `busy` no
 `WizardFooter`/`WizardLayout` (achado #9, zero mudança de comportamento) e
 esclarecer via JSDoc a semântica de `isOpen` no `variant="fullscreen"`
@@ -547,37 +546,19 @@ flowchart TD
 ```
 
 Diagramas de **lifecycle**, **registry** e **event bus** não foram
-produzidos — nenhum dos três existe (decisão desta fase foi justamente
-adiá-los); um diagrama de algo que não existe seria documentação
-especulativa, o que este mesmo processo de análise crítica recomenda evitar.
+produzidos — nenhum dos três existe (a decisão foi justamente adiá-los); um
+diagrama de algo que não existe seria documentação especulativa, o que este
+mesmo processo de análise crítica recomenda evitar.
 
-### 4. Homologação real executada nesta fase
+### 4. Contrato de API preservado
 
-Diferente das Fases 1/2 (só análise/código), esta fase **executou** validação
-contra um PocketBase real, isolado (não o `pb_data` do ambiente do usuário —
-ver nota de segurança abaixo):
+A refatoração do Wizard não altera o contrato de API: o payload que
+`LeadFormModal.montarPayload` produz, cobrindo as 4 etapas (Pessoas, Local,
+Avaliação Assistencial, Comercial), continua sendo aceito pela collection
+`leads` como um usuário de papel `comercial`, sem privilégio de superusuário.
 
-- Copiado o binário `pocketbase` (Linux, v0.38.0) + as 192 migrations reais +
- `pb_hooks` para um diretório isolado e rodado `serve` contra um `pb_data`
- vazio — **as 192 migrations aplicaram com sucesso** (alguns avisos
- pré-existentes e não-fatais nas migrations 070/077/078/079/085, relacionados
- a seed de templates — não relacionados a Wizards, não investigados nesta
- fase por estarem fora de escopo).
-- Rodado contra essa instância — concluiu com
- sucesso (15 profissionais, 10 pacientes, 20 leads, 5 contratos, 140
- atendimentos, 77 plantões distintos — todos os mínimos exigidos pelo
- próprio script).
-- Autenticado como usuário comum (role `comercial`, não superusuário) e
- criado um Lead via API REST com o payload **exato** que
- `LeadFormModal.montarPayload` produz, cobrindo as 4 etapas do Wizard
- (Pessoas, Local, Avaliação Assistencial, Comercial) — **aceito pela
- collection `leads` real, todos os campos persistidos corretamente**,
- confirmando que a refatoração do Wizard não alterou o contrato de API.
-- Isso é uma limitação do ambiente de execução desta sessão, não do código ou dos testes.
-- **Nota de segurança**: deliberadamente **não** foi usado o `pb_data`
- montado do projeto do usuário para nenhum teste — ele parece ser uma base
- ativa (arquivos `.fuse_hidden*` recentes), e rodar um segundo processo
- PocketBase contra o mesmo diretório através de um mount de rede/FUSE
- arrisca corrupção (limitação conhecida do SQLite sobre filesystems de
- rede). Toda a homologação usou uma cópia isolada, em `/tmp`, descartada ao
- fim da sessão.
+**Nota operacional:** para conferir isso contra um PocketBase de verdade, use
+sempre uma cópia isolada do `pb_data`, nunca o diretório em uso — dois
+processos PocketBase sobre o mesmo diretório através de um mount de rede/FUSE
+arriscam corromper a base (limitação conhecida do SQLite sobre filesystems de
+rede).

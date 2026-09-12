@@ -12,7 +12,7 @@
 
 A Wave 2 classificou 146 telas do ERP por import. `Select` apareceu como o
 bloqueador isolado de **67 telas** — mais do que o dobro da segunda família.
-Esta fase existe para remover esse gargalo, e só isso.
+Este ADR existe para remover esse gargalo, e só isso.
 
 O roadmap previa `Select` para a Fase 10, *depois* da camada de overlay (Fase 9).
 A antecipação para a Fase 7 é a decisão que este ADR precisa justificar primeiro.
@@ -72,16 +72,15 @@ nenhum, seriam regressões de comunicação — exatamente o que o Cap. 4 combat
 O escopo condicionava: *"Searchable Select (se já previsto pela arquitetura)"*.
 Não está.
 
-O `ROADMAP_COMPONENT_LIBRARY.md` prevê **`Autocomplete`** como componente
-próprio, com `role="combobox"`, filtragem e `aria-activedescendant` — e o
-descreve como *"o componente com mais superfície de acessibilidade da
-biblioteca"*. O escopo desta fase, por sua vez, proíbe explicitamente
-`Autocomplete` e `Combobox`.
+O roadmap da biblioteca prevê **`Autocomplete`** como componente próprio, com
+`role="combobox"`, filtragem e `aria-activedescendant` — o componente com mais
+superfície de acessibilidade da biblioteca. O escopo desta família, por sua vez,
+exclui explicitamente `Autocomplete` e `Combobox`.
 
 Uma caixa de busca dentro do painel **é** a interação de combobox com outro
 nome. Implementá-la seria construir a família proibida sob rótulo diferente, e
 antecipar de novo — desta vez sem o gargalo medido que justificou a primeira
-antecipação. Fica registrada como pendência da Wave 3.
+antecipação. Fica registrada como pendência.
 
 ### Sobre `role="combobox"` no gatilho
 
@@ -111,8 +110,8 @@ Tudo na coluna "não" é família Overlay (Fase 9). Nada disso é necessário aq
 porque **um listbox ancorado no próprio campo não é uma camada — é um filho
 posicionado.**
 
-O hook não sai por `index.js` **nem** por `internal.js`, e CT-DS-03 falha se
-vazar. Quando a Fase 9 chegar, ela pode absorvê-lo ou descartá-lo; é pequeno o
+O hook não sai por `index.js` **nem** por `internal.js`, e não deve vazar.
+Quando a Fase 9 chegar, ela pode absorvê-lo ou descartá-lo; é pequeno o
 bastante para as duas coisas.
 
 **Limitação conhecida e aceita:** o painel abre sempre para baixo. Não há
@@ -159,7 +158,7 @@ resto, e nada é duplicado.
 ## D47 — Painel sem semântica implícita de lista
 
 Primeira implementação usava `<ul role="listbox">` com `<li role="option">` e
-`<li role="group">`. **O axe reprovou:** `role="group"` não é permitido em
+`<li role="group">`. **Isso é inválido:** `role="group"` não é permitido em
 `<li>` (`aria-allowed-role`).
 
 Trocado por `div` em todos os níveis do painel. Elemento sem semântica
@@ -172,33 +171,32 @@ exato, para não voltar.
 
 ---
 
-## D48 — CT-DS-02 aprende `cursor` (ampliação, nunca exceção)
+## D48 — `cursor` entra na regra de uma-classe-por-propriedade (ampliação, nunca exceção)
 
 A opção do Select emite `cursor-pointer` ou `cursor-not-allowed` conforme o
-estado. Enquanto o classificador do CT-DS-02 não conhecia `cursor`, as duas
-podiam sair juntas e quem venceria seria a ordem da folha de estilo — **a mesma
-falha da Fase 2, em outra propriedade.**
+estado. Enquanto `cursor` ficava fora da regra de uma classe por propriedade
+(G2), as duas podiam sair juntas e quem venceria seria a ordem da folha de
+estilo — **a mesma falha já vista em outras propriedades.**
 
 Seguindo D34 (*"toda correção de composição descoberta futuramente deverá
-resultar em ampliação desse contrato, nunca em exceção"*), o classificador
-passou a reconhecer `cursor-*`.
+resultar em ampliação desse contrato, nunca em exceção"*), `cursor-*` passou a
+valer sob a mesma regra.
 
-O contrato encontrou um defeito real durante esta fase: `OPCAO_BASE` carregava
+A ampliação expôs um defeito real: `OPCAO_BASE` carregava
 `text-ds-select-option-text` enquanto `classesDaOpcao` emitia
 `text-ds-select-option-selected-text` — duas cores no mesmo elemento, decididas
 pela folha. Corrigido antes de existir.
 
-### A regra de composição que o verificador sozinho não pegaria
+### A regra de composição que a regra geral sozinha não pega
 
 A opção tem **quatro** pistas disputando `background-color`: repouso, hover,
 ativa-por-teclado e selecionada. Duas delas coexistem de verdade — o ponteiro
 pode estar sobre uma opção enquanto o teclado mantém outra ativa.
 
-`hover:bg-*` e `bg-*` são namespaces diferentes, então o verificador **não**
-os acusaria. Mas a folha resolveria a favor do hover, e a opção ativa perderia
-a pista de teclado para o mouse. Por isso o hover é **emitido
-condicionalmente**, e há contrato — unitário e em navegador — travando a
-exclusão.
+`hover:bg-*` e `bg-*` são namespaces diferentes, então a regra de uma classe por
+propriedade **não** os separa. Mas a folha resolveria a favor do hover, e a opção
+ativa perderia a pista de teclado para o mouse. Por isso o hover é **emitido
+condicionalmente**: as duas pistas nunca saem juntas.
 
 ---
 
@@ -218,7 +216,7 @@ consciente e está registrado.
 
 **Pendências abertas.** `Autocomplete` (busca dentro do painel) e `Multi
 Select` continuam fora — famílias e fases próprias. Das 67 telas destravadas
-quanto a `Select`, a maioria tem outros bloqueadores; ver o relatório da fase.
+quanto a `Select`, a maioria tem outros bloqueadores.
 
 ---
 
@@ -227,8 +225,6 @@ quanto a `Select`, a maioria tem outros bloqueadores; ver o relatório da fase.
 - `apps/web/src/design-system/primitives/Select/Select.jsx`,
  `Select.classes.js`, `useListbox.js`.
 - `apps/web/src/design-system/overlay/useAnchoredPosition.js`.
--.
 
-A versão descartada também registrava que o bug de estabilidade do `Select` sob Fast
-Refresh (BT-001) foi corrigido em 31/07/2026 — corrigido no código, sem impacto nas
-decisões de arquitetura D42–D48 acima.
+O bug de estabilidade do `Select` sob Fast Refresh foi corrigido em 31/07/2026 —
+no código, sem impacto nas decisões de arquitetura D42–D48 acima.

@@ -1,4 +1,4 @@
-# Second Brain — Ingestion Pipeline (Missão 038)
+# Second Brain — Ingestion Pipeline
 
 > Desenho da pipeline de ingestão de conhecimento (enunciado seção 13). Documento apenas — nenhuma
 > pipeline automatizada é implementada nesta missão (exigiria infraestrutura nova, fora da

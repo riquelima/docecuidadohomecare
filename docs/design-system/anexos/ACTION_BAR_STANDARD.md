@@ -22,7 +22,7 @@ Toda Action Bar é composta por até três níveis, sempre nesta ordem visual (d
 - Mesmo padding vertical e horizontal, mesmo raio de borda, mesmo alinhamento entre ícone e texto — tudo herdado do componente `Button` (shadcn/ui) já usado em todo o sistema; a Action Bar não inventa novas medidas.
 - Um único botão primário por página.
 - A Action Bar fica integrada ao contexto da página — título, descrição e ações compõem um único bloco coeso (`PageHeader`, `pt-5 pb-3`).
-- A separação entre o cabeçalho (`PageHeader`) e o conteúdo da página acontece por espaçamento, hierarquia tipográfica e organização visual — **não por `border-bottom`**. Uma linha divisória chegou a ser avaliada nesta fase e foi explicitamente descartada como padrão global (decisão homologada em 2026-07-17); não deve ser reintroduzida sem nova aprovação.
+- A separação entre o cabeçalho (`PageHeader`) e o conteúdo da página acontece por espaçamento, hierarquia tipográfica e organização visual — **não por `border-bottom`**. Uma linha divisória foi avaliada e explicitamente descartada como padrão global (decisão homologada em 2026-07-17); não deve ser reintroduzida sem nova aprovação.
 - Ações destrutivas/raras (ex.: "Zerar Sistema", `variant="destructive"`) ficam fora da hierarquia primário/secundário/terciário — não existe um 4º nível "perigo" neste Design System. Elas continuam usando o `Button` diretamente, ao lado da `ActionBar`, para não serem confundidas com uma ação secundária comum.
 
 ## Componentes oficiais
@@ -46,7 +46,7 @@ Adiantamentos, Agenda de Reabilitação, Biblioteca Corporativa Documental, Comp
 
 ## Exceções documentadas (fora do escopo desta fase)
 
-Botões que vivem no **corpo** da página (não no slot `headerActions`/`PageHeader`) não são Action Bar e não foram alterados nesta fase — mover esses botões para o cabeçalho seria uma mudança estrutural de layout, fora do escopo de "refinamento visual" desta entrega:
+Botões que vivem no **corpo** da página (não no slot `headerActions`/`PageHeader`) não são Action Bar — mover esses botões para o cabeçalho seria uma mudança estrutural de layout, não um refinamento visual:
 
 - **Saúde do Sistema** (`SystemHealthPage`) — botão "Verificar" vive numa linha de ação própria no corpo da página, ao lado do timestamp da última verificação.
 - **Backup** (`BackupPage`) — botão "Baixar Backup Completo" vive dentro de um Card específico do corpo da página.

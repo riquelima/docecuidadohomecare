@@ -1,7 +1,6 @@
-# ISA-INTENT.md — Intent Classification (Missão 011)
+# Intent Classification
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaIntent.js`. Testes:
-> (11 testes). Implementa o enunciado seção 4.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaIntent.js`. Implementa o enunciado seção 4.
 
 ## 1. Desenho: lexical, sem LLM, sem regra de negócio
 

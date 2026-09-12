@@ -1,4 +1,4 @@
-# TRACE QUERY — Missão 031
+# TRACE QUERY
 
 ## 1. Objetivo
 

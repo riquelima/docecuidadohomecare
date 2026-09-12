@@ -1,4 +1,4 @@
-# Second Brain — Knowledge Model (Missão 038)
+# Second Brain — Knowledge Model
 
 > Formaliza a camada KNOWLEDGE do Second Brain (`SECOND-BRAIN-ARCHITECTURE.md`, Missão 037C) contra
 > a separação em 6 memórias exigida pela Missão 038 (seção 12): BUSINESS DATA / OPERATIONAL STATE /

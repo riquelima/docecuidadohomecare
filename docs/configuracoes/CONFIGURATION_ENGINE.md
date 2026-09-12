@@ -373,7 +373,7 @@ de quem edita, não de quem o tema afeta). Por isso `livePreview` só é
 `true` por padrão em `mode="user"`, e o preview em `mode="profile"`/
 `"system"` fica restrito aos próprios controles do `ThemeEditor` (swatches
 ativos, blocos de "Prévia" internos) — nunca em `lib/themeLivePreview.js`.
-Coberto por teste automatizado — ver 6.1.5.
+Ver 6.1.5.
 
 ### 6.1.4 Integração com a Configuration Engine
 
@@ -392,7 +392,7 @@ inteiramente nos componentes pai, em `ConfiguracoesPage.jsx`:
  ou `refreshPreferences`), recalculando a cadeia inteira com o novo
  valor gravado.
 
-### 6.1.5 Testes automatizados
+### 6.1.5 Comportamento garantido
 
 | Arquivo | Cobre | Ambiente |
 |---|---|---|
@@ -804,7 +804,7 @@ OS (coordenadora virtual, WhatsApp/Evolution API, n8n):*
 Esta seção é o estado FINAL da Configuration Engine como plataforma única
 de configuração — encerramento da evolução ativa desta engine (ver decisão
 de produto registrada na seção 15, Fase 1.6). Consolida em um só lugar o
-que antes estava espalhado entre a auditoria (`CONFIGURATION_ENGINE_AUDIT_2026-07-19.md`)
+que antes estava espalhado entre a auditoria
 e o Contrato (`CONFIGURATION_ENGINE_CONTRACT.md`).
 
 ### 16.1 Fluxo final (único, sem mecanismos paralelos)

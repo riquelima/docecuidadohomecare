@@ -1,30 +1,29 @@
-# Auditoria Global de UI/UX — Fase 1 (Somente Leitura)
+# Levantamento global de UI/UX da interface
 
-**Data:** 2026-07-30 · **Autorização:** Product Owner, após o encerramento
-oficial do programa de Migração do Design System (7/7 domínios, 100%).
-**Natureza desta rodada:** exclusivamente investigativa. Nenhum arquivo de
-código, CSS ou componente foi criado, editado ou removido. Este documento
-é o único artefato produzido.
+**Data:** 2026-07-30 · feito depois do encerramento do programa de Migração
+do Design System (7/7 domínios, 100%).
+**Natureza deste documento:** inventário de achados de interface. Não
+propõe correção nem altera código — o roadmap de execução derivado dele é
+[`UI_POLISH_PROGRAM.md`](UI_POLISH_PROGRAM.md).
 
 ---
 
 ## 0. Metodologia e limitações
 
-**Método:** auditoria 100% baseada em código-fonte (`Read`/`Grep` sobre
-`apps/web/src`), executada em 5 frentes paralelas por área, seguida de
-consolidação manual. Nenhuma tela foi de fato renderizada ou fotografada.
+**Método:** levantamento 100% baseado em código-fonte sobre
+`apps/web/src`, em 5 frentes por área, seguido de consolidação manual.
+Nenhuma tela foi de fato renderizada ou fotografada.
 
-**Por quê código, não screenshot:** este sandbox não tem um backend
-PocketBase ativo (`PB_ENCRYPTION_KEY` ausente, mesma limitação já
-registrada em `DS_MIGRATION_MASTER_TRACKER.md` para a QA manual de
-Escalas) — não é possível autenticar e navegar pelo app real. Todos os
+**Por quê código, não screenshot:** sem um PocketBase ativo
+(`PB_ENCRYPTION_KEY` ausente) não é possível autenticar e navegar pelo app
+real. Todos os
 achados abaixo são inferidos de JSX, `className`, `style` inline e
 comparação cruzada entre arquivos irmãos. Onde a conclusão dependeria de
 renderização real (contraste efetivo, comportamento responsivo real,
 timing de animação, dark mode), isso é declarado explicitamente no
 achado — nenhum destes é apresentado como confirmado.
 
-**Cobertura:** as 17 áreas solicitadas foram cobertas por 5 frentes:
+**Cobertura:** 17 áreas, distribuídas em 5 frentes:
 (1) Dashboards, Home, Comercial, Financeiro; (2) Pacientes, Profissionais,
 Escalas, Documentos, Administração; (3) Header, Sidebar, Smart Header,
 Navegação; (4) Modais e Formulários (padrão cross-domain, todas as
@@ -32,10 +31,10 @@ Navegação; (4) Modais e Formulários (padrão cross-domain, todas as
 (cor/espaçamento/tipografia) em toda a base de código.
 
 **Relação com achados já catalogados:** gaps já documentados em
-`DS_GAP_BACKLOG.md` (GroupLabel/SectionLabel, `Button asChild`, Badge cor
+o backlog de lacunas do DS (GroupLabel/SectionLabel, `Button asChild`, Badge cor
 arbitrária, `Field`/`ModalField` sem tooltip, "Layout Composto") **não
 foram reabertos nem reclassificados aqui** — são referenciados quando
-relevantes, mas o foco desta auditoria é o que a migração DS (que tratou
+relevantes, mas o foco deste levantamento é o que a migração DS (que tratou
 apenas conversão Label→Field) **não cobriu**: tabelas, espaçamento,
 tipografia, cor fora do sistema de tokens, navegação, modais e
 formulários como consistência transversal.
@@ -155,7 +154,7 @@ RBAC integrado à navegação; acessibilidade pontual bem tratada
 
 | Achado | Severidade |
 |---|---|
-| **Indicação de campo obrigatório**: 3 convenções coexistindo (asterisco inline no texto, prop `required`, `<Label>` legado + `<span>` manual) — 11 arquivos usam a primeira, 16 a segunda, 8 a terceira; **2 arquivos misturam duas técnicas dentro do mesmo formulário** (`MotorEscalasAdmin.jsx`, `AgendaEventosPage.jsx`). Confirma e quantifica o risco já registrado em `DS_MIGRATION_MASTER_TRACKER.md` §6. | **Crítico** |
+| **Indicação de campo obrigatório**: 3 convenções coexistindo (asterisco inline no texto, prop `required`, `<Label>` legado + `<span>` manual) — 11 arquivos usam a primeira, 16 a segunda, 8 a terceira; **2 arquivos misturam duas técnicas dentro do mesmo formulário** (`MotorEscalasAdmin.jsx`, `AgendaEventosPage.jsx`). Confirma e quantifica um risco já conhecido da migração do Design System. | **Crítico** |
 | **Exibição de erro de validação**: o `Field` do DS tem prop `error` nativa (texto vermelho inline, `role="alert"`) — usada em **apenas 1 dos ~410 usos de `Field` em todo o app**. 14 modais dependem só de `toast.error` (mensagem transitória, não fixada no campo); um 3º padrão (`Alert` no topo do modal) aparece isolado em 4 arquivos de Document Studio. | **Crítico** |
 | **Confirmação de ação destrutiva**: `BaseConfirmDialog` tem 20 consumidores corretos, mas 2 arquivos ainda reimplementam `AlertDialog` cru do zero (`DocumentCenterToolbar.jsx`, `CompetenciasPage.jsx`) e **2 arquivos usam `window.confirm()` nativo** (`DocumentCenterAnexosPage.jsx`, `LeadsPage.jsx`) para a mesma classe de ação (excluir registro). | **Crítico** |
 | Tamanho de modal sem regra clara: `PagamentoFormModal` usa `size="md"` para um formulário de complexidade igual a 5 outros que usam `size="sm"`; `MeuPerfilModal.jsx` ignora `BaseModal` inteiramente e reimplementa `Dialog` cru. | Alto |
@@ -250,7 +249,7 @@ primitivo de Design System antes de começar.
 | A18 | Corrigir o preview do Theme Editor para refletir o Header real (remover ícone/texto fictícios, ou reaproveitar o componente real em vez de duplicar lógica) | Administração (Theme Editor) | **M** | Decisões de marca deixam de ser tomadas com informação visual incorreta | Nenhuma |
 | A19 | Adicionar validação básica de contraste (aviso, não bloqueio) quando um admin customiza cor de texto/fundo do Header/Sidebar/Smart Header | Header/Sidebar/Smart Header | **M** | Preventivo — evita tenants configurarem chrome ilegível | Nenhuma técnica; beneficia-se de A18 estar resolvido primeiro (preview correto ajuda a visualizar o problema) |
 | A20 | Eliminar cores hex hardcoded fora da ferramenta de tema (`FinancialCharts`, `SystemHealthPage`, `HelpPanel`, `PendenciasPage`, `HistoricoPage`, `FinanceiroTab`, `RelatorioPreview`) | Cross-cutting | **M** | Reduz de 44 para um número pequeno as ocorrências de cor fora do sistema de tokens | Sobrepõe parcialmente com C6 — executar junto |
-| A21 | Resolver a duplicação quase-idêntica `ConfiguracoesPage`(Usuários) vs. `UsuariosPage.jsx` — escolher uma fonte única | Administração | **P** | Remove um risco de manutenção já materializado (as duas já divergem) | Depende de decisão de produto já registrada como pendência (`DS_MIGRATION_MASTER_TRACKER.md` §5): manter, aposentar ou consolidar `UsuariosPage.jsx`/`BackupPage.jsx` |
+| A21 | Resolver a duplicação quase-idêntica `ConfiguracoesPage`(Usuários) vs. `UsuariosPage.jsx` — escolher uma fonte única | Administração | **P** | Remove um risco de manutenção já materializado (as duas já divergem) | Depende de decisão de produto já registrada como pendência: manter, aposentar ou consolidar `UsuariosPage.jsx`/`BackupPage.jsx` |
 
 ### Médio
 
@@ -363,13 +362,8 @@ para a Família Table nova seria retrabalho evitável.
 
 ---
 
-## 5. O que esta rodada NÃO fez
+## 5. Limite deste documento
 
-Por instrução explícita do Product Owner: nenhum arquivo de código, CSS
-ou componente foi criado, editado ou alterado. Nenhuma melhoria foi
-implementada. Este documento é o único artefato produzido nesta rodada.
-
----
-
-Parando aqui, aguardando homologação do Product Owner para iniciar a
-execução da Fase 1 (UI Polish).
+Este é um inventário, não uma execução: nenhum achado listado acima está
+corrigido por ele. A execução é o
+[`UI_POLISH_PROGRAM.md`](UI_POLISH_PROGRAM.md).

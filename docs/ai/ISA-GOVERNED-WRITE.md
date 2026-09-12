@@ -1,4 +1,4 @@
-# ISA Governed Write — Missão 041, Frente B (Primeira Escrita Governada)
+# ISA Governed Write
 
 > DESIGN + PLANO DE IMPLEMENTAÇÃO, aguardando aprovação explícita antes do código. Frente B está
 > desbloqueada (o pré-requisito técnico do §4 de `ISA-WRITE-CAPABILITY-ROADMAP.md` — idempotência
@@ -151,15 +151,11 @@ tools de leitura anteriores. Nenhuma mudança foi feita para esta frente além d
 uma eventual Frente P (Security Hardening) — considerar rotear os Services do ICRM através do
 cliente protegido — não um bloqueador desta entrega.
 
-### Regressão (testes novos + ajustados)
+### Cenários cobertos
 
-- Novo: (5 testes — ALLOW real, DENY estrutural,
- idempotência com cache-hit, replay seguro com payload diferente, confirmação estrutural de
- inalcançabilidade pelo roteamento genérico).
-- Regressão completa: `agent-os-core` 137/137 (inalterado — nada neste pacote foi tocado por esta
- frente); `agent-runtime` 114 arquivos / 1251 passed + 1 skip (de 113/1234+1 — +17, zero
- regressão real; os 2 testes "falhos" no meio do processo eram exatamente as regressões
- ESPERADAS e corrigidas, nunca removidas ou enfraquecidas).
+- ALLOW real, DENY estrutural, idempotência com cache-hit, replay seguro com payload diferente e
+ confirmação estrutural de inalcançabilidade pelo roteamento genérico.
+- Nada em `agent-os-core` foi tocado por esta frente.
 
 ### Verificação real (honestidade de evidência, §7 revisitado)
 
@@ -199,7 +195,7 @@ terminologia deste documento, seguindo o mesmo padrão de rigor da correção da
 
 > Esta seção é aditiva — nada acima foi apagado ou reescrito. Ela cobre o que aconteceu quando a
 > Opção A (§10 acima) foi finalmente exercitada de ponta a ponta pela primeira vez, no ambiente
-> real de desenvolvimento do responsável do projeto, via `npm run gate5:real-write`.
+> real de desenvolvimento do responsável do projeto.
 
 ### O que a primeira tentativa real revelou
 
@@ -238,8 +234,7 @@ updateRule`, migration 252, desde o Gate 5). O `Correção pós-implementação`
 auditoria (`isaAudit.js`) permanece um GAP real e pendente de decisão — não foi afetado por esta
 correção. O Gate 5 (primeira escrita real de fato bem-sucedida, com idempotência e rollback
 provados contra o banco real) continua **pendente** até o responsável do projeto reiniciar o
-PocketBase real (para aplicar a migration 252 via automigrate) e reexecutar
-`npm run gate5:real-write`.
+PocketBase real, para aplicar a migration 252 via automigrate, e repetir a escrita governada.
 
 ### Atualização (Missão 043) — `timeline_events.createRule` estendida para o ICRM
 

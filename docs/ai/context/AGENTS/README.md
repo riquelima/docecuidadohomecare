@@ -15,17 +15,16 @@ sem cópia (ver [`../README.md`](../README.md) §"Mecanismo de herança" para li
 ```
 IRMA
  └─ ISA
- ├─ ICRM
- ├─ IPAD
- ├─ ICON
- ├─ IDOC
- ├─ IESC
- ├─ IOPS (único com implementação real — Missão 004, preservada)
- └─ IFIN
+ ├─ ICRM (implementado — leitura + escrita estreita em leads.observacoes)
+ ├─ IPAD (implementado — somente leitura)
+ ├─ ICON (implementado — somente leitura)
+ ├─ IDOC (especificação)
+ ├─ IESC (implementado — shadow/read-only)
+ ├─ IOPS (implementado — shadow)
+ └─ IFIN (especificação)
 
 IWA — agente de entrada omnichannel (WhatsApp), reporta a ISA/roteamento — NÃO subordinado a ICRM
- (correção explícita da Missão 005 sobre o desenho original de `AGENT-TOPOLOGY.md` §3;
- ver docs/ai/OMNICHANNEL-ARCHITECTURE.md)
+ (ver `AGENT-TOPOLOGY.md` §3 e docs/ai/OMNICHANNEL-ARCHITECTURE.md)
 ```
 
 ## Índice
@@ -34,15 +33,15 @@ IWA — agente de entrada omnichannel (WhatsApp), reporta a ISA/roteamento — N
 |---|---|---|
 | IRMA | Master (meta-nível, não operacional) | [`IRMA.md`](IRMA.md) |
 | ISA | Mãe operacional | [`ISA.md`](ISA.md) |
-| ICRM | Domínio | [`ICRM.md`](ICRM.md) |
-| IPAD | Domínio | [`IPAD.md`](IPAD.md) |
-| ICON | Domínio | [`ICON.md`](ICON.md) |
-| IDOC | Domínio | [`IDOC.md`](IDOC.md) |
-| IESC | Domínio | [`IESC.md`](IESC.md) |
-| IOPS | Domínio (único implementado) | [`IOPS.md`](IOPS.md) |
-| IFIN | Domínio | [`IFIN.md`](IFIN.md) |
+| ICRM | Domínio (implementado, LOW) | [`ICRM.md`](ICRM.md) |
+| IPAD | Domínio (implementado, somente leitura) | [`IPAD.md`](IPAD.md) |
+| ICON | Domínio (implementado, somente leitura) | [`ICON.md`](ICON.md) |
+| IDOC | Domínio (especificação) | [`IDOC.md`](IDOC.md) |
+| IESC | Domínio (implementado, shadow) | [`IESC.md`](IESC.md) |
+| IOPS | Domínio (implementado, shadow) | [`IOPS.md`](IOPS.md) |
+| IFIN | Domínio (especificação) | [`IFIN.md`](IFIN.md) |
 | IWA | Entrada omnichannel (especialista de canal, não de domínio) | [`IWA.md`](IWA.md) |
 
-Especialistas futuros não obrigatórios nesta fase (ICOB, ICOBRA) — ver `AGENT-TOPOLOGY.md` §3 —
-não têm arquivo próprio até nascerem (regra de nascimento: nenhum especialista antes do
-Service/feature de negócio subjacente existir em código real).
+Especialistas ainda não obrigatórios (ICOB, ICOBRA) — ver `AGENT-TOPOLOGY.md` §3 — não têm arquivo
+próprio até nascerem (regra de nascimento: nenhum especialista antes do Service/feature de negócio
+subjacente existir em código real).

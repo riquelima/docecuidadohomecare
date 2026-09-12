@@ -1,4 +1,4 @@
-# ISA-RESPONSE.md — Response Consolidation (Missão 011)
+# Response Consolidation
 
 > **NOVO.** Código: `apps/agent-runtime/src/isa/isaResponse.js`. Implementa o enunciado seção 9.
 

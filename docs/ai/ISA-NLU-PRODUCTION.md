@@ -1,4 +1,4 @@
-# ISA NLU — Guia de Ativação em Produção (Missão 024)
+# ISA NLU — Guia de Ativação em Produção
 
 > Este é um guia OPERACIONAL: como um operador liga o provider real, não
 > uma decisão de arquitetura (ver `LLM-PROVIDER-ARCHITECTURE.md`) nem uma

@@ -1,19 +1,19 @@
-# RESPONSE-SEMANTICS.md — Missão 026 (Response Integrity + Business Outcome Semantics)
+# Response Semantics
 
-PD-56/PD-57. Este documento é a referência de topo para o **princípio**
-que rege toda a Missão 026: **transporte não é resultado de negócio**.
+Referência de topo para o princípio **transporte não é resultado de
+negócio**, e para PD-56/PD-57, os dois modos de falha que ele evita.
 
-## 1. O problema (discovery, confirmado por leitura direta do código real)
+## 1. O problema que o princípio evita
 
-Até esta missão, a fundação ISA confundia três coisas distintas sob um
-único sinal — o sucesso de TRANSPORTE:
+Sem essa separação, a fundação ISA confundiria três coisas distintas sob
+um único sinal — o sucesso de TRANSPORTE:
 
-- `isaResponse.js::consolidarResposta` classificava um item como `confirmados` sempre que `resultado.status === STATUS_INVOCACAO.OK && resultado.ok && resultado.dados !== undefined` — **nunca** inspecionava `resultado.dados.ok`/`resultado.dados.estado`, o resultado de NEGÓCIO que ICRM/ICON/IPAD já emitem desde as Missões 015-019. Uma consulta com transporte OK mas `ACESSO_NEGADO`/`NAO_ENCONTRADO`/`CRITERIO_AUSENTE` no domínio caía em `confirmados` (PD-56).
-- `isaCore.js::consolidarRespostaDecisao`, ramo `WORKFLOW`, sempre
- devolvia `confirmados: Object.freeze([])`, **mesmo para um workflow
- 100% bem-sucedido** — o canal nunca soube o que um workflow de fato
+- Classificar um item como `confirmados` apenas por `resultado.status === STATUS_INVOCACAO.OK && resultado.ok && resultado.dados !== undefined`, sem inspecionar `resultado.dados.ok`/`resultado.dados.estado` — o resultado de NEGÓCIO que ICRM/ICON/IPAD emitem. Uma consulta com transporte OK mas `ACESSO_NEGADO`/`NAO_ENCONTRADO`/`CRITERIO_AUSENTE` no domínio cairia em `confirmados` (PD-56).
+- O ramo `WORKFLOW` de `isaCore.js::consolidarRespostaDecisao` devolver
+ `confirmados: Object.freeze([])` **mesmo para um workflow 100%
+ bem-sucedido** — o canal nunca saberia o que o workflow de fato
  produziu (PD-57).
-- `channelResponse.js` nunca lia `resultadoWorkflow` — herdava
+- `channelResponse.js` não ler `resultadoWorkflow` — herdaria
  literalmente o `confirmados` vazio de PD-57.
 
 ## 2. O princípio
@@ -23,57 +23,52 @@ Até esta missão, a fundação ISA confundia três coisas distintas sob um
 
 Nenhuma resposta ao usuário final pode afirmar sucesso de negócio apenas
 porque a requisição HTTP, o agente ou a tool terminaram sem erro técnico.
-Isto **já era verdade arquiteturalmente no nível HTTP** — confirmado por
-leitura de `apiChannelAdapter.js`: `httpStatus: 200` é devolvido para
-QUALQUER `resultadoIsa` processado (comentário no próprio arquivo: "Erro
-de NEGÓCIO/policy... não é erro de TRANSPORTE — a chamada HTTP em si foi
-bem sucedida"). O que faltava era o **corpo** da resposta (o JSON —
-`status`/`response.mensagem`/`actions`) refletir essa mesma honestidade,
-o que PD-56/PD-57 quebravam.
+No nível HTTP isso já vale por arquitetura: `apiChannelAdapter.js`
+devolve `httpStatus: 200` para QUALQUER `resultadoIsa` processado
+(comentário no próprio arquivo: "Erro de NEGÓCIO/policy... não é erro de
+TRANSPORTE — a chamada HTTP em si foi bem sucedida"). O **corpo** da
+resposta (o JSON — `status`/`response.mensagem`/`actions`) precisa
+refletir essa mesma honestidade, que é o que PD-56/PD-57 quebrariam.
 
 ## 3. As quatro camadas (ver `BUSINESS-OUTCOME-MODEL.md` para o modelo completo)
 
-| Camada | Pergunta | Fonte (já existente, nenhum estado novo) |
+| Camada | Pergunta | Fonte |
 |---|---|---|
 | TRANSPORTE | A chamada técnica terminou sem erro de infraestrutura? | `executarAcaoDeAgente` — `resultado.ok`/`resultado.erro.nome` |
-| EXECUÇÃO | O roteamento/decisão chegou a TENTAR chamar uma tool? | `isaOrchestration.js::STATUS_INVOCACAO` (Missão 020) |
-| DOMÍNIO | A lógica de NEGÓCIO da própria tool teve sucesso? | `{ok, estado}` de ICRM/ICON/IPAD (Missões 015-019) |
-| NEGÓCIO | Classificação única de mais alto nível para o usuário final | `isaResultModel.js::classificarNegocio` (Missão 026, combina as três acima) |
+| EXECUÇÃO | O roteamento/decisão chegou a TENTAR chamar uma tool? | `isaOrchestration.js::STATUS_INVOCACAO` |
+| DOMÍNIO | A lógica de NEGÓCIO da própria tool teve sucesso? | `{ok, estado}` de ICRM/ICON/IPAD |
+| NEGÓCIO | Classificação única de mais alto nível para o usuário final | `isaResultModel.js::classificarNegocio` (combina as três acima) |
 
-## 4. Onde isso foi corrigido
+## 4. Onde o princípio é aplicado
 
-- `isaResultModel.js` (NOVO) — única fonte de classificação (ver
+- `isaResultModel.js` — única fonte de classificação (ver
  `BUSINESS-OUTCOME-MODEL.md`).
 - `isaResponse.js::consolidarResposta` — usa `classificarNegocio` antes
  de decidir o balde de um resultado; dois baldes/tipos novos, aditivos
  (`naoEncontrados`/`NAO_ENCONTRADO`, `negados`/`NEGADO`).
-- `isaResponse.js::consolidarRespostaDeWorkflow` (NOVO) — mesma regra de
+- `isaResponse.js::consolidarRespostaDeWorkflow` — mesma regra de
  negócio aplicada a cada folha (step ou filho de fan-out) de um
  workflow (ver `WORKFLOW-RESULT-SEMANTICS.md`).
-- `isaCore.js::consolidarRespostaDecisao` — ramo `WORKFLOW` agora usa
- `consolidarRespostaDeWorkflow` em vez de `confirmados: []` fixo.
-- `channelResponse.js` — mapeamento aditivo dos dois `tipo`/`status`
- novos; dois campos de nível superior aditivos (`naoEncontrados`/
+- `isaCore.js::consolidarRespostaDecisao` — o ramo `WORKFLOW` usa
+ `consolidarRespostaDeWorkflow`, nunca um `confirmados: []` fixo.
+- `channelResponse.js` — mapeamento dos dois `tipo`/`status`
+ adicionais e dois campos de nível superior (`naoEncontrados`/
  `negados`) — ver `CHANNEL-RESPONSE-INTEGRITY.md`.
-- `isaAudit.js` — cinco campos opcionais/aditivos novos
+- `isaAudit.js` — cinco campos opcionais
  (`transportStatus`/`executionStatus`/`domainStatus`/`businessOutcome`/
  `workflowId`).
 
-## 5. O que NÃO mudou (retrocompatibilidade, enunciado seção 5)
+## 5. Retrocompatibilidade
 
-Nenhum campo/balde/tipo existente foi renomeado ou removido.
+Nenhum campo/balde/tipo é renomeado ou removido por esse modelo.
 `confirmados`/`erros`/`pendencias`/`ambiguidades`/`aprovacoesNecessarias`
-continuam com a MESMA forma e o MESMO significado para os itens que já
-pertenciam a eles antes — a única mudança é que um item de dominio
-NEGADO/NAO_ENCONTRADO, que antes caía incorretamente em `confirmados`,
-agora vai para o balde novo correspondente. `channelResponse.js`'s
-`actions`/`approvals`/`errors`/`response.mensagem` continuam com a mesma
-forma; `STATUS_SAIDA` ganhou dois valores novos
-(`acesso_negado`/`nao_encontrado`), nenhum valor existente mudou de
-string. Toda a suíte de regressão pré-existente (1029 testes) passa sem
-alteração de comportamento, exceto os testes que **provavam
-incorretamente** o bug PD-56 (atualizados como consequência DIRETA e
-pretendida da correção — ver `CONVERSATIONAL-RESULTS.md`).
+mantêm a MESMA forma e o MESMO significado; a diferença é que um item de
+domínio NEGADO/NAO_ENCONTRADO vai para o balde correspondente em vez de
+`confirmados`. Em `channelResponse.js`,
+`actions`/`approvals`/`errors`/`response.mensagem` mantêm a mesma forma;
+`STATUS_SAIDA` tem dois valores a mais
+(`acesso_negado`/`nao_encontrado`), e nenhum valor existente muda de
+string. Ver `CONVERSATIONAL-RESULTS.md`.
 
 ## 6. Ver também
 

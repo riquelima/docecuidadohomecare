@@ -1,4 +1,4 @@
-# WORKFLOW-ELIGIBILITY.md — Missão 035 (Workflow Preconditions + Business Absence Semantics)
+# Workflow Eligibility
 
 ## 1. ELIGIBLE vs. INELIGIBLE — distinto de WORKFLOW vs. WORKFLOW_NOT_IMPLEMENTED
 

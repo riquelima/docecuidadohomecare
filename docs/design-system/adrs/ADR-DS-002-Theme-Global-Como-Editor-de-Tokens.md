@@ -42,11 +42,11 @@ Informação não recuperável nesta cópia do projeto — os comentários de c�
 ## Referências
 
 - `apps/web/src/lib/configurationEngine.js` (comentários "Ponte Theme Global ↔ Design System (ADR-DS-002 · D26)")
-- (D26, D27, D22)
+- `apps/web/src/design-system/tokens/bridge.js` (D22, D26, D27 — a ponte entre o Theme Global legado e a camada 3)
 - `apps/web/src/design-system/primitives/Field/Field.classes.js` (D31 — Valores Institucionais Default)
 - `apps/web/src/design-system/README.md` (§"Três camadas de token", "Theme Global" referenciado no fluxo de camadas)
 - `apps/web/src/design-system/primitives/Badge/Badge.docs.md`, `Card/Card.docs.md`, `Field/Field.docs.md`
 
 ---
 
-**Nota de proveniência (Etapa 5, 2026-07-31):** este documento é uma reconstrução controlada, autorizada pelo Product Owner após as Etapas 1 e 2 desta consolidação documental terem confirmado que `ADR-DS-002` é citada por 6 arquivos do projeto mas não existe como arquivo nesta cópia do repositório. O conteúdo acima foi derivado exclusivamente dos comentários de código, do README do Design System e do padrão de escrita já estabelecido por `ADR-DS-008` a `ADR-DS-011`. Nenhuma decisão nova foi criada; nenhuma arquitetura foi reinterpretada.
+**Nota de proveniência (2026-07-31):** este documento é uma reconstrução controlada, autorizada pelo Product Owner: `ADR-DS-002` era citada por 6 arquivos do projeto mas não existia como arquivo. O conteúdo acima foi derivado exclusivamente dos comentários de código, do README do Design System e do padrão de escrita já estabelecido por `ADR-DS-008` a `ADR-DS-011`. Nenhuma decisão nova foi criada; nenhuma arquitetura foi reinterpretada.

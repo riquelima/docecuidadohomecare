@@ -1,17 +1,15 @@
-# ICON-TOOLS.md — Tools do ICON (Missão 015)
+# Tools do ICON
 
-> Enunciado, seção 4: "Criar somente tools necessárias. Antes de criar,
-> verificar se existe tool equivalente. Toda tool deve passar por AGENT →
-> POLICY → PERMISSION → TOOL → SERVICE/ENGINE → RESULT → AUDIT. Não
-> permitir acesso direto ao PocketBase pelo ICON quando houver Service/
-> Tool apropriado."
+> Regra do domínio: criar somente as tools necessárias, sem duplicar uma
+> equivalente já registrada. Toda tool passa por AGENT → POLICY →
+> PERMISSION → TOOL → SERVICE/ENGINE → RESULT → AUDIT. O ICON nunca
+> acessa o PocketBase diretamente quando existe Service/Tool apropriado.
 
-## 0. Tool equivalente já existente? (verificação prévia)
+## 0. Ausência de duplicação
 
-Nenhuma tool de domínio CONTRACTS existia antes desta missão — as únicas
-tools registradas no Tool Registry até a Missão 014 eram as 4 de
-`engineTools.js` (IOPS/IESC, domínio OPERATIONS/SCALE). Nenhuma
-duplicação.
+As 5 tools abaixo são as únicas do domínio CONTRACTS no Tool Registry;
+não duplicam as 4 tools de `engineTools.js` (IOPS/IESC, domínios
+OPERATIONS/SCALE).
 
 ## 1. `consultarContrato`
 
@@ -60,10 +58,9 @@ duplicação.
 - **Estados possíveis**: `SEM_DOCUMENTO_VIVO` (nenhum documento gerado
  ainda para este contrato), `PENDENCIAS_ENCONTRADAS`, `SEM_PENDENCIAS`,
  mais os estados de autorização compartilhados com as demais tools.
-- Confirma a responsabilidade 5 do enunciado ("identificar pendências
- documentais... quando suportadas pelo sistema") como **CONFIRMADO
- suportado** — o sistema já mantém esse checklist, ICON apenas o expõe
- de forma read-only, nunca reimplementa.
+- Identificar pendências documentais é **suportado pelo sistema**: o
+ checklist já é mantido pelo "documento vivo"; o ICON apenas o expõe de
+ forma read-only, nunca o reimplementa.
 
 ## 6. Cadeia de governança (AGENT → POLICY → PERMISSION → TOOL → SERVICE → RESULT → AUDIT)
 
@@ -82,13 +79,13 @@ ISA (isaOrchestration.invocarAgentes)
 
 Nenhuma tool chama `pb.collection(...)` diretamente — `iconFoundation.js`
 expõe `protegerClienteIcon` (Client Guard) apenas para o caso hipotético de
-uma consulta direta futura, mas nenhuma tool desta missão o utiliza (todas
+uma consulta direta futura, mas nenhuma das 5 tools o utiliza (todas
 passam pelos Services reais).
 
 ## 7. Preparação para futuras tools (sem habilitá-las)
 
-O Domain Contract (`ICON-SPECIFICATION.md` §3) já acomoda uma futura tool
+O Domain Contract (`ICON-SPECIFICATION.md` §3) acomoda uma futura tool
 de escrita (ex.: `gerarDocumentoContrato`, `enviarParaAssinatura`) na
-MESMA forma INPUT→PROCESSING→OUTPUT — mas nenhuma delas foi criada nesta
-missão, nem como stub inerte (NÃO FAZER, item 3: "não implementar geração
-automática de contratos"; item 6: "não habilitar ações HIGH/CRITICAL").
+MESMA forma INPUT→PROCESSING→OUTPUT — mas nenhuma delas existe, nem como
+stub inerte: o ICON não implementa geração automática de contratos e não
+habilita ações HIGH/CRITICAL.

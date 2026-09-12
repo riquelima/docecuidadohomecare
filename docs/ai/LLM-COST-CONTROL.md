@@ -1,9 +1,9 @@
-# LLM Cost Control — Missão 024
+# LLM Cost Control
 
-> Enunciado 8: "Implementar timeout; limite de tokens; rate limit; retry
-> seguro; controle de tamanho de contexto; identificação do modelo;
-> métricas por chamada. Não implementar otimização prematura complexa."
-> Este documento mapeia cada exigência ao mecanismo real implementado.
+> Requisitos de controle de custo da integração com LLM: timeout; limite
+> de tokens; rate limit; retry seguro; controle de tamanho de contexto;
+> identificação do modelo; métricas por chamada — sem otimização prematura
+> complexa. Este documento mapeia cada exigência ao mecanismo real.
 
 | Exigência | Mecanismo | Onde | Default |
 |---|---|---|---|
@@ -40,6 +40,5 @@ medição — nenhum tráfego real de produção existe ainda.
  registrados simultaneamente, então essa otimização, se necessária no
  futuro, não exige mudança estrutural.
 - Orçamento (budget) agregado mensal com corte automático — não
- implementado nesta missão; o rate limiter atual é por minuto, não por
- mês. PENDÊNCIA explícita para uma missão futura, se o volume real
- justificar.
+ implementado; o rate limiter atual é por minuto, não por mês. Fica
+ registrado como pendência, a ser retomada se o volume real justificar.

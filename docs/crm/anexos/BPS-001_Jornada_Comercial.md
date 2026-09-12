@@ -179,6 +179,6 @@ Segue a hierarquia oficial (`BPS-TEMPLATE.md`): `tenant_id → jornada_id → wo
 - ☑ Workflow declarativo — nenhuma Task descreve lógica condicional de negócio no próprio nome/definição.
 - ☑ Tasks idempotentes — todas com `idempotency_key` declarada (§5).
 - ☑ AI preservadas — AI-01, AI-05, AI-10, AI-12 verificadas explicitamente em §0; nenhuma das doze violada.
-- ☑ Fitness Tests continuam válidos — nenhuma Task/Policy/Workflow deste BPS viola AT-001 a AT-045.
+- ☑ Contratos arquiteturais (AT-001 a AT-045) respeitados — nenhuma Task/Policy/Workflow deste BPS os viola.
 
 **Regra de escopo:** este documento descreve um único processo coeso (Lead → Contrato Ativado) — não foi necessário dividir.
