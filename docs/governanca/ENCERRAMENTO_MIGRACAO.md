@@ -27,9 +27,17 @@ A decisão foi recomeçar o Git a partir do estado bom, sem herdar história.
 > pasta e o repositório se chamavam durante a migração, e reescrevê-los aqui
 > apagaria a rastreabilidade de quem for conferir um commit ou um relatório de
 > fase. Terminada a migração, o sufixo perdeu a razão de existir e a instalação
-> foi renomeada em 12/09/2026: a pasta passou a `Salutis Care OS` e o
-> repositório a `admdocecuidadohomecare-dev/SalutisCareOS`. O rename foi só de
-> nome — mesmo repositório, mesmo histórico, `HEAD a8ca1a6` preservado.
+> foi renomeada em 12/09/2026: o repositório passou a
+> `admdocecuidadohomecare-dev/SalutisCareOS` e a pasta, depois de uma volta
+> curta por `Salutis Care OS`, assentou em `SalutisCareOS` — o mesmo nome que
+> um `git clone` produz, e que só não era possível antes porque o checkout
+> antigo ocupava. Os renames foram só de nome: mesmo repositório, mesmo
+> histórico, `HEAD a8ca1a6` preservado.
+>
+> `Salutis Care OS`, com espaços, segue sendo o nome do produto — no rótulo do
+> atalho, na interface e nestes documentos. Pasta e repositório usam a forma
+> sem espaço porque são caminho, e caminho com espaço cobra aspas de toda
+> ferramenta que passa por ele.
 
 ## Independência do Git
 

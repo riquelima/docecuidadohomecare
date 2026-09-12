@@ -60,11 +60,11 @@ trabalho já é a raiz do projeto.
 
 ```bash
 # não
-cd "/c/Users/docec/Documents/Salutis Care OS"; git log --oneline -3
+cd /c/Users/docec/Documents/SalutisCareOS; git log --oneline -3
 
 # sim
 git log --oneline -3
-git -C "C:/Users/docec/Documents/Salutis Care OS" log --oneline -3
+git -C "C:/Users/docec/Documents/SalutisCareOS" log --oneline -3
 ```
 
 **Nunca use variáveis de shell no destino de um redirecionamento.** Se o caminho de
