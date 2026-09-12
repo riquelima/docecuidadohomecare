@@ -223,7 +223,7 @@ const FORMAS = [
     // atribuicao dentro de expressao. O valor ainda passa inteiro pela
     // triagem de `temFormaDeCredencial` — entropia, classes de caractere e
     // as listas de gabarito, referencia de ambiente, caminho e URL.
-    re: /^[ \t]*(?:export[ \t]+)?[\w$]*(PASSWORD|PASSWD|SENHA|SECRET|TOKEN|APIKEY|API_KEY|PWD|CREDENCIAL|CREDENTIAL|ENCRYPTION_KEY|_KEY)[\w$]*[ \t]*=[ \t]*([^\s'"#][^\s#]*)[ \t]*$/gim,
+    re: /^[ \t]*(?:export[ \t]+)?[\w$]*(PASSWORD|PASSWD|SENHA|SECRET|TOKEN|APIKEY|API_KEY|PWD|CREDENCIAL|CREDENTIAL|ENCRYPTION_KEY|_KEY)[\w$]*[ \t]*=[ \t]*([^\s'"#][^\s#]*)[ \t]*(?:#.*)?$/gim,
   },
 ];
 

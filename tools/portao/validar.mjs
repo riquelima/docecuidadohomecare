@@ -176,6 +176,11 @@ function portaoComando(passo) {
 }
 
 const PORTOES_COMPLETO = [
+  // A suite vem antes de lint e build de proposito: e o portao que fala do
+  // COMPORTAMENTO do sistema, e e o mais barato dos tres. Os testes de
+  // integracao PULAM quando o PocketBase nao esta no ar, e dizem por que —
+  // um verde vazio nao prova nada.
+  { nome: 'testes', cmd: 'npm', args: ['test'] },
   { nome: 'lint', cmd: 'npm', args: ['run', 'lint'] },
   { nome: 'lint — design-docs', cmd: 'npm', args: ['run', 'lint', '--prefix', 'apps/design-docs'] },
   { nome: 'build', cmd: 'npm', args: ['run', 'build'] },

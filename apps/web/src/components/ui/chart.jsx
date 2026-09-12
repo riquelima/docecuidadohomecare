@@ -56,6 +56,13 @@ const ChartStyle = ({
   }
 
   return (
+    // HTML-CONFIAVEL: o conteudo nao vem de usuario nem do banco. E uma folha
+    // de estilo montada aqui a partir de `config`, que o proprio codigo do
+    // grafico declara em tempo de compilacao (cor e tema de cada serie). Nao
+    // ha caminho por onde entrada externa alcance esta string. Sanitizar nao
+    // se aplica: DOMPurify remove <style>, e o grafico perderia as cores.
+    // Se um dia `config` passar a vir de dado gravado, esta isencao deixa de
+    // valer e o valor precisa ser validado antes (cor por lista fechada).
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)

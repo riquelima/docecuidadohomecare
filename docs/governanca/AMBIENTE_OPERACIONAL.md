@@ -166,9 +166,14 @@ parte dela quebra os peers, e foi o que o `npm audit fix` tentou fazer),
 
 ```bash
 npm run verificar   # segredo na árvore e dentro de arquivo compactado
-npm run validar     # o rápido + lint e build das duas frentes
+npm test            # a suíte automatizada
+npm run validar     # os dois acima + lint e build das duas frentes
 ```
 
 `npm run hooks:instalar` liga o rápido no `pre-commit` e o completo no
-`pre-push`. O portão **não** roda teste automatizado — não existe suíte neste
-repositório, por decisão registrada. A verificação de comportamento é manual.
+`pre-push`.
+
+O portão completo tem **sete** passos, e `testes` é um deles — vem antes de
+lint e build porque é o mais barato e é o único que fala do comportamento do
+sistema. A estratégia, o que cada teste trava e o que deliberadamente ficou de
+fora estão em [TESTES.md](TESTES.md).
