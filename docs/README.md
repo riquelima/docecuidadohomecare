@@ -53,6 +53,8 @@ quem.
 |---|---|
 | [governanca](governanca/) | padrões de desenvolvimento, fronteiras de módulo e engine, decisões arquiteturais |
 | [governanca/PORTOES.md](governanca/PORTOES.md) | os portões de validação e como instalá-los |
+| [governanca/AMBIENTE_OPERACIONAL.md](governanca/AMBIENTE_OPERACIONAL.md) | serviços, portas, configuração necessária e como subir |
+| [governanca/BACKUP_E_RECUPERACAO.md](governanca/BACKUP_E_RECUPERACAO.md) | como tirar e como provar um backup do banco |
 | [produto](produto/) | visão, princípios de UX, naming e copywriting |
 | [SALUTIS_LAUNCHER.md](SALUTIS_LAUNCHER.md) | como operar o Launcher |
 | [SALUTIS_LAUNCHER_ARCHITECTURE.md](SALUTIS_LAUNCHER_ARCHITECTURE.md) | como o Launcher é construído |
