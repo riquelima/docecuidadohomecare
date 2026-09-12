@@ -196,6 +196,35 @@ const FORMAS = [
       'gi',
     ),
   },
+  {
+    id: 'atribuicao-sem-aspas',
+    // Um valor de classe UNICA e aceito nesta forma quando e longo (>= 24).
+    // `PB_ENCRYPTION_KEY` tem 32 digitos e nada mais: pela regra geral (tres
+    // classes, ou duas com entropia) ele nao e credencial — um numero longo
+    // costuma ser id, timestamp ou soma de verificacao. Numa linha
+    // `NOME_SENSIVEL=valor` de 24+ caracteres essa leitura se inverte, e o
+    // segredo de maior valor do sistema deixaria de ser visto pelo portao.
+    aceitaClasseUnica: true,
+    descricao: 'linha `NOME=valor` sem aspas — a forma de um arquivo .env',
+    // As tres formas acima exigem o valor ENTRE ASPAS. Uma linha dotenv nao
+    // tem aspas, e por isso nenhuma delas a enxergava. A protecao contra .env
+    // dependia entao so do NOME do arquivo (`ehDotenvReal`): bastava renomear
+    // a copia para `qualquer-coisa.txt` e as duas camadas erravam juntas.
+    // Verificado ao vivo na Fase 12 — o pre-commit deixou passar um arquivo
+    // com a chave de criptografia, a secret do Turnstile e seis senhas de
+    // agente, e o commit entrou.
+    //
+    // `_KEY` e `ENCRYPTION_KEY` entram AQUI e nao em NOME_SENSIVEL: numa
+    // linha `NOME=valor` crua, `_KEY` quase sempre e chave de verdade; em
+    // codigo JS, "key" e prop de React, chave de objeto e design token, e a
+    // palavra devolveria dezenas de falsos.
+    //
+    // Ancorada no inicio da linha, para nao casar comparacao (`a == b`) nem
+    // atribuicao dentro de expressao. O valor ainda passa inteiro pela
+    // triagem de `temFormaDeCredencial` — entropia, classes de caractere e
+    // as listas de gabarito, referencia de ambiente, caminho e URL.
+    re: /^[ \t]*(?:export[ \t]+)?[\w$]*(PASSWORD|PASSWD|SENHA|SECRET|TOKEN|APIKEY|API_KEY|PWD|CREDENCIAL|CREDENTIAL|ENCRYPTION_KEY|_KEY)[\w$]*[ \t]*=[ \t]*([^\s'"#][^\s#]*)[ \t]*$/gim,
+  },
 ];
 
 /**
@@ -246,6 +275,25 @@ const MARCADOR_ISENCAO = /NAO-E-SEGREDO/;
  * Procura credencial embutida no texto de UM arquivo.
  * @returns {{forma, descricao, linha, comprimento, isento}[]} Nunca devolve o valor.
  */
+/**
+ * Valor longo formado por uma unica classe de caractere (so digito, ou so
+ * letra). Reaproveita TODAS as desqualificacoes de `temFormaDeCredencial`
+ * — gabarito, referencia de ambiente, caminho, URL, nome de variavel — e so
+ * relaxa a exigencia de diversidade de classes.
+ */
+function ehValorLongoDeClasseUnica(valor) {
+  if (typeof valor !== 'string') return false;
+  const v = valor.trim();
+  if (v.length < 24 || v.length > 200) return false;
+  if (EH_NOME_DE_VARIAVEL.test(v)) return false;
+  if (EH_GABARITO.test(v)) return false;
+  if (EH_REFERENCIA(v)) return false;
+  if (EH_FRASE(v)) return false;
+  if (EH_CAMINHO(v)) return false;
+  if (EH_IDENTIFICADOR_DE_ESTILO(v)) return false;
+  return /^[0-9]+$/.test(v) || /^[a-z]+$/.test(v) || /^[A-Z]+$/.test(v);
+}
+
 export function credenciaisNoTexto(texto) {
   // As linhas ORIGINAIS guardam os comentários — é neles que mora o marcador.
   const originais = texto.replace(/\r\n/g, '\n').split('\n');
@@ -262,7 +310,9 @@ export function credenciaisNoTexto(texto) {
       let m;
       while ((m = forma.re.exec(linhas[i])) !== null) {
         const valor = m[m.length - 1];
-        if (!temFormaDeCredencial(valor)) continue;
+        const passa = temFormaDeCredencial(valor) ||
+          (forma.aceitaClasseUnica && ehValorLongoDeClasseUnica(valor));
+        if (!passa) continue;
         achados.push({
           forma: forma.id,
           descricao: forma.descricao,
