@@ -41,6 +41,7 @@ import {
   TIPOS_COMPONENTE, TIPOS_COMPONENTE_LABEL,
   TIPOS_DOCUMENTO_APLICAVEL, TIPOS_DOCUMENTO_APLICAVEL_LABEL,
 } from '@/services/componentesDocumentaisService';
+import { htmlSeguro } from '@/lib/sanitizarHtml';
 
 const ComponenteBibliotecaFormModal = ({ isOpen, onClose, onSuccess, initialData }) => {
   const { currentUser, role } = useAuth();
@@ -273,7 +274,7 @@ const ComponenteBibliotecaFormModal = ({ isOpen, onClose, onSuccess, initialData
           {previewAberto ? (
             <div
               className="min-h-[350px] overflow-y-auto rounded-lg border bg-white dark:bg-zinc-900 p-6 text-sm prose prose-sm max-w-none dark:prose-invert"
-              dangerouslySetInnerHTML={{ __html: conteudo || '<p class="text-muted-foreground italic">Sem conteúdo para exibir.</p>' }}
+              dangerouslySetInnerHTML={htmlSeguro(conteudo, '<p class="text-muted-foreground italic">Sem conteúdo para exibir.</p>')}
             />
           ) : (
             <RichTextEditor value={conteudo} onChange={setConteudo} placeholders={[]} showPlaceholderPanel={false} minHeight={350} />

@@ -33,6 +33,7 @@ import { Badge, Button, SearchInput, Select } from '@/design-system';
 import { Search, Library, Loader2, Eye, EyeOff, ShieldAlert, GitBranch } from 'lucide-react';
 import * as componentesDocumentaisService from '@/services/componentesDocumentaisService';
 import { TIPOS_COMPONENTE, TIPOS_COMPONENTE_LABEL } from '@/services/componentesDocumentaisService';
+import { htmlSeguro } from '@/lib/sanitizarHtml';
 
 const ItemComponente = ({ componente: c, onInserir }) => {
   const [previewAberto, setPreviewAberto] = useState(false);
@@ -85,7 +86,7 @@ const ItemComponente = ({ componente: c, onInserir }) => {
         <div className="border-t bg-muted/20 p-2 space-y-2">
           <div
             className="text-[11px] prose prose-sm max-w-none max-h-40 overflow-y-auto bg-background rounded border p-2"
-            dangerouslySetInnerHTML={{ __html: c.conteudo_html || '<p class="text-muted-foreground italic">Sem conteúdo.</p>' }}
+            dangerouslySetInnerHTML={htmlSeguro(c.conteudo_html, '<p class="text-muted-foreground italic">Sem conteúdo.</p>')}
           />
           {temDependencias && (
             <div className="space-y-1">
