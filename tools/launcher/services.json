@@ -52,7 +52,7 @@
       },
       "arguments": [
         "serve",
-        "--http=0.0.0.0:8091",
+        "--http=127.0.0.1:8091",
         "--encryptionEnv=PB_ENCRYPTION_KEY",
         "--hooksWatch=false"
       ],

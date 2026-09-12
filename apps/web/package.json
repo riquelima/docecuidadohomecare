@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "vite --host :: --port 3001",
+    "dev": "vite --host 127.0.0.1 --port 3001",
     "build": "node tools/build.mjs",
     "start": "vite preview --outDir ../../dist/apps/web --host :: --port 3001",
     "lint": "eslint . --quiet",

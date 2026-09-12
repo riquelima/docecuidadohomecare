@@ -33,7 +33,7 @@ O binário e o `pb_data` não são versionados: um clone novo traz apenas o
 2. Coloque nesta pasta uma cópia do `pocketbase.exe` de `apps/pocketbase` e
  as cópias de `pb_migrations/` e `pb_hooks/` que quiser homologar.
 3. `npm run start --prefix apps/pocketbase-homolog` — sobe a instância em
- `0.0.0.0:8099` com `pb_data/`, migrations e hooks desta pasta.
+ `127.0.0.1:8099` com `pb_data/`, migrations e hooks desta pasta.
 
 ## Rodando junto com o dev
 

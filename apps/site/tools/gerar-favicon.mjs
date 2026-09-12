@@ -64,7 +64,20 @@ if (!existsSync(ORIGEM)) {
 	process.exit(1);
 }
 
-const { chromium } = await import('playwright');
+let chromium;
+try {
+	({ chromium } = await import('playwright'));
+} catch {
+	// O site não declara dependência nenhuma de propósito (README, D-01), e esta
+	// tarefa roda sob demanda — não no build. Então o Playwright é pré-requisito
+	// do operador, não do pacote.
+	console.error('[favicon] ERRO: o Playwright não está disponível.');
+	console.error('[favicon] Esta tarefa abre o Chromium para rasterizar, e roda sob demanda —');
+	console.error('[favicon] por isso o site não o declara como dependência (ver D-01 no README).');
+	console.error('[favicon] Instale sob demanda e rode de novo:');
+	console.error('[favicon]     npx --yes playwright install chromium');
+	process.exit(1);
+}
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage();
 const urlOrigem = `data:image/png;base64,${readFileSync(ORIGEM).toString('base64')}`;

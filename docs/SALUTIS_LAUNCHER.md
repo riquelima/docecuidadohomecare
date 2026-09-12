@@ -189,7 +189,7 @@ Definidos em [`tools/launcher/services.json`](../tools/launcher/services.json).
 
 | ID | Serviço | Comando real | Porta | Depende de | Padrão |
 | --- | --- | --- | ---: | --- | --- |
-| `pocketbase` | PocketBase (dev) | `apps/pocketbase/pocketbase.exe serve --http=0.0.0.0:8091 --encryptionEnv=PB_ENCRYPTION_KEY --hooksWatch=false` | 8091 | — | habilitado |
+| `pocketbase` | PocketBase (dev) | `apps/pocketbase/pocketbase.exe serve --http=127.0.0.1:8091 --encryptionEnv=PB_ENCRYPTION_KEY --hooksWatch=false` | 8091 | — | habilitado |
 | `web` | Salutis Web (Vite) | `node node_modules/vite/bin/vite.js --host:: --port 3001 --strictPort` | 3001 | `pocketbase` | habilitado |
 | `isa` | Runtime da ISA | `node --env-file-if-exists=.env --import./src/registerLoader.mjs isaRealApiBootstrap.mjs` | 8095 | `pocketbase` | habilitado |
 | `iops-worker` | Worker de fila do IOPS | `node --env-file-if-exists=.env --import./src/registerLoader.mjs src/index.js` | 9301 | `pocketbase` | desabilitado |
