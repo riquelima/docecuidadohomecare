@@ -1,0 +1,23 @@
+%% DDS-0.6 · Diagrama oficial — Fluxo Documental
+%% Fonte: 03_DDS_ARCHITECTURE.md §5 · 04_DOCUMENT_API.md · 10_PLACEHOLDER_ENGINE.md
+flowchart TD
+    DADOS["Dados Estruturados<br/>(contexto por namespaces; empresa só via CompanyTheme)"]
+    ARVORE["Árvore Semântica<br/>(DocumentBuilder / Template Registry — fonte da verdade, ADR-011)"]
+    COMP["Componentes<br/>(Component Library — contratos SC-CMP-01..06)"]
+    LAYOUT["Layout<br/>(Master Layout único + Design Tokens + slots da Brand Layer)"]
+    RENDERER["Renderer<br/>(plugável — HTML · Print · PDF · DOCX; SC-ARQ-04)"]
+    FINAL["Documento Final<br/>(paginado SC-PRT-01..07 · rastreável: versão DDS + template + marca)"]
+
+    DADOS --> ARVORE
+    ARVORE --> COMP
+    COMP --> LAYOUT
+    LAYOUT --> RENDERER
+    RENDERER --> FINAL
+
+    PH["Placeholder Engine<br/>Resolver → Formatar → Validar → Renderizar"]
+    DADOS -. "resolução tipada sobre nós<br/>(nunca sobre HTML)" .-> PH
+    PH -.-> ARVORE
+
+    GANCHOS["Ganchos transversais (SC-ARQ-07)<br/>operationalStateEngine · businessRulesEngine · domainEvents"]
+    GANCHOS -.-> ARVORE
+    FINAL -. "documentoGerado" .-> GANCHOS

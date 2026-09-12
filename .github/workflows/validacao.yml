@@ -1,0 +1,53 @@
+# validacao.yml — portão obrigatório de integração.
+# ============================================================================
+# Roda o mesmo portão que existe na máquina do desenvolvedor
+# (`tools/portao/validar.mjs`), no modo completo. Não há um segundo conjunto de
+# regras aqui: se o portão local passa, este passa; se falha, falha igual.
+#
+# `windows-latest` é o ambiente em que o projeto é desenvolvido e medido. O
+# repositório usa `core.autocrlf=true`, e a diferença de quebra de linha entre
+# plataformas já causou defeito real em análise de texto — acrescentar
+# `ubuntu-latest` exige verificar a paridade antes, não depois.
+# ============================================================================
+name: Validação
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+  workflow_dispatch:
+
+# Um push novo na mesma referência cancela a execução anterior: o que importa é
+# o veredito sobre o último commit.
+concurrency:
+  group: validacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portao-completo:
+    name: Portão completo
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # O portão de segredos usa `git ls-files`; profundidade 1 basta.
+          fetch-depth: 1
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      # `npm ci` e não `npm install`: instalação reprodutível, obediente ao
+      # lockfile, e que FALHA se o lockfile estiver dessincronizado — que é
+      # exatamente o sinal que se quer no portão.
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Validar
+        run: npm run validar

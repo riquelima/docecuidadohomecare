@@ -1,0 +1,337 @@
+{
+  "video_id": "VIDEO-COM-007",
+  "titulo": "Cadastrar um Lead sem duplicar",
+  "objetivo": "Registrar uma oportunidade nova sem criar uma segunda ficha para uma família que já está no funil.",
+  "genero": "procedimento",
+  "curso": "TRAIN-COM-01",
+  "aulas": [
+    "aula.com.criar_lead"
+  ],
+  "features": [
+    "comercial.leads"
+  ],
+  "publico": "Comercial · Coordenação · Administração",
+  "duracao_alvo_min": 6,
+  "rotas": [
+    "/leads"
+  ],
+  "prerequisitos": [
+    "VIDEO-ONB-002 — O mapa do sistema"
+  ],
+  "cenas": [
+    {
+      "nome": "funil",
+      "narracao": "Esta é a tela de Leads, e a própria descrição dela diz o que ela é: a porta de entrada oficial da jornada comercial. Toda negociação do Salutis começa aqui e caminha para a direita, coluna a coluna, até virar contrato. Você pode ver o funil em Kanban, que é esta visão de colunas, ou em Lista, quando precisar comparar muitos leads de uma vez.",
+      "observar": "as colunas do funil e o alternador Kanban / Lista",
+      "inicio": 5.366666666666666,
+      "inicioQuadro": 161,
+      "fim": 33.36666666666667,
+      "duracao": 28,
+      "palavrasNarracao": 65
+    },
+    {
+      "nome": "procurar",
+      "narracao": "E antes de qualquer coisa, o gesto que este vídeo existe para ensinar: procure. Control K, o nome da família, e veja se ela já está na base. Parece perda de tempo e é o oposto disso. Um lead duplicado não é um registro a mais na lista — ele vira dois estudos comerciais, duas propostas, e chega no contrato como se fossem duas negociações diferentes com a mesma família. Desfazer isso depois custa muito mais que os dez segundos desta busca.",
+      "observar": "o resultado da busca antes de qualquer cadastro",
+      "inicio": 33.36666666666667,
+      "inicioQuadro": 1001,
+      "fim": 68.16666666666667,
+      "duracao": 34.8,
+      "palavrasNarracao": 82
+    },
+    {
+      "nome": "assistente",
+      "narracao": "O cadastro não é um formulário longo: é um assistente de quatro etapas. Pessoas, Local, Avaliação e Comercial. A barra de cima mostra onde você está, e você pode avançar e voltar sem perder o que já preencheu. Isso importa na prática: numa ligação, você raramente tem tudo de uma vez. Comece pelo que sabe e avance.",
+      "observar": "a barra de progresso e os nomes das quatro etapas",
+      "inicio": 68.16666666666667,
+      "inicioQuadro": 2045,
+      "fim": 93,
+      "duracao": 24.833,
+      "palavrasNarracao": 57
+    },
+    {
+      "nome": "pessoas",
+      "narracao": "A primeira etapa responde uma pergunta simples: quem procurou a empresa. Um familiar, o próprio paciente, um médico, um hospital, uma ILPI. Isso não é estatística — muda a conversa inteira. Quem liga por um pai é uma abordagem; um hospital dando alta amanhã é outra, com outra urgência. E repare no asterisco: só o Nome do Contato é obrigatório. Telefone e e-mail o sistema deixa passar, mas sem eles não existe follow-up, e sem follow-up o lead morre nesta coluna.",
+      "observar": "que só \"Nome do Contato\" tem asterisco",
+      "inicio": 93,
+      "inicioQuadro": 2790,
+      "fim": 127.4,
+      "duracao": 34.4,
+      "palavrasNarracao": 81
+    },
+    {
+      "nome": "avancar",
+      "narracao": "Avanço com Próximo. Local recebe o endereço, Avaliação recebe o quadro clínico e Comercial recebe a expectativa de valor e a origem da oportunidade. Preencha o que tiver em mãos — o que faltar você completa depois, abrindo o cartão no funil.",
+      "observar": "a barra avançando e o botão Voltar sempre disponível",
+      "inicio": 127.4,
+      "inicioQuadro": 3822,
+      "fim": 146.2,
+      "duracao": 18.8,
+      "palavrasNarracao": 42
+    },
+    {
+      "nome": "cadastrar",
+      "narracao": "E concluo com Cadastrar Lead. Repare que este botão é diferente do Próximo: Próximo avança de etapa, Cadastrar Lead encerra o assistente e cria o registro.",
+      "observar": "o botão de conclusão, distinto do Próximo",
+      "inicio": 146.2,
+      "inicioQuadro": 4386,
+      "fim": 158.6,
+      "duracao": 12.4,
+      "palavrasNarracao": 26
+    },
+    {
+      "nome": "resultado",
+      "narracao": "E confira: o lead aparece no funil, na coluna de entrada. Uma última coisa, que é o assunto da próxima aula: ele nasce parado. Nenhum lead anda sozinho pelo funil. Sem um follow-up agendado, esse cartão vai continuar exatamente aqui na semana que vem, e na outra.",
+      "observar": "o cartão novo, na coluna de entrada",
+      "inicio": 158.63333333333333,
+      "inicioQuadro": 4759,
+      "fim": 179.46666666666667,
+      "duracao": 20.833,
+      "palavrasNarracao": 47
+    }
+  ],
+  "marcas": [
+    {
+      "rotulo": "cena:funil",
+      "segundo": 5.367,
+      "quadro": 161
+    },
+    {
+      "rotulo": "passo:1",
+      "segundo": 5.367,
+      "quadro": 161,
+      "texto": "A porta de entrada do comercial"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 12.267,
+      "quadro": 368,
+      "alvo": "locator('aside a').first()"
+    },
+    {
+      "rotulo": "menu",
+      "segundo": 13.867,
+      "quadro": 416,
+      "item": "Leads",
+      "grupo": "Comercial",
+      "rota": "/leads"
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 14.233,
+      "quadro": 427,
+      "alvo": "css=main"
+    },
+    {
+      "rotulo": "cena:procurar",
+      "segundo": 33.367,
+      "quadro": 1001
+    },
+    {
+      "rotulo": "passo:2",
+      "segundo": 33.367,
+      "quadro": 1001,
+      "texto": "Procure ANTES de cadastrar"
+    },
+    {
+      "rotulo": "tecla",
+      "segundo": 37.133,
+      "quadro": 1114,
+      "combinacao": "Control+k",
+      "descricao": "abre a busca global"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 39.5,
+      "quadro": 1185,
+      "texto": "Família"
+    },
+    {
+      "rotulo": "tecla",
+      "segundo": 44.8,
+      "quadro": 1344,
+      "combinacao": "Escape",
+      "descricao": "fecha a busca"
+    },
+    {
+      "rotulo": "cena:assistente",
+      "segundo": 68.167,
+      "quadro": 2045
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 70.933,
+      "quadro": 2128,
+      "alvo": "papel=button:Novo Lead"
+    },
+    {
+      "rotulo": "passo:3",
+      "segundo": 73.667,
+      "quadro": 2210,
+      "texto": "Quatro etapas, não um formulário"
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 77.8,
+      "quadro": 2334,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByText(/Etapa 1"
+    },
+    {
+      "rotulo": "cena:pessoas",
+      "segundo": 93,
+      "quadro": 2790
+    },
+    {
+      "rotulo": "passo:4",
+      "segundo": 93,
+      "quadro": 2790,
+      "texto": "Quem procurou a empresa"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 101.367,
+      "quadro": 3041,
+      "texto": "Família Salgado — dona Neusa"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 104.5,
+      "quadro": 3135,
+      "texto": "(11) 92000-0404"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 108.5,
+      "quadro": 3255,
+      "texto": "contato.salgado@exemplo.test"
+    },
+    {
+      "rotulo": "cena:avancar",
+      "segundo": 127.4,
+      "quadro": 3822
+    },
+    {
+      "rotulo": "passo:5",
+      "segundo": 127.4,
+      "quadro": 3822,
+      "texto": "Avance com o que você tem"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 133.6,
+      "quadro": 4008,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 137.333,
+      "quadro": 4120,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 141.067,
+      "quadro": 4232,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "cena:cadastrar",
+      "segundo": 146.2,
+      "quadro": 4386
+    },
+    {
+      "rotulo": "passo:6",
+      "segundo": 146.2,
+      "quadro": 4386,
+      "texto": "Cadastrar Lead"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 151.667,
+      "quadro": 4550,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "cena:resultado",
+      "segundo": 158.633,
+      "quadro": 4759
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 158.967,
+      "quadro": 4769,
+      "alvo": "texto=Família Salgado"
+    },
+    {
+      "rotulo": "passo:7",
+      "segundo": 161.567,
+      "quadro": 4847,
+      "texto": "Ele nasce parado"
+    }
+  ],
+  "cartoes": [
+    {
+      "cena": "funil",
+      "texto": "A porta de entrada do comercial",
+      "x": 1595,
+      "y": 930,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 5.366666666666666
+    },
+    {
+      "cena": "procurar",
+      "texto": "Procure ANTES de cadastrar",
+      "x": 1579,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 33.36666666666667
+    },
+    {
+      "cena": "assistente",
+      "texto": "Quatro etapas, não um formulário",
+      "x": 1584,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 73.66666666666667
+    },
+    {
+      "cena": "pessoas",
+      "texto": "Quem procurou a empresa",
+      "x": 1594,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 93
+    },
+    {
+      "cena": "avancar",
+      "texto": "Avance com o que você tem",
+      "x": 1625,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 127.4
+    },
+    {
+      "cena": "cadastrar",
+      "texto": "Cadastrar Lead",
+      "x": 1569,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 146.2
+    },
+    {
+      "cena": "resultado",
+      "texto": "Ele nasce parado",
+      "x": 1610,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 161.56666666666666
+    }
+  ]
+}

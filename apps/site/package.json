@@ -1,0 +1,15 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional do Salutis Care OS — estático, sem dependências.",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "build": "node tools/selar-assets.mjs && node tools/build.mjs",
+    "start": "node tools/dev-server.mjs --dir ../../dist/apps/site",
+    "imagens": "node tools/preparar-imagens.mjs",
+    "favicon": "node tools/gerar-favicon.mjs",
+    "selo": "node tools/selar-assets.mjs"
+  }
+}

@@ -1,0 +1,130 @@
+WEBVTT
+
+NOTE Academia Salutis Care OS — legendas geradas da linha do tempo da captura.
+
+1
+00:00:05.367 --> 00:00:11.867
+Todo acesso ao Salutis nasce aqui, na aba
+Usuários das Configurações. Repare que a
+
+2
+00:00:11.867 --> 00:00:18.367
+lista é nominal: uma linha por pessoa, com
+nome e e-mail. Isso não é detalhe de
+
+3
+00:00:18.367 --> 00:00:24.867
+layout — é a base de tudo o que vem
+depois. Se duas pessoas dividem um login,
+
+4
+00:00:24.867 --> 00:00:31.367
+o sistema registra as ações de ambas sob o
+mesmo nome, e não há como saber quem fez o
+
+5
+00:00:31.367 --> 00:00:32.967
+quê.
+
+6
+00:00:34.200 --> 00:00:40.700
+Conte comigo: Nome, CPF, Celular, Cargo,
+E-mail e Senha. Seis campos com asterisco.
+
+7
+00:00:40.700 --> 00:00:46.849
+E agora repare no de baixo, Perfil de
+Acesso: ele não tem asterisco, e já vem
+
+8
+00:00:46.849 --> 00:00:53.077
+preenchido com Visualização. Ou seja, o
+campo que decide o que essa pessoa vai
+
+9
+00:00:53.077 --> 00:00:59.067
+poder fazer no sistema inteiro é
+justamente o único que o sistema não cobra
+
+10
+00:00:59.067 --> 00:00:59.833
+de você.
+
+11
+00:00:59.833 --> 00:01:05.746
+Preencho os seis. Duas observações
+práticas. O CPF é o que identifica a
+
+12
+00:01:05.746 --> 00:01:12.246
+pessoa de forma única: dois cadastros com
+o mesmo CPF são a mesma pessoa duplicada.
+
+13
+00:01:12.246 --> 00:01:18.409
+E o Cargo é texto livre, aparece em
+relatório e em documento — escreva por
+
+14
+00:01:18.409 --> 00:01:24.909
+extenso, Coordenadora de Enfermagem, e não
+uma sigla que só a sua equipe entende
+
+15
+00:01:24.909 --> 00:01:25.900
+hoje.
+
+16
+00:01:25.933 --> 00:01:31.698
+Este é o campo que importa. A regra é
+simples de dizer e difícil de seguir:
+
+17
+00:01:31.698 --> 00:01:37.232
+escolha o perfil da função que a pessoa
+exerce, nunca o maior perfil por
+
+18
+00:01:37.232 --> 00:01:43.688
+precaução. Dar administrador para quem só
+precisa lançar plantão não facilita a vida
+
+19
+00:01:43.688 --> 00:01:49.068
+de ninguém — abre a porta para uma
+alteração de configuração feita sem
+
+20
+00:01:49.068 --> 00:01:55.063
+intenção, num dia corrido, por alguém que
+nem sabia que podia fazer aquilo. Se
+
+21
+00:01:55.063 --> 00:02:00.367
+depois faltar acesso, o ajuste leva trinta
+segundos nesta mesma tela.
+
+22
+00:02:00.367 --> 00:02:06.867
+Com tudo preenchido e o perfil escolhido,
+é só criar.
+
+23
+00:02:10.300 --> 00:02:16.800
+E confira: a pessoa aparece na lista, com
+o perfil que você escolheu. Falta um passo
+
+24
+00:02:16.800 --> 00:02:23.026
+que não está nesta tela e é o mais
+esquecido: comunicar a senha por um canal
+
+25
+00:02:23.026 --> 00:02:29.526
+seguro e pedir que ela seja trocada. Este
+produto não tem recuperação de senha pelo
+
+26
+00:02:29.526 --> 00:02:34.852
+próprio usuário — quem esquece depende de
+você, nesta mesma tela.

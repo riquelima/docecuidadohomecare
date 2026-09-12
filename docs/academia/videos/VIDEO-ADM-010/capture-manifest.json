@@ -1,0 +1,179 @@
+{
+  "video_id": "VIDEO-ADM-010",
+  "titulo": "As oito abas de Configurações: o mapa da administração",
+  "objetivo": "Saber o que existe em Configurações e em qual aba resolver cada assunto, antes de mexer em qualquer coisa.",
+  "genero": "orientacao",
+  "curso": "TRAIN-ADM-01",
+  "aulas": [
+    "aula.adm.configuracoes_visao_geral"
+  ],
+  "features": [
+    "administracao.configuracoes"
+  ],
+  "publico": "Administração (perfil admin — a tela é exclusiva dele)",
+  "duracao_alvo_min": 4,
+  "rotas": [
+    "/configuracoes"
+  ],
+  "prerequisitos": [
+    "VIDEO-ONB-002 — Navegação, busca e ajuda"
+  ],
+  "cenas": [
+    {
+      "nome": "acesso",
+      "narracao": "Configurações fica no grupo Administração, no fim do menu. Antes de mais nada, um aviso: esta tela é exclusiva do perfil administrador. Se você está treinando alguém que não tem esse perfil, ele não vai encontrar este item — e isso é permissão funcionando, não defeito.",
+      "observar": "que este grupo só aparece para o perfil administrador",
+      "inicio": 5.333333333333333,
+      "inicioQuadro": 160,
+      "fim": 25.733333333333334,
+      "duracao": 20.4,
+      "palavrasNarracao": 46
+    },
+    {
+      "nome": "mapa",
+      "narracao": "São oito abas, e vale decorar esta fileira. Usuários é quem entra no sistema. Sistema é a identidade da empresa, aquela que sai impressa nos documentos. Perfis e Módulos definem o que cada papel enxerga. Auditoria é o registro do que foi mudado. Backup e Restauração cuidam da cópia dos dados. Motor de Escalas guarda os catálogos que a operação inteira usa: turnos, tipos de atendimento, tipos de escala e regras. E a oitava, Personalizar, é a única que não afeta ninguém além de você: modo claro ou escuro, escala da interface, formato dos botões. Conforto pessoal, não identidade da empresa.",
+      "observar": "as oito abas e a ordem em que aparecem",
+      "inicio": 25.733333333333334,
+      "inicioQuadro": 772,
+      "fim": 68.13333333333334,
+      "duracao": 42.4,
+      "palavrasNarracao": 101
+    },
+    {
+      "nome": "risco",
+      "narracao": "Duas destas abas merecem cuidado especial, e é melhor saber disso antes de explorar. Motor de Escalas não é uma tela de cadastro qualquer: os turnos e tipos que vivem ali aparecem em toda a operação, e mexer neles muda telas que você não está vendo. E Restauração é uma operação sem volta. Cada uma dessas tem um vídeo próprio, com o procedimento completo. Aqui, o objetivo é só que você saiba que elas existem e que não se entra nelas por curiosidade.",
+      "observar": "que estas duas mudam o comportamento de outras telas",
+      "inicio": 68.13333333333334,
+      "inicioQuadro": 2044,
+      "fim": 103.3,
+      "duracao": 35.167,
+      "palavrasNarracao": 83
+    },
+    {
+      "nome": "usuarios",
+      "narracao": "De todas elas, Usuários é a que você vai abrir com mais frequência: é onde um acesso nasce quando alguém é contratado e onde ele é desativado quando alguém sai. As duas pontas do ciclo moram aqui, e as duas têm vídeo próprio nesta trilha.",
+      "observar": "que a lista é curta e nominal",
+      "inicio": 103.3,
+      "inicioQuadro": 3099,
+      "fim": 123.3,
+      "duracao": 20,
+      "palavrasNarracao": 45
+    }
+  ],
+  "marcas": [
+    {
+      "rotulo": "cena:acesso",
+      "segundo": 5.333,
+      "quadro": 160
+    },
+    {
+      "rotulo": "passo:1",
+      "segundo": 5.367,
+      "quadro": 161,
+      "texto": "Administração › Configurações"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 12.3,
+      "quadro": 369,
+      "alvo": "locator('aside a').nth(27)"
+    },
+    {
+      "rotulo": "menu",
+      "segundo": 13.933,
+      "quadro": 418,
+      "item": "Configurações",
+      "grupo": "Administração",
+      "rota": "/configuracoes"
+    },
+    {
+      "rotulo": "cena:mapa",
+      "segundo": 25.733,
+      "quadro": 772
+    },
+    {
+      "rotulo": "passo:2",
+      "segundo": 25.733,
+      "quadro": 772,
+      "texto": "Oito abas, oito assuntos"
+    },
+    {
+      "rotulo": "cena:risco",
+      "segundo": 68.133,
+      "quadro": 2044
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 68.5,
+      "quadro": 2055,
+      "alvo": "papel=button:Backup / Restauração"
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 71.067,
+      "quadro": 2132,
+      "alvo": "papel=button:Motor de Escalas"
+    },
+    {
+      "rotulo": "passo:null",
+      "segundo": 73.3,
+      "quadro": 2199,
+      "texto": "Alcance além desta tela"
+    },
+    {
+      "rotulo": "cena:usuarios",
+      "segundo": 103.3,
+      "quadro": 3099
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 106.1,
+      "quadro": 3183,
+      "alvo": "papel=button:^Usuários$"
+    },
+    {
+      "rotulo": "passo:3",
+      "segundo": 108.833,
+      "quadro": 3265,
+      "texto": "Usuários: por onde a rotina começa"
+    }
+  ],
+  "cartoes": [
+    {
+      "cena": "acesso",
+      "texto": "Administração › Configurações",
+      "x": 1591,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 5.366666666666666
+    },
+    {
+      "cena": "mapa",
+      "texto": "Oito abas, oito assuntos",
+      "x": 1595,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 25.733333333333334
+    },
+    {
+      "cena": "risco",
+      "texto": "Alcance além desta tela",
+      "x": 1502,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 73.3
+    },
+    {
+      "cena": "usuarios",
+      "texto": "Usuários: por onde a rotina começa",
+      "x": 1574,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 108.83333333333333
+    }
+  ]
+}

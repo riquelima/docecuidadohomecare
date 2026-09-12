@@ -1,0 +1,233 @@
+{
+  "video_id": "VIDEO-FIN-006",
+  "titulo": "Despesas: categorizar é o que faz o relatório valer",
+  "objetivo": "Lançar uma despesa operacional com categoria correta e entender por que a categoria — e não o valor — é o campo que decide a qualidade do relatório.",
+  "genero": "procedimento",
+  "curso": "TRAIN-FIN-04",
+  "aulas": [
+    "aula.fin.despesas"
+  ],
+  "features": [
+    "financeiro.despesas"
+  ],
+  "publico": "Financeiro · Administração",
+  "duracao_alvo_min": 5,
+  "rotas": [
+    "/despesas"
+  ],
+  "prerequisitos": [
+    "VIDEO-ONB-002 — Navegação, busca e ajuda"
+  ],
+  "cenas": [
+    {
+      "nome": "tela",
+      "narracao": "Esta é a tela de Despesas Operacionais. Ela registra o que a empresa gasta para existir: aluguel, energia, uniforme, material. Repare no topo: você escolhe a categoria e escolhe o mês. Não existe intervalo livre de datas aqui — a leitura é sempre de um mês por vez. Se você procura uma despesa e não acha, a primeira coisa a conferir é o mês selecionado.",
+      "observar": "o seletor de mês — a lista é sempre de um mês só",
+      "inicio": 5.366666666666666,
+      "inicioQuadro": 161,
+      "fim": 33.4,
+      "duracao": 28.033,
+      "palavrasNarracao": 65
+    },
+    {
+      "nome": "nova",
+      "narracao": "O formulário é curto e direto. Data, Categoria, Descrição e Valor são obrigatórios; forma de pagamento e observações são opcionais. E vale registrar o que este modal não tem: não existe campo de repetição, de parcelamento ou de recorrência. Uma despesa que se repete todo mês é lançada mês a mês, ou controlada fora do sistema. Isso não é um detalhe — é uma decisão de processo que a sua equipe precisa tomar.",
+      "observar": "os quatro asteriscos e a ausência de qualquer campo de repetição",
+      "inicio": 33.4,
+      "inicioQuadro": 1002,
+      "fim": 64.6,
+      "duracao": 31.2,
+      "palavrasNarracao": 73
+    },
+    {
+      "nome": "categoria",
+      "narracao": "Este é o campo que mais importa, e quase nunca é o que recebe mais atenção. A categoria vem de uma lista fechada — você não digita, você escolhe. E é por ela que o relatório vai somar. Uma despesa de manutenção lançada como \"outros\" não some do sistema: ela some da análise. No fim do trimestre, quando alguém perguntar quanto se gastou com manutenção, a resposta vai estar errada por causa de um clique apressado aqui.",
+      "observar": "que a categoria é escolhida de uma lista fechada, não digitada",
+      "inicio": 64.6,
+      "inicioQuadro": 1938,
+      "fim": 97.36666666666666,
+      "duracao": 32.767,
+      "palavrasNarracao": 77
+    },
+    {
+      "nome": "lancar",
+      "narracao": "Preencho a descrição e o valor. Uma dica sobre a descrição: escreva o que você gostaria de ler daqui a seis meses. \"Manutenção\" não ajuda ninguém; \"manutenção do veículo de apoio\" responde a pergunta antes que ela seja feita. E salvo.",
+      "observar": "a descrição específica, não genérica",
+      "inicio": 97.4,
+      "inicioQuadro": 2922,
+      "fim": 115.8,
+      "duracao": 18.4,
+      "palavrasNarracao": 41
+    },
+    {
+      "nome": "conferir",
+      "narracao": "E confira. A despesa aparece na lista do mês, com a categoria que você escolheu. Esse é o hábito que fecha o ciclo: lançou, viu na tela, terminou.",
+      "observar": "a linha nova, com a categoria escolhida",
+      "inicio": 115.83333333333333,
+      "inicioQuadro": 3475,
+      "fim": 129.03333333333333,
+      "duracao": 13.2,
+      "palavrasNarracao": 28
+    }
+  ],
+  "marcas": [
+    {
+      "rotulo": "cena:tela",
+      "segundo": 5.367,
+      "quadro": 161
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 8.2,
+      "quadro": 246,
+      "alvo": "locator('aside a').nth(15)"
+    },
+    {
+      "rotulo": "menu",
+      "segundo": 9.833,
+      "quadro": 295,
+      "item": "Despesas",
+      "grupo": "Financeiro",
+      "rota": "/despesas"
+    },
+    {
+      "rotulo": "passo:1",
+      "segundo": 9.833,
+      "quadro": 295,
+      "texto": "Um mês por vez"
+    },
+    {
+      "rotulo": "cena:nova",
+      "segundo": 33.4,
+      "quadro": 1002
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 36.233,
+      "quadro": 1087,
+      "alvo": "Nova Despesa"
+    },
+    {
+      "rotulo": "passo:2",
+      "segundo": 38.633,
+      "quadro": 1159,
+      "texto": "Quatro campos obrigatórios"
+    },
+    {
+      "rotulo": "cena:categoria",
+      "segundo": 64.6,
+      "quadro": 1938
+    },
+    {
+      "rotulo": "passo:3",
+      "segundo": 64.6,
+      "quadro": 1938,
+      "texto": "A categoria decide o relatório"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 71.233,
+      "quadro": 2137,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().locator('button[ar"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 75.433,
+      "quadro": 2263,
+      "alvo": "getByRole('option', { name: /manuten/i }).first()"
+    },
+    {
+      "rotulo": "cena:lancar",
+      "segundo": 97.4,
+      "quadro": 2922
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 101.533,
+      "quadro": 3046,
+      "texto": "Manutenção do veículo de apoio"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 104,
+      "quadro": 3120,
+      "texto": "890"
+    },
+    {
+      "rotulo": "passo:4",
+      "segundo": 104.533,
+      "quadro": 3136,
+      "texto": "Descrição específica"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 110.2,
+      "quadro": 3306,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "cena:conferir",
+      "segundo": 115.833,
+      "quadro": 3475
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 116.167,
+      "quadro": 3485,
+      "alvo": "texto=Manutenção do veículo de apoio"
+    },
+    {
+      "rotulo": "passo:5",
+      "segundo": 118.6,
+      "quadro": 3558,
+      "texto": "Confira na lista"
+    }
+  ],
+  "cartoes": [
+    {
+      "cena": "tela",
+      "texto": "Um mês por vez",
+      "x": 1568,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 9.833333333333334
+    },
+    {
+      "cena": "nova",
+      "texto": "Quatro campos obrigatórios",
+      "x": 1620,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 38.63333333333333
+    },
+    {
+      "cena": "categoria",
+      "texto": "A categoria decide o relatório",
+      "x": 1570,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 64.6
+    },
+    {
+      "cena": "lancar",
+      "texto": "Descrição específica",
+      "x": 1534,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 104.53333333333333
+    },
+    {
+      "cena": "conferir",
+      "texto": "Confira na lista",
+      "x": 1641,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 118.6
+    }
+  ]
+}

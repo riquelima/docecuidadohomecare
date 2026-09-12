@@ -1,0 +1,10 @@
+{
+  "name": "pocketbase-homolog-app",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": ".\\pocketbase.exe serve --http=0.0.0.0:8099 --dir=./pb_data --migrationsDir=./pb_migrations --hooksDir=./pb_hooks --encryptionEnv=PB_ENCRYPTION_KEY --hooksWatch=false",
+    "start": ".\\pocketbase.exe serve --http=0.0.0.0:8099 --dir=./pb_data --migrationsDir=./pb_migrations --hooksDir=./pb_hooks --encryptionEnv=PB_ENCRYPTION_KEY --hooksWatch=false"
+  }
+}

@@ -1,0 +1,558 @@
+/**
+ * components.css — Camada 3 · Tokens de componente · Salutis Care OS
+ * ============================================================================
+ * DS v1.0.0 · ADR-DS-001 · Emendas D22–D28 (Esclarecimento Arquitetural,
+ * 2026-07-26). Camada criada por D23.
+ *
+ *   Camada 1 · Primitivos   --ds-color-*, --ds-space-*      (tokens.css)
+ *   Camada 2 · Semânticos   --ds-semantic-*, --ds-text-color-*  (tokens.css)
+ *   Camada 3 · Componente   --ds-button-*, --ds-table-*      (ESTE ARQUIVO)
+ *
+ * REGRAS DA CAMADA 3
+ *   1. Todo token aqui REFERENCIA camada 1 ou 2. Nunca carrega valor literal
+ *      — com a única exceção documentada em §0 (`--ds-surface-default`).
+ *   2. É a única superfície que o Theme Global escreve para componentes.
+ *      O componente lê daqui e de mais lugar nenhum.
+ *   3. Criar token nesta camada exige entrada na fundação (Cap. 15) e ADR
+ *      (D21/D25): a DEFINIÇÃO é congelada, o VALOR é configurável.
+ *
+ * VALORES INSTITUCIONAIS DEFAULT (D29)
+ *   A Fundação especifica os estados apenas da variante `primary`. Os valores
+ *   adotados para os estados que ela não especifica são **Valores
+ *   Institucionais Default**: representam o comportamento padrão do Salutis
+ *   Care OS, NÃO fazem parte da anatomia congelada, e podem ser
+ *   personalizados pelo Theme Global através desta camada. Cada um está
+ *   marcado abaixo com o item correspondente de D29.
+ *
+ * SOBRE A PONTE COM O LEGADO (D26)
+ *   A ponte NÃO é feita por fallback de CSS. A forma
+ *   `var(--button-primary-bg, …)` foi avaliada e REJEITADA: os tokens legados
+ *   estão sempre declarados em `index.css` (Tema Global 2.0), então o
+ *   fallback nunca seria alcançado, e três variantes herdariam a cor errada
+ *   — `--button-secondary-bg` vale `hsl(var(--secondary))` (teal), enquanto a
+ *   secundária do Design System é branca com borda. A ponte é feita na camada
+ *   do editor: o mesmo campo do Theme Global passa a escrever o token legado
+ *   E o token DS. Mapa declarado em `bridge.js`, aplicação na Etapa 1.1.
+ */
+
+:root {
+  /* ══ 0 · Superfície ═════════════════════════════════════════════════════
+     Valor Institucional Default (D29 · item 1) — lacuna da Fundação.
+     A especificação cita "#FFF" literalmente como fundo de card (Cap. 5),
+     de input (Cap. 4), de linha de tabela (Cap. 6) e de botão secundário
+     (Cap. 3) — mas não nomeia nenhum token de superfície. Sem um nome, cada
+     família repetiria o literal e a regra 1 cairia. Declarado aqui, uma vez,
+     no único arquivo onde valor literal é permitido. */
+  --ds-surface-default: #ffffff;
+
+  /* ══ 1 · Botão — geometria e foco ═══════════════════════════════════════
+     Altura, padding e gap NÃO ganham token próprio: vêm de --ds-size-control*
+     e --ds-space-* (camada 1). Mudar a altura do botão é mudar a altura de
+     controle do sistema — que é o comportamento correto e sistêmico. */
+  --ds-button-radius: var(--ds-radius-sm);
+  /* Spinner do estado loading. O Cap. 3 especifica "spinner 12px à esquerda";
+     12 não é parada da régua de espaço nem tamanho de ícone — é dimensão de
+     elemento, nomeada aqui. Registrado em D29 · item 6. */
+  --ds-button-spinner-size: 12px;
+  --ds-button-ring: var(--ds-color-teal-700);
+  --ds-button-ring-on-navy: var(--ds-color-teal-300);
+  --ds-button-disabled-text: var(--ds-text-color-disabled);
+
+  /* ══ 2 · Botão — primary ════════════════════════════════════════════════
+     Única variante com todos os estados especificados (Cap. 3, tabela
+     "Estados · primary"). */
+  --ds-button-primary-bg: var(--ds-color-teal-700);
+  --ds-button-primary-text: var(--ds-text-color-inverse);
+  --ds-button-primary-border: transparent;
+  --ds-button-primary-hover: var(--ds-color-teal-800);
+  --ds-button-primary-active: var(--ds-color-teal-900);
+  --ds-button-primary-disabled: var(--ds-color-neutral-100);
+
+  /* ══ 3 · Botão — secondary ══════════════════════════════════════════════
+     Especificado: fundo branco · tinta de corpo · borda de controle · sombra.
+     hover/active NÃO especificados → D29 · item 2. */
+  --ds-button-secondary-bg: var(--ds-surface-default);
+  --ds-button-secondary-text: var(--ds-text-color-secondary);
+  --ds-button-secondary-border: var(--ds-border-control);
+  --ds-button-secondary-hover: var(--ds-color-neutral-50);
+  --ds-button-secondary-active: var(--ds-color-neutral-100);
+  --ds-button-secondary-disabled: var(--ds-color-neutral-100);
+
+  /* ══ 4 · Botão — outline ════════════════════════════════════════════════
+     Especificado: fundo transparente · tinta e borda teal-700.
+     hover/active → D29 · item 3. */
+  --ds-button-outline-bg: transparent;
+  --ds-button-outline-text: var(--ds-color-teal-700);
+  --ds-button-outline-border: var(--ds-color-teal-700);
+  --ds-button-outline-hover: var(--ds-color-teal-50);
+  --ds-button-outline-active: var(--ds-color-teal-100);
+  --ds-button-outline-disabled: var(--ds-color-neutral-100);
+
+  /* ══ 5 · Botão — ghost ══════════════════════════════════════════════════
+     Especificado: fundo transparente · tinta teal-700 · sem borda.
+     hover/active → D29 · item 3. */
+  --ds-button-ghost-bg: transparent;
+  --ds-button-ghost-text: var(--ds-color-teal-700);
+  --ds-button-ghost-border: transparent;
+  --ds-button-ghost-hover: var(--ds-color-teal-50);
+  --ds-button-ghost-active: var(--ds-color-teal-100);
+  --ds-button-ghost-disabled: var(--ds-color-neutral-100);
+
+  /* ══ 6 · Botão — danger ═════════════════════════════════════════════════
+     Especificado: fundo action-danger · tinta inversa · hover documentado
+     como --ds-action-danger-hover. active → D29 · item 4 (a escala de danger
+     tem duas paradas; não há uma terceira, mais escura, para o pressed). */
+  --ds-button-danger-bg: var(--ds-action-danger);
+  --ds-button-danger-text: var(--ds-text-color-inverse);
+  --ds-button-danger-border: transparent;
+  --ds-button-danger-hover: var(--ds-action-danger-hover);
+  --ds-button-danger-active: var(--ds-action-danger-hover);
+  --ds-button-danger-disabled: var(--ds-color-neutral-100);
+
+  /* ══ 7b · Campo — geometria e tipografia de apoio ═══════════════════════
+     Família 2 (Cap. 4). Anatomia: label micro acima · controle de 32 ·
+     ajuda ou erro abaixo. O padding-x não é especificado pela Fundação —
+     adotado o inset denso de 12 como Valor Institucional Default
+     (D31 · item 1). */
+  --ds-field-height: var(--ds-size-control);
+  /* Altura compacta do campo (Fase 5.1). Aponta para a MESMA parada que o
+     botão compacto usa — o sistema tem duas alturas de controle, e o campo
+     não inventa uma terceira. Aditivo: `size` nasce com padrão `md`, que
+     resolve para --ds-field-height e mantém o comportamento atual. */
+  --ds-field-height-sm: var(--ds-size-control-compact);
+  --ds-field-height-touch: var(--ds-size-control-touch);
+  --ds-field-radius: var(--ds-radius-sm);
+  --ds-field-padding-x: var(--ds-space-3);
+  --ds-field-gap: var(--ds-space-2);
+  --ds-field-stack-gap: var(--ds-space-1);
+  --ds-field-spinner-size: 12px;
+
+  /* ══ 7c · Campo — cores comuns a todos os estados ═══════════════════════ */
+  --ds-field-text: var(--ds-text-color-secondary);
+  --ds-field-placeholder: var(--ds-text-color-disabled);
+  --ds-field-label: var(--ds-text-color-muted);
+  --ds-field-hint: var(--ds-text-color-muted);
+  --ds-field-prefix: var(--ds-text-color-muted);
+  --ds-field-required: var(--ds-action-danger);
+
+  /* ══ 7d · Campo — variantes ═════════════════════════════════════════════
+     A Fundação especifica UMA aparência de campo: fundo branco, borda de
+     controle. `default` é essa aparência, congelada. `filled`, `outline` e
+     `ghost` são Valores Institucionais Default (D31 · item 2): não estão na
+     Fundação, foram compostos a partir de tokens existentes e são
+     personalizáveis pelo Theme Global como qualquer token desta camada. */
+  --ds-field-default-bg: var(--ds-surface-default);
+  --ds-field-default-border: var(--ds-border-control);
+  --ds-field-filled-bg: var(--ds-color-neutral-50);
+  --ds-field-filled-border: transparent;
+  --ds-field-outline-bg: transparent;
+  --ds-field-outline-border: var(--ds-border-control);
+  --ds-field-ghost-bg: transparent;
+  --ds-field-ghost-border: transparent;
+
+  /* ══ 7e · Campo — estados especificados na Fundação (Cap. 4) ════════════ */
+  --ds-field-focus-border: var(--ds-color-teal-700);
+  --ds-field-focus-ring: var(--ds-color-teal-100);
+  --ds-field-error-border: var(--ds-action-danger);
+  --ds-field-error-text: var(--ds-semantic-critical-fg);
+  --ds-field-readonly-bg: var(--ds-color-neutral-50);
+  --ds-field-readonly-border: var(--ds-border-hairline);
+  --ds-field-readonly-text: var(--ds-text-color-muted);
+  --ds-field-disabled-bg: var(--ds-color-neutral-100);
+  --ds-field-disabled-border: var(--ds-border-hairline);
+  --ds-field-disabled-text: var(--ds-text-color-disabled);
+  --ds-field-loading-border: var(--ds-border-control);
+
+  /* ══ 7f · Campo — estados fora da Fundação ══════════════════════════════
+     Valores Institucionais Default (D31 · item 3). `hover` escurece a borda
+     um grau; `success` e `warning` reaproveitam os papéis semânticos que já
+     existem, para que um campo validado use exatamente a mesma tinta de um
+     badge "ATIVO" — é isso que impede dois verdes no mesmo produto. */
+  --ds-field-hover-border: var(--ds-color-neutral-400);
+  --ds-field-success-border: var(--ds-semantic-positive-fg);
+  --ds-field-success-text: var(--ds-semantic-positive-fg);
+  --ds-field-warning-border: var(--ds-signal-attention);
+  --ds-field-warning-text: var(--ds-semantic-attention-fg);
+
+  /* ══ 7f2 · Select — painel de opções (Cap. 4 · Fase 7 · ADR-DS-004) ══════
+     O CONTROLE do Select não tem tokens próprios: ele é um campo, e lê
+     `--ds-field-*` como qualquer outro. Só o PAINEL é novo — e é só ele que
+     ganha nome aqui. Duplicar a casca em `--ds-select-*` faria o Theme
+     Global repintar campo e select em dois lugares diferentes, que é
+     exatamente o defeito que a camada 3 existe para impedir.
+
+     A elevação não inventa nada: `--ds-shadow-overlay` e `--ds-z-dropdown`
+     já estavam na Fundação desde a Fase 0, reservados para este caso. O
+     painel flutua sobre conteúdo — é a situação em que a Fundação 2.7
+     autoriza sombra, ao contrário do card, que se delimita por borda. */
+  --ds-select-panel-bg: var(--ds-surface-default);
+  --ds-select-panel-border: var(--ds-border-surface);
+  --ds-select-panel-radius: var(--ds-radius-sm);
+  --ds-select-panel-shadow: var(--ds-shadow-overlay);
+  --ds-select-panel-z: var(--ds-z-dropdown);
+  --ds-select-panel-padding-y: var(--ds-space-1);
+  /* Oito linhas de 32 antes de rolar. Não é medida avulsa: é a altura de
+     opção multiplicada pelo número de itens que cabem sem o painel virar
+     uma segunda página. Literal autorizado na camada 3 (ADR-DS-004). */
+  --ds-select-panel-max-height: 256px;
+
+  /* A opção divide a altura com a linha de tabela: uma lista é uma lista,
+     tenha ela vindo de um painel ou de um grid. */
+  --ds-select-option-height: var(--ds-size-row);
+  --ds-select-option-padding-x: var(--ds-field-padding-x);
+  --ds-select-option-text: var(--ds-field-text);
+  --ds-select-option-description: var(--ds-text-color-muted);
+  --ds-select-option-disabled-text: var(--ds-text-color-disabled);
+  /* Ponteiro e teclado são pistas DIFERENTES e coexistem: o mouse paira
+     sobre uma opção enquanto o teclado mantém outra ativa. Por isso são dois
+     tokens, e o ativo é mais forte que o hover. */
+  --ds-select-option-hover-bg: var(--ds-color-neutral-50);
+  --ds-select-option-active-bg: var(--ds-color-neutral-100);
+  /* Selecionado segue a marca — e por isso o Theme Global o repinta junto
+     com o foco do campo, sem campo novo no editor. */
+  --ds-select-option-selected-bg: var(--ds-color-teal-50);
+  --ds-select-option-selected-text: var(--ds-color-teal-800);
+
+  --ds-select-group-label: var(--ds-text-color-muted);
+  --ds-select-empty-text: var(--ds-text-color-muted);
+
+  /* ══ 7f3 · Dialog — camada modal (Cap. 8 · Fase 9 · ADR-DS-006) ═════════
+     A superfície reaproveita o vocabulário que já existe: fundo de
+     superfície, borda de contorno, raio flutuante e a sombra de overlay que
+     a Fundação reservou na Fase 0. Nada de identidade nova.
+
+     O véu é a única cor própria, e nem ela é inventada: navy-900 com a
+     opacidade de overlay da Fundação. Dois tokens em vez de um rgba literal,
+     para que o Theme Global alcance a cor sem tocar na opacidade.
+
+     As cinco larguras são as do padrão de modal já em produção
+     (`BaseModal.SIZE_MAP`). Migrar fiel exige exatamente estes números —
+     inventar uma régua nova mudaria a largura de todos os modais do ERP de
+     uma vez. Literais autorizados na camada 3 (ADR-DS-006). */
+  --ds-dialog-bg: var(--ds-surface-default);
+  --ds-dialog-border: var(--ds-border-surface);
+  --ds-dialog-radius: var(--ds-radius-md);
+  --ds-dialog-shadow: var(--ds-shadow-overlay);
+  --ds-dialog-z: var(--ds-z-modal);
+  --ds-dialog-inset: var(--ds-space-6);
+  --ds-dialog-header-border: var(--ds-border-hairline);
+  --ds-dialog-footer-border: var(--ds-border-hairline);
+  --ds-dialog-title: var(--ds-text-color-primary);
+  --ds-dialog-description: var(--ds-text-color-muted);
+  --ds-dialog-backdrop-bg: var(--ds-color-navy-900);
+  --ds-dialog-backdrop-opacity: var(--ds-opacity-overlay);
+  --ds-dialog-width-sm: 440px;
+  --ds-dialog-width-md: 600px;
+  --ds-dialog-width-lg: 720px;
+  --ds-dialog-width-xl: 900px;
+  --ds-dialog-width-2xl: 1100px;
+  --ds-dialog-max-height: 90vh;
+
+  /* ══ 7g · Badge — caixa de estado (Cap. 7) ══════════════════════════════
+     Anatomia: caixa de 20 · padding 2/7 · raio 2 · mono 10 caixa alta.
+     2 e 7 não são paradas da régua de sete degraus — são medidas de caixa
+     especificadas em texto no Cap. 7, nomeadas aqui (D32 · item 1). */
+  --ds-badge-height: var(--ds-size-badge);
+  --ds-badge-radius: var(--ds-radius-xs);
+  --ds-badge-padding-x: 7px;
+  --ds-badge-padding-y: 2px;
+
+  /* Par fundo/tinta por tom — sempre fixo, nunca recombinado (Cap. 7). */
+  --ds-badge-positive-bg: var(--ds-semantic-positive-bg);
+  --ds-badge-positive-fg: var(--ds-semantic-positive-fg);
+  --ds-badge-attention-bg: var(--ds-semantic-attention-bg);
+  --ds-badge-attention-fg: var(--ds-semantic-attention-fg);
+  --ds-badge-critical-bg: var(--ds-semantic-critical-bg);
+  --ds-badge-critical-fg: var(--ds-semantic-critical-fg);
+  --ds-badge-info-bg: var(--ds-semantic-info-bg);
+  --ds-badge-info-fg: var(--ds-semantic-info-fg);
+  --ds-badge-neutral-bg: var(--ds-semantic-neutral-bg);
+  --ds-badge-neutral-fg: var(--ds-semantic-neutral-fg);
+
+  /* Ícone opcional do badge — decorativo. Acompanha o tamanho do PRÓPRIO
+     texto do badge em vez de ter medida própria: assim o ícone nunca cresce
+     mais que o rótulo que acompanha, e mexer na tipografia do badge move os
+     dois juntos. O texto continua sendo o canal da informação. */
+  --ds-badge-icon-size: var(--ds-text-micro-size);
+
+  /* ══ 7g2 · Tag — rótulo de categoria (DS-006 · ADR-DS-003 · E-03) ═══════
+     Quinta forma da família, e a única que NÃO fala de estado. Geometria
+     distinta de propósito: a forma é que diz ao leitor "isto classifica, não
+     qualifica". Badge é mono/caixa alta/raio 2; Tag é sans/caixa normal/
+     raio 4. Sem isso, dois sistemas de cor no mesmo produto virariam um só
+     aos olhos de quem lê.
+
+     Mesma altura de 20 do badge: convivem na mesma linha sem degrau. */
+  --ds-tag-height: var(--ds-size-badge);
+  --ds-tag-radius: var(--ds-radius-sm);
+  --ds-tag-padding-x: var(--ds-space-2);
+  --ds-tag-1-bg: var(--ds-categorical-1-bg);
+  --ds-tag-1-fg: var(--ds-categorical-1-fg);
+  --ds-tag-2-bg: var(--ds-categorical-2-bg);
+  --ds-tag-2-fg: var(--ds-categorical-2-fg);
+  --ds-tag-3-bg: var(--ds-categorical-3-bg);
+  --ds-tag-3-fg: var(--ds-categorical-3-fg);
+  --ds-tag-4-bg: var(--ds-categorical-4-bg);
+  --ds-tag-4-fg: var(--ds-categorical-4-fg);
+  --ds-tag-5-bg: var(--ds-categorical-5-bg);
+  --ds-tag-5-fg: var(--ds-categorical-5-fg);
+  --ds-tag-6-bg: var(--ds-categorical-6-bg);
+  --ds-tag-6-fg: var(--ds-categorical-6-fg);
+  --ds-tag-7-bg: var(--ds-categorical-7-bg);
+  --ds-tag-7-fg: var(--ds-categorical-7-fg);
+  --ds-tag-8-bg: var(--ds-categorical-8-bg);
+  --ds-tag-8-fg: var(--ds-categorical-8-fg);
+
+  /* ══ 7h · Chip — filtro aplicado (Cap. 7) ═══════════════════════════════
+     Forma diferente porque o significado é diferente: chip é conteúdo
+     removível, não estado de entidade. Cores não especificadas na Fundação
+     — Valores Institucionais Default (D32 · item 2). */
+  --ds-chip-height: var(--ds-size-chip);
+  --ds-chip-radius: var(--ds-radius-sm);
+  --ds-chip-padding-x: var(--ds-space-2);
+  --ds-chip-bg: var(--ds-color-neutral-100);
+  --ds-chip-text: var(--ds-text-color-secondary);
+  --ds-chip-border: var(--ds-border-surface);
+  --ds-chip-remove-hover-bg: var(--ds-color-neutral-200);
+
+  /* ══ 7i · Counter — contagem em navegação (Cap. 7 e 9) ══════════════════
+     Âmbar só quando exige ação; cinza quando dá dimensão. A especificação
+     pede "mono 11", que fica abaixo do piso de 12 do Cap. 14 e fora da
+     escala de onze níveis — normalizado para o micro-label de 10, o único
+     tamanho abaixo de 12 que a Fundação autoriza (D32 · item 3). */
+  --ds-counter-radius: var(--ds-radius-full);
+  --ds-counter-padding-x: var(--ds-space-2);
+  --ds-counter-neutral-bg: var(--ds-color-neutral-100);
+  --ds-counter-neutral-text: var(--ds-text-color-muted);
+  --ds-counter-attention-bg: var(--ds-semantic-attention-bg);
+  --ds-counter-attention-text: var(--ds-semantic-attention-fg);
+
+  /* ══ 7j · StatusDot — presença e status de sistema (Cap. 7) ═════════════
+     A especificação dá uma faixa (6–8px); adotado 6, o menor, porque o
+     ponto acompanha texto e nunca deve competir com ele (D32 · item 4).
+     Cor nunca é canal único: o componente sempre renderiza o rótulo. */
+  --ds-dot-size: 6px;
+  --ds-dot-positive: var(--ds-signal-ok);
+  --ds-dot-attention: var(--ds-signal-attention);
+  --ds-dot-critical: var(--ds-action-danger);
+  --ds-dot-info: var(--ds-semantic-info-fg);
+  --ds-dot-neutral: var(--ds-color-neutral-400);
+
+  /* ══ 7k · Card — superfície de agrupamento (Cap. 5) ═════════════════════
+     Anatomia: borda surface 1px · raio 4 (6 quando flutua) · cabeçalho de 36
+     com hairline · inset de 16 · SEM SOMBRA. Elevação estrutural vem de
+     borda, não de sombra (Fundação 2.7). */
+  --ds-card-bg: var(--ds-surface-default);
+  --ds-card-border: var(--ds-border-surface);
+  --ds-card-radius: var(--ds-radius-sm);
+  --ds-card-radius-floating: var(--ds-radius-md);
+  --ds-card-inset: var(--ds-space-4);
+  --ds-card-header-height: var(--ds-size-card-header);
+  --ds-card-header-border: var(--ds-border-hairline);
+  --ds-card-footer-border: var(--ds-border-hairline);
+  --ds-card-title: var(--ds-text-color-primary);
+  --ds-card-text: var(--ds-text-color-secondary);
+
+  /* Cabeçalho de duas linhas (Fase 6.0 · E-04). A faixa de 36 é a anatomia
+     do cabeçalho SIMPLES e continua intacta: só quando existe descrição o
+     cabeçalho passa a empilhar e a ter altura própria. A descrição usa a
+     tinta suave para que o título continue mandando na hierarquia. */
+  --ds-card-header-stack-padding-y: var(--ds-space-3);
+  --ds-card-header-description: var(--ds-text-color-muted);
+
+  /* Filete de acento lateral — ver EMENDAS_FUNDACAO.md · E-02.
+     É outro dispositivo que a borda de contorno: marca o tom da mensagem em
+     WarningCard, Alert e Toast. Nunca em KPI nem em card de dado. */
+  --ds-card-accent-width: 3px;
+  --ds-card-accent-attention: var(--ds-semantic-attention-fg);
+  --ds-card-accent-critical: var(--ds-semantic-critical-fg);
+  /* DS-020G (2026-08-01) — Alert Cards/Estados Visuais: os 2 tons que
+     faltavam para o filete de acento cobrir os 4 estados semânticos
+     universais (positive/attention/critical/info == success/warning/
+     destructive/info do vocabulário de negócio). Nenhum token novo: os
+     dois já existem na Camada 2 (`--ds-semantic-positive-fg`/`-info-fg`,
+     usados por Badge/Field/Empty desde a Fase Feedback) — só faltava a
+     Camada 3 do Card/Alert alcançá-los, mesmo padrão de alias já usado
+     duas linhas acima. */
+  --ds-card-accent-positive: var(--ds-semantic-positive-fg);
+  --ds-card-accent-info: var(--ds-semantic-info-fg);
+
+  /* PADRONIZAÇÃO GLOBAL DE CARDS (SDP-PO-015, 2026-08-16; CORRIGIDA no mesmo
+     dia) — o filete de acento cobre também a TAXONOMIA DE NEGÓCIO (§22 de
+     tokens.css), dimensão distinta da severidade acima: "a qual domínio este
+     card pertence", nunca "quão grave é a mensagem". Mesmo alias Camada
+     3→Camada 2 das quatro linhas anteriores.
+     CORREÇÃO (2026-08-16, mesmo dia): a frase "só quando representa
+     CLARAMENTE uma categoria — card genérico continua sem filete" que
+     estava aqui foi REVOGADA pelo PO horas depois de escrita. A regra atual
+     é a oposta: TODO card real leva filete; o que resta é escolher a cor
+     certa (ver `CARD_ACENTO_TONS`/`tomFileteGenerico` em Card.classes.js —
+     card sem categoria clara usa o tom institucional padrão, não fica sem
+     filete). */
+  --ds-card-accent-recebimento: var(--ds-taxonomy-recebimento-fg);
+  --ds-card-accent-pagamento: var(--ds-taxonomy-pagamento-fg);
+  --ds-card-accent-documento: var(--ds-taxonomy-documento-fg);
+  --ds-card-accent-assistencial: var(--ds-taxonomy-assistencial-fg);
+  --ds-card-accent-conflito: var(--ds-taxonomy-conflito-fg);
+  --ds-card-accent-operacional: var(--ds-taxonomy-operacional-fg);
+
+  /* Tinta do círculo do ícone quando o card tem contador E há ocorrência —
+     mesmo dispositivo que a Central de Alertas já usa (fundo claro + traço
+     na cor do filete), agora com tokens em vez de hex local. Namespace
+     PRÓPRIO (`--ds-card-tint-*`, não `--ds-card-accent-*-tint`) de propósito:
+     mantém a lista de "acentos" (largura+cor de borda) e a de "tintas"
+     (fundo do ícone) claramente separadas para quem varrer o inventário. */
+  --ds-card-tint-recebimento: var(--ds-taxonomy-recebimento-bg);
+  --ds-card-tint-pagamento: var(--ds-taxonomy-pagamento-bg);
+  --ds-card-tint-documento: var(--ds-taxonomy-documento-bg);
+  --ds-card-tint-assistencial: var(--ds-taxonomy-assistencial-bg);
+  --ds-card-tint-conflito: var(--ds-taxonomy-conflito-bg);
+  --ds-card-tint-operacional: var(--ds-taxonomy-operacional-bg);
+
+  /* CORREÇÃO (2026-08-16, mesmo dia) — os 3 tons de severidade reaproveitados
+     pela taxonomia (attention="atenção/pendência/risco", positive="sucesso/
+     conclusão", info="informação/cadastro" E o padrão institucional de card
+     genérico/administrativo) agora também precisam de um par `tint` — antes
+     só existiam como filete (`accent`) para WarningCard/Alert, nunca como
+     fundo de círculo de ícone de card de contagem. Alias direto para o `-bg`
+     semântico que já existe (Camada 2, §7) — nenhum hex novo. */
+  --ds-card-tint-attention: var(--ds-semantic-attention-bg);
+  --ds-card-tint-positive: var(--ds-semantic-positive-bg);
+  --ds-card-tint-info: var(--ds-semantic-info-bg);
+  /* ACHADO (2026-08-16, validação real em `IndicatorCard`/`FluxoCaixaPage`):
+     `critical` tinha filete (`--ds-card-accent-critical`, já existia para
+     `WarningCard`/`Alert`) mas NUNCA tinha `tint` — porque, até esta
+     correção, nenhum card de CONTAGEM usava o tom `critical` (só severidade
+     de mensagem inline). Agora que `IndicatorCard` mapeia "negativo" para
+     `critical` (Leads perdidos, Propostas rejeitadas, Contratos encerrados),
+     um card de contagem crítico sem `tint` quebra em runtime
+     (`CARD_TINT_TONS.critical` era `undefined`, ver `Card.classes.js`).
+     Mesmo alias direto do `-bg` semântico que os três acima já usam. */
+  --ds-card-tint-critical: var(--ds-semantic-critical-bg);
+
+  /* Estado interativo (achado Wave 8b — ver Design Doc dedicado). Card
+     clicável precisa de affordance de hover/foco, mas o Cap. 5 proíbe sombra
+     por decreto — a mesma regra da superfície vale para o estado interativo:
+     destaque vem de BORDA (escurece) e FUNDO (tinta neutra), nunca de
+     elevação. O anel de foco usa a mesma largura (2px, `:focus-visible` só)
+     e cor do Button, por consistência entre alvos clicáveis do produto. */
+  --ds-card-interactive-border-hover: var(--ds-color-neutral-400);
+  --ds-card-interactive-bg-hover: var(--ds-color-neutral-50);
+  --ds-card-interactive-ring: var(--ds-color-teal-700);
+
+  /* ══ 7l · KpiCard — o dado e o sinal (Cap. 5 e 11) ══════════════════════
+     O sinal é um ponto de 6px junto ao label — NUNCA barra. O Turno 4
+     removeu a barra de 3px justamente porque pesava mais que o próprio dado
+     (achado 14). O ponto reaproveita o token do StatusDot: um sinal, um
+     tamanho, em todo o produto. */
+  --ds-kpi-label: var(--ds-text-color-muted);
+  --ds-kpi-value: var(--ds-text-color-primary);
+  --ds-kpi-context: var(--ds-text-color-muted);
+  --ds-kpi-delta-positive: var(--ds-semantic-positive-fg);
+  --ds-kpi-delta-critical: var(--ds-semantic-critical-fg);
+  --ds-kpi-delta-neutral: var(--ds-text-color-muted);
+
+  /* Série da faixa de tendência: cinza é o padrão; a marca destaca só o
+     ponto corrente (Cap. 11). */
+  --ds-sparkline-line: var(--ds-color-neutral-300);
+  --ds-sparkline-point: var(--ds-color-teal-700);
+
+  /* ══ 7m · EmptyCard e CardSkeleton ══════════════════════════════════════
+     O empty state é a única aparição autorizada de gradiente em área de
+     conteúdo (Fundação 2.3). O título nomeia o PRÓXIMO PASSO, nunca a
+     ausência — regra de conteúdo, verificada na documentação. */
+  --ds-empty-bg: var(--ds-gradient-quiet);
+  --ds-empty-title: var(--ds-text-color-primary);
+  --ds-empty-text: var(--ds-text-color-muted);
+  --ds-skeleton-bg: var(--ds-text-color-primary);
+  --ds-skeleton-radius: var(--ds-radius-xs);
+
+  /* ══ 7n · Empty autônomo (Família 7, Fase Feedback) ═══════════════════════
+     O irmão embutível do EmptyCard: mesmos tokens de título/texto acima, SEM
+     o gradiente quiet (exclusivo do EmptyCard) e com chip de ícone próprio,
+     em dois tons (neutral/critical) reaproveitando os tokens SEMÂNTICOS de
+     camada 2 que Badge e Card já usam — nenhum tom novo no produto. */
+  --ds-empty-icon-size: 40px;
+  --ds-empty-icon-radius: var(--ds-radius-md);
+  --ds-empty-icon-bg: var(--ds-semantic-neutral-bg);
+  --ds-empty-icon-fg: var(--ds-semantic-neutral-fg);
+  --ds-empty-icon-critical-bg: var(--ds-semantic-critical-bg);
+  --ds-empty-icon-critical-fg: var(--ds-semantic-critical-fg);
+
+  /* ══ 9 · Alert (Família 9, Fase Feedback) ══════════════════════════════════
+     Superfície própria (fundo, borda, raio, texto) — mesma convenção de toda
+     a biblioteca. O filete de acento de 3px NÃO ganha token novo: é o MESMO
+     dispositivo do WarningCard (E-02, ratificada 27/07/2026), reimportado de
+     `--ds-card-accent-*`. */
+  --ds-alert-bg: var(--ds-surface-default);
+  --ds-alert-border: var(--ds-border-surface);
+  --ds-alert-radius: var(--ds-radius-sm);
+  --ds-alert-text: var(--ds-text-color-secondary);
+
+  /* ══ 10 · DatePicker (Família 10, Fase Data Entry Avançado) ════════════════
+     Painel flutuante com a MESMA convenção de superfície que o painel do
+     Select já usa (fundo, borda, raio, sombra de overlay, mesma parada de
+     z-index) + geometria e cor próprias da grade de dias. Dois literais
+     autorizados (medida de elemento sem parada na régua, mesma classe do
+     --ds-dot-size): o tamanho da célula e do botão de navegação de mês, os
+     dois herdados do valor JÁ EM PRODUÇÃO no DatePicker legado
+     (--cell-size:1.45rem e h-6/w-6 do cabeçalho). */
+  --ds-datepicker-panel-bg: var(--ds-surface-default);
+  --ds-datepicker-panel-border: var(--ds-border-surface);
+  --ds-datepicker-panel-radius: var(--ds-radius-sm);
+  --ds-datepicker-panel-shadow: var(--ds-shadow-overlay);
+  --ds-datepicker-panel-z: var(--ds-z-dropdown);
+  --ds-datepicker-cell-size: 1.45rem;
+  --ds-datepicker-nav-button-size: 1.5rem;
+  --ds-datepicker-day-radius: var(--ds-radius-sm);
+  --ds-datepicker-day-text: var(--ds-field-text);
+  --ds-datepicker-day-hover-bg: var(--ds-color-neutral-50);
+  --ds-datepicker-day-outside-text: var(--ds-text-color-disabled);
+  --ds-datepicker-day-today-border: var(--ds-brand-primary);
+  --ds-datepicker-day-selected-bg: var(--ds-brand-primary);
+  --ds-datepicker-day-selected-text: var(--ds-text-color-inverse);
+  --ds-datepicker-day-disabled-text: var(--ds-text-color-disabled);
+  --ds-datepicker-weekday-text: var(--ds-text-color-muted);
+
+  /* ══ 11 · Checkbox (Família 11, Fase Data Entry Avançado) ═══════════════
+     Nenhum tom novo: os quatro tokens de cor apontam para camada 1/2 já
+     existentes. Dois literais autorizados: tamanho da caixa (h-4 w-4 já em
+     produção no checkbox legado) e do ícone interno (folga dentro da caixa
+     de 16px). */
+  --ds-checkbox-bg: transparent;
+  --ds-checkbox-border: var(--ds-border-control);
+  --ds-checkbox-checked-bg: var(--ds-brand-primary);
+  --ds-checkbox-checked-border: var(--ds-brand-primary);
+  --ds-checkbox-checked-icon: var(--ds-text-color-inverse);
+  --ds-checkbox-size: 1rem;
+  --ds-checkbox-icon-size: 0.625rem;
+
+  /* ══ 12 · Radio (Família 12, Fase Data Entry Avançado) ═══════════════════
+     Reaproveita 100% da cor do Checkbox direto (--ds-checkbox-*, ver
+     Radio.classes.js) — nenhum tom novo. Só a geometria do ponto central é
+     nova (proporção visual convencional, não medida do ícone Lucide do
+     legado, que este componente substitui por um ponto sólido próprio). */
+  --ds-radio-dot-size: 0.4375rem;
+
+  /* ══ 13 · Switch (Família 13, Fase Data Entry Avançado) ══════════════════
+     Nenhum tom novo: os três tokens de cor reaproveitam camada 1/2 já
+     existente (borda de controle do Checkbox como preenchimento da trilha,
+     marca, superfície branca padrão do polegar). Dois literais autorizados:
+     largura/altura da trilha (h-5 w-9 já em produção no switch legado). O
+     polegar reaproveita --ds-checkbox-size direto — não é literal novo. */
+  --ds-switch-track-bg: var(--ds-border-control);
+  --ds-switch-track-checked-bg: var(--ds-brand-primary);
+  --ds-switch-thumb-bg: var(--ds-surface-default);
+  --ds-switch-track-width: 2.25rem;
+  --ds-switch-track-height: 1.25rem;
+
+  /* ══ 7 · Botão — success ════════════════════════════════════════════════
+     Especificado: fundo teal-800 · tinta inversa. hover/active → D29 · item 5
+     (teal-900 é a última parada da escala; pressed não tem para onde ir). */
+  --ds-button-success-bg: var(--ds-color-teal-800);
+  --ds-button-success-text: var(--ds-text-color-inverse);
+  --ds-button-success-border: transparent;
+  --ds-button-success-hover: var(--ds-color-teal-900);
+  --ds-button-success-active: var(--ds-color-teal-900);
+  --ds-button-success-disabled: var(--ds-color-neutral-100);
+}

@@ -1,0 +1,323 @@
+{
+  "video_id": "VIDEO-RH-001",
+  "titulo": "Cadastrar um profissional que salva na primeira tentativa",
+  "objetivo": "Cadastrar um profissional conhecendo os cinco campos que o sistema exige — inclusive o que ninguém espera — e o campo que decide se ele aparece na escala.",
+  "genero": "procedimento",
+  "curso": "TRAIN-RH-01",
+  "aulas": [
+    "aula.rh.cadastrar"
+  ],
+  "features": [
+    "rh.profissionais"
+  ],
+  "publico": "RH · Coordenação · Administração",
+  "duracao_alvo_min": 6,
+  "rotas": [
+    "/cuidadoras"
+  ],
+  "prerequisitos": [
+    "VIDEO-ONB-002 — O mapa do sistema"
+  ],
+  "cenas": [
+    {
+      "nome": "lista",
+      "narracao": "Esta é a tela de Profissionais. Antes de cadastrar, olhe as colunas: nome, profissão, valor do plantão, status. A lista está dizendo o que o sistema considera essencial sobre uma profissional — e repare que valor do plantão está ali, ao lado do nome, e não escondido numa aba financeira. Guarde isso, porque daqui a pouco vai fazer diferença.",
+      "observar": "que Valor Plantão é uma coluna da lista, não um detalhe escondido",
+      "inicio": 5.366666666666666,
+      "inicioQuadro": 161,
+      "fim": 30.966666666666665,
+      "duracao": 25.6,
+      "palavrasNarracao": 59
+    },
+    {
+      "nome": "formulario",
+      "narracao": "O formulário é longo: vinte e dois campos, entre dados pessoais, endereço, informação profissional e remuneração. Mas só cinco são obrigatórios, e o detalhe que causa retrabalho é que eles não estão juntos. Estão espalhados pelo formulário, e o último deles fica lá no fim.",
+      "observar": "que os asteriscos estão espalhados, e o último fica lá embaixo",
+      "inicio": 30.966666666666665,
+      "inicioQuadro": 929,
+      "fim": 50.96666666666667,
+      "duracao": 20,
+      "palavrasNarracao": 45
+    },
+    {
+      "nome": "os-cinco",
+      "narracao": "Vamos aos cinco. Nome completo. Profissão, que vem de uma lista fechada e não é campo livre — técnica de enfermagem, cuidadora, enfermeira, e assim por diante. Tipo de contrato, que separa CLT de autônoma e muda como essa pessoa vai ser paga. E status, que começa como ativo. Quatro deles estão aqui em cima.",
+      "observar": "os asteriscos em Nome Completo, Profissão, Tipo de Contrato e Status",
+      "inicio": 50.96666666666667,
+      "inicioQuadro": 1529,
+      "fim": 74.96666666666667,
+      "duracao": 24,
+      "palavrasNarracao": 55
+    },
+    {
+      "nome": "classificacao",
+      "narracao": "E agora um campo que merece atenção justamente por não ter asterisco: Classificação na Escala. É ele que diz se a pessoa é diurna, noturna, folguista ou plantonista. O sistema deixa você salvar sem preencher — mas quem faz a escala não vai encontrar essa profissional para alocar. Ou seja: o cadastro fica salvo e a operação não enxerga a pessoa. Preencha sempre.",
+      "observar": "que este campo NÃO tem asterisco",
+      "inicio": 74.96666666666667,
+      "inicioQuadro": 2249,
+      "fim": 102.16666666666667,
+      "duracao": 27.2,
+      "palavrasNarracao": 63
+    },
+    {
+      "nome": "valor-plantao",
+      "narracao": "E aqui está o quinto, o que causa mais retrabalho nesta tela: Valor Plantão. Repare no asterisco. Ele parece assunto do financeiro, está no fim do formulário, e sem ele o cadastro simplesmente não conclui — o modal não fecha e você fica olhando para vinte campos preenchidos sem entender o que faltou. Preencha o valor do plantão junto com o nome, e não no fim.",
+      "observar": "o asterisco no Valor Plantão — o quinto obrigatório",
+      "inicio": 102.2,
+      "inicioQuadro": 3066,
+      "fim": 130.56666666666666,
+      "duracao": 28.367,
+      "palavrasNarracao": 66
+    },
+    {
+      "nome": "cadastrar",
+      "narracao": "Com os cinco preenchidos, é só cadastrar. E o sinal de que deu certo é o modal fechar: enquanto ele continuar aberto, alguma coisa obrigatória ficou para trás.",
+      "observar": "o modal fechando — o sinal de que passou na validação",
+      "inicio": 130.56666666666666,
+      "inicioQuadro": 3917,
+      "fim": 143.8,
+      "duracao": 13.233,
+      "palavrasNarracao": 28
+    },
+    {
+      "nome": "resultado",
+      "narracao": "E lá está ela, com profissão, valor de plantão e status. Um último aviso, que é o assunto da próxima aula: cadastrada não quer dizer pagável. O valor do plantão que você acabou de informar é a referência, mas a regra de pagamento — o ciclo, a data, o centro de custo — vive numa configuração à parte. Sem ela, essa profissional trabalha e não entra na apuração.",
+      "observar": "a linha nova e o valor do plantão preenchido",
+      "inicio": 143.8,
+      "inicioQuadro": 4314,
+      "fim": 173.03333333333333,
+      "duracao": 29.233,
+      "palavrasNarracao": 68
+    }
+  ],
+  "marcas": [
+    {
+      "rotulo": "cena:lista",
+      "segundo": 5.367,
+      "quadro": 161
+    },
+    {
+      "rotulo": "passo:1",
+      "segundo": 5.367,
+      "quadro": 161,
+      "texto": "A lista antecipa o cadastro"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 12.233,
+      "quadro": 367,
+      "alvo": "locator('aside a').nth(8)"
+    },
+    {
+      "rotulo": "menu",
+      "segundo": 13.833,
+      "quadro": 415,
+      "item": "Profissionais",
+      "grupo": "Assistência",
+      "rota": "/cuidadoras"
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 14.167,
+      "quadro": 425,
+      "alvo": "css=thead"
+    },
+    {
+      "rotulo": "cena:formulario",
+      "segundo": 30.967,
+      "quadro": 929
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 33.733,
+      "quadro": 1012,
+      "alvo": "Novo Profissional"
+    },
+    {
+      "rotulo": "passo:2",
+      "segundo": 36.467,
+      "quadro": 1094,
+      "texto": "Cinco obrigatórios, espalhados"
+    },
+    {
+      "rotulo": "cena:os-cinco",
+      "segundo": 50.967,
+      "quadro": 1529
+    },
+    {
+      "rotulo": "passo:3",
+      "segundo": 50.967,
+      "quadro": 1529,
+      "texto": "Nome · Profissão · Contrato · Status"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 59,
+      "quadro": 1770,
+      "texto": "Ivone Bragança Teixeira"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 61.9,
+      "quadro": 1857,
+      "alvo": "locator('[data-acad-campo=\"Profissão\"]').first()"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 65.4,
+      "quadro": 1962,
+      "alvo": "getByRole('option', { name: /T[eé]cnic/i }).first()"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 68.733,
+      "quadro": 2062,
+      "alvo": "locator('[data-acad-campo=\"Tipo de Contrato\"]').first()"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 72.2,
+      "quadro": 2166,
+      "alvo": "getByRole('option', { name: /CLT/i }).first()"
+    },
+    {
+      "rotulo": "cena:classificacao",
+      "segundo": 74.967,
+      "quadro": 2249
+    },
+    {
+      "rotulo": "passo:null",
+      "segundo": 75,
+      "quadro": 2250,
+      "texto": "Sem asterisco, mas decisivo"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 81.633,
+      "quadro": 2449,
+      "alvo": "locator('[data-acad-campo=\"Classificação na Escala\"]').first"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 85.167,
+      "quadro": 2555,
+      "alvo": "getByRole('option', { name: /Diurna/i }).first()"
+    },
+    {
+      "rotulo": "cena:valor-plantao",
+      "segundo": 102.2,
+      "quadro": 3066
+    },
+    {
+      "rotulo": "passo:4",
+      "segundo": 102.2,
+      "quadro": 3066,
+      "texto": "O obrigatório que ninguém espera"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 107.9,
+      "quadro": 3237,
+      "texto": "265"
+    },
+    {
+      "rotulo": "cena:cadastrar",
+      "segundo": 130.567,
+      "quadro": 3917
+    },
+    {
+      "rotulo": "passo:5",
+      "segundo": 130.6,
+      "quadro": 3918,
+      "texto": "Cadastrar"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 136.6,
+      "quadro": 4098,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "cena:resultado",
+      "segundo": 143.8,
+      "quadro": 4314
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 144.133,
+      "quadro": 4324,
+      "alvo": "texto=Ivone Bragança Teixeira"
+    },
+    {
+      "rotulo": "passo:6",
+      "segundo": 146.767,
+      "quadro": 4403,
+      "texto": "Cadastrada, mas ainda não pagável"
+    }
+  ],
+  "cartoes": [
+    {
+      "cena": "lista",
+      "texto": "A lista antecipa o cadastro",
+      "x": 1602,
+      "y": 930,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 5.366666666666666
+    },
+    {
+      "cena": "formulario",
+      "texto": "Cinco obrigatórios, espalhados",
+      "x": 1607,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 36.46666666666667
+    },
+    {
+      "cena": "os-cinco",
+      "texto": "Nome · Profissão · Contrato · Status",
+      "x": 1575,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 50.96666666666667
+    },
+    {
+      "cena": "classificacao",
+      "texto": "Sem asterisco, mas decisivo",
+      "x": 1510,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 75
+    },
+    {
+      "cena": "valor-plantao",
+      "texto": "O obrigatório que ninguém espera",
+      "x": 1565,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 102.2
+    },
+    {
+      "cena": "cadastrar",
+      "texto": "Cadastrar",
+      "x": 1577,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 130.6
+    },
+    {
+      "cena": "resultado",
+      "texto": "Cadastrada, mas ainda não pagável",
+      "x": 1566,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 146.76666666666668
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "description": "Service Registry do Salutis Launcher. Declarativo: o Launcher NAO conhece nenhum servico por dentro do codigo — tudo que ele sabe vem daqui. Para adicionar um agente residente novo, acrescente um objeto em `services` (ver docs/SALUTIS_LAUNCHER.md, secao 'Como adicionar um novo servico'). Overrides locais (sem versionar) vao em `services.local.json`, ao lado deste arquivo.",
+  "app": {
+    "titulo": "Salutis Care OS",
+    "servico": "web",
+    "url": "http://127.0.0.1:3001/",
+    "navegador": "auto",
+    "perfil": ".salutis-launcher/browser-profile",
+    "janela": {
+      "maximizada": true,
+      "largura": 1440,
+      "altura": 900,
+      "_comentario": "maximizada=true abre ocupando a area de trabalho do monitor ativo. largura/altura servem de recuo quando maximizada=false."
+    },
+    "_comentario": "Janela de aplicacao do Salutis: Chromium ja instalado (Edge por padrao, Chrome como alternativa) em modo --app com perfil dedicado. NAO e um servico supervisionado. `navegador`: auto | edge | chrome."
+  },
+  "defaults": {
+    "startupTimeoutMs": 90000,
+    "healthTimeoutMs": 4000,
+    "healthIntervalMs": 5000,
+    "restartPolicy": "on-failure",
+    "maxRestartAttempts": 3,
+    "restartBackoffMs": [
+      2000,
+      6000,
+      15000
+    ],
+    "restartResetMs": 60000,
+    "stopTimeoutMs": 12000
+  },
+  "services": [
+    {
+      "id": "pocketbase",
+      "name": "PocketBase",
+      "description": "Backend + banco de dados da instancia de DESENVOLVIMENTO (apps/pocketbase/pb_data). Mesmo binario, mesmos argumentos do script npm `dev --prefix apps/pocketbase`.",
+      "type": "infrastructure",
+      "enabled": true,
+      "startupOrder": 1,
+      "dependsOn": [],
+      "workingDirectory": "apps/pocketbase",
+      "requires": [
+        "apps/pocketbase/pocketbase.exe"
+      ],
+      "envFile": "apps/pocketbase/.env",
+      "command": {
+        "kind": "exe",
+        "candidates": [
+          "apps/pocketbase/pocketbase.exe",
+          "apps/pocketbase/pocketbase"
+        ]
+      },
+      "arguments": [
+        "serve",
+        "--http=0.0.0.0:8091",
+        "--encryptionEnv=PB_ENCRYPTION_KEY",
+        "--hooksWatch=false"
+      ],
+      "port": 8091,
+      "healthCheck": {
+        "type": "http",
+        "url": "http://127.0.0.1:8091/api/health"
+      },
+      "openUrl": "http://127.0.0.1:8091/_/",
+      "logFile": "pocketbase.log",
+      "configuracao": {
+        "arquivo": "apps/pocketbase/.env",
+        "obrigatorias": [
+          "PB_ENCRYPTION_KEY"
+        ],
+        "recomendadas": [
+          "PB_SUPERUSER_EMAIL",
+          "PB_SUPERUSER_PASSWORD",
+          "TURNSTILE_SECRET_KEY"
+        ],
+        "observacao": "PB_SUPERUSER_EMAIL/PASSWORD so sao exigidas no PRIMEIRO boot, com pb_data vazio: sem elas a migration create_superuser falha e o PocketBase encerra com exit 0 (falha silenciosa). Num banco ja existente sao dispensaveis. Sem TURNSTILE_SECRET_KEY o endpoint /api/captcha/validate recusa toda validacao (fail-closed) e o login nao conclui quando o provedor e turnstile."
+      }
+    },
+    {
+      "id": "web",
+      "name": "Salutis Web",
+      "description": "Frontend React/Vite do ERP (mesmo comando do script npm `dev --prefix apps/web`: vite --host :: --port 3001).",
+      "type": "frontend",
+      "enabled": true,
+      "startupOrder": 2,
+      "dependsOn": [
+        "pocketbase"
+      ],
+      "workingDirectory": "apps/web",
+      "requires": [
+        "apps/web/package.json"
+      ],
+      "command": {
+        "kind": "node",
+        "candidates": [
+          "node_modules/vite/bin/vite.js",
+          "apps/web/node_modules/vite/bin/vite.js"
+        ]
+      },
+      "arguments": [
+        "--host",
+        "::",
+        "--port",
+        "3001",
+        "--strictPort"
+      ],
+      "port": 3001,
+      "healthCheck": {
+        "type": "http",
+        "url": "http://127.0.0.1:3001/"
+      },
+      "openUrl": "http://127.0.0.1:3001/",
+      "primary": true,
+      "logFile": "web.log",
+      "configuracao": {
+        "arquivo": "apps/web/.env",
+        "obrigatorias": [
+          "VITE_POCKETBASE_URL",
+          "VITE_CAPTCHA_PROVIDER"
+        ],
+        "recomendadas": [
+          "VITE_TURNSTILE_SITE_KEY"
+        ],
+        "observacao": "Com VITE_CAPTCHA_PROVIDER=turnstile e VITE_TURNSTILE_SITE_KEY vazia, o widget de captcha nao monta e o botao Entrar fica permanentemente desabilitado. Em desenvolvimento use VITE_CAPTCHA_PROVIDER=dummy (provedor previsto pelo projeto)."
+      }
+    },
+    {
+      "id": "isa",
+      "name": "ISA",
+      "description": "Runtime conversacional da ISA (isaRealApiBootstrap.mjs). Carrega ICRM/ICON/IPAD/IESC/IOPS NO MESMO processo — nao existe um processo por agente de dominio. Presente apenas nos checkouts que contem apps/agent-runtime.",
+      "type": "agent-runtime",
+      "enabled": true,
+      "startupOrder": 3,
+      "dependsOn": [
+        "pocketbase"
+      ],
+      "workingDirectory": "apps/agent-runtime",
+      "requires": [
+        "apps/agent-runtime/isaRealApiBootstrap.mjs",
+        "apps/agent-runtime/.env"
+      ],
+      "command": {
+        "kind": "node",
+        "candidates": [
+          "apps/agent-runtime/isaRealApiBootstrap.mjs"
+        ]
+      },
+      "nodeArgs": [
+        "--env-file-if-exists=.env",
+        "--import",
+        "./src/registerLoader.mjs"
+      ],
+      "arguments": [],
+      "port": 8095,
+      "healthCheck": {
+        "type": "http",
+        "url": "http://127.0.0.1:8095/health"
+      },
+      "logFile": "isa.log",
+      "configuracao": {
+        "arquivo": "apps/agent-runtime/.env",
+        "obrigatorias": [
+          "POCKETBASE_URL",
+          "AGENT_ISA_TECH_EMAIL",
+          "AGENT_ISA_TECH_PASSWORD"
+        ],
+        "recomendadas": [
+          "ISA_NLU_ANTHROPIC_API_KEY"
+        ],
+        "observacao": "POCKETBASE_URL precisa ser loopback (guarda do proprio bootstrap). Sem a chave da Anthropic a ISA cai no fallback lexico deterministico — sobe, mas sem NLU real."
+      }
+    },
+    {
+      "id": "iops-worker",
+      "name": "IOPS (worker de fila)",
+      "description": "Loop residente do agente IOPS (apps/agent-runtime/src/index.js): consome a fila de cobertura de plantoes e expoe metricas em 9301. Processo separado da ISA por desenho pre-existente.",
+      "type": "agent-runtime",
+      "enabled": false,
+      "startupOrder": 4,
+      "dependsOn": [
+        "pocketbase"
+      ],
+      "workingDirectory": "apps/agent-runtime",
+      "requires": [
+        "apps/agent-runtime/src/index.js",
+        "apps/agent-runtime/.env"
+      ],
+      "command": {
+        "kind": "node",
+        "candidates": [
+          "apps/agent-runtime/src/index.js"
+        ]
+      },
+      "nodeArgs": [
+        "--env-file-if-exists=.env",
+        "--import",
+        "./src/registerLoader.mjs"
+      ],
+      "arguments": [],
+      "port": 9301,
+      "healthCheck": {
+        "type": "http",
+        "url": "http://127.0.0.1:9301/metrics"
+      },
+      "logFile": "iops-worker.log"
+    },
+    {
+      "id": "design-docs",
+      "name": "Design Docs",
+      "description": "Aplicacao de documentacao do Design System (apps/design-docs, Vite em 3002). Opcional: nao faz parte do ecossistema operacional.",
+      "type": "frontend",
+      "enabled": false,
+      "startupOrder": 5,
+      "dependsOn": [],
+      "workingDirectory": "apps/design-docs",
+      "requires": [
+        "apps/design-docs/package.json"
+      ],
+      "command": {
+        "kind": "node",
+        "candidates": [
+          "node_modules/vite/bin/vite.js",
+          "apps/design-docs/node_modules/vite/bin/vite.js"
+        ]
+      },
+      "arguments": [
+        "--port",
+        "3002",
+        "--strictPort"
+      ],
+      "port": 3002,
+      "healthCheck": {
+        "type": "http",
+        "url": "http://127.0.0.1:3002/"
+      },
+      "openUrl": "http://127.0.0.1:3002/",
+      "logFile": "design-docs.log"
+    },
+    {
+      "id": "site",
+      "name": "Site institucional",
+      "description": "Servidor estatico do site institucional (apps/site/tools/dev-server.mjs, porta 4180). Desabilitado por padrao: e mantido por outro fluxo de trabalho e nao pertence ao ecossistema operacional do ERP.",
+      "type": "frontend",
+      "enabled": false,
+      "startupOrder": 6,
+      "dependsOn": [],
+      "workingDirectory": "apps/site",
+      "requires": [
+        "apps/site/tools/dev-server.mjs"
+      ],
+      "command": {
+        "kind": "node",
+        "candidates": [
+          "apps/site/tools/dev-server.mjs"
+        ]
+      },
+      "arguments": [],
+      "port": 4180,
+      "healthCheck": {
+        "type": "http",
+        "url": "http://127.0.0.1:4180/"
+      },
+      "openUrl": "http://127.0.0.1:4180/",
+      "logFile": "site.log"
+    }
+  ]
+}

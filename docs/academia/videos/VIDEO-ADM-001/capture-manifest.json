@@ -1,0 +1,306 @@
+{
+  "video_id": "VIDEO-ADM-001",
+  "titulo": "Criar um usuário com o perfil da função",
+  "objetivo": "Criar um acesso nominal com o menor privilégio que a função exige, e entender por que o campo mais importante é o único que o sistema não cobra.",
+  "genero": "procedimento",
+  "curso": "TRAIN-ADM-01",
+  "aulas": [
+    "aula.adm.criar_usuario",
+    "aula.adm.menor_privilegio"
+  ],
+  "features": [
+    "administracao.usuarios"
+  ],
+  "publico": "Administração (perfil admin — a tela é exclusiva dele)",
+  "duracao_alvo_min": 5,
+  "rotas": [
+    "/configuracoes"
+  ],
+  "prerequisitos": [
+    "VIDEO-ADM-010 — As sete abas de Configurações"
+  ],
+  "cenas": [
+    {
+      "nome": "onde",
+      "narracao": "Todo acesso ao Salutis nasce aqui, na aba Usuários das Configurações. Repare que a lista é nominal: uma linha por pessoa, com nome e e-mail. Isso não é detalhe de layout — é a base de tudo o que vem depois. Se duas pessoas dividem um login, o sistema registra as ações de ambas sob o mesmo nome, e não há como saber quem fez o quê.",
+      "observar": "que a lista é nominal: uma linha por pessoa",
+      "inicio": 5.366666666666666,
+      "inicioQuadro": 161,
+      "fim": 34.166666666666664,
+      "duracao": 28.8,
+      "palavrasNarracao": 67
+    },
+    {
+      "nome": "formulario",
+      "narracao": "Conte comigo: Nome, CPF, Celular, Cargo, E-mail e Senha. Seis campos com asterisco. E agora repare no de baixo, Perfil de Acesso: ele não tem asterisco, e já vem preenchido com Visualização. Ou seja, o campo que decide o que essa pessoa vai poder fazer no sistema inteiro é justamente o único que o sistema não cobra de você.",
+      "observar": "os seis asteriscos e a ausência de asterisco no Perfil de Acesso",
+      "inicio": 34.2,
+      "inicioQuadro": 1026,
+      "fim": 59.833333333333336,
+      "duracao": 25.633,
+      "palavrasNarracao": 59
+    },
+    {
+      "nome": "preencher",
+      "narracao": "Preencho os seis. Duas observações práticas. O CPF é o que identifica a pessoa de forma única: dois cadastros com o mesmo CPF são a mesma pessoa duplicada. E o Cargo é texto livre, aparece em relatório e em documento — escreva por extenso, Coordenadora de Enfermagem, e não uma sigla que só a sua equipe entende hoje.",
+      "observar": "o Cargo escrito por extenso, não abreviado",
+      "inicio": 59.833333333333336,
+      "inicioQuadro": 1795,
+      "fim": 85.9,
+      "duracao": 26.067,
+      "palavrasNarracao": 58
+    },
+    {
+      "nome": "perfil",
+      "narracao": "Este é o campo que importa. A regra é simples de dizer e difícil de seguir: escolha o perfil da função que a pessoa exerce, nunca o maior perfil por precaução. Dar administrador para quem só precisa lançar plantão não facilita a vida de ninguém — abre a porta para uma alteração de configuração feita sem intenção, num dia corrido, por alguém que nem sabia que podia fazer aquilo. Se depois faltar acesso, o ajuste leva trinta segundos nesta mesma tela.",
+      "observar": "que a escolha do perfil muda o menu inteiro que a pessoa verá",
+      "inicio": 85.93333333333334,
+      "inicioQuadro": 2578,
+      "fim": 120.36666666666666,
+      "duracao": 34.433,
+      "palavrasNarracao": 81
+    },
+    {
+      "nome": "criar",
+      "narracao": "Com tudo preenchido e o perfil escolhido, é só criar.",
+      "observar": "a confirmação do sistema",
+      "inicio": 120.36666666666666,
+      "inicioQuadro": 3611,
+      "fim": 130.3,
+      "duracao": 9.933,
+      "palavrasNarracao": 10
+    },
+    {
+      "nome": "resultado",
+      "narracao": "E confira: a pessoa aparece na lista, com o perfil que você escolheu. Falta um passo que não está nesta tela e é o mais esquecido: comunicar a senha por um canal seguro e pedir que ela seja trocada. Este produto não tem recuperação de senha pelo próprio usuário — quem esquece depende de você, nesta mesma tela.",
+      "observar": "a linha nova, com o perfil escolhido",
+      "inicio": 130.3,
+      "inicioQuadro": 3909,
+      "fim": 155.53333333333333,
+      "duracao": 25.233,
+      "palavrasNarracao": 58
+    }
+  ],
+  "marcas": [
+    {
+      "rotulo": "cena:onde",
+      "segundo": 5.367,
+      "quadro": 161
+    },
+    {
+      "rotulo": "passo:1",
+      "segundo": 5.367,
+      "quadro": 161,
+      "texto": "Configurações › Usuários"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 12.267,
+      "quadro": 368,
+      "alvo": "locator('aside button').nth(6)"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 15.867,
+      "quadro": 476,
+      "alvo": "locator('aside a').nth(27)"
+    },
+    {
+      "rotulo": "menu",
+      "segundo": 17.5,
+      "quadro": 525,
+      "item": "Configurações",
+      "grupo": "Administração",
+      "rota": "/configuracoes"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 20.333,
+      "quadro": 610,
+      "alvo": "papel=button:^Usuários$"
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 23.233,
+      "quadro": 697,
+      "alvo": "css=tbody"
+    },
+    {
+      "rotulo": "cena:formulario",
+      "segundo": 34.2,
+      "quadro": 1026
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 37.033,
+      "quadro": 1111,
+      "alvo": "Novo Usuário"
+    },
+    {
+      "rotulo": "passo:2",
+      "segundo": 39.733,
+      "quadro": 1192,
+      "texto": "Seis campos obrigatórios"
+    },
+    {
+      "rotulo": "cena:preencher",
+      "segundo": 59.833,
+      "quadro": 1795
+    },
+    {
+      "rotulo": "passo:3",
+      "segundo": 59.833,
+      "quadro": 1795,
+      "texto": "Cargo por extenso"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 68,
+      "quadro": 2040,
+      "texto": "Helena Vasconcelos Prado"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 71.133,
+      "quadro": 2134,
+      "texto": "000.000.201-44"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 74.333,
+      "quadro": 2230,
+      "texto": "(11) 93000-0101"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 78.2,
+      "quadro": 2346,
+      "texto": "Coordenadora de Enfermagem"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 82.1,
+      "quadro": 2463,
+      "texto": "helena.prado@exemplo.test"
+    },
+    {
+      "rotulo": "digitou",
+      "segundo": 85.433,
+      "quadro": 2563,
+      "texto": "SenhaFicticia2026"
+    },
+    {
+      "rotulo": "cena:perfil",
+      "segundo": 85.933,
+      "quadro": 2578
+    },
+    {
+      "rotulo": "passo:4",
+      "segundo": 85.933,
+      "quadro": 2578,
+      "texto": "O perfil da função — nunca o maior"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 91.433,
+      "quadro": 2743,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().locator('button[ar"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 95.3,
+      "quadro": 2859,
+      "alvo": "getByRole('option', { name: /coordena/i }).first()"
+    },
+    {
+      "rotulo": "cena:criar",
+      "segundo": 120.367,
+      "quadro": 3611
+    },
+    {
+      "rotulo": "passo:5",
+      "segundo": 120.367,
+      "quadro": 3611,
+      "texto": "Criar Usuário"
+    },
+    {
+      "rotulo": "clique",
+      "segundo": 125.833,
+      "quadro": 3775,
+      "alvo": "locator('[role=\"dialog\"], dialog').last().getByRole('button'"
+    },
+    {
+      "rotulo": "cena:resultado",
+      "segundo": 130.3,
+      "quadro": 3909
+    },
+    {
+      "rotulo": "destaque",
+      "segundo": 130.667,
+      "quadro": 3920,
+      "alvo": "texto=Helena Vasconcelos Prado"
+    },
+    {
+      "rotulo": "passo:6",
+      "segundo": 133.267,
+      "quadro": 3998,
+      "texto": "Confira e comunique"
+    }
+  ],
+  "cartoes": [
+    {
+      "cena": "onde",
+      "texto": "Configurações › Usuários",
+      "x": 1648,
+      "y": 930,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 5.366666666666666
+    },
+    {
+      "cena": "formulario",
+      "texto": "Seis campos obrigatórios",
+      "x": 1541,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 39.733333333333334
+    },
+    {
+      "cena": "preencher",
+      "texto": "Cargo por extenso",
+      "x": 1562,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 59.833333333333336
+    },
+    {
+      "cena": "perfil",
+      "texto": "O perfil da função — nunca o maior",
+      "x": 1505,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 85.93333333333334
+    },
+    {
+      "cena": "criar",
+      "texto": "Criar Usuário",
+      "x": 1585,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 120.36666666666666
+    },
+    {
+      "cena": "resultado",
+      "texto": "Confira e comunique",
+      "x": 1541,
+      "y": 1010,
+      "estrategia": "espaco-vazio",
+      "cobriu": false,
+      "segundo": 133.26666666666668
+    }
+  ]
+}

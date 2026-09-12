@@ -1,0 +1,14 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Selo numerado de seção — especime de referência">
+  <!-- Doce Cuidado / Salutis Care OS — DDS v1.1 (ADR-012)
+       Especime de documentação do selo numerado circular do componente Section (v1.1).
+       Criação original: círculo sólido em color.brand.secondary (#A98547), número
+       centralizado em color.text.invertido (#FFFFFF), tipografia serifada (Nimbus Roman).
+       Esta imagem NÃO é embutida em nenhum documento gerado pela SDP — a árvore
+       semântica não possui nó de imagem; a aparência real é 100% CSS/tokens,
+       resolvida em tempo de render (ver dds/component-library/index.js, Section.aparencia.selo).
+       Uso exclusivo: ilustração deste Brand Guide / documentação de arquitetura. -->
+  <circle cx="24" cy="24" r="22" fill="#A98547"/>
+  <text x="24" y="24" text-anchor="middle" dominant-baseline="central"
+        font-family="Georgia, 'Nimbus Roman', serif" font-weight="700"
+        font-size="20" fill="#FFFFFF">1</text>
+</svg>

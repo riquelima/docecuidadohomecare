@@ -1,0 +1,593 @@
+[
+  {
+    "id": "UC1_CRM_LEAD_STATUS",
+    "descricao": "CRM: \"mostre o status do lead X\" (enunciado §4)",
+    "request": {
+      "message": "Qual o status do lead da Maria?",
+      "channel": "internal",
+      "sessionId": "uc1-crm-lead",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "argsPorAgente": {
+        "ICRM": [
+          {
+            "leadId": "sod0jtpze9ij6tm"
+          }
+        ]
+      },
+      "correlationId": "pilot-UC1_CRM_LEAD_STATUS-1788486118952"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 43,
+    "response": {
+      "messageId": "msg:8c2394c2-085d-4430-830d-054df44f5d99",
+      "sessionId": "pn2678qtmcd3c2m",
+      "correlationId": "pilot-UC1_CRM_LEAD_STATUS-1788486118952",
+      "response": {
+        "mensagem": "1 acao(oes) confirmada(s)",
+        "tipo": "CONFIRMADO",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "confirmado",
+      "auditRef": {
+        "auditId": "isa:audit:4cfb7335-7e69-43c0-b8ef-20599436585a",
+        "correlationId": "pilot-UC1_CRM_LEAD_STATUS-1788486118952"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC2_PROPOSTA_CONTRATO_WORKFLOW",
+    "descricao": "Proposta+Contrato via workflow ICRM->ICON (enunciado §4)",
+    "request": {
+      "message": "Mostre a proposta da Maria e veja se existe contrato correspondente.",
+      "channel": "internal",
+      "sessionId": "uc2-proposta-contrato",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "entradaWorkflow": {
+        "propostaId": "ymaybx955esln12"
+      },
+      "correlationId": "pilot-UC2_PROPOSTA_CONTRATO_WORKFLOW-1788486118995"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 42,
+    "response": {
+      "messageId": "msg:1db06c41-f76c-42c0-ac38-3e5dd0707d9d",
+      "sessionId": "fneta0azp52hbnh",
+      "correlationId": "pilot-UC2_PROPOSTA_CONTRATO_WORKFLOW-1788486118995",
+      "response": {
+        "mensagem": "2 acao(oes) confirmada(s)",
+        "tipo": "CONFIRMADO",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "confirmado",
+      "auditRef": {
+        "auditId": "isa:audit:938116f4-bd0d-4de2-a31c-abc705fefc48",
+        "correlationId": "pilot-UC2_PROPOSTA_CONTRATO_WORKFLOW-1788486118995"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC3A_PACIENTE_ESCALA_FRASE_LITERAL",
+    "descricao": "Paciente+Cobertura via workflow IPAD->IESC->IOPS, frase LITERAL do enunciado §4 (nao contem a palavra \"cobertura\")",
+    "request": {
+      "message": "Veja o paciente Maria e diga se a escala esta coberta.",
+      "channel": "internal",
+      "sessionId": "uc3a-paciente-escala",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "entradaWorkflow": {
+        "pacienteId": "llsmi9eyypow2to",
+        "dataStr": "2026-08-29"
+      },
+      "correlationId": "pilot-UC3A_PACIENTE_ESCALA_FRASE_LITERAL-1788486119037"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 16,
+    "response": {
+      "messageId": "msg:f4a4a084-82cf-476e-b021-c0419fdcfd91",
+      "sessionId": "8t1e0zzz8ypl67c",
+      "correlationId": "pilot-UC3A_PACIENTE_ESCALA_FRASE_LITERAL-1788486119037",
+      "response": {
+        "mensagem": "Para concluir essa solicitação, também preciso identificar cobertura — inclua isso na sua mensagem.",
+        "tipo": "PENDENCIA",
+        "motivo": null,
+        "pendencias": [
+          {
+            "agentId": null,
+            "motivo": "nenhum workflow IMPLEMENTED cobre integralmente os dominios roteados — nao ha fallback silencioso para tool parcial (enunciado secao 7)",
+            "mensagemNegocio": "Para concluir essa solicitação, também preciso identificar cobertura — inclua isso na sua mensagem."
+          }
+        ]
+      },
+      "status": "pendente",
+      "auditRef": {
+        "auditId": "isa:audit:9169bd77-66b8-4735-a435-4e35166024b2",
+        "correlationId": "pilot-UC3A_PACIENTE_ESCALA_FRASE_LITERAL-1788486119037"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC3B_PACIENTE_ESCALA_COBERTURA_EXPLICITA",
+    "descricao": "Mesmo caso B, mas com a palavra \"cobertura\" explicita na mensagem (controle p/ avaliar sensibilidade lexical do NLU fallback)",
+    "request": {
+      "message": "Veja o paciente Maria, a escala e a cobertura de atendimento.",
+      "channel": "internal",
+      "sessionId": "uc3b-paciente-cobertura",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "entradaWorkflow": {
+        "pacienteId": "llsmi9eyypow2to",
+        "dataStr": "2026-08-29"
+      },
+      "correlationId": "pilot-UC3B_PACIENTE_ESCALA_COBERTURA_EXPLICITA-1788486119053"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 40,
+    "response": {
+      "messageId": "msg:733163d9-bad2-4e74-9db5-0a7a46b4e159",
+      "sessionId": "x93bzlr96c2ovf3",
+      "correlationId": "pilot-UC3B_PACIENTE_ESCALA_COBERTURA_EXPLICITA-1788486119053",
+      "response": {
+        "mensagem": "A escala de Maria Pilot Ficticia está totalmente coberta, sem nenhuma pendência identificada.",
+        "tipo": "PARCIAL",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "parcial",
+      "auditRef": {
+        "auditId": "isa:audit:229c92e9-7857-4bc7-9840-d54d2fab1a05",
+        "correlationId": "pilot-UC3B_PACIENTE_ESCALA_COBERTURA_EXPLICITA-1788486119053"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [
+        {
+          "erro": null
+        }
+      ],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC4_MENSAGEM_AMBIGUA",
+    "descricao": "Mensagem propositalmente ambigua, sem entidade reconhecivel (enunciado §4 — ISA deve pedir esclarecimento)",
+    "request": {
+      "message": "Preciso de uma ajuda rapida, pode ver isso pra mim?",
+      "channel": "internal",
+      "sessionId": "uc4-ambigua",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "correlationId": "pilot-UC4_MENSAGEM_AMBIGUA-1788486119093"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 13,
+    "response": {
+      "messageId": "msg:7cdc1896-d3ae-4e9c-96a5-771d05678542",
+      "sessionId": "4g7ufe80r5brp1s",
+      "correlationId": "pilot-UC4_MENSAGEM_AMBIGUA-1788486119093",
+      "response": {
+        "mensagem": "1 possibilidade(s) encontrada(s) — nao e possivel continuar sem indicar qual",
+        "tipo": "AMBIGUIDADE",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "ambiguo",
+      "auditRef": {
+        "auditId": "isa:audit:f5ac068d-f6e4-4b05-bf39-50aa7e8adb55",
+        "correlationId": "pilot-UC4_MENSAGEM_AMBIGUA-1788486119093"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": [
+        {
+          "dominio": null,
+          "agentId": null,
+          "tool": null,
+          "motivo": "nenhuma palavra-chave de dominio reconhecida na mensagem"
+        }
+      ]
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC5_CAPACIDADE_NAO_IMPLEMENTADA",
+    "descricao": "Entidade reconhecida (CONTRATO) mas operacao de ESCRITA nao implementada (enunciado §4 — ISA deve dizer que nao esta implementado)",
+    "request": {
+      "message": "Cancele o contrato da Maria.",
+      "channel": "internal",
+      "sessionId": "uc5-nao-implementado",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "argsPorAgente": {
+        "ICON": [
+          {
+            "contratoId": "4vl08oltj0magaw"
+          }
+        ]
+      },
+      "correlationId": "pilot-UC5_CAPACIDADE_NAO_IMPLEMENTADA-1788486119106"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 13,
+    "response": {
+      "messageId": "msg:dabc2396-46e1-4233-883c-589ec2fdb9c0",
+      "sessionId": "v6e736iu082d600",
+      "correlationId": "pilot-UC5_CAPACIDADE_NAO_IMPLEMENTADA-1788486119106",
+      "response": {
+        "mensagem": "1 item(ns) pendente(s)",
+        "tipo": "PENDENCIA",
+        "motivo": null,
+        "pendencias": [
+          {
+            "dominio": "CONTRACTS",
+            "agentId": "ICON",
+            "motivo": "nenhuma tool de 'ICON' atende a entidade/intencao detectada (entidades: CONTRATO, intent: CANCELAR)"
+          }
+        ]
+      },
+      "status": "pendente",
+      "auditRef": {
+        "auditId": "isa:audit:568b7600-c029-4ac6-9224-15375cce6a66",
+        "correlationId": "pilot-UC5_CAPACIDADE_NAO_IMPLEMENTADA-1788486119106"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC6_ENTIDADE_NAO_ENCONTRADA",
+    "descricao": "Erro §6: leadId valido em formato mas inexistente no banco",
+    "request": {
+      "message": "Mostre o status do lead informado.",
+      "channel": "internal",
+      "sessionId": "uc6-nao-encontrado",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "argsPorAgente": {
+        "ICRM": [
+          {
+            "leadId": "id-inexistente-000000000000"
+          }
+        ]
+      },
+      "correlationId": "pilot-UC6_ENTIDADE_NAO_ENCONTRADA-1788486119119"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 16,
+    "response": {
+      "messageId": "msg:a0d02245-d4cb-4bb0-8b18-2767c017f6f4",
+      "sessionId": "i391iwnlqskmbdl",
+      "correlationId": "pilot-UC6_ENTIDADE_NAO_ENCONTRADA-1788486119119",
+      "response": {
+        "mensagem": "1 item(ns) nao encontrado(s)",
+        "tipo": "NAO_ENCONTRADO",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "nao_encontrado",
+      "auditRef": {
+        "auditId": "isa:audit:21247885-4123-4175-91ba-4207a1ed41fd",
+        "correlationId": "pilot-UC6_ENTIDADE_NAO_ENCONTRADA-1788486119119"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [
+        {
+          "dominio": "CRM",
+          "agentId": "ICRM",
+          "tool": "consultarStatusLead",
+          "motivo": "lead inexistente ou inacessivel"
+        }
+      ],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC7_ENTIDADE_AMBIGUA_SEM_ID",
+    "descricao": "Erro §6: entidade PROPOSTA mencionada, sessao nova (sem contexto previo), nenhum ID informado",
+    "request": {
+      "message": "Mostre a proposta.",
+      "channel": "internal",
+      "sessionId": "uc7-sem-id",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "correlationId": "pilot-UC7_ENTIDADE_AMBIGUA_SEM_ID-1788486119135"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 11,
+    "response": {
+      "messageId": "msg:6b57a82e-8566-4c21-8d08-f56ca71b8c7e",
+      "sessionId": "7nblit2r9a9203k",
+      "correlationId": "pilot-UC7_ENTIDADE_AMBIGUA_SEM_ID-1788486119135",
+      "response": {
+        "mensagem": "falha ao processar: 1 erro(s)",
+        "tipo": "ERRO",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "erro",
+      "auditRef": {
+        "auditId": "isa:audit:427437bc-0aca-4f3e-b3ab-7b1d9ff7c9fc",
+        "correlationId": "pilot-UC7_ENTIDADE_AMBIGUA_SEM_ID-1788486119135"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [
+        {
+          "dominio": "CRM",
+          "agentId": "ICRM",
+          "erro": null,
+          "motivo": "propostaId obrigatorio"
+        }
+      ],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "UC8_WORKFLOW_PARCIAL",
+    "descricao": "Erro §6: workflow parcial — proposta existe mas nao tem contrato vinculado (step 2 deve falhar de forma controlada)",
+    "request": {
+      "message": "Mostre a proposta e veja se existe contrato correspondente.",
+      "channel": "internal",
+      "sessionId": "uc8-workflow-parcial",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "entradaWorkflow": {},
+      "correlationId": "pilot-UC8_WORKFLOW_PARCIAL-1788486119146"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 14,
+    "response": {
+      "messageId": "msg:7ba2fd7d-8856-4a27-aa7d-bba2be64ebfd",
+      "sessionId": "y4bnmtep4wvnic2",
+      "correlationId": "pilot-UC8_WORKFLOW_PARCIAL-1788486119146",
+      "response": {
+        "mensagem": "Para continuar, preciso identificar proposta necessário(a) para esta solicitação.",
+        "tipo": "PENDENCIA",
+        "motivo": null,
+        "pendencias": [
+          {
+            "dominio": null,
+            "agentId": null,
+            "motivo": "REQUIRED_INPUT_MISSING",
+            "mensagemNegocio": "Para continuar, preciso identificar proposta necessário(a) para esta solicitação.",
+            "workflowCandidate": "ICRM_CONTRATO_VIA_PROPOSTA"
+          }
+        ]
+      },
+      "status": "pendente",
+      "auditRef": {
+        "auditId": "isa:audit:34b90619-e4ca-423f-b8c3-58f3a9535ece",
+        "correlationId": "pilot-UC8_WORKFLOW_PARCIAL-1788486119146"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "MULTITURN_T1",
+    "descricao": "Multi-turn (enunciado §5), turno 1/3: \"Me mostre a proposta da Maria.\"",
+    "request": {
+      "message": "Me mostre a proposta da Maria.",
+      "channel": "internal",
+      "sessionId": "multi-turn-demo-001",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "argsPorAgente": {
+        "ICRM": [
+          {
+            "propostaId": "ymaybx955esln12"
+          }
+        ]
+      },
+      "correlationId": "pilot-MULTITURN_T1-1788486119160"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 16,
+    "response": {
+      "messageId": "msg:c6364034-59cd-4370-b8ea-1012e24f085f",
+      "sessionId": "lj3cwhvazfithv1",
+      "correlationId": "pilot-MULTITURN_T1-1788486119160",
+      "response": {
+        "mensagem": "1 acao(oes) confirmada(s)",
+        "tipo": "CONFIRMADO",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "confirmado",
+      "auditRef": {
+        "auditId": "isa:audit:cc1feaea-c837-40db-b06d-3eee1619eb83",
+        "correlationId": "pilot-MULTITURN_T1-1788486119160"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "MULTITURN_T2",
+    "descricao": "Multi-turn, turno 2/3: \"E o contrato dela?\" (sem ID explicito — depende do contexto de sessao do turno 1)",
+    "request": {
+      "message": "E o contrato dela?",
+      "channel": "internal",
+      "sessionId": "multi-turn-demo-001",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "correlationId": "pilot-MULTITURN_T2-1788486119176"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 13,
+    "response": {
+      "messageId": "msg:6552e04b-f319-461a-9780-29756775bf1a",
+      "sessionId": "4c0cdqi3dzaxmy1",
+      "correlationId": "pilot-MULTITURN_T2-1788486119176",
+      "response": {
+        "mensagem": "falha ao processar: 1 erro(s)",
+        "tipo": "ERRO",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "erro",
+      "auditRef": {
+        "auditId": "isa:audit:e74d89f5-596a-4f6e-be77-41f664aac9b1",
+        "correlationId": "pilot-MULTITURN_T2-1788486119176"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [
+        {
+          "dominio": "CONTRACTS",
+          "agentId": "ICON",
+          "erro": null,
+          "motivo": "contratoId obrigatorio"
+        }
+      ],
+      "ambiguidades": []
+    },
+    "erroTransporte": null
+  },
+  {
+    "id": "MULTITURN_T3",
+    "descricao": "Multi-turn, turno 3/3: \"Ele esta assinado?\" (pronome puro, nenhuma palavra-chave de entidade — teste honesto do limite do NLU lexico)",
+    "request": {
+      "message": "Ele esta assinado?",
+      "channel": "internal",
+      "sessionId": "multi-turn-demo-001",
+      "identity": {
+        "tipo": "colaborador",
+        "id": "william-pilot",
+        "nome": "William (responsavel do projeto)"
+      },
+      "correlationId": "pilot-MULTITURN_T3-1788486119189"
+    },
+    "httpStatus": 200,
+    "latenciaMs": 18,
+    "response": {
+      "messageId": "msg:07520ad0-d6e0-466f-ab83-a5f1257bae0d",
+      "sessionId": "mfzjxrdc79v0et2",
+      "correlationId": "pilot-MULTITURN_T3-1788486119189",
+      "response": {
+        "mensagem": "1 possibilidade(s) encontrada(s) — nao e possivel continuar sem indicar qual",
+        "tipo": "AMBIGUIDADE",
+        "motivo": null,
+        "pendencias": []
+      },
+      "status": "ambiguo",
+      "auditRef": {
+        "auditId": "isa:audit:b800624f-ae9b-4613-8fb3-270faa079bb7",
+        "correlationId": "pilot-MULTITURN_T3-1788486119189"
+      },
+      "turn": 1,
+      "novaSessao": true,
+      "motivoNovaSessao": "sessionId informado nao existe",
+      "naoEncontrados": [],
+      "negados": [],
+      "errors": [],
+      "ambiguidades": [
+        {
+          "dominio": null,
+          "agentId": null,
+          "tool": null,
+          "motivo": "nenhuma palavra-chave de dominio reconhecida na mensagem"
+        }
+      ]
+    },
+    "erroTransporte": null
+  }
+]

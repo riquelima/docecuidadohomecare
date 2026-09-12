@@ -1,0 +1,11 @@
+{
+  "name": "agent-os-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Missao 005 - Salutis Agent OS Foundation. Modulos genericos e reutilizaveis (Agent Registry, Tool Registry, Policy Layer, Permission Model, Client Guard) para QUALQUER agente futuro (IRMA/ISA/dominio/especialista) - nao contem nenhuma regra de negocio do Salutis, nenhum dado especifico de um agente. IOPS (apps/agent-runtime) e o primeiro consumidor.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

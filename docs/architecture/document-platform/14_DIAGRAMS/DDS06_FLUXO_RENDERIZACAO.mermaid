@@ -1,0 +1,32 @@
+%% DDS-0.6 · Diagrama oficial — Fluxo de Renderização
+%% Fonte: 08_RENDER_ENGINE.md · Árvore semântica é a fonte da verdade (ADR-011); toda saída é projeção
+%% Revisado na DDS-0.7A (achados AR-03/AR-10): renderers em LEQUE a partir da mesma árvore —
+%% a cadeia vertical anterior (HTML→PDF→Print→DOCX→Email) codificava projeção-de-projeção,
+%% a alternativa 1 rejeitada do ADR-005. Exceção única: PDF = empacotamento da composição
+%% paginada do Print Engine pelo Export (um só compositor paginado — SC-PRT-07).
+flowchart TD
+    SEM["Semantic Document<br/>(árvore validada + contexto resolvido)"]
+    DE["Document Engine<br/>(Document API · Placeholder · Validation)"]
+    RE["Render Engine<br/>(árvore × Component Library × Master Layout × tokens × CompanyTheme)"]
+
+    SEM --> DE
+    DE --> RE
+
+    HTML["HTML<br/>(projeção — nunca persistência · CT-07)"]
+    PRINTOUT["Print Engine<br/>(composição paginada nativa — único compositor · SC-PRT-07)"]
+    DOCX["DOCX<br/>(alvo: OOXML real — via Export)"]
+    APIOUT["API<br/>(entrega programática — árvore ou projeção)"]
+
+    RE --> HTML
+    RE --> PRINTOUT
+    RE --> DOCX
+    RE --> APIOUT
+
+    PDF["PDF<br/>(Export empacota a composição paginada do Print — exceção única declarada)"]
+    EMAIL["Email<br/>(corpo HTML + anexos — via Export)"]
+    PRINTOUT --> PDF
+    HTML --> EMAIL
+
+    TIPTAP["TipTap<br/>(consumidor — ADR-004; edição por projeção, persiste árvore)"]
+    HTML -. "projeção de edição" .-> TIPTAP
+    TIPTAP -. "conversão + validação → árvore" .-> SEM

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HeaderBridge.svg
+
+  Peça de geometria pura — a transição entre duas regiões horizontais
+  contíguas, lida como uma única superfície esculpida, não como duas
+  curvas encostadas uma na outra.
+
+  Conceito: a fluidez de um gesto em "S" — sem desenhar um "S". A curva
+  nasce de um patamar plano, desce em um único traço contínuo, atravessa
+  um vale breve e discreto, e retorna a um patamar plano — sem simetria
+  de espelho entre a descida e a subida, o que evita a leitura de "onda"
+  ou de duas curvas independentes e reforça a sensação de um único gesto.
+
+  Continuidade C¹ (tangente horizontal) em cada uma das 4 junções entre
+  segmento reto e curva — nenhuma quina, nenhum recorte, nenhum círculo.
+
+  Este arquivo não conhece Sidebar, Header, React, CSS ou HTML — é
+  apenas forma. Não contém cor, borda, sombra, filtro ou qualquer
+  elemento decorativo; o preenchimento usa currentColor para herdar a
+  cor de quem o instanciar, sem presumir nenhum token específico.
+
+  viewBox 400×100 define a PROPORÇÃO do gesto, não um tamanho fixo — sem
+  width/height no elemento raiz e sem preserveAspectRatio="none", para
+  que a curva escale de forma uniforme e preserve sua linguagem visual
+  em qualquer largura, em vez de se deformar ao esticar.
+
+  Não integrado a nenhum componente — entregue apenas para avaliação
+  visual.
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 400 100"
+  role="img"
+  aria-hidden="true"
+>
+  <path
+    id="bridge-surface"
+    d="M 0 15 L 50 15 C 93.33 15 136.67 60 180 60 L 210 60 C 246.67 60 283.33 15 320 15 L 400 15 L 400 0 L 0 0 Z"
+    fill="currentColor"
+  />
+</svg>

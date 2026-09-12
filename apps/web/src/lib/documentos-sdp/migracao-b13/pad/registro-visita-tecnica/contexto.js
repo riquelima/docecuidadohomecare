@@ -1,0 +1,66 @@
+/** B13 - Fase 3 (Batch 3) - namespace `registroVisita` (fixture de teste + catalogo). */
+export function contextoDeTeste() {
+  return {
+    registroVisita: {
+      pacienteNome: 'Antonio Souza Lima',
+      pacienteEndereco: 'Rua das Acácias, 240 — Ribeirão Preto/SP',
+      responsavelPresente: 'Marina Souza Lima',
+      cuidadorEscalado: 'Juliana Prado',
+      enfermeiroNome: 'Camila Rocha',
+      enfermeiroCoren: 'COREN-SP 123456',
+      dataHoraVisita: '10/06/2026 · 14h às 15h',
+      pressaoArterial: '124/80 mmHg',
+      frequenciaCardiaca: '76 bpm',
+      frequenciaRespiratoria: '17 irpm',
+      temperatura: '36,3 °C',
+      saturacaoO2: '97%',
+      glicemia: '102 mg/dL',
+      peso: '74 kg',
+      nivelConsciencia: 'Alerta e orientado',
+      avaliacaoAmbiente: [
+        { item: 'Organização e limpeza do quarto', status: 'Adequado', observacoes: '' },
+        { item: 'Ventilação e iluminação', status: 'Adequado', observacoes: '' },
+        { item: 'Segurança do ambiente', status: 'Adequado', observacoes: '' },
+        { item: 'Equipamentos em ordem', status: 'Adequado', observacoes: '' },
+        { item: 'Estoque de materiais', status: 'Reposição necessária', observacoes: 'Faltam luvas tamanho M' },
+        { item: 'Medicamentos organizados', status: 'Adequado', observacoes: '' },
+      ],
+      avaliacaoCuidador: [
+        { criterio: 'Conhecimento das rotinas do paciente', status: 'Satisfatório' },
+        { criterio: 'Técnica de higienização', status: 'Correta' },
+        { criterio: 'Administração de medicamentos', status: 'Correta' },
+        { criterio: 'Registro de evoluções', status: 'Atualizado' },
+        { criterio: 'Relacionamento com o paciente', status: 'Adequado' },
+      ],
+      condutasOrientacoes: 'Reforçada orientação quanto à reposição de materiais de higiene e manutenção do registro diário de evoluções.',
+      proximaVisitaData: '2026-06-24',
+      signatarios: [
+        { nome: 'Camila Rocha', papel: 'Enfermeiro(a) Visitante', documento: 'COREN-SP 123456' },
+        { nome: 'Marina Souza Lima', papel: 'Responsável — Ciente da Visita' },
+      ],
+    },
+  };
+}
+
+export const CATALOGO = Object.freeze([
+  { namespace: 'registroVisita', campo: 'pacienteNome', tipo: 'nomeCompleto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'pacienteEndereco', tipo: 'endereco', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'responsavelPresente', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'cuidadorEscalado', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'enfermeiroNome', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'enfermeiroCoren', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'dataHoraVisita', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'pressaoArterial', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'frequenciaCardiaca', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'frequenciaRespiratoria', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'temperatura', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'saturacaoO2', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'glicemia', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'peso', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'nivelConsciencia', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'avaliacaoAmbiente', tipo: 'texto', cardinalidade: 'array' },
+  { namespace: 'registroVisita', campo: 'avaliacaoCuidador', tipo: 'texto', cardinalidade: 'array' },
+  { namespace: 'registroVisita', campo: 'condutasOrientacoes', tipo: 'texto', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'proximaVisitaData', tipo: 'data', cardinalidade: 'escalar' },
+  { namespace: 'registroVisita', campo: 'signatarios', tipo: 'texto', cardinalidade: 'array' },
+]);

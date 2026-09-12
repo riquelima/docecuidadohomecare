@@ -1,0 +1,35 @@
+{
+  "name": "salutis-care-os",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --raw \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/pocketbase\"",
+    "build": "concurrently --raw \"npm run build --prefix apps/web\" \"npm run build --prefix apps/site\"",
+    "start": "concurrently --kill-others --raw \"npm run start --prefix apps/pocketbase\"",
+    "lint": "concurrently --raw \"npm run lint --prefix apps/web\"",
+    "verificar": "node tools/portao/validar.mjs --rapido",
+    "validar": "node tools/portao/validar.mjs --completo",
+    "hooks:instalar": "git config core.hooksPath .githooks",
+    "site:dev": "npm run dev --prefix apps/site",
+    "site:build": "npm run build --prefix apps/site",
+    "salutis": "node tools/launcher/salutis.mjs",
+    "salutis:start": "node tools/launcher/salutis.mjs start",
+    "salutis:stop": "node tools/launcher/salutis.mjs stop",
+    "salutis:status": "node tools/launcher/salutis.mjs status",
+    "salutis:diagnose": "node tools/launcher/salutis.mjs diagnose"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22 <25",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "docx": "^9.7.1",
+    "jszip": "^3.10.1"
+  }
+}

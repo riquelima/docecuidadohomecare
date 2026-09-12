@@ -1,0 +1,625 @@
+/* IBM Plex Sans/Mono acrescentadas ao import existente (ADR-DS-001 · D5):
+   são as famílias da Fundação do Design System (Cap. 2.4). Inter e Plus
+   Jakarta Sans permanecem — são as famílias das telas atuais e do mecanismo
+   de personalização ([data-font]). Famílias em ordem alfabética por exigência
+   da API css2 do Google Fonts. Nenhuma infraestrutura nova. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* Fundação de tokens do Design System v1.0 — declara apenas custom
+   properties --ds-* em :root. Namespace verificado como livre na auditoria
+   (zero ocorrências prévias de --ds- em src/). Não define seletor, reset,
+   fonte de body nem regra visual: por construção, não altera nenhuma tela.
+   Este é o único ponto de contato da biblioteca com o app (ADR-DS-001 · D8). */
+@import './design-system/tokens/tokens.css';
+
+/* Camada 3 do Design System — tokens de componente (ADR-DS-001 · D23).
+   Mesma natureza do arquivo acima: só custom properties em :root, todas
+   referenciando as camadas 1 e 2. É a superfície que o Theme Global passa
+   a escrever para personalizar componentes sem tocar na anatomia (D22). */
+@import './design-system/tokens/components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 17% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: Teal (#0F766E) */
+    --primary: 175 78% 26%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 175 78% 26%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 175 60% 94%;
+    --accent-foreground: 175 78% 26%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Sprint B2 (2026-07-21) — tokens semânticos que faltavam para Button/
+       Badge poderem oferecer variantes success/warning/info consumindo
+       designTokens.js (COLORS.success/warning/info) em vez de cada
+       consumidor inventar sua própria classe Tailwind bruta (ex.: bg-green-
+       600). Valores espelham exatamente COLORS.success (#16A34A — mesmo
+       verde já oficializado como Success na Sprint B1), COLORS.warning
+       (#F59E0B) e COLORS.info (#3B82F6). `danger` não ganha variável nova —
+       já existe como --destructive acima, que já é numericamente igual a
+       COLORS.danger (#EF4444); manter uma única declaração. */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --muted: 210 17% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 175 78% 26%;
+    --radius: 0.375rem;
+
+    /* Sidebar vars */
+    --sidebar-bg: 0 0% 100%;
+    --sidebar-fg: 215 16% 47%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-active-bg: var(--primary);
+    --sidebar-active-fg: 0 0% 100%;
+    --sidebar-hover-bg: 210 17% 96%;
+    --sidebar-hover-fg: 222 47% 11%;
+    --sidebar-logo-fg: 222 47% 11%;
+
+    /* ── Sprint B1 — Design Tokens (aditivo) ────────────────────────────────
+       Novas custom properties de infraestrutura visual: tipografia,
+       espaçamento, radius, sombra, motion e z-index. Espelham
+       src/lib/designTokens.js (fonte de verdade para consumo em JS) para
+       que CSS puro e JS puro leiam sempre o mesmo valor. NENHUMA variável
+       existente acima foi alterada — isto é puramente aditivo, sem impacto
+       em Button/Card/Table/Modal/Chart/KPI/Alert/Empty (Sprint B2). */
+
+    /* Tipografia — Display/Heading/Title/Body/Caption/Overline/Label */
+    --font-size-display: 2.25rem;
+    --line-height-display: 1.2;
+    --font-weight-display: 800;
+    --font-size-heading: 1.5rem;
+    --line-height-heading: 1.3;
+    --font-weight-heading: 700;
+    --font-size-title: 1.125rem;
+    --line-height-title: 1.4;
+    --font-weight-title: 600;
+    --font-size-body: 0.875rem;
+    --line-height-body: 1.5;
+    --font-weight-body: 400;
+    --font-size-caption: 0.75rem;
+    --line-height-caption: 1.5;
+    --font-weight-caption: 400;
+    --font-size-overline: 0.6875rem;
+    --line-height-overline: 1.4;
+    --font-weight-overline: 600;
+    --font-size-label: 0.8125rem;
+    --line-height-label: 1.4;
+    --font-weight-label: 500;
+
+    /* Espaçamento — escala base-4 (usada por margin/padding/gap/stack/section/card/layout) */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* Radius — escala completa (--radius acima continua sendo a fonte oficial de "md") */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: var(--radius);
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-pill: 9999px;
+
+    /* Sombras — sm/md/lg/xl + aliases semânticos floating/modal/dropdown */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 2px 8px rgba(0,0,0,.06);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,.10);
+    --shadow-xl: 0 8px 32px rgba(0,0,0,.12);
+    --shadow-floating: 0 12px 40px rgba(0,0,0,.14);
+    --shadow-modal: var(--shadow-xl);
+    --shadow-dropdown: var(--shadow-lg);
+
+    /* Motion — duração e easing */
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --duration-slow: 320ms;
+    --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+    --easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Z-Index — escala nova, sem colisão com valores locais existentes (0–2, z-[1], z-[100]) */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-toast: 1080;
+
+    /* ── Tema Global 2.0 — Fase 2 (2026-07-25) ─────────────────────────────
+       Novas custom properties consumidas por Button/Card/Input/Table (ver
+       `applyThemeToDom()` em lib/configurationEngine.js, bloco comentado
+       "Tema Global 2.0 (2026-07-25)"). Cada valor abaixo é IDÊNTICO ao
+       visual atual do respectivo componente ANTES desta fase — copiado da
+       classe Tailwind que o próprio componente já usava (ex.: --button-
+       primary-hover replica `hover:bg-primary/90`) — e reaproveita os
+       tokens já existentes (--primary/--secondary/--accent/--background/
+       --muted/--input/--radius) em vez de duplicar números novos.
+       Quando um admin salva um valor não-vazio no campo correspondente de
+       Tema Global, `applyThemeToDom()` grava um inline style em
+       `document.documentElement` (`root.style.setProperty(...)`), que tem
+       prioridade sobre esta regra de stylesheet — até lá, zero mudança
+       visual. Os componentes (button.jsx/card.jsx/input.jsx/table.jsx)
+       também embutem o MESMO fallback diretamente em cada `var(--x, …)`
+       usado nas classes utilitárias — dupla proteção, útil inclusive em
+       testes que não carregam este arquivo CSS.
+       Não precisam de bloco `.dark` próprio: como custom properties são
+       resolvidas em tempo de uso (não de declaração), referenciar
+       `var(--accent)`, `var(--background)`, `var(--muted)`,
+       `var(--muted-foreground)`, `var(--card)` ou `var(--input)` aqui já
+       acompanha automaticamente o valor de modo claro/escuro vigente
+       (definidos em `:root`/`.dark` acima). */
+
+    /* Botões — 4 variantes × 6 propriedades (Bg/Text/Hover/Active/Disabled/
+       Border). destructive/success/warning/info NÃO fazem parte do Tema
+       Global 2.0 (fora do escopo de BRANDING_THEME_FIELDS) — permanecem
+       com as classes Tailwind fixas de sempre. */
+    --button-primary-bg: hsl(var(--primary));
+    --button-primary-text: hsl(var(--primary-foreground));
+    --button-primary-hover: hsl(var(--primary) / 0.9);
+    --button-primary-active: hsl(var(--primary) / 0.9);
+    --button-primary-disabled: hsl(var(--primary));
+    --button-primary-border: transparent;
+
+    --button-secondary-bg: hsl(var(--secondary));
+    --button-secondary-text: hsl(var(--secondary-foreground));
+    --button-secondary-hover: hsl(var(--secondary) / 0.8);
+    --button-secondary-active: hsl(var(--secondary) / 0.8);
+    --button-secondary-disabled: hsl(var(--secondary));
+    --button-secondary-border: transparent;
+
+    --button-ghost-bg: transparent;
+    --button-ghost-text: inherit;
+    --button-ghost-hover: hsl(var(--accent));
+    --button-ghost-active: hsl(var(--accent));
+    --button-ghost-disabled: transparent;
+    --button-ghost-border: transparent;
+
+    --button-outline-bg: hsl(var(--background));
+    --button-outline-text: inherit;
+    --button-outline-hover: hsl(var(--accent));
+    --button-outline-active: hsl(var(--accent));
+    --button-outline-disabled: hsl(var(--background));
+    --button-outline-border: hsl(var(--input));
+
+    /* Radius por elemento — mesmo valor que já era usado hoje via
+       Tailwind (`rounded-md` = `calc(var(--radius) - 2px)`, ver
+       `borderRadius.md` em tailwind.config.js). */
+    --button-radius: calc(var(--radius) - 2px);
+
+    /* Cards — Card raiz já usava `bg-card`; Header/Footer nunca tiveram
+       bg próprio (transparente, deixa o bg do Card raiz aparecer por
+       trás) — preservado como fallback. `rounded-xl` é o único radius do
+       design system que NÃO era `--radius`-driven (0.75rem é o valor
+       padrão do Tailwind para `rounded-xl`, sem customização em
+       tailwind.config.js). */
+    --card-bg: hsl(var(--card));
+    --card-header-bg: transparent;
+    --card-footer-bg: transparent;
+    --card-radius: 0.75rem;
+
+    /* Inputs — bg/texto sempre foram implícitos (bg-transparent / cor
+       herdada), preservados como fallback. Radius mesmo valor de
+       `rounded-md` (igual ao de Button). */
+    --input-bg: transparent;
+    --input-text: inherit;
+    --input-placeholder-color: hsl(var(--muted-foreground));
+    --input-focus-border-color: hsl(var(--ring));
+    --input-disabled-bg: transparent;
+    --input-disabled-text: inherit;
+    --input-radius: calc(var(--radius) - 2px);
+
+    /* Tabelas — thead/tr nunca tiveram bg próprio (transparente); texto do
+       cabeçalho vinha de `text-muted-foreground` em TableHead; hover/
+       selected replicam exatamente `hover:bg-muted/50` e
+       `data-[state=selected]:bg-muted` (TableRow). */
+    --table-header-bg: transparent;
+    --table-header-text: hsl(var(--muted-foreground));
+    --table-row-bg: transparent;
+    --table-row-text: inherit;
+    --table-row-hover-bg: hsl(var(--muted) / 0.5);
+    --table-row-selected-bg: hsl(var(--muted));
+  }
+
+  .dark {
+    --background: 222 47% 9%;
+    --foreground: 210 40% 96%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 175 78% 26%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 175 78% 26%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 175 40% 18%;
+    --accent-foreground: 175 60% 70%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Sprint B2 — mesmos tokens semânticos do modo claro (ver :root acima).
+       Mantidos idênticos entre light/dark, mesmo padrão já usado por
+       --primary/--secondary neste arquivo (não variam por tema). */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 175 78% 36%;
+
+    --sidebar-bg: 222 47% 11%;
+    --sidebar-fg: 215 20% 65%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-hover-bg: 217 33% 17%;
+    --sidebar-hover-fg: 210 40% 96%;
+    --sidebar-logo-fg: 210 40% 96%;
+  }
+
+  * { border-color: hsl(var(--border)); }
+
+  /* TASK-UI-001: normaliza altura/margem de html/body/#root.
+     O shell autenticado (App.jsx) já gerencia seu próprio scroll interno via
+     `<main className="flex-1 overflow-y-auto">`, dentro de um wrapper
+     `flex h-screen overflow-hidden` — nesse shell, o documento nunca deveria
+     precisar rolar por conta própria. Sem `margin:0`/`height:100%` aqui, uma
+     margem padrão do navegador ou 1px de folga é suficiente para o PRÓPRIO
+     documento (html/body) ficar mais alto que a viewport e ganhar sua barra
+     de rolagem nativa — desenhada na borda real da janela, fora do layout
+     flex interno, com um vão em branco entre ela e a Sidebar (`w-64` fixa).
+     Não forçamos `overflow:hidden` no body aqui porque HomePage/LoginPage
+     (rotas públicas, fora do shell autenticado) dependem do scroll natural
+     do documento — a contenção de scroll do shell autenticado já vem do
+     próprio `overflow-hidden` do wrapper em App.jsx.
+  */
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p { max-width: 65ch; line-height: 1.625; }
+}
+
+/* ── Font overrides ─────────────────────────────────────────────────────────── */
+[data-font="inter"] body    { font-family: 'Inter', sans-serif; }
+[data-font="jakarta"] body  { font-family: 'Plus Jakarta Sans', sans-serif; }
+[data-font="system"] body   { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+/* ── Animações (conforto pessoal — ETAPA 8, Refatoração da Personalização,
+   2026-07-24). Controlado só pelo usuário em ComfortPreferencesEditor.jsx.
+   Zera transitions/animations globalmente, preservando comportamento nativo
+   de elementos de formulário (ex.: caret de input) que não dependem de CSS
+   transition/animation. ───────────────────────────────────────────────── */
+[data-animations="off"] *,
+[data-animations="off"] *::before,
+[data-animations="off"] *::after {
+  transition-duration: 0.001ms !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* ── Button style: Suave ────────────────────────────────────────────────────── */
+[data-btn-style="soft"] button.bg-primary,
+[data-btn-style="soft"] [role="button"].bg-primary {
+  background-color: hsl(var(--primary) / 0.12) !important;
+  color: hsl(var(--primary)) !important;
+  box-shadow: none !important;
+}
+[data-btn-style="soft"] button.bg-primary:hover,
+[data-btn-style="soft"] [role="button"].bg-primary:hover {
+  background-color: hsl(var(--primary) / 0.2) !important;
+}
+
+/* ── Button style: Contorno ─────────────────────────────────────────────────── */
+[data-btn-style="outline"] button.bg-primary,
+[data-btn-style="outline"] [role="button"].bg-primary {
+  background-color: transparent !important;
+  color: hsl(var(--primary)) !important;
+  border: 1.5px solid hsl(var(--primary)) !important;
+  box-shadow: none !important;
+}
+[data-btn-style="outline"] button.bg-primary:hover,
+[data-btn-style="outline"] [role="button"].bg-primary:hover {
+  background-color: hsl(var(--primary) / 0.06) !important;
+}
+
+/* ── Card shadow presets ────────────────────────────────────────────────────── */
+[data-card-shadow="none"] .shadow-sm,
+[data-card-shadow="none"] [class*="shadow"] { box-shadow: none !important; }
+[data-card-shadow="subtle"] .rounded-xl.border { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+[data-card-shadow="medium"] .rounded-xl.border { box-shadow: 0 4px 16px rgba(0,0,0,0.09); }
+
+/* ── Sidebar: Colorida (cor definida via inline style no componente) ──────────── */
+[data-sidebar-style="colored"] .dc-sidebar {
+  border-right: none;
+  --sidebar-fg: 0 0% 100%;
+}
+
+/* ── Sidebar: Escura ─────────────────────────────────────────────────────────── */
+[data-sidebar-style="dark"] .dc-sidebar {
+  background-color: #0F172A;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  --sidebar-fg: 0 0% 60%;
+  --sidebar-border: 0 0% 10%;
+  --sidebar-hover-bg: 0 0% 100%;
+  --sidebar-logo-fg: 0 0% 100%;
+}
+
+/* ── Sidebar: scrollbar fina e discreta ────────────────────────────────────────
+   Sem estilo próprio, o menu usava o scrollbar nativo do navegador (cinza, com
+   setas), que "vazava" visualmente para fora da área colorida da sidebar,
+   desalinhando com o rodapé (Versão) logo abaixo. Torna o scrollbar fino e na
+   mesma paleta da sidebar, sempre contido dentro da largura do menu. */
+.dc-sidebar nav {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--sidebar-fg) / 0.35) transparent;
+}
+.dc-sidebar nav::-webkit-scrollbar {
+  width: 6px;
+}
+.dc-sidebar nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dc-sidebar nav::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--sidebar-fg) / 0.35);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+.dc-sidebar nav::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--sidebar-fg) / 0.55);
+}
+
+/* ── Busca Global: scrollbar fina e discreta ──────────────────────────────
+   PREMIUM DO PAINEL (2026-08-03) — mesmo problema documentado acima para a
+   sidebar (`.dc-sidebar nav`): sem estilo próprio, o painel de resultados
+   (`#global-search-results-panel`, `overflow-y-auto`) usava o scrollbar
+   nativo do navegador (cinza, grosso, sem combinar com o card), cortando
+   visualmente por cima dos itens da lista. Reaplica o mesmo padrão —
+   fino, com trilho transparente — usando `--muted-foreground` (em vez de
+   `--sidebar-fg`) porque o painel é o `popover` (claro no tema claro,
+   escuro no tema escuro), não a sidebar sempre-escura; o token já se
+   adapta a ambos os temas automaticamente. */
+#global-search-results-panel {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+}
+#global-search-results-panel::-webkit-scrollbar {
+  width: 6px;
+}
+#global-search-results-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+#global-search-results-panel::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.35);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+#global-search-results-panel::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.55);
+}
+
+@layer utilities {
+  /* DS-020A.1 (2026-07-31) — consolidação de cores semânticas: estes dois
+     utilitários deixaram de ter cor própria (`#10b981`/`#ef4444`, uma 3ª
+     declaração paralela de "success"/"danger" sem relação com a origem
+     oficial) e passaram a ser aliases diretos da origem oficial já existente
+     — `--success` / `--destructive` (`:root`/`.dark` acima, neste mesmo
+     arquivo), a mesma origem já consumida por `bg-success`/`bg-destructive`
+     em `components/ui/button.jsx` e `components/ui/badge.jsx` (Sprint B2) e
+     espelhada em `COLORS.success`/`COLORS.danger` (`lib/designTokens.js`).
+     Nenhum token/variável/arquitetura novos — reaproveita exatamente a
+     origem já confirmada como única na auditoria DS-020A. Opção 1 do
+     relatório DS-020A, aprovada pelo Product Owner (DS-020A.1): o verde
+     passa de `#10b981` (fixo, igual em claro/escuro) para `hsl(var(--
+     success))` (`#16A34A`, também fixo — `--success` não varia por tema
+     hoje); o vermelho passa de `#ef4444` (fixo) para `hsl(var(--
+     destructive))` — praticamente idêntico no modo claro (`≈#EF4343`,
+     diferença de arredondamento) e visivelmente mais escuro/dessaturado no
+     modo escuro (`≈#DC2828`, pois `--destructive` tem valor próprio em
+     `.dark`) — mudança de aparência aprovada explicitamente pelo PO. Todos
+     os pontos de consumo herdam a nova cor automaticamente, sem precisar de
+     edição própria — continuam referenciando as mesmas classes
+     `text-positive`/`text-negative`. */
+  .text-positive { color: hsl(var(--success)); }
+  .text-negative { color: hsl(var(--destructive)); }
+}
+
+/* ── Focus state — borda consistente em inputs e selects ───────────────────────
+   O ring (box-shadow) do Tailwind aparece sobre a borda neutra sem substituí-la,
+   gerando o efeito de "borda parcialmente verde". Forçar border-color = ring color
+   no focus garante que borda e ring sejam visualmente a mesma linha teal.
+   Aplica em todos os inputs do sistema — não toca os componentes UI (design system
+   congelado). */
+/* Tema Global 2.0 — Fase 2 (2026-07-25): antes lia `hsl(var(--ring))` fixo —
+   agora honra `--input-focus-border-color` (setado por applyThemeToDom()
+   quando o admin define theme.inputFocusBorderColor), com fallback idêntico
+   ao valor anterior. Precisa continuar `!important` (mesmo motivo do
+   comentário original acima: sobrepor o ring/box-shadow do Tailwind). */
+input:focus-visible {
+  border-color: var(--input-focus-border-color, hsl(var(--ring))) !important;
+}
+/* Selector dos triggers de Select (Radix UI) usa :focus (não :focus-visible) */
+[data-radix-collection-item]:focus,
+button[role="combobox"]:focus {
+  border-color: hsl(var(--ring)) !important;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[inputmode="decimal"]::-webkit-outer-spin-button,
+input[inputmode="decimal"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Identificação permanente e não tematizável da instância local de teste. */
+html[data-app-env="test"] body { box-sizing: border-box; height: 100%; padding-top: 28px; }
+.test-environment-banner {
+  position: fixed; inset: 0 0 auto 0; z-index: 10000; height: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #7f1d1d; color: #fff7ed; border-bottom: 2px solid #f59e0b;
+  font: 700 12px/1 system-ui, sans-serif; letter-spacing: 0.05em;
+}
+.test-environment-badge {
+  border-radius: 999px; background: #fbbf24; color: #451a03;
+  padding: 3px 8px; font-size: 10px;
+}
+.test-environment-blocked {
+  box-sizing: border-box; min-height: 100%; display: grid; place-items: center;
+  padding: 32px; background: #450a0a; color: #fff7ed;
+  font: 700 16px/1.5 system-ui, sans-serif; text-align: center;
+}
+
+/* ── Font size ──────────────────────────────────────────────────────────────── */
+[data-font-size="sm"] body { font-size: 13px; }
+[data-font-size="md"] body { font-size: 14px; }
+[data-font-size="lg"] body { font-size: 15px; }
+/* 14px is default — no rule needed */
+
+/* ── BUG-024 FIX — delay de aparição para skeletons inline ─────────────────── */
+/* Cobre divs com animate-pulse que não usam o componente <Skeleton>.           */
+/* Se o fetch completa antes de 200ms, o skeleton nunca fica visível.           */
+/* Skeletons lentos (> 200ms) aparecem normalmente após o delay.                */
+@keyframes dc-skeleton-reveal {
+  to { opacity: 1; }
+}
+.animate-pulse {
+  opacity: 0;
+  animation:
+    pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite,
+    dc-skeleton-reveal 0s 200ms forwards;
+}
+/* ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── SMART HEADER — FASE 5, ETAPA 6 (animações Bloomberg/Marquee) ──────────── */
+/* Faixa contínua: conteúdo duplicado (ver SmartHeaderTicker.jsx) rola de 0% a  */
+/* -50% — na metade do percurso o conteúdo duplicado já ocupa exatamente a     */
+/* posição do original, criando um loop sem salto visível. Duração controlada  */
+/* via `animation-duration` inline (deriva de `speed`, respeitando a           */
+/* preferência do usuário — nunca um valor fixo aqui).                         */
+/* Fase 5.4 ("ticker não pode ter espaço vazio"): -50% deixou de ser fixo —    */
+/* o número de cópias da faixa agora é DINÂMICO (ver                          */
+/* tickerFillCalculator.js/SmartHeaderTicker.jsx), então o ponto final do      */
+/* deslocamento (sempre "1 cópia de largura", não mais sempre "metade de 2    */
+/* cópias") vem de uma custom property setada inline por render. `-50%`       */
+/* continua sendo o FALLBACK (equivale a N=2, comportamento original) para o  */
+/* instante antes da 1ª medição via ResizeObserver.                           */
+@keyframes smart-header-ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--ticker-translate-fim, -50%)); }
+}
+.smart-header-ticker-track {
+  width: max-content;
+  animation-name: smart-header-ticker-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .smart-header-ticker-track { animation: none; }
+}
+/* Sprint 2 — Header + Navegação · UI Polish (2026-07-30, item HDR-02):     */
+/* pausa manual do usuário (botão em SmartHeaderTicker.jsx), independente  */
+/* da preferência de SO acima. `!important` garante que esta classe sempre */
+/* vence o `animationPlayState` inline que `createTickerStrategy.jsx` já   */
+/* escreve no mesmo elemento (pausa por aba oculta) — os dois mecanismos   */
+/* nunca disputam a mesma propriedade sem um vencedor previsível.          */
+.smart-header-ticker-track--pausado-manual {
+  animation-play-state: paused !important;
+}
+/* ──────────────────────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * ACAD-A11Y-001 (2026-08-28) — texto secundário acessível na Academia.
+ *
+ * Medição com axe-core (WCAG 2 AA) sobre a réplica funcional: o token global
+ * `--muted-foreground` (215 16% 47% ≈ #65758b) rende 4.49:1 sobre `#f9fafb` e
+ * 4.18–4.33:1 sobre as superfícies tingidas (`bg-muted`, `#f0f2f4`/`#f4f6f8`)
+ * — abaixo do mínimo de 4.5:1. O defeito NÃO é da Academia: as mesmas
+ * violações aparecem em `/pacientes` e `/competencias`, telas não tocadas por
+ * este módulo. Está registrado como achado ACAD-A11Y-001 para decisão do PO.
+ *
+ * ATENÇÃO — REVISÃO DA ANÁLISE (2026-08-28, medida na réplica):
+ * a declaração de `--muted-foreground` ACIMA (linha ~64) é INERTE em runtime.
+ * `configurationEngine.applyThemeToDom()` grava `--muted-foreground` como
+ * ESTILO INLINE em <html>, a partir de `theme.mutedColor` — e estilo inline
+ * vence qualquer regra de folha de estilo. `mutedColor` vale `#64748B`
+ * (= exatamente `215 16% 47%`) em TRÊS cópias independentes: este arquivo,
+ * `PREFERENCE_DEFAULTS.theme` em `configurationEngine.js` e a linha semeada em
+ * `system_settings.default_theme` (migration `..._062_add_system_preferences`).
+ * Prova: trocar SÓ esta linha por `0 100% 30%` (vermelho) não muda um pixel —
+ * o computed continua `215 16% 47%`. Portanto "corrigir o token" NÃO é uma
+ * mudança de uma linha: exige CSS + default JS + migration de DADOS para as
+ * instalações já provisionadas. E nem assim garante AA: "Secundário / Muted"
+ * é campo livre do Editor de Tema (BrandingSection.jsx) sem trava de
+ * contraste — o `contrastAgainst` de `ColorField` existe e está testado, mas
+ * não está ligado em nenhum campo de produção.
+ *
+ * O que se corrige AQUI é a contribuição própria da Academia: texto secundário
+ * pequeno sobre superfície tingida, o pior caso da medição. 40% de luminância
+ * (≈ #566579) rende ≥ 5,3:1 nas mesmas superfícies, preservando a hierarquia
+ * visual (continua claramente secundário em relação ao texto principal).
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --academia-texto-secundario: 215 18% 40%;
+}
+.dark {
+  /* No tema escuro o token global já passa (texto claro sobre fundo escuro);
+     mantém-se o valor herdado para não clarear demais e perder a hierarquia. */
+  --academia-texto-secundario: 215 20% 68%;
+}
+.texto-secundario-academia {
+  color: hsl(var(--academia-texto-secundario));
+}

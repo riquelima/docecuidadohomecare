@@ -1,0 +1,390 @@
+/* ============================================================
+   DOCE_CUIDADO_CORPORATE_THEME
+   (motor de implementação: SALUTIS CARE OS — DOCUMENT DESIGN SYSTEM)
+   Theme corporativo oficial da Doce Cuidado para TODOS os documentos
+   gerados pela plataforma (as bibliotecas do Catálogo Documental).
+
+   Versão: 1.2 — promovido a Theme oficial. Benchmark visual mínimo de
+   qualidade da plataforma: ATA_V1_2.pdf (Ata de Reunião, OPE-ATA-001).
+   Nenhuma mudança de conteúdo, placeholders ou Engine nesta revisão —
+   apenas formalização do que já era a v1.1 como Theme nomeado e único.
+   Congelado em: 2026-07-11
+   Escopo: exclusivamente documentos impressos/PDF (contratos,
+   atas, relatórios, escalas, recibos etc). Não confundir com
+   docs/design/DESIGN_SYSTEM.md, que rege a UI do produto.
+
+   REGRA ABSOLUTA: nenhum template de documento pode declarar
+   cor, fonte, margem ou tabela própria. Todo template consome
+   exclusivamente as classes e variáveis abaixo. Isso é o que
+   permite que todos os documentos herdem o mesmo padrão
+   editorial automaticamente e que uma alteração aqui atualize
+   a plataforma inteira de uma vez.
+   ============================================================ */
+
+/* ---------- 1. TOKENS DE COR ----------
+   Herdados da identidade oficial (docs/design/DESIGN_SYSTEM.md):
+   Navy #1B3C6F e Teal #48B0AB. Estendidos aqui com um dourado
+   editorial exclusivo de documentos impressos (não é usado na
+   UI do produto, não conflita com o amber semântico #F59E0B). */
+:root{
+  --doc-navy:        #1B3C6F;   /* primária — cabeçalhos, títulos, barras */
+  --doc-navy-dark:    #0F2645;  /* rodapé, contraste alto */
+  --doc-navy-soft:    #E8EEF6;  /* fundos suaves sobre navy */
+  --doc-teal:         #48B0AB;  /* secundária — filetes, ícones, realces */
+  --doc-teal-soft:    #EAF6F5;  /* fundo suave teal (callout "info", tabela cadastro) */
+  --doc-gold:         #A98547;  /* dourado institucional — documentos apenas */
+  --doc-gold-soft:    #F6EFE1;  /* fundo suave dourado (destaque premium) */
+  --doc-gold-dark:    #7C6234;  /* dourado escuro — texto sobre fundo dourado claro */
+
+  --doc-ink:          #232A35;  /* texto principal — nunca preto puro */
+  --doc-ink-soft:     #5B6472;  /* texto secundário / legendas */
+  --doc-line:         #D7DCE3;  /* linhas e bordas suaves — nunca preto */
+  --doc-line-soft:    #EAEDF1;  /* divisórias internas de tabela (zebra) */
+  --doc-bg:           #FFFFFF;
+  --doc-bg-alt:       #F7F8FA;  /* fundo de cards e blocos */
+
+  --doc-success:      #16A34A;
+  --doc-success-soft: #EAF8EF;
+  --doc-warning:      #B7791F;
+  --doc-warning-soft: #FBF2E3;
+  --doc-danger:       #C0392B;
+  --doc-danger-soft:  #FBEAE8;
+  --doc-info:         #0B6FA8;
+  --doc-info-soft:    #E9F3FA;
+
+  /* ---------- 2. TIPOGRAFIA — escala editorial consistente ---------- */
+  --doc-font-serif: "Nimbus Roman", "Georgia", "DejaVu Serif", serif;
+  --doc-font-sans:  "Nimbus Sans", "Helvetica Neue", "DejaVu Sans", Arial, sans-serif;
+
+  --doc-fs-h1:      22pt;   /* título de abertura do documento */
+  --doc-fs-h2:      10.4pt; /* faixa de seção */
+  --doc-fs-h3:      10.6pt; /* subtítulo de bloco */
+  --doc-fs-body:    9.8pt;  /* corpo de texto */
+  --doc-fs-table:   8.8pt;  /* célula de tabela */
+  --doc-fs-caption: 7.8pt;  /* legenda / observação */
+  --doc-fs-footer:  6.9pt;  /* rodapé */
+
+  /* ---------- 3. GRID / RITMO ---------- */
+  --doc-page-w:      210mm;
+  --doc-page-h:      297mm;
+  --doc-margin-top:      42mm;
+  --doc-margin-bottom:   24mm;
+  --doc-margin-side:     20mm;
+  --doc-rhythm:      5mm;      /* unidade base de espaçamento vertical — compactada na v1.1 */
+  --doc-radius:      2.6mm;
+
+  /* ---------- 4. BORDAS / SOMBRAS (sem box-shadow — motor de impressão não suporta) */
+  --doc-border-soft: 0.5pt solid var(--doc-line);
+  --doc-border-navy: 0.9pt solid var(--doc-navy);
+  --doc-border-gold: 0.7pt solid var(--doc-gold);
+}
+
+/* ============================================================
+   5. PÁGINA / GRID / PAGINAÇÃO
+   ============================================================ */
+@page{
+  size: A4;
+  margin: var(--doc-margin-top) var(--doc-margin-side) var(--doc-margin-bottom) var(--doc-margin-side);
+
+  @top-left{ content: element(doc-header); }
+  @bottom-left{ content: element(doc-footer); }
+}
+
+.doc-header-region{ position: running(doc-header); }
+.doc-footer-region{ position: running(doc-footer); }
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0; padding: 0;
+  background: var(--doc-bg);
+  color: var(--doc-ink);
+  font-family: var(--doc-font-sans);
+  font-size: var(--doc-fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Marca d'água — extremamente discreta (3.5%) ---------- */
+.doc-watermark{
+  position: fixed;
+  top: 48%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-22deg);
+  width: 100mm;
+  opacity: 0.035;
+  z-index: -1;
+}
+
+/* ============================================================
+   6. CABEÇALHO PREMIUM (repete em toda página via running element)
+   ============================================================ */
+.doc-header{
+  width: calc(var(--doc-page-w) - (2 * var(--doc-margin-side)));
+  padding-bottom: 3mm;
+  border-bottom: var(--doc-border-navy);
+  position: relative;
+}
+.doc-header::before{
+  /* fileta dupla navy + dourado no topo do cabeçalho — assinatura visual */
+  content: ""; display: block; height: 1.1mm; margin-bottom: 2.6mm;
+  background: linear-gradient(90deg, var(--doc-navy) 0%, var(--doc-navy) 70%, var(--doc-gold) 70%, var(--doc-gold) 100%);
+}
+.doc-header__row{ display: table; table-layout: fixed; width: 100%; }
+.doc-header__logo-cell{ display: table-cell; width: 26mm; vertical-align: middle; }
+.doc-header__logo{ width: 21mm; height: auto; }
+.doc-header__mid{ display: table-cell; vertical-align: middle; padding-left: 4mm; border-left: 0.6pt solid var(--doc-line); width: 62mm; }
+.doc-header__kicker{ font-size: 6.6pt; font-weight: 700; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--doc-gold-dark); margin-bottom: 0.6mm; white-space: nowrap; }
+.doc-header__company{ font-family: var(--doc-font-serif); font-size: 12.5pt; font-weight: 700; color: var(--doc-navy); letter-spacing: 0.1pt; line-height: 1.15; white-space: nowrap; }
+.doc-header__doc-name{ font-size: 8.6pt; color: var(--doc-ink-soft); text-transform: uppercase; letter-spacing: 0.7pt; margin-top: 0.8mm; }
+.doc-header__meta{ display: table-cell; vertical-align: middle; width: 58mm; }
+
+/* Grid de "chips" de metadado — substitui o texto corrido disperso */
+.doc-meta-grid{ display: table; width: 100%; table-layout: fixed; border-spacing: 1.4mm; margin: -1.4mm; }
+.doc-meta-grid__row{ display: table-row; }
+.doc-metachip{
+  display: table-cell;
+  background: var(--doc-bg-alt); border: var(--doc-border-soft); border-radius: 1.6mm;
+  padding: 1.3mm 1.8mm; text-align: left; vertical-align: middle; overflow: hidden;
+}
+.doc-metachip__label{ display: block; font-size: 6pt; font-weight: 700; letter-spacing: 0.4pt; text-transform: uppercase; color: var(--doc-ink-soft); white-space: nowrap; }
+.doc-metachip__value{ display: block; font-size: 7.4pt; font-weight: 700; color: var(--doc-navy); margin-top: 0.3mm; white-space: nowrap; }
+.doc-header__status-row{ text-align: right; margin-top: 1.4mm; }
+.doc-header__status{
+  display: inline-block;
+  font-size: 6.8pt; font-weight: 700; letter-spacing: 0.4pt; text-transform: uppercase;
+  padding: 1mm 3.2mm; border-radius: 10mm;
+  background: var(--doc-gold-soft); color: var(--doc-gold-dark);
+  border: var(--doc-border-gold);
+}
+
+/* ============================================================
+   7. CAPA / ABERTURA DO DOCUMENTO (primeira página, dentro do body)
+   Substitui o "título solto seguido de tabela" por um bloco de
+   abertura com impacto — como a capa de um relatório anual.
+   ============================================================ */
+.doc-cover{ margin: 0 0 calc(var(--doc-rhythm) * 1.4) 0; }
+.doc-cover__eyebrow{
+  font-size: 7.4pt; font-weight: 700; letter-spacing: 1.6pt; text-transform: uppercase;
+  color: var(--doc-teal); margin-bottom: 1.6mm;
+}
+h1.doc-title{
+  font-family: var(--doc-font-serif);
+  font-size: var(--doc-fs-h1); font-weight: 700; color: var(--doc-navy);
+  margin: 0 0 1.4mm 0; letter-spacing: 0.1pt; line-height: 1.2;
+}
+.doc-cover__rule{ width: 26mm; height: 0.9mm; background: var(--doc-gold); margin: 2.4mm 0 3mm 0; }
+.doc-subtitle{
+  font-size: 10.4pt; color: var(--doc-ink-soft); font-style: italic;
+  margin: 0 0 calc(var(--doc-rhythm) * 1.2) 0;
+}
+
+/* Faixa de metadados da capa — cards horizontais, nunca texto corrido */
+.doc-cover-strip{ display: table; width: 100%; table-layout: fixed; border-spacing: 3mm 0; margin-bottom: calc(var(--doc-rhythm) * 1.2); }
+.doc-cover-card{
+  display: table-cell; background: var(--doc-navy-soft); border-radius: var(--doc-radius);
+  padding: 3mm 3.4mm; vertical-align: top; border-top: 1.6mm solid var(--doc-navy);
+}
+.doc-cover-card--gold{ background: var(--doc-gold-soft); border-top-color: var(--doc-gold); }
+.doc-cover-card--teal{ background: var(--doc-teal-soft); border-top-color: var(--doc-teal); }
+.doc-cover-card__label{ display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: 0.6pt; text-transform: uppercase; color: var(--doc-ink-soft); white-space: nowrap; }
+.doc-cover-card__value{ display: block; font-size: 9.6pt; font-weight: 700; color: var(--doc-navy); margin-top: 0.8mm; white-space: nowrap; }
+
+/* ============================================================
+   8. RODAPÉ INSTITUCIONAL (repete em toda página via running element)
+   ============================================================ */
+.doc-footer{
+  width: calc(var(--doc-page-w) - (2 * var(--doc-margin-side)));
+  position: relative;
+  padding: 2.6mm 3.4mm 2.2mm 3.4mm;
+  background: var(--doc-navy-soft);
+  border-radius: 1.6mm;
+}
+.doc-footer::before{
+  content: ""; display: block; position: absolute; top: -1.4mm; left: 0; right: 0; height: 0.7mm;
+  background: var(--doc-gold);
+}
+.doc-footer__inner{ display: table; table-layout: fixed; width: 100%; }
+.doc-footer__col{ display: table-cell; vertical-align: middle; font-size: var(--doc-fs-footer); color: var(--doc-navy); }
+.doc-footer__col--logo{ width: 9mm; }
+.doc-footer__logo{ width: 7mm; height: auto; opacity: 0.9; }
+.doc-footer__col--left{ width: 58%; padding-left: 2.6mm; }
+.doc-footer__col--right{ width: 33%; text-align: right; }
+.doc-footer__brand{ color: var(--doc-navy); font-weight: 700; }
+.doc-footer__sep{ color: var(--doc-gold-dark); margin: 0 0.8mm; }
+.doc-footer__page::after{ content: counter(page) " / " counter(pages); font-weight: 700; }
+
+/* ============================================================
+   9. TIPOGRAFIA EDITORIAL — corpo
+   ============================================================ */
+
+/* Bloco de seção — nunca um título solto. Quebra de página só é
+   evitada quando explicitamente marcado com .doc-avoid-break —
+   uma seção longa (ex: "Assuntos Discutidos") pode e deve quebrar
+   entre páginas para não desperdiçar espaço. */
+.doc-section{ margin-top: calc(var(--doc-rhythm) * 1.3); }
+.doc-section__band{
+  display: table; table-layout: fixed; width: 100%;
+  background: linear-gradient(90deg, var(--doc-navy) 0%, var(--doc-navy-dark) 100%);
+  color: #fff;
+  border-radius: 1.6mm;
+  margin-bottom: 3.2mm;
+}
+.doc-section__band-inner{ display: table-cell; vertical-align: middle; padding: 2.4mm 4mm 2.4mm 2.4mm; }
+.doc-section__number{
+  display: inline-block; width: 5.6mm; height: 5.6mm; line-height: 5.6mm;
+  text-align: center; border-radius: 50%;
+  background: var(--doc-gold); color: var(--doc-navy-dark);
+  font-family: var(--doc-font-serif); font-weight: 700; font-size: 8.4pt;
+  margin-right: 2.6mm; vertical-align: middle;
+}
+.doc-section__band-title{
+  font-family: var(--doc-font-serif);
+  font-size: var(--doc-fs-h2); font-weight: 700; letter-spacing: 0.6pt; text-transform: uppercase;
+  vertical-align: middle;
+}
+
+h3.doc-h3{
+  font-family: var(--doc-font-serif);
+  font-size: var(--doc-fs-h3); font-weight: 700; color: var(--doc-navy);
+  margin: 3.4mm 0 1.8mm 0; padding-left: 2.4mm;
+  border-left: 1.6mm solid var(--doc-teal);
+}
+
+p.doc-text{ margin: 0 0 2.2mm 0; text-align: justify; font-size: var(--doc-fs-body); }
+.doc-caption{ font-size: var(--doc-fs-caption); color: var(--doc-ink-soft); }
+
+/* ============================================================
+   10. TABELAS EDITORIAIS — variações semânticas
+   Todas herdam de table.doc-table; os modificadores mudam
+   apenas cor de cabeçalho / tratamento de linha, nunca a
+   estrutura — evita duplicação de CSS por tipo de documento.
+   ============================================================ */
+table.doc-table{
+  width: 100%; border-collapse: collapse;
+  margin: 1.6mm 0 3.6mm 0; font-size: var(--doc-fs-table);
+  border: var(--doc-border-soft);
+  border-radius: 1.4mm; overflow: hidden;
+}
+table.doc-table thead th{
+  background: var(--doc-navy); color: #fff;
+  font-weight: 700; text-align: left;
+  padding: 2.2mm 3mm; font-size: 8pt;
+  letter-spacing: 0.3pt; text-transform: uppercase;
+}
+table.doc-table tbody td{
+  padding: 2mm 3mm;
+  border-bottom: 0.5pt solid var(--doc-line-soft);
+  vertical-align: top;
+}
+table.doc-table tbody tr:nth-child(even) td{ background: var(--doc-bg-alt); }
+table.doc-table tbody tr:last-child td{ border-bottom: none; }
+table.doc-table .doc-table__sig-line{ color: var(--doc-ink-soft); }
+
+/* — Tabela de Cadastro: pares chave/valor (identificação, dados gerais) */
+table.doc-table--cadastro thead{ display: none; }
+table.doc-table--cadastro td:first-child{
+  width: 30mm; background: var(--doc-teal-soft) !important; color: var(--doc-navy);
+  font-weight: 700; text-transform: uppercase; font-size: 7.4pt; letter-spacing: 0.3pt;
+}
+
+/* — Tabela Operacional: listagens (participantes, escalas, cadastros gerais) — usa o padrão base */
+table.doc-table--operacional thead th{ background: var(--doc-navy); }
+
+/* — Tabela de Decisões: numeração em selo dourado + fileta dourada no rodapé do cabeçalho */
+table.doc-table--decisoes thead th{ border-bottom: 1.2pt solid var(--doc-gold); }
+table.doc-table--decisoes tbody td:first-child{
+  font-family: var(--doc-font-serif); font-weight: 700; color: var(--doc-gold-dark); text-align: center; width: 9mm;
+}
+
+/* — Tabela de Plano de Ação: cabeçalho dourado, para diferenciar decisão (fato) de ação (pendência) */
+table.doc-table--plano-acao thead th{ background: var(--doc-gold); color: var(--doc-navy-dark); }
+
+/* — Tabela de Riscos: cor por severidade na borda esquerda da linha */
+table.doc-table--riscos tbody tr td:first-child{ border-left: 1.2mm solid var(--doc-line); }
+table.doc-table--riscos tbody tr.risco-alto td:first-child{ border-left-color: var(--doc-danger); }
+table.doc-table--riscos tbody tr.risco-medio td:first-child{ border-left-color: var(--doc-warning); }
+table.doc-table--riscos tbody tr.risco-baixo td:first-child{ border-left-color: var(--doc-success); }
+
+/* — Tabela de Assinaturas: linhas altas para assinatura física + coluna de rubrica */
+table.doc-table--assinaturas tbody td{ padding-top: 6mm; padding-bottom: 2mm; }
+table.doc-table--assinaturas .doc-table__sig-line{ border-bottom: 0.6pt solid var(--doc-ink); display: inline-block; width: 100%; }
+
+/* ============================================================
+   11. COMPONENTES
+   ============================================================ */
+
+/* Card genérico */
+.doc-card{
+  background: var(--doc-bg-alt);
+  border: var(--doc-border-soft);
+  border-radius: var(--doc-radius);
+  padding: 3.6mm 4.6mm; margin-bottom: 3.2mm;
+}
+
+/* Callouts semânticos */
+.doc-callout{
+  display: table; width: 100%; table-layout: fixed;
+  border-radius: var(--doc-radius);
+  padding: 2.6mm 3.6mm; margin: 2.2mm 0 3.6mm 0;
+  font-size: 8.6pt; border-left: 1.4mm solid;
+}
+.doc-callout__label{ display: block; font-weight: 700; text-transform: uppercase; font-size: 7.2pt; letter-spacing: 0.5pt; margin-bottom: 0.6mm; }
+.doc-callout--info{     background: var(--doc-info-soft);    border-color: var(--doc-info);    color: var(--doc-navy-dark); }
+.doc-callout--alerta{   background: var(--doc-danger-soft);  border-color: var(--doc-danger);  color: var(--doc-navy-dark); }
+.doc-callout--sucesso{  background: var(--doc-success-soft); border-color: var(--doc-success); color: var(--doc-navy-dark); }
+.doc-callout--obs{      background: var(--doc-gold-soft);    border-color: var(--doc-gold);    color: var(--doc-navy-dark); }
+
+/* Checklist */
+ul.doc-checklist{ list-style: none !important; margin: 1.6mm 0 3.6mm 0; padding: 0; }
+ul.doc-checklist li{
+  list-style: none !important;
+  position: relative; padding: 1.2mm 0 1.2mm 6.5mm; font-size: 8.8pt;
+  border-bottom: 0.4pt dotted var(--doc-line);
+}
+ul.doc-checklist li::before{
+  content: ""; position: absolute; left: 0; top: 1.9mm;
+  width: 3.4mm; height: 3.4mm; border-radius: 0.8mm;
+  border: 0.9pt solid var(--doc-teal);
+}
+
+/* Bloco 5W2H */
+table.doc-5w2h{ width: 100%; border-collapse: collapse; margin-bottom: 3.6mm; font-size: 8.6pt; }
+table.doc-5w2h th{
+  width: 24mm; text-align: right; padding: 1.8mm 3mm;
+  background: var(--doc-teal-soft); color: var(--doc-navy);
+  font-weight: 700; border-bottom: 0.5pt solid #fff; text-transform: uppercase; font-size: 7.4pt;
+}
+table.doc-5w2h td{ padding: 1.8mm 3mm; border-bottom: 0.5pt solid var(--doc-line-soft); }
+
+/* Timeline vertical */
+.doc-timeline{ margin: 1.6mm 0 3.6mm 2mm; padding-left: 4mm; border-left: 0.8pt solid var(--doc-line); }
+.doc-timeline__item{ position: relative; padding: 0 0 3.6mm 5mm; }
+.doc-timeline__item::before{
+  content: ""; position: absolute; left: -8.2mm; top: 1mm;
+  width: 3mm; height: 3mm; border-radius: 50%;
+  background: var(--doc-gold); border: 1.2pt solid #fff; outline: 0.5pt solid var(--doc-gold);
+}
+.doc-timeline__date{ font-size: 7.4pt; color: var(--doc-ink-soft); text-transform: uppercase; letter-spacing: 0.4pt; }
+.doc-timeline__title{ font-weight: 700; color: var(--doc-navy); font-size: 9pt; }
+
+/* Bloco de assinaturas (variante cartão, para até 2–3 assinantes) */
+.doc-signatures{ margin-top: 5mm; display: table; width: 100%; table-layout: fixed; border-spacing: 6mm 0; }
+.doc-signature{
+  display: table-cell; text-align: center; vertical-align: top;
+  padding-top: 10mm; border-top: 0.6pt solid var(--doc-ink); font-size: 8.2pt;
+}
+.doc-signature__name{ font-weight: 700; color: var(--doc-navy); }
+.doc-signature__role{ color: var(--doc-ink-soft); font-size: 7.6pt; }
+.doc-signature__qr{ width: 13mm; height: 13mm; border: 0.5pt dashed var(--doc-line); margin: 0 auto 2mm auto;
+  display: flex; align-items: center; justify-content: center; font-size: 5.4pt; color: var(--doc-ink-soft); }
+
+/* Badge de status reutilizável (fora do header) */
+.doc-badge{ display: inline-block; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.3pt; text-transform: uppercase;
+  padding: 0.7mm 2.4mm; border-radius: 8mm; }
+.doc-badge--navy{  background: var(--doc-navy-soft); color: var(--doc-navy); border: 0.5pt solid var(--doc-navy); }
+.doc-badge--teal{  background: var(--doc-teal-soft); color: #1B7873; border: 0.5pt solid var(--doc-teal); }
+.doc-badge--gold{  background: var(--doc-gold-soft); color: var(--doc-gold-dark); border: var(--doc-border-gold); }
+
+/* Quebra de página controlada */
+.doc-page-break{ page-break-before: always; }
+.doc-avoid-break{ page-break-inside: avoid; }

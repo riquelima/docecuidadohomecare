@@ -1,0 +1,56 @@
+# Dependências e artefatos de build
+node_modules/
+dist/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Logs e diagnóstico
+logs
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+*.pid
+*.pid.lock
+
+# Variáveis de ambiente — só os .env.example entram no git
+.env
+.env.*
+!.env.example
+!*/.env.example
+!**/.env.example
+
+# PocketBase — dados de desenvolvimento, homologação e instâncias descartáveis
+apps/pocketbase/pb_data/
+apps/pocketbase/pb_data_*/
+apps/pocketbase-homolog/pb_data/
+apps/pocketbase-homolog/pb_migrations/
+apps/pocketbase-homolog/pb_hooks/
+apps/pocketbase-homolog/pocketbase.exe
+apps/pocketbase-homolog/homolog.pid
+*.db
+
+# Salutis Launcher — estado de runtime, override local do Service Registry e o
+# perfil do navegador da janela de aplicação (cookies e sessão do Salutis).
+/.salutis-launcher/
+/tools/launcher/services.local.json
+/tools/launcher/.salutis-root
+
+# Saídas geradas pelos scripts da SDP — regeneráveis rodando os scripts.
+/apps/web/scripts/sdp-publisher/_arvore-*.json
+/apps/web/scripts/sdp-publisher/_preview-*.html
+/apps/web/scripts/sdp-publisher/_relatorio-publicacao-*.json
+
+# Config transpilado que o Vite gera a cada execução
+**/vite.config.*.timestamp-*.mjs
+
+# Área de trabalho local: a raiz do repositório não é área de trabalho.
+/output/
+/tmp/
+/_xfer/
+*.tar.gz
+*.tgz
+*.zip
+*.lnk
+
+# Pasta criada pelo app Claude Desktop ao entregar arquivos nesta pasta
+/Claude outputs/

@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# pre-commit — PORTÃO RÁPIDO.
+#
+# Roda só o que protege contra dano IRREVERSÍVEL: segredo na árvore e segredo
+# dentro de arquivo compactado. Um lint quebrado se conserta no commit seguinte;
+# uma credencial publicada, não.
+#
+# Alvo de tempo: poucos segundos. Se um dia passar de ~10s, corte escopo — um
+# hook lento é um hook que alguém vai contornar com --no-verify, e aí não guarda
+# nada. O portão completo (lint + build) é o `npm run validar`, que roda na
+# integração.
+#
+# Instalação: `npm run hooks:instalar` (define core.hooksPath). Não há
+# dependência nova — nem husky, nem lefthook.
+
+set -e
+
+exec node tools/portao/validar.mjs --rapido --staged

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Site de página única: uma URL canônica, a mesma declarada como `canonical` no
+	index.html. As treze seções (topo, produto, plataforma, escala, paciente,
+	financeiro, visao, diferenciais, para-quem, modulos, amplitude, faq, contato)
+	são âncoras dentro dessa URL e não entram aqui: sitemap lista documentos, e
+	buscador descarta URL com fragmento.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>https://salutiscareos.com.br/</loc>
+		<lastmod>2026-09-11</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>1.0</priority>
+	</url>
+</urlset>

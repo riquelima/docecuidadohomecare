@@ -1,0 +1,101 @@
+WEBVTT
+
+NOTE Academia Salutis Care OS — legendas geradas da linha do tempo da captura.
+
+1
+00:00:05.400 --> 00:00:11.900
+O módulo de Documentos abre assim: um
+painel de visão geral, com ações rápidas e
+
+2
+00:00:11.900 --> 00:00:18.400
+os documentos recentes. Repare que ele não
+abre numa lista de arquivos — e essa é a
+
+3
+00:00:18.400 --> 00:00:24.900
+primeira surpresa de quem chega procurando
+um documento específico. A lista existe,
+
+4
+00:00:24.900 --> 00:00:30.140
+mas é uma das áreas, não a porta de
+entrada.
+
+5
+00:00:39.933 --> 00:00:46.433
+São quatro portas, e vale separar bem o
+que cada uma faz. Novo é onde você emite
+
+6
+00:00:46.433 --> 00:00:52.802
+um documento a partir de um registro do
+sistema — um contrato, um paciente, um
+
+7
+00:00:52.802 --> 00:00:59.302
+profissional. Modelos é onde vivem os
+moldes desses documentos, e mexer ali muda
+
+8
+00:00:59.302 --> 00:01:05.802
+o que sai em todas as emissões futuras.
+Gerados é o arquivo do que já foi emitido.
+
+9
+00:01:05.802 --> 00:01:12.302
+E Anexos é o lugar dos arquivos que vieram
+de fora: um RG digitalizado, um laudo, um
+
+10
+00:01:12.302 --> 00:01:13.900
+certificado.
+
+11
+00:01:13.900 --> 00:01:20.400
+Se você guardar só uma coisa deste vídeo,
+guarde esta. Gerados é o que o Salutis
+
+12
+00:01:20.400 --> 00:01:26.621
+produziu, a partir de um modelo e dos
+dados que estavam no sistema naquele
+
+13
+00:01:26.621 --> 00:01:32.925
+momento. Anexos é o que alguém trouxe de
+fora e subiu. Procurar o RG de uma
+
+14
+00:01:32.925 --> 00:01:39.425
+profissional em Gerados não devolve nada,
+e não é defeito: ele nunca esteve lá. Ele
+
+15
+00:01:39.425 --> 00:01:42.031
+está em Anexos, no dossiê dela.
+
+16
+00:01:42.733 --> 00:01:49.233
+E um aviso antes de você sair explorando.
+Modelos não é uma área de consulta: é onde
+
+17
+00:01:49.233 --> 00:01:55.314
+se edita o molde. Uma alteração ali não
+muda um documento — muda todos os que
+
+18
+00:01:55.314 --> 00:02:01.553
+forem emitidos daqui para frente, por
+qualquer pessoa da empresa. Se o que você
+
+19
+00:02:01.553 --> 00:02:07.634
+precisa é corrigir um documento já
+emitido, o caminho não é este. Modelos tem
+
+20
+00:02:07.634 --> 00:02:13.399
+vídeo próprio, com o procedimento de
+versionar e publicar com governança.

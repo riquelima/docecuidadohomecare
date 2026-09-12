@@ -1,0 +1,18 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "web",
+			"runtimeExecutable": "npm",
+			"runtimeArgs": ["run", "dev", "--prefix", "apps/web", "--", "--port", "5199", "--strictPort"],
+			"port": 5199
+		},
+		{
+			"name": "site",
+			"runtimeExecutable": "node",
+			"runtimeArgs": ["apps/site/tools/dev-server.mjs"],
+			"port": 4180,
+			"autoPort": true
+		}
+	]
+}

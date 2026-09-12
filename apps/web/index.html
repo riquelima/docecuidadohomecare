@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<!-- Ícone oficial do Salutis Care OS (símbolo do logotipo de
+		     apps/web/src/assets/branding/logo-login.svg). É também o ícone da
+		     janela e da barra de tarefas quando o sistema é aberto pelo
+		     Salutis Launcher em modo aplicativo. Regerar:
+		     tools/launcher/install/make-icon.ps1 -Forcar -->
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png" />
+		<link rel="apple-touch-icon" href="/favicon-256.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Salutis Care OS</title>
+		<!-- Cloudflare Turnstile — carregamento oficial via CDN (render manual) -->
+		<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
+</html>

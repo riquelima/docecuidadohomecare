@@ -1,0 +1,1508 @@
+<!doctype html>
+<!--
+	Salutis Care OS — site institucional (one-page).
+	Implementação do Design Handoff `design_handoff_site_institucional/`.
+
+	Este arquivo é estático de propósito: todo o conteúdo comercial e todas as
+	seções existem no HTML entregue, sem depender de JavaScript para renderizar.
+	O JS (assets/site.js) só faz progressive enhancement — explorador de módulos,
+	menu mobile, revelação no scroll e seção ativa na navegação.
+
+	As capturas em assets/produto/ são TELAS REAIS do sistema, tratadas por
+	tools/preparar-imagens.mjs a partir de docs/site/capturas/.
+-->
+<html lang="pt-BR" class="sem-js">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<title>Salutis Care OS — Sistema de gestão para empresas de Home Care</title>
+		<meta
+			name="description"
+			content="Salutis Care OS é o software de gestão para empresas de Home Care: conecta comercial, atendimento, escalas, documentos e financeiro em uma única plataforma, com visão da operação inteira."
+		/>
+		<meta
+			name="keywords"
+			content="software para home care, sistema de gestão para home care, gestão de home care, software de gestão de home care, gestão de pacientes, gestão de profissionais, gestão de escalas, gestão financeira para home care"
+		/>
+		<meta name="author" content="Salutis Care OS" />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#0F766E" />
+		<link rel="canonical" href="https://salutiscareos.com.br/" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="pt_BR" />
+		<meta property="og:site_name" content="Salutis Care OS" />
+		<meta property="og:url" content="https://salutiscareos.com.br/" />
+		<meta
+			property="og:title"
+			content="Salutis Care OS — Home Care não se gerencia em partes"
+		/>
+		<meta
+			property="og:description"
+			content="Conecte comercial, atendimento, escala e financeiro em uma única plataforma e acompanhe sua operação com mais contexto, controle e clareza."
+		/>
+		<meta property="og:image" content="https://salutiscareos.com.br/assets/og-salutis-care-os.jpg" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Tela de Escala do Salutis Care OS em visão de calendário mensal."
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- Favicons derivados da marca oficial por `tools/gerar-favicon.mjs`. O
+		     `.ico` embute 16/32/48 e cobre aba, favoritos e atalho do Windows; os
+		     PNG são o que Chrome e Firefox preferem quando declarados; o
+		     apple-touch-icon vai com fundo sólido porque o iOS compõe alfa sobre
+		     preto, o que apagaria o traço azul-marinho do símbolo. -->
+		<link rel="icon" href="assets/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+		<!-- Tipografia institucional (Barlow / Barlow Condensed). `display=swap`
+		     garante que o texto renderize imediatamente na fonte de fallback. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+		/>
+
+		<link rel="preload" as="image" href="assets/produto/hero-escala-calendario.webp" />
+		<link rel="stylesheet" href="assets/site.css?v=07735d04" />
+
+		<noscript>
+			<style>
+				/* Sem JS o explorador de módulos não alterna: mostra os nove. */
+				.painel-modulo[hidden] {
+					display: flex !important;
+				}
+				.modulos-grade {
+					grid-template-columns: 1fr;
+				}
+				.modulos-abas {
+					display: none;
+				}
+			</style>
+		</noscript>
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Organization",
+				"@id": "https://salutiscareos.com.br/#organizacao",
+				"name": "Salutis Care OS",
+				"url": "https://salutiscareos.com.br/",
+				"logo": "https://salutiscareos.com.br/assets/logo-salutis-care-os.png",
+				"description": "Desenvolvedora do Salutis Care OS, software de gestão para empresas de Home Care.",
+				"contactPoint": [
+					{
+						"@type": "ContactPoint",
+						"contactType": "sales",
+						"telephone": "+55-16-99703-1567",
+						"email": "comercial@salutiscareos.com.br",
+						"areaServed": "BR",
+						"availableLanguage": "Portuguese"
+					}
+				]
+			}
+		</script>
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"@id": "https://salutiscareos.com.br/#site",
+				"name": "Salutis Care OS",
+				"url": "https://salutiscareos.com.br/",
+				"inLanguage": "pt-BR",
+				"publisher": {
+					"@id": "https://salutiscareos.com.br/#organizacao"
+				}
+			}
+		</script>
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"@id": "https://salutiscareos.com.br/#software",
+				"name": "Salutis Care OS",
+				"applicationCategory": "BusinessApplication",
+				"operatingSystem": "Web",
+				"inLanguage": "pt-BR",
+				"url": "https://salutiscareos.com.br/",
+				"publisher": {
+					"@id": "https://salutiscareos.com.br/#organizacao"
+				},
+				"description": "Software de gestão para empresas de Home Care que conecta as etapas da operação em uma plataforma única: comercial (leads, propostas, contratos), assistência (pacientes, workspace do paciente, profissionais, plano assistencial, escala com visão de cobertura), financeiro por competência (apuração, conferência, fechamento, recebimentos, pagamentos, despesas, fluxo de caixa), documentos e visão gerencial com dashboard, relatórios, histórico e alertas.",
+				"audience": {
+					"@type": "BusinessAudience",
+					"name": "Empresas de Home Care"
+				},
+				"featureList": [
+					"Leads, propostas e contratos",
+					"Pacientes com workspace de contexto",
+					"Profissionais",
+					"Plano assistencial (PAD)",
+					"Reabilitação",
+					"Escala com visão de cobertura",
+					"Competências, conferência e fechamento financeiro",
+					"Recebimentos, pagamentos, adiantamentos e despesas",
+					"Fluxo de caixa",
+					"Central de documentos com modelos e anexos",
+					"Dashboard, relatórios, histórico e alertas",
+					"Academia e certificados",
+					"Perfis de acesso por função"
+				]
+			}
+		</script>
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"@id": "https://salutiscareos.com.br/#faq",
+				"inLanguage": "pt-BR",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "O Salutis Care OS é voltado para empresas de Home Care?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O Salutis Care OS é um software de gestão desenvolvido especificamente para empresas de Home Care. Os módulos, o modelo de escala por plantão e o ciclo financeiro por competência seguem o funcionamento desse tipo de operação, e não o de um ERP genérico adaptado."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Quais áreas da operação o Salutis Care OS gerencia?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O Salutis Care OS organiza a operação em seis domínios: Comercial (leads, propostas e contratos), Documentos, Assistência (pacientes, profissionais, plano assistencial, reabilitação e escala), Financeiro, Gerencial e Administração. São os mesmos grupos que estruturam a navegação dentro do sistema."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "É possível acompanhar pacientes e profissionais?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Pacientes e Profissionais são módulos próprios do Salutis Care OS. Cada paciente tem um workspace com sete abas — Resumo, Assistencial, Operacional, Comercial, Financeiro, Documentos e Timeline — que reúne no mesmo lugar o contexto que normalmente estaria espalhado por vários controles."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Como funciona a gestão de escalas no Salutis Care OS?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A escala organiza os plantões por paciente e por profissional, em visão de calendário, lista, cobertura e por profissional. Antes disso, a empresa configura no sistema os turnos, os tipos de atendimento e os tipos de escala — cada um com dias de trabalho, dias de descanso e horas por turno — e as regras que dizem quantos profissionais cada atendimento exige."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "O sistema permite acompanhar cobertura e substituições?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "A escala do Salutis Care OS mostra a situação de cobertura de cada paciente no período: coberto, parcialmente coberto ou sem cobertura, além dos turnos cobertos sobre os esperados no mês. Quando a alocação muda, a substituição fica registrada. O sistema mostra o que está descoberto; quem decide a alocação continua sendo a coordenação."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Como o financeiro se relaciona com a operação?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O financeiro do Salutis Care OS trabalha por competência — o mês de referência da operação. O período executado na escala é apurado, conferido e fechado, e só então gera os lançamentos de recebimento e pagamento. Cada valor tem caminho de volta até o plantão que o originou."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "É possível gerar documentos a partir dos dados do sistema?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O Salutis Care OS tem uma central de documentos com modelos, geração a partir dos dados já cadastrados, documentos gerados e anexos ligados a pacientes e profissionais."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Existem diferentes perfis de acesso?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O Salutis Care OS tem oito perfis funcionais — Administrador, Financeiro, Coordenação, Enfermagem, Comercial, RH, Profissional e Visualização. O perfil define quais módulos cada pessoa acessa."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "O sistema possui visão gerencial da operação?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O domínio Gerencial do Salutis Care OS reúne Dashboard, Relatórios, Histórico e Alertas — incluindo indicadores de permanência de pacientes e de rotatividade da equipe. Os alertas têm tipo próprio, como escala sem cobertura, conflito de profissional e documento a vencer. As informações apoiam a decisão do gestor; o sistema não decide por ele."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "O Salutis Care OS substitui as planilhas da operação?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "O Salutis Care OS reúne no mesmo sistema o que normalmente vive em controles paralelos: comercial, pacientes, profissionais, escala, documentos e financeiro. O que uma empresa mantém fora dele depois disso é uma decisão dela — a plataforma não impõe um caminho único, mas remove a necessidade de recadastrar a mesma informação em cada etapa."
+						}
+					}
+				]
+			}
+		</script>
+	</head>
+
+	<body>
+		<a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+		<!-- ═══ Cabeçalho ═══════════════════════════════════════════════════ -->
+		<header class="cabecalho">
+			<div class="cabecalho-interno">
+				<a class="marca" href="#topo" aria-label="Salutis Care OS — início">
+					<img
+						src="assets/logo-salutis-care-os.png"
+						alt=""
+						width="93"
+						height="120"
+						decoding="async"
+					/>
+					<span class="marca-nome">Salutis Care OS</span>
+				</a>
+
+				<button
+					type="button"
+					class="nav-alternar"
+					id="nav-alternar"
+					aria-expanded="false"
+					aria-controls="nav-links"
+					aria-label="Abrir menu de navegação"
+				>
+					<span aria-hidden="true"></span>
+				</button>
+
+				<nav id="nav-links" class="nav-links" aria-label="Navegação principal">
+					<a href="#produto">O problema</a>
+					<a href="#plataforma">A mudança</a>
+					<a href="#escala">Escala</a>
+					<a href="#paciente">Paciente</a>
+					<a href="#financeiro">Financeiro</a>
+					<a href="#modulos">Módulos</a>
+					<a href="#contato">Contato</a>
+					<a
+						class="btn btn-primario nav-cta"
+						href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+						target="_blank"
+						rel="noopener noreferrer"
+						>Conhecer o Salutis</a
+					>
+				</nav>
+
+				<a
+					class="btn btn-primario cabecalho-cta"
+					href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+					target="_blank"
+					rel="noopener noreferrer"
+					>Conhecer o Salutis</a
+				>
+			</div>
+		</header>
+
+		<main id="conteudo">
+			<!-- ═══ Hero ════════════════════════════════════════════════════ -->
+			<section class="hero" id="topo" aria-label="Apresentação">
+				<div class="container">
+				<span class="selo">Software de gestão para Home Care</span>
+
+				<h1>
+					Home Care não se gerencia
+					<span class="destaque">em partes.</span>
+				</h1>
+
+				<p class="hero-lead">
+					Software de gestão para Home Care. O contrato define o atendimento, o atendimento
+					vira escala, a escala executada vira o financeiro do mês — e o gestor acompanha
+					essa linha inteira sem remontá-la a cada pergunta.
+				</p>
+
+				<div class="grupo-cta">
+					<a
+						class="btn btn-primario"
+						href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+						target="_blank"
+						rel="noopener noreferrer"
+						>Conhecer o Salutis</a
+					>
+					<a class="btn btn-secundario" href="#escala">Ver como funciona</a>
+				</div>
+				<p class="hero-apoio">Conversa pelo WhatsApp com o time comercial, sem compromisso.</p>
+
+				<figure class="hero-figura" data-revelar>
+					<div class="blueprint painel-produto captura-foco foco-hero">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i
+						><i class="canto br"></i>
+						<div class="painel-barra">
+							<span>Salutis Care OS · Escala, visão de calendário</span>
+							<span>Tela real do sistema</span>
+						</div>
+						<img
+							class="captura"
+							src="assets/produto/hero-escala-calendario.webp"
+							width="1600"
+							height="1000"
+							fetchpriority="high"
+							decoding="async"
+							alt="Tela de Escala do Salutis Care OS na visão de calendário mensal, com os plantões de cada paciente distribuídos pelos dias e o menu lateral dos módulos Comercial, Documentos, Assistência, Financeiro, Gerencial e Administração."
+						/>
+					</div>
+					<figcaption class="legenda">
+						Captura real da interface do Salutis Care OS. Os nomes e valores exibidos vêm de
+						uma base fictícia de demonstração — não são dados nem resultados de clientes.
+					</figcaption>
+				</figure>
+				</div>
+			</section>
+
+			<!-- ═══ 01 · O problema ═════════════════════════════════════════ -->
+			<section class="container secao" id="produto" data-revelar>
+				<span class="kicker">01 · O problema</span>
+				<hr class="regua" />
+				<h2 class="titulo-secao">Quando cada área controla uma parte, ninguém enxerga o todo</h2>
+				<p class="intro">
+					Comercial, pacientes, profissionais, escalas, documentos e financeiro fazem parte da
+					mesma operação. Mas, quando essas informações ficam espalhadas em controles
+					diferentes, acompanhar o que realmente está acontecendo se torna mais difícil.
+				</p>
+
+				<div class="comparativo">
+					<div class="quadro-antes">
+						<span class="quadro-rotulo">Antes</span>
+						<h3 class="quadro-titulo">Informações separadas</h3>
+						<ul class="lista-marcada">
+							<li><span class="marca-item" aria-hidden="true">—</span>A escala não conversa com o contrato</li>
+							<li><span class="marca-item" aria-hidden="true">—</span>O histórico do paciente fica em vários lugares</li>
+							<li><span class="marca-item" aria-hidden="true">—</span>O documento vive longe do atendimento que o originou</li>
+							<li><span class="marca-item" aria-hidden="true">—</span>O financeiro é apurado à parte da operação</li>
+							<li><span class="marca-item" aria-hidden="true">—</span>A visão do todo é remontada a cada reunião</li>
+						</ul>
+					</div>
+
+					<div class="blueprint quadro-depois">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i
+						><i class="canto br"></i>
+						<span class="quadro-rotulo">Depois</span>
+						<h3 class="quadro-titulo">Informações relacionadas</h3>
+						<ul class="lista-marcada">
+							<li><span class="marca-item" aria-hidden="true">+</span>A escala mostra a cobertura de cada plantão</li>
+							<li><span class="marca-item" aria-hidden="true">+</span>O paciente reúne assistência, operação e financeiro</li>
+							<li><span class="marca-item" aria-hidden="true">+</span>O documento nasce dos dados do próprio sistema</li>
+							<li><span class="marca-item" aria-hidden="true">+</span>O financeiro é apurado a partir da operação</li>
+							<li><span class="marca-item" aria-hidden="true">+</span>Indicadores, alertas e histórico em um painel</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- ═══ 02 · A mudança ══════════════════════════════════════════ -->
+			<section class="secao-escura secao-escura--chrome" id="plataforma">
+				<div class="container secao-alta" data-revelar>
+					<span class="kicker">02 · A mudança</span>
+					<hr class="regua" />
+					<h2 class="titulo-secao">Uma operação conectada muda a forma de gerenciar</h2>
+					<p class="intro">
+						Do primeiro contato ao plantão, a informação segue o fluxo do negócio em vez de
+						ser recadastrada a cada etapa. Cada elo abaixo é um conjunto de módulos reais do
+						sistema, e o que sai de um entra no seguinte.
+					</p>
+
+					<ol class="fluxo grade-hairline" aria-label="A operação conectada, do comercial à gestão">
+						<li>
+							<span class="fluxo-n">01</span>
+							<span class="fluxo-nome">Comercial</span>
+							<span class="fluxo-rota">Leads · Propostas</span>
+						</li>
+						<li>
+							<span class="fluxo-n">02</span>
+							<span class="fluxo-nome">Contrato</span>
+							<span class="fluxo-rota">Contratos</span>
+						</li>
+						<li>
+							<span class="fluxo-n">03</span>
+							<span class="fluxo-nome">Atendimento</span>
+							<span class="fluxo-rota">Pacientes · PAD</span>
+						</li>
+						<li>
+							<span class="fluxo-n">04</span>
+							<span class="fluxo-nome">Escala</span>
+							<span class="fluxo-rota">Escala · Cobertura</span>
+						</li>
+						<li>
+							<span class="fluxo-n">05</span>
+							<span class="fluxo-nome">Financeiro</span>
+							<span class="fluxo-rota">Competências · Recebimentos</span>
+						</li>
+						<li>
+							<span class="fluxo-n">06</span>
+							<span class="fluxo-nome">Gestão</span>
+							<span class="fluxo-rota">Dashboard · Alertas</span>
+						</li>
+					</ol>
+
+					<div class="fluxo-linha" aria-hidden="true">
+						<svg width="100%" height="2" preserveAspectRatio="none" focusable="false">
+							<line class="fluxo-traco" x1="0" y1="1" x2="100%" y2="1"></line>
+						</svg>
+					</div>
+				</div>
+			</section>
+
+			<!-- ═══ 03 · A escala ═══════════════════════════════════════════ -->
+			<section class="container secao-alta" id="escala" data-revelar>
+				<div class="visao-grade">
+					<div>
+						<span class="kicker">03 · A escala</span>
+						<hr class="regua" />
+						<h2 class="titulo-secao-media">Sua escala mostra o que precisa de atenção</h2>
+						<p class="intro destaque-frase">
+							Escala planejada não é necessariamente escala coberta.
+						</p>
+						<p class="intro">
+							<strong>Planejada</strong> é a escala que a empresa desenhou: os turnos que cada
+							paciente deveria receber no mês, a partir do contrato e do plano assistencial.
+							<strong>Coberta</strong> é a parte desses turnos que tem profissional alocado.
+							Entre uma coisa e a outra existe uma diferença — e é ela que vira problema no
+							dia do plantão.
+						</p>
+					</div>
+
+					<div>
+						<dl class="estados-escala">
+							<div>
+								<dt><span class="marcador-estado estado-ok" aria-hidden="true"></span>Coberto</dt>
+								<dd>Todos os turnos planejados do período têm profissional alocado.</dd>
+							</div>
+							<div>
+								<dt><span class="marcador-estado estado-parcial" aria-hidden="true"></span>Parcialmente coberto</dt>
+								<dd>Parte dos turnos está alocada e parte ainda não — é onde a operação costuma descobrir tarde.</dd>
+							</div>
+							<div>
+								<dt><span class="marcador-estado estado-vazio" aria-hidden="true"></span>Sem cobertura</dt>
+								<dd>O paciente tem turnos planejados e nenhum profissional alocado.</dd>
+							</div>
+							<div>
+								<dt><span class="marcador-estado estado-troca" aria-hidden="true"></span>Substituição</dt>
+								<dd>Quando a alocação muda, a troca fica registrada no lugar de acontecer só na conversa.</dd>
+							</div>
+						</dl>
+						<p class="intro intro-apoio">
+							O gestor lê a mesma escala por paciente, por profissional e por período — e
+							vê a situação de cada turno sem abrir outro controle.
+						</p>
+					</div>
+				</div>
+
+				<div class="motor-escala">
+					<hr class="regua" />
+					<h3 class="titulo-secao-media">De onde o sistema tira o que é "coberto"</h3>
+					<p class="intro">
+						Não é dedução. Antes de existir escala, a empresa configura o motor no próprio
+						sistema — e é essa configuração que define o que precisa ser coberto:
+					</p>
+					<ol class="motor-passos">
+						<li>
+							<span class="motor-n">01</span>
+							<div>
+								<h4>Turnos e tipos de atendimento</h4>
+								<p>Os turnos que a empresa pratica e os tipos de atendimento que ela presta.</p>
+							</div>
+						</li>
+						<li>
+							<span class="motor-n">02</span>
+							<div>
+								<h4>Tipos de escala</h4>
+								<p>
+									Cada tipo é descrito pelos seus próprios números: dias de trabalho, dias de
+									descanso e horas por turno. É assim que um 12x36 é um 12x36 dentro do sistema,
+									e não uma anotação no campo de observação.
+								</p>
+							</div>
+						</li>
+						<li>
+							<span class="motor-n">03</span>
+							<div>
+								<h4>Regras de escala</h4>
+								<p>
+									A regra amarra o tipo de atendimento ao tipo de escala, aos turnos e aos dias
+									da semana — e declara quantos profissionais aquele atendimento exige e se a
+									<strong>cobertura é obrigatória</strong>. Daí sai a diferença entre o que foi
+									planejado e o que está coberto.
+								</p>
+							</div>
+						</li>
+					</ol>
+				</div>
+
+				<figure class="blueprint painel-produto painel-visao captura-foco foco-escala">
+					<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+					<div class="painel-barra">
+						<span>Escala · visão de cobertura</span>
+						<span>Tela real do sistema</span>
+					</div>
+					<img
+						class="captura"
+						src="assets/produto/modulo-escalas.webp"
+						width="1600"
+						height="1000"
+						loading="lazy"
+						decoding="async"
+						alt="Tela de Escala do Salutis Care OS na visão de cobertura, listando os plantões do período por paciente e por profissional, com a situação de cobertura de cada turno."
+					/>
+					<figcaption class="legenda legenda-embutida">
+						<strong>Olhe os indicadores no topo:</strong> nesta operação, <em>nenhum</em> paciente
+						está com o mês coberto e <em>9</em> estão parcialmente cobertos — e cada linha da
+						tabela carrega o próprio estado de cobertura. É a diferença entre a escala que
+						foi planejada e a que tem profissional alocado. Captura real da interface, em
+						base fictícia de demonstração.
+					</figcaption>
+				</figure>
+			</section>
+
+			<!-- ═══ 04 · O paciente ═════════════════════════════════════════ -->
+			<section class="container secao-alta" id="paciente" data-revelar>
+				<div class="visao-grade">
+					<div>
+						<span class="kicker">04 · O paciente</span>
+						<hr class="regua" />
+						<h2 class="titulo-secao-media">Cada paciente, uma visão completa da operação</h2>
+						<p class="intro">
+							Responder <em>"como está o paciente Antônio?"</em> costuma exigir abrir o
+							contrato, a escala, o prontuário, a pasta de documentos e a planilha de
+							cobrança — e juntar tudo de cabeça. A pergunta é uma só; as respostas estão
+							em cinco lugares.
+						</p>
+						<p class="intro">
+							No Salutis Care OS o paciente é o ponto de contexto: assistência, operação,
+							comercial, financeiro e documentos ficam sob o mesmo nome, com a linha do tempo
+							do que já aconteceu. O gestor responde sem remontar a história.
+						</p>
+					</div>
+
+					<div>
+						<p class="intro intro-apoio">
+							A amplitude do workspace, como ele aparece no sistema:
+						</p>
+						<div class="lista-tags lista-tags-larga">
+							<span class="tag">Resumo</span><span class="tag">Assistencial</span
+							><span class="tag">Operacional</span><span class="tag">Comercial</span
+							><span class="tag">Financeiro</span><span class="tag">Documentos</span
+							><span class="tag">Timeline</span>
+						</div>
+					</div>
+				</div>
+
+				<figure class="blueprint painel-produto painel-visao captura-foco foco-paciente">
+					<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+					<div class="painel-barra">
+						<span>Pacientes · a porta de entrada do workspace</span>
+						<span>Tela real do sistema</span>
+					</div>
+					<img
+						class="captura"
+						src="assets/produto/modulo-pacientes.webp"
+						width="1600"
+						height="1000"
+						loading="lazy"
+						decoding="async"
+						alt="Tela de Pacientes do Salutis Care OS, com a listagem dos pacientes em atendimento, seus dados principais e o acesso ao workspace de cada paciente."
+					/>
+					<figcaption class="legenda legenda-embutida">
+						Esta é a lista de Pacientes — de onde se abre o workspace de cada um. Captura real
+						da interface, em base fictícia de demonstração; nomes e valores não são dados de
+						clientes.
+					</figcaption>
+				</figure>
+			</section>
+
+			<!-- ═══ 05 · O financeiro ═══════════════════════════════════════ -->
+			<section class="secao-escura secao-escura--chrome" id="financeiro">
+				<div class="container secao-alta" data-revelar>
+					<span class="kicker">05 · O financeiro</span>
+					<hr class="regua" />
+					<h2 class="titulo-secao">Quando a operação e o financeiro falam a mesma língua</h2>
+					<p class="intro">
+						O que a empresa cobra e o que ela paga saem do que a operação executou — não de
+						uma planilha construída em paralelo. O sistema trabalha por <strong>competência</strong>:
+						o mês de referência da operação, apurado a partir da escala executada, conferido
+						antes de ser fechado e só então transformado em recebimento e pagamento. Cada
+						valor tem caminho de volta até o plantão que o originou.
+					</p>
+
+					<ol class="fluxo fluxo-ciclo grade-hairline" aria-label="Do que a operação executou ao lançamento financeiro">
+						<li>
+							<span class="fluxo-n">01</span>
+							<span class="fluxo-nome">Operação</span>
+							<span class="fluxo-rota">A escala executada no período</span>
+						</li>
+						<li>
+							<span class="fluxo-n">02</span>
+							<span class="fluxo-nome">Apuração</span>
+							<span class="fluxo-rota">O sistema calcula o que aquele período gerou</span>
+						</li>
+						<li>
+							<span class="fluxo-n">03</span>
+							<span class="fluxo-nome">Conferência</span>
+							<span class="fluxo-rota">A equipe confere antes de fechar</span>
+						</li>
+						<li>
+							<span class="fluxo-n">04</span>
+							<span class="fluxo-nome">Fechamento</span>
+							<span class="fluxo-rota">O período é fechado e vira fonte oficial</span>
+						</li>
+						<li>
+							<span class="fluxo-n">05</span>
+							<span class="fluxo-nome">Financeiro</span>
+							<span class="fluxo-rota">Recebimentos e pagamentos lançados</span>
+						</li>
+					</ol>
+
+					<div class="fluxo-linha" aria-hidden="true">
+						<svg width="100%" height="2" preserveAspectRatio="none" focusable="false">
+							<line class="fluxo-traco" x1="0" y1="1" x2="100%" y2="1"></line>
+						</svg>
+					</div>
+
+					<p class="intro intro-apoio nota-tecnica">
+						No sistema, esse ciclo é o de <strong>competências</strong>: ao ser apurado, o
+						período é congelado em um registro próprio, que é o que a conferência examina e
+						o fechamento transforma em fonte oficial. É por isso que um número conferido
+						não muda sozinho depois.
+					</p>
+				</div>
+			</section>
+
+			<!-- ═══ Faixa de conversão ══════════════════════════════════════ -->
+			<aside class="cta-faixa" data-revelar>
+				<div class="container cta-faixa-interna">
+					<p class="cta-faixa-texto">Escala, paciente e financeiro — é assim que funciona no dia a dia.</p>
+					<div class="cta-faixa-acao">
+						<a
+							class="btn btn-primario"
+							href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+							target="_blank"
+							rel="noopener noreferrer"
+							>Conhecer o Salutis</a
+						>
+						<span class="cta-faixa-apoio">Conversa pelo WhatsApp, sem compromisso.</span>
+					</div>
+				</div>
+			</aside>
+
+			<!-- ═══ 06 · Visão do gestor ════════════════════════════════════ -->
+			<section class="container secao" id="visao" data-revelar>
+				<div class="visao-grade">
+					<div>
+						<span class="kicker">06 · Visão do gestor</span>
+						<hr class="regua" />
+						<h2 class="titulo-secao-media">Mais do que dados. Contexto para decidir</h2>
+						<p class="intro">
+							Dashboard, relatórios e histórico respondem o que aconteceu. Os alertas
+							respondem o que ainda vai acontecer se ninguém agir — e cada um deles tem nome
+							e origem na operação, não em um painel genérico.
+						</p>
+					</div>
+
+					<div>
+						<p class="intro intro-apoio">Os alertas que o sistema emite, pelo nome:</p>
+						<div class="lista-tags lista-tags-larga">
+							<span class="tag">Escala sem cobertura</span><span class="tag">Conflito de profissional</span
+							><span class="tag">Documento a vencer</span><span class="tag">Documento vencido</span
+							><span class="tag">Margem baixa</span><span class="tag">Despesa recorrente</span>
+						</div>
+						<ul class="lista-alfabetica">
+							<li><span class="letra">A</span>Indicadores da operação, do comercial e do financeiro</li>
+							<li><span class="letra">B</span>Permanência dos pacientes e rotatividade da equipe</li>
+							<li><span class="letra">C</span>Histórico do que aconteceu com cada paciente e profissional</li>
+							<li><span class="letra">D</span>Relatórios para acompanhar o desempenho ao longo do tempo</li>
+						</ul>
+					</div>
+				</div>
+
+				<figure class="blueprint painel-produto painel-visao">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i
+						><i class="canto br"></i>
+						<div class="painel-barra">
+							<span>Histórico e turnover</span>
+							<span>Tela real do sistema</span>
+						</div>
+						<img
+							class="captura"
+							src="assets/produto/visao-historico.webp"
+							width="1600"
+							height="1000"
+							loading="lazy"
+							decoding="async"
+						alt="Tela de Histórico e Turnover do Salutis Care OS, com indicadores de pacientes ativos, inativos, total e tempo médio em dias, o gráfico de entradas e saídas por mês e a linha do tempo por paciente com entrada, duração, status e valor por dia."
+					/>
+					<figcaption class="legenda legenda-embutida">
+						<strong>Histórico e Turnover:</strong> entradas e saídas mês a mês, tempo médio de
+						permanência e a linha do tempo de cada paciente. Leitura de exemplo, em base
+						fictícia de demonstração — os valores de cada empresa vêm da própria operação.
+					</figcaption>
+				</figure>
+			</section>
+
+			<!-- ═══ 07 · Diferenciais ═══════════════════════════════════════ -->
+			<section class="secao-escura" id="diferenciais">
+				<div class="container secao-alta" data-revelar>
+					<span class="kicker">07 · Diferenciais</span>
+					<hr class="regua" />
+					<h2 class="titulo-secao">O que existe aqui porque isto é Home Care</h2>
+					<p class="intro">
+						Quatro capacidades que só fazem sentido em quem cuida de gente em casa. Perfis de
+						acesso, documentos, alertas e indicadores também existem — mas qualquer sistema de
+						gestão tem, e por isso ficam nos módulos, não aqui.
+					</p>
+
+					<div class="diferenciais grade-hairline">
+						<div>
+							<span class="fluxo-n">01</span>
+							<h3>Cobertura da escala</h3>
+							<p>A regra do atendimento declara quantos profissionais ele exige; a escala mostra o que está coberto, parcialmente coberto ou sem ninguém.</p>
+						</div>
+						<div>
+							<span class="fluxo-n">02</span>
+							<h3>Workspace do paciente</h3>
+							<p>Assistência, operação, comercial, financeiro, documentos e linha do tempo sob o mesmo paciente.</p>
+						</div>
+						<div>
+							<span class="fluxo-n">03</span>
+							<h3>Competência financeira</h3>
+							<p>O que se cobra e o que se paga sai da escala executada no período, passa por conferência e só então vira lançamento.</p>
+						</div>
+						<div>
+							<span class="fluxo-n">04</span>
+							<h3>Permanência e rotatividade</h3>
+							<p>Quanto tempo cada paciente permanece e quanto a equipe gira — a conta que um Home Care precisa fazer e um ERP genérico não tem onde guardar.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ═══ Faixa de conversão ══════════════════════════════════════ -->
+			<aside class="cta-faixa" data-revelar>
+				<div class="container cta-faixa-interna">
+					<p class="cta-faixa-texto">Quer ver isso rodando com a operação da sua empresa?</p>
+					<div class="cta-faixa-acao">
+						<a
+							class="btn btn-primario"
+							href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+							target="_blank"
+							rel="noopener noreferrer"
+							>Conhecer o Salutis</a
+						>
+						<span class="cta-faixa-apoio">Conversa pelo WhatsApp, sem compromisso.</span>
+					</div>
+				</div>
+			</aside>
+
+			<!-- ═══ 08 · Para quem é ════════════════════════════════════════ -->
+			<section class="container secao-alta" id="para-quem" data-revelar>
+				<span class="kicker">08 · Para quem é</span>
+				<hr class="regua" />
+				<h2 class="titulo-secao-media">Quem se beneficia do Salutis Care OS</h2>
+				<p class="intro">
+					Empresas de Home Care que precisam conectar comercial, atendimento, profissionais,
+					escalas e financeiro em uma mesma operação. Cada função enxerga o que precisa;
+					todas trabalham sobre a mesma base.
+				</p>
+
+				<div class="publicos">
+					<div class="blueprint">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+						<h3>Sócios e diretoria</h3>
+						<p>A leitura da empresa inteira, do primeiro contato ao fechamento financeiro.</p>
+					</div>
+					<div class="blueprint">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+						<h3>Coordenação assistencial</h3>
+						<p>Pacientes, plano assistencial e escala com a cobertura à vista.</p>
+					</div>
+					<div class="blueprint">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+						<h3>Administradores</h3>
+						<p>Cadastros, contratos e documentos organizados e rastreáveis.</p>
+					</div>
+					<div class="blueprint">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+						<h3>Equipes operacionais</h3>
+						<p>A escala do dia, quem está alocado e o que ficou descoberto.</p>
+					</div>
+					<div class="blueprint">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+						<h3>Equipes comerciais</h3>
+						<p>Do lead à contratação, com funil e histórico sempre à mão.</p>
+					</div>
+					<div class="blueprint">
+						<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+						<h3>Equipes financeiras</h3>
+						<p>Cobrança e pagamento ligados a contratos, competências e operação.</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- ═══ 09 · Módulos ════════════════════════════════════════════ -->
+			<section class="container secao-alta" id="modulos" data-revelar>
+				<span class="kicker">09 · Módulos</span>
+				<hr class="regua" />
+				<h2 class="titulo-secao">Nove módulos de gestão para Home Care, uma só base</h2>
+				<p class="intro">
+					Para quem quiser descer ao detalhe: tudo o que a plataforma reúne. Selecione um
+					módulo para ver a tela real e onde ele aparece dentro do sistema.
+				</p>
+
+				<div class="modulos-grade">
+					<div
+						class="modulos-abas"
+						role="tablist"
+						aria-label="Módulos da plataforma"
+						aria-orientation="vertical"
+					>
+						<button type="button" class="aba-modulo" role="tab" id="aba-pacientes" aria-controls="painel-pacientes" aria-selected="true" tabindex="0">
+							<span class="aba-n">01</span><span class="aba-nome">Pacientes</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-profissionais" aria-controls="painel-profissionais" aria-selected="false" tabindex="-1">
+							<span class="aba-n">02</span><span class="aba-nome">Profissionais</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-escalas" aria-controls="painel-escalas" aria-selected="false" tabindex="-1">
+							<span class="aba-n">03</span><span class="aba-nome">Escalas</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-crm" aria-controls="painel-crm" aria-selected="false" tabindex="-1">
+							<span class="aba-n">04</span><span class="aba-nome">CRM</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-contratos" aria-controls="painel-contratos" aria-selected="false" tabindex="-1">
+							<span class="aba-n">05</span><span class="aba-nome">Contratos</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-financeiro" aria-controls="painel-financeiro" aria-selected="false" tabindex="-1">
+							<span class="aba-n">06</span><span class="aba-nome">Financeiro</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-documentos" aria-controls="painel-documentos" aria-selected="false" tabindex="-1">
+							<span class="aba-n">07</span><span class="aba-nome">Documentos</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-dashboard" aria-controls="painel-dashboard" aria-selected="false" tabindex="-1">
+							<span class="aba-n">08</span><span class="aba-nome">Dashboard</span>
+						</button>
+						<button type="button" class="aba-modulo" role="tab" id="aba-operacao" aria-controls="painel-operacao" aria-selected="false" tabindex="-1">
+							<span class="aba-n">09</span><span class="aba-nome">Operação</span>
+						</button>
+					</div>
+
+					<div>
+						<!-- 01 Pacientes -->
+						<div class="blueprint painel-modulo" id="painel-pacientes" role="tabpanel" aria-labelledby="aba-pacientes" tabindex="0">
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Assistência</span><span>01 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Pacientes</h3>
+									<p class="modulo-desc">
+										Informações assistenciais e operacionais de cada paciente centralizadas
+										em um cadastro vivo, com o workspace do paciente reunindo o histórico do
+										atendimento.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Dados do paciente espalhados entre planilhas, pastas e conversas — sem
+											uma visão única de quem está em atendimento.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Pacientes</span><span class="tag">Workspace do paciente</span
+											><span class="tag">Plano assistencial</span><span class="tag">Eventos assistenciais</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-pacientes.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de Pacientes do Salutis Care OS, com indicadores de pacientes ativos, inativos e valor médio diário, filtros por status, tipo de cobrança, cidade e tipo de atendimento, e a lista de pacientes com valor de contrato e situação." />
+								<figcaption>Pacientes · tela real do sistema, base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 02 Profissionais -->
+						<div class="blueprint painel-modulo" id="painel-profissionais" role="tabpanel" aria-labelledby="aba-profissionais" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Assistência</span><span>02 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Profissionais</h3>
+									<p class="modulo-desc">
+										Cadastro e gestão da equipe que executa o cuidado, com histórico e
+										disponibilidade servindo de base para a montagem das escalas.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Disponibilidade e histórico da equipe fora do sistema, dificultando alocar
+											quem pode assumir cada plantão.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Profissionais</span><span class="tag">Escala</span
+											><span class="tag">Adiantamentos</span><span class="tag">Pagamentos</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-profissionais.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Lista de Profissionais do Salutis Care OS com indicadores de profissionais ativos e valor médio por plantão, filtros por profissão, classificação e disponibilidade, e tabela com profissão, escala e valor do plantão." />
+								<figcaption>Profissionais · tela real do sistema, base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 03 Escalas -->
+						<div class="blueprint painel-modulo" id="painel-escalas" role="tabpanel" aria-labelledby="aba-escalas" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Assistência</span><span>03 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Escalas</h3>
+									<p class="modulo-desc">
+										Plantões planejados e acompanhados em uma grade única, com visão de
+										cobertura ligada aos pacientes e aos profissionais cadastrados.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Escalas em planilhas paralelas: falta de cobertura descoberta tarde demais
+											e sem rastro do que mudou.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Escala</span><span class="tag">Profissionais</span
+											><span class="tag">Pacientes</span><span class="tag">Competências</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-escalas.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Visão de Cobertura da Escala no Salutis Care OS, com contadores de pacientes cobertos, parcialmente cobertos e sem cobertura, e tabela de turnos cobertos sobre esperados no mês por paciente." />
+								<figcaption>Escala · visão de cobertura, tela real do sistema com base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 04 CRM -->
+						<div class="blueprint painel-modulo" id="painel-crm" role="tabpanel" aria-labelledby="aba-crm" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Comercial</span><span>04 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>CRM</h3>
+									<p class="modulo-desc">
+										O relacionamento comercial do lead à contratação, com propostas
+										estruturadas que dão origem ao contrato — sem recomeçar o cadastro.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Oportunidades acompanhadas por memória e mensagens, com o histórico
+											comercial perdido na virada para a operação.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Leads</span><span class="tag">Propostas</span
+											><span class="tag">Contratos</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-crm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de Leads do Salutis Care OS com o funil em Kanban — Novo Lead, Contato Inicial, Estudo Comercial, Ganho, Perdido e Cancelado — e indicadores de total de leads, ganhos, perdidos e taxa de conversão." />
+								<figcaption>Leads · funil comercial em Kanban, tela real com base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 05 Contratos -->
+						<div class="blueprint painel-modulo" id="painel-contratos" role="tabpanel" aria-labelledby="aba-contratos" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Comercial</span><span>05 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Contratos</h3>
+									<p class="modulo-desc">
+										Contratos e os processos que nascem deles, ligados diretamente ao paciente
+										em atendimento e ao ciclo financeiro correspondente.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Contrato como arquivo isolado, desconectado da operação que ele autoriza e
+											da cobrança que ele gera.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Contratos</span><span class="tag">Propostas</span
+											><span class="tag">Recebimentos</span><span class="tag">Documentos</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-contratos.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de Contratos do Salutis Care OS com indicadores por status — rascunho, enviado, assinado, vigente, suspenso e encerrado — e o Kanban de contratos organizados nessas colunas." />
+								<figcaption>Contratos · tela real do sistema, base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 06 Financeiro -->
+						<div class="blueprint painel-modulo" id="painel-financeiro" role="tabpanel" aria-labelledby="aba-financeiro" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Financeiro</span><span>06 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Financeiro</h3>
+									<p class="modulo-desc">
+										Recebimentos, pagamentos, adiantamentos, despesas e fluxo de caixa
+										organizados por competência, com etapa de conferência antes do fechamento.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Cobrança e pagamento descolados do contrato e da escala executada, com
+											fechamento manual a cada mês.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Recebimentos</span><span class="tag">Pagamentos</span
+											><span class="tag">Adiantamentos</span><span class="tag">Despesas</span
+											><span class="tag">Fluxo de caixa</span><span class="tag">Competências</span
+											><span class="tag">Conferência</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-financeiro.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de Recebimentos de Clientes do Salutis Care OS, com indicadores a receber, já recebido, total faturado e pendentes, e a tabela de cobranças por paciente com competência, plantões, valor e saldo." />
+								<figcaption>Recebimentos · tela real do sistema, base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 07 Documentos -->
+						<div class="blueprint painel-modulo" id="painel-documentos" role="tabpanel" aria-labelledby="aba-documentos" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Documentos</span><span>07 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Documentos</h3>
+									<p class="modulo-desc">
+										Central de documentos com modelos, geração a partir dos dados do sistema,
+										arquivos gerados e anexos reunidos no mesmo lugar.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Documentos recriados à mão a cada caso, em versões duplicadas e pastas
+											espalhadas.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Central de documentos</span><span class="tag">Modelos</span
+											><span class="tag">Gerados</span><span class="tag">Anexos</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-documentos.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de Modelos de documentos do Salutis Care OS, com a biblioteca de modelos publicados agrupados por categoria — contrato, plano assistencial — e a área de preview do documento gerado." />
+								<figcaption>Modelos de documentos · tela real do sistema, base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 08 Dashboard -->
+						<div class="blueprint painel-modulo" id="painel-dashboard" role="tabpanel" aria-labelledby="aba-dashboard" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Gerencial</span><span>08 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Dashboard</h3>
+									<p class="modulo-desc">
+										Indicadores e visão executiva da operação, ao lado de relatórios, histórico
+										e alertas — a leitura gerencial do que está acontecendo.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Reuniões gastas reconstruindo números que já existem espalhados pelos
+											controles.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Dashboard</span><span class="tag">Relatórios</span
+											><span class="tag">Histórico</span><span class="tag">Alertas</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-dashboard.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Dashboard Executivo do Salutis Care OS, com as visões Executivo, Operacional e Minha Empresa Hoje, cartões de margem operacional, competências em apuração, contratos ativos e propostas abertas, bloco de atenção imediata e visão por área." />
+								<figcaption>Dashboard Executivo · tela real do sistema, base fictícia de demonstração — os valores exibidos são os dessa base, não resultados de clientes.</figcaption>
+							</figure>
+						</div>
+
+						<!-- 09 Operação -->
+						<div class="blueprint painel-modulo" id="painel-operacao" role="tabpanel" aria-labelledby="aba-operacao" tabindex="0" hidden>
+							<i class="canto tl"></i><i class="canto tr"></i><i class="canto bl"></i><i class="canto br"></i>
+							<div class="painel-barra"><span>Assistência e gestão</span><span>09 / 09</span></div>
+							<div class="modulo-corpo">
+								<div>
+									<h3>Operação</h3>
+									<p class="modulo-desc">
+										O acompanhamento do dia a dia: plano assistencial, eventos do atendimento e
+										pendências abertas visíveis para quem conduz a operação.
+									</p>
+								</div>
+								<div class="modulo-detalhes">
+									<div>
+										<span class="rotulo-detalhe">Problema que resolve</span>
+										<p class="texto-detalhe">
+											Atividades e pendências do dia sem lugar definido, acompanhadas por
+											cobrança informal.
+										</p>
+									</div>
+									<div>
+										<span class="rotulo-detalhe">Onde aparece no sistema</span>
+										<div class="lista-tags">
+											<span class="tag">Plano assistencial</span><span class="tag">Eventos assistenciais</span
+											><span class="tag">Pendências</span><span class="tag">Escala</span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<figure class="modulo-captura">
+								<img src="assets/produto/modulo-operacao.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Central de Alertas do Salutis Care OS, com contadores por tipo de alerta — pagamento profissional, recebimento cliente, adiantamentos, margens baixas, documentos, escala sem cobertura e conflito de profissional — e a lista de alertas ativos com ação de resolver." />
+								<figcaption>Central de alertas · tela real do sistema, base fictícia de demonstração.</figcaption>
+							</figure>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ═══ 10 · Amplitude operacional ══════════════════════════════ -->
+			<section class="container secao" id="amplitude" data-revelar>
+				<span class="kicker">10 · Amplitude operacional</span>
+				<hr class="regua" />
+				<h2 class="titulo-secao-media">Seis domínios, a navegação real do sistema</h2>
+				<p class="intro">
+					Os nove módulos acima são a leitura comercial do produto. Dentro do sistema eles
+					se organizam nestes seis grupos — os mesmos nomes que a equipe usa no dia a dia.
+				</p>
+
+				<div class="dominios grade-hairline">
+					<div>
+						<span class="dominio-n">01</span>
+						<h3>Comercial</h3>
+						<div class="lista-chips">
+							<span class="chip">Leads</span><span class="chip">Funil</span
+							><span class="chip">Follow-ups</span><span class="chip">Propostas</span
+							><span class="chip">Contratos</span>
+						</div>
+					</div>
+					<div>
+						<span class="dominio-n">02</span>
+						<h3>Assistência</h3>
+						<div class="lista-chips">
+							<span class="chip">Pacientes</span><span class="chip">Profissionais</span
+							><span class="chip">Plano assistencial</span><span class="chip">Eventos assistenciais</span
+							><span class="chip">Escala</span>
+						</div>
+					</div>
+					<div>
+						<span class="dominio-n">03</span>
+						<h3>Financeiro</h3>
+						<div class="lista-chips">
+							<span class="chip">Recebimentos</span><span class="chip">Pagamentos</span
+							><span class="chip">Adiantamentos</span><span class="chip">Despesas</span
+							><span class="chip">Fluxo de caixa</span><span class="chip">Competências</span
+							><span class="chip">Conferência</span>
+						</div>
+					</div>
+					<div>
+						<span class="dominio-n">04</span>
+						<h3>Documentos</h3>
+						<div class="lista-chips">
+							<span class="chip">Modelos</span><span class="chip">Geração</span
+							><span class="chip">Gerados</span><span class="chip">Anexos</span>
+						</div>
+					</div>
+					<div>
+						<span class="dominio-n">05</span>
+						<h3>Gerencial</h3>
+						<div class="lista-chips">
+							<span class="chip">Dashboard</span><span class="chip">Relatórios</span
+							><span class="chip">Histórico</span><span class="chip">Alertas</span
+							><span class="chip">Academia</span><span class="chip">Certificados</span>
+						</div>
+					</div>
+					<div>
+						<span class="dominio-n">06</span>
+						<h3>Administração</h3>
+						<div class="lista-chips">
+							<span class="chip">Configurações</span><span class="chip">Perfis de acesso</span
+							><span class="chip">Pendências</span><span class="chip">Saúde do sistema</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ═══ 11 · FAQ ════════════════════════════════════════════════ -->
+			<section class="container secao" id="faq" data-revelar>
+				<span class="kicker">11 · Perguntas frequentes</span>
+				<hr class="regua regua-curta" />
+				<h2 class="titulo-secao-media">Perguntas frequentes sobre o Salutis Care OS</h2>
+
+				<div class="faq">
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">O Salutis Care OS é voltado para empresas de Home Care?</h3>
+						</summary>
+						<p>O Salutis Care OS é um software de gestão desenvolvido especificamente para empresas de Home Care. Os módulos, o modelo de escala por plantão e o ciclo financeiro por competência seguem o funcionamento desse tipo de operação, e não o de um ERP genérico adaptado.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">Quais áreas da operação o Salutis Care OS gerencia?</h3>
+						</summary>
+						<p>O Salutis Care OS organiza a operação em seis domínios: Comercial (leads, propostas e contratos), Documentos, Assistência (pacientes, profissionais, plano assistencial, reabilitação e escala), Financeiro, Gerencial e Administração. São os mesmos grupos que estruturam a navegação dentro do sistema.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">É possível acompanhar pacientes e profissionais?</h3>
+						</summary>
+						<p>Pacientes e Profissionais são módulos próprios do Salutis Care OS. Cada paciente tem um workspace com sete abas — Resumo, Assistencial, Operacional, Comercial, Financeiro, Documentos e Timeline — que reúne no mesmo lugar o contexto que normalmente estaria espalhado por vários controles.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">Como funciona a gestão de escalas no Salutis Care OS?</h3>
+						</summary>
+						<p>A escala organiza os plantões por paciente e por profissional, em visão de calendário, lista, cobertura e por profissional. Antes disso, a empresa configura no sistema os turnos, os tipos de atendimento e os tipos de escala — cada um com dias de trabalho, dias de descanso e horas por turno — e as regras que dizem quantos profissionais cada atendimento exige.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">O sistema permite acompanhar cobertura e substituições?</h3>
+						</summary>
+						<p>A escala do Salutis Care OS mostra a situação de cobertura de cada paciente no período: coberto, parcialmente coberto ou sem cobertura, além dos turnos cobertos sobre os esperados no mês. Quando a alocação muda, a substituição fica registrada. O sistema mostra o que está descoberto; quem decide a alocação continua sendo a coordenação.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">Como o financeiro se relaciona com a operação?</h3>
+						</summary>
+						<p>O financeiro do Salutis Care OS trabalha por competência — o mês de referência da operação. O período executado na escala é apurado, conferido e fechado, e só então gera os lançamentos de recebimento e pagamento. Cada valor tem caminho de volta até o plantão que o originou.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">É possível gerar documentos a partir dos dados do sistema?</h3>
+						</summary>
+						<p>O Salutis Care OS tem uma central de documentos com modelos, geração a partir dos dados já cadastrados, documentos gerados e anexos ligados a pacientes e profissionais.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">Existem diferentes perfis de acesso?</h3>
+						</summary>
+						<p>O Salutis Care OS tem oito perfis funcionais — Administrador, Financeiro, Coordenação, Enfermagem, Comercial, RH, Profissional e Visualização. O perfil define quais módulos cada pessoa acessa.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">O sistema possui visão gerencial da operação?</h3>
+						</summary>
+						<p>O domínio Gerencial do Salutis Care OS reúne Dashboard, Relatórios, Histórico e Alertas — incluindo indicadores de permanência de pacientes e de rotatividade da equipe. Os alertas têm tipo próprio, como escala sem cobertura, conflito de profissional e documento a vencer. As informações apoiam a decisão do gestor; o sistema não decide por ele.</p>
+					</details>
+					<details>
+						<summary>
+							<span class="faq-x" aria-hidden="true">+</span>
+							<h3 class="faq-pergunta">O Salutis Care OS substitui as planilhas da operação?</h3>
+						</summary>
+						<p>O Salutis Care OS reúne no mesmo sistema o que normalmente vive em controles paralelos: comercial, pacientes, profissionais, escala, documentos e financeiro. O que uma empresa mantém fora dele depois disso é uma decisão dela — a plataforma não impõe um caminho único, mas remove a necessidade de recadastrar a mesma informação em cada etapa.</p>
+					</details>
+				
+				</div>
+			</section>
+
+			<!-- ═══ 12 · Contato ════════════════════════════════════════════ -->
+			<section class="secao-escura secao-escura--brand" id="contato">
+				<div class="container secao-alta">
+					<span class="kicker">12 · Conhecer o Salutis</span>
+					<hr class="regua regua-larga" />
+
+					<div class="contato-grade">
+						<div>
+							<h2>Seu Home Care inteiro sob controle</h2>
+							<p class="intro">
+								Conecte as áreas da sua operação, acompanhe o que acontece em cada etapa e
+								tenha uma visão mais clara para gerenciar seu negócio.
+							</p>
+							<div class="grupo-cta">
+								<a
+									class="btn btn-claro"
+									href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+									target="_blank"
+									rel="noopener noreferrer"
+									>Conhecer o Salutis</a
+								>
+								<a
+									class="btn btn-contorno-claro"
+									href="mailto:comercial@salutiscareos.com.br?subject=Demonstra%C3%A7%C3%A3o%20%E2%80%94%20Salutis%20Care%20OS"
+									>Escrever por e-mail</a
+								>
+							</div>
+						</div>
+
+						<dl class="contato-dados">
+							<div class="contato-linha">
+								<dt>WhatsApp</dt>
+								<dd>
+									<a
+										href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+										target="_blank"
+										rel="noopener noreferrer"
+										>(16) 99703-1567</a
+									>
+								</dd>
+							</div>
+							<div class="contato-linha">
+								<dt>E-mail</dt>
+								<dd>
+									<a href="mailto:comercial@salutiscareos.com.br?subject=Demonstra%C3%A7%C3%A3o%20%E2%80%94%20Salutis%20Care%20OS"
+										>comercial@salutiscareos.com.br</a
+									>
+								</dd>
+							</div>
+						</dl>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- ═══ Rodapé ══════════════════════════════════════════════════════ -->
+		<footer class="rodape">
+			<div class="container rodape-grade">
+				<div>
+					<span class="rodape-marca">
+						<img src="assets/logo-salutis-care-os.png" alt="" width="93" height="120" loading="lazy" decoding="async" />
+						<span>Salutis Care OS</span>
+					</span>
+					<p class="rodape-sobre">
+						Software de gestão para empresas de Home Care — conecta comercial, atendimento,
+						escala e financeiro em uma operação única, com visão do todo.
+					</p>
+				</div>
+
+				<nav aria-label="Navegação do rodapé — produto">
+					<span class="rodape-titulo">Produto</span>
+					<a href="#plataforma">A mudança</a>
+					<a href="#escala">A escala</a>
+					<a href="#paciente">O paciente</a>
+					<a href="#financeiro">O financeiro</a>
+					<a href="#modulos">Módulos</a>
+					<a href="#amplitude">Amplitude operacional</a>
+				</nav>
+
+				<nav aria-label="Navegação do rodapé — informações">
+					<span class="rodape-titulo">Informações</span>
+					<a href="#produto">O problema</a>
+					<a href="#visao">Visão do gestor</a>
+					<a href="#diferenciais">Diferenciais</a>
+					<a href="#para-quem">Para quem é</a>
+					<a href="#faq">Perguntas frequentes</a>
+				</nav>
+
+				<div class="rodape-contato">
+					<span class="rodape-titulo">Contato</span>
+					<a
+						href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+						target="_blank"
+						rel="noopener noreferrer"
+						>WhatsApp · (16) 99703-1567</a
+					>
+					<a href="mailto:comercial@salutiscareos.com.br?subject=Demonstra%C3%A7%C3%A3o%20%E2%80%94%20Salutis%20Care%20OS"
+						>comercial@salutiscareos.com.br</a
+					>
+				</div>
+			</div>
+
+			<div class="container rodape-legal">
+				© 2026 Salutis Care OS. Todos os direitos reservados.
+			</div>
+		</footer>
+
+		<!-- Atalho flutuante de WhatsApp. Mesmo destino dos CTAs do cabeçalho, do
+		     hero, da seção Contato e do rodapé — o site tem um único canal de
+		     WhatsApp, e este botão não cria um segundo.
+
+		     Só o ícone, em qualquer resolução: o glifo do WhatsApp é a
+		     affordance. Quem nomeia o link para a tecnologia assistiva é o
+		     `aria-label` — que não tem representação visual nenhuma. O `<svg>` é
+		     `aria-hidden` para não duplicar esse nome. -->
+		<a
+			class="whatsapp-flutuante"
+			href="https://wa.me/5516997031567?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Salutis%20Care%20OS."
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label="Falar no WhatsApp"
+		>
+			<svg
+				class="whatsapp-flutuante-icone"
+				viewBox="0 0 24 24"
+				width="26"
+				height="26"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<path
+					fill="currentColor"
+					d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"
+				/>
+			</svg>
+		</a>
+
+		<script src="assets/site.js?v=4fe330ac" defer></script>
+	</body>
+</html>

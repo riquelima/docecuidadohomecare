@@ -1,0 +1,122 @@
+<!--
+  SALUTIS CARE OS — ESQUELETO BASE DE DOCUMENTO (v1.1)
+  ==============================================
+  Todo template das bibliotecas documentais nasce copiando este
+  arquivo. Ele importa exclusivamente o CSS mestre e monta
+  cabeçalho premium, capa de abertura e rodapé institucional via
+  running elements — o autor do template específico só preenche
+  <main class="doc-body"> usando os componentes descritos em
+  docs/design/DOCUMENT_DESIGN_SYSTEM.md.
+
+  Regra de nome da empresa: documentos internos usam apenas o
+  nome fantasia (DOCE CUIDADO HOME CARE); documentos jurídicos
+  (contratos, aditivos, distratos) devem exibir nome fantasia +
+  razão social + CNPJ — ajustar [RAZAO_SOCIAL] conforme o caso.
+
+  Placeholders entre colchetes ex: [NOME_DOCUMENTO] são substituídos
+  pelo motor de geração a partir do placeholder_catalog (migration 067).
+  NÃO editar cores, fontes, margens ou estrutura de tabela aqui —
+  isso vive só no CSS mestre (document-design-system.css).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>[NOME_DOCUMENTO]</title>
+<link rel="stylesheet" href="../../../design/document-design-system.css">
+</head>
+<body>
+
+  <img class="doc-watermark" src="../../../../assets/branding/logo_transparente.svg" alt="">
+
+  <!-- ================= CABEÇALHO PREMIUM (repete em toda página) ================= -->
+  <div class="doc-header-region">
+    <div class="doc-header">
+      <div class="doc-header__row">
+        <div class="doc-header__logo-cell">
+          <img class="doc-header__logo" src="../../../../assets/branding/logo_transparente.svg" alt="Doce Cuidado">
+        </div>
+        <div class="doc-header__mid">
+          <div class="doc-header__kicker">[BIBLIOTECA_DOCUMENTAL]</div>
+          <div class="doc-header__company">DOCE CUIDADO HOME CARE<!-- + [RAZAO_SOCIAL] · CNPJ [CNPJ] quando documento jurídico --></div>
+          <div class="doc-header__doc-name">[NOME_DOCUMENTO]</div>
+        </div>
+        <div class="doc-header__meta">
+          <div class="doc-meta-grid">
+            <div class="doc-meta-grid__row">
+              <div class="doc-metachip"><span class="doc-metachip__label">Código</span><span class="doc-metachip__value">[CODIGO_DOCUMENTO]</span></div>
+              <div class="doc-metachip"><span class="doc-metachip__label">Número</span><span class="doc-metachip__value">[NUMERO_DOCUMENTO]</span></div>
+            </div>
+            <div class="doc-meta-grid__row">
+              <div class="doc-metachip"><span class="doc-metachip__label">Versão</span><span class="doc-metachip__value">[VERSAO]</span></div>
+              <div class="doc-metachip"><span class="doc-metachip__label">Emissão</span><span class="doc-metachip__value">[DATA_EMISSAO]</span></div>
+            </div>
+          </div>
+          <div class="doc-header__status-row"><span class="doc-header__status">[STATUS_DOCUMENTO]</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RODAPÉ INSTITUCIONAL (repete em toda página) ================= -->
+  <div class="doc-footer-region">
+    <div class="doc-footer">
+      <div class="doc-footer__inner">
+        <div class="doc-footer__col doc-footer__col--logo">
+          <img class="doc-footer__logo" src="../../../../assets/branding/logo_transparente.svg" alt="">
+        </div>
+        <div class="doc-footer__col doc-footer__col--left">
+          <span class="doc-footer__brand">Doce Cuidado Home Care</span><span class="doc-footer__sep">·</span>
+          [TELEFONE]<span class="doc-footer__sep">·</span>[EMAIL]<br>
+          [ENDERECO_COMPLETO]<span class="doc-footer__sep">·</span>CNPJ [CNPJ]
+        </div>
+        <div class="doc-footer__col doc-footer__col--right">
+          Sistema Salutis Care OS<br>
+          Página <span class="doc-footer__page"></span> · Documento controlado
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CORPO — específico de cada template ================= -->
+  <main class="doc-body">
+
+    <!-- Capa / abertura — obrigatória em todo documento, dá o impacto inicial -->
+    <div class="doc-cover">
+      <div class="doc-cover__eyebrow">[BIBLIOTECA_DOCUMENTAL] · [CLASSIFICACAO]</div>
+      <h1 class="doc-title">[NOME_DOCUMENTO]</h1>
+      <div class="doc-cover__rule"></div>
+      <p class="doc-subtitle">[SUBTITULO_OU_FINALIDADE]</p>
+      <div class="doc-cover-strip">
+        <div class="doc-cover-card"><span class="doc-cover-card__label">Código</span><span class="doc-cover-card__value">[CODIGO_DOCUMENTO]</span></div>
+        <div class="doc-cover-card doc-cover-card--teal"><span class="doc-cover-card__label">Número</span><span class="doc-cover-card__value">[NUMERO_DOCUMENTO]</span></div>
+        <div class="doc-cover-card doc-cover-card--gold"><span class="doc-cover-card__label">Status</span><span class="doc-cover-card__value">[STATUS_DOCUMENTO]</span></div>
+        <div class="doc-cover-card"><span class="doc-cover-card__label">Emissão</span><span class="doc-cover-card__value">[DATA_EMISSAO]</span></div>
+      </div>
+    </div>
+
+    <!-- Exemplo de seção — todo template segue este mesmo padrão -->
+    <section class="doc-section">
+      <div class="doc-section__band">
+        <div class="doc-section__band-inner"><span class="doc-section__number">1</span><span class="doc-section__band-title">[TITULO_DA_SECAO]</span></div>
+      </div>
+      <p class="doc-text">[CONTEUDO]</p>
+    </section>
+
+    <!-- Bloco de assinaturas — reutilizável em qualquer documento (até 2–3 signatários) -->
+    <div class="doc-signatures">
+      <div class="doc-signature">
+        <div class="doc-signature__qr">QR</div>
+        <div class="doc-signature__name">[NOME_ASSINANTE_1]</div>
+        <div class="doc-signature__role">[CARGO_1]</div>
+      </div>
+      <div class="doc-signature">
+        <div class="doc-signature__qr">QR</div>
+        <div class="doc-signature__name">[NOME_ASSINANTE_2]</div>
+        <div class="doc-signature__role">[CARGO_2]</div>
+      </div>
+    </div>
+    <!-- Para 4+ signatários, usar table.doc-table.doc-table--assinaturas em vez do bloco acima -->
+  </main>
+
+</body>
+</html>

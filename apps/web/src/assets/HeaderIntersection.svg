@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  HeaderIntersection.svg
+
+  FASE 1 — Geometria + gradiente definitivos, a partir da Referência Visual
+  Oficial "AppShell — Interseção entre Header e Sidebar" (v1.0, 2026-07-25)
+  e do zoom de detalhe + tabela de tokens de cor enviados na sequência.
+
+  GEOMETRIA — reproduz fielmente a curva da referência:
+    • Início do SVG: nível, tangente horizontal — encaixa exatamente onde a
+      área SidebarBrand termina (este arquivo NÃO contém a SidebarBrand).
+    • Fim do SVG: nível, tangente horizontal — encaixa dentro da área do
+      Header, que segue reto a partir daí.
+    • 4 pontos de curva (Início / Ponto 1 — inflexão descendente / Ponto 2 —
+      inflexão ascendente / Fim), continuidade tangente (C¹) nos 4 — nenhuma
+      quina, nenhum recorte, nenhum círculo.
+    • Curva longa, suave, de baixa amplitude (dip = 50% da altura total,
+      nunca toca a borda inferior do viewBox).
+    • Altura de referência: 64 (== 64px em desktop, escala 1:1 no viewBox).
+    • Largura variável por natureza — viewBox 240×64 define a PROPORÇÃO; a
+      integração futura decide a largura real e pode esticar horizontalmente
+      via preserveAspectRatio="none" sem distorcer a leitura da curva.
+    • A forma é só a "língua" do Header avançando sobre a costura (região
+      ACIMA da curva, colada ao topo, y=0) — o que fica ABAIXO da curva não
+      faz parte deste arquivo: é o fundo do próprio bloco Sidebar Header,
+      renderizado por trás, fora deste SVG.
+
+  COR — usa os MESMOS tokens do Header (não cores próprias):
+    header: { start: "#0F766E", middle: "#10998D" (45%), end: "#0A74B8" }
+    (end ajustado de #0B86C7 → #0A74B8 — refinamento aprovado para a
+    implementação definitiva: azul menos saturado, mais corporativo, melhor
+    continuidade com o teal do meio.)
+    Gradiente horizontal (90deg / left→right), definido uma única vez em
+    <linearGradient id="headerGradient"> e referenciado via
+    fill="url(#headerGradient)" pela curva — exatamente como especificado.
+    sidebarHeader/sidebar/bridge.shadow (demais tokens da tabela) NÃO entram
+    aqui — não são cor "do Header", e a sombra da interseção é aplicada via
+    CSS externo, nunca dentro do SVG.
+
+  Este arquivo ainda NÃO é importado/consumido por nenhum componente — é só
+  geometria + gradiente, entregues para aprovação antes da integração.
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 240 64"
+  preserveAspectRatio="none"
+  role="img"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id="headerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E" />
+      <stop offset="45%" stop-color="#10998D" />
+      <stop offset="100%" stop-color="#0A74B8" />
+    </linearGradient>
+  </defs>
+  <path
+    id="hi-curve"
+    d="M 0 0 L 240 0 L 240 8 C 216.67 8 193.33 36 170 36 L 100 36 C 76.67 36 53.33 8 30 8 L 0 8 Z"
+    fill="url(#headerGradient)"
+  />
+</svg>

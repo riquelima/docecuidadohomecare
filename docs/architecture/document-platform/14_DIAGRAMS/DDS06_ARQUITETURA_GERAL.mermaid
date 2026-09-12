@@ -1,0 +1,34 @@
+%% DDS-0.6 · Diagrama oficial — Arquitetura Geral da SDP
+%% Fonte: 03_DDS_ARCHITECTURE.md · Hierarquia congelada do 00_INDEX.md
+%% Revisado na DDS-0.7A (achado AR-10): camadas como irmãs (não cadeia); Studio conecta
+%% exclusivamente à Document API — a aresta direta Registry→Studio violava SC-ARQ-02/CT-04.
+flowchart TD
+    OS["Salutis Care OS"] --> SDP["Salutis Document Platform (SDP)"]
+
+    subgraph SDP_CAMADAS[" "]
+        direction TB
+        DDS["DDS (aparência)<br/>Design Tokens · Master Layout · Component Library · Brand Layer"]
+        ENGINE["Document Engine (inteligência)<br/>Document API (fachada única) · Placeholder · Validation · Formatting · Render"]
+        subgraph PLATAFORMA["Módulos de plataforma sob o Engine"]
+            REGISTRY["Template Registry<br/>versão · categoria · componentes · placeholders · permissões · histórico"]
+            EXPORT["Export Engine<br/>PDF · HTML · DOCX · Email · WhatsApp · API"]
+            PRINT["Print Engine<br/>paginação · A4 · SC-PRT-01..07"]
+        end
+        STUDIO["Document Studio (interface)<br/>mero consumidor da Document API"]
+    end
+
+    SDP --> DDS
+    SDP --> ENGINE
+    SDP --> STUDIO
+
+    ENGINE --> REGISTRY
+    ENGINE --> EXPORT
+    ENGINE --> PRINT
+    ENGINE -. "Render consome DDS por nome<br/>(tokens · Master Layout · componentes)" .-> DDS
+
+    BRAND["Brand Layer → CompanyTheme"]
+    ORG[("organization_settings")]
+    ORG --> BRAND
+    BRAND -. "slots de marca + tokens de identidade<br/>(SC-FUND-02 · fail-closed SC-ARQ-05)" .-> DDS
+
+    STUDIO -- "exclusivamente via fachada da Document API<br/>(SC-ARQ-02 · CT-04) — inclusive Registry" --> ENGINE

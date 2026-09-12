@@ -1,0 +1,16 @@
+{
+  "name": "agent-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Missao 004 - Agent Runtime (Opcao C, docs/ai/RUNTIME-DECISION.md). Primeiro agente: IOPS shadow (cobertura de plantoes). Reusa, sem duplicar logica, os engines (coverageEngine, escalaEngine, leadEngine) E os Services de dominio de apps/web/src/services, resolvidos pelo alias @/ de src/aliasLoader.mjs. Superficie completa e regras da fronteira: docs/governanca/MODULE_BOUNDARIES.md.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --import ./src/registerLoader.mjs src/index.js",
+    "start:real-api": "node --env-file-if-exists=.env --import ./src/registerLoader.mjs isaRealApiBootstrap.mjs",
+    "pilot:cli": "node --env-file-if-exists=.env --import ./src/registerLoader.mjs isaRealPilotCli.mjs"
+  },
+  "dependencies": {
+    "pocketbase": "^0.25.2",
+    "agent-os-core": "*"
+  }
+}

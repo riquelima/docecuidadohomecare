@@ -1,0 +1,15 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone de confidencial — especime de extensão da família de ícones">
+  <!-- Doce Cuidado / Salutis Care OS — DDS v1.1 (ADR-012)
+       Especime demonstrando a extensão da gramática de ícones definida no Brand
+       Guide §5: forma geométrica simples, traço único, preenchimento sólido
+       (nunca gradiente, nunca outline fino), cor sólida em color.text.secondary
+       (#5B6472) por se tratar de elemento utilitário/neutro (não institucional).
+       Criação original — cadeado minimalista em duas formas geométricas
+       (corpo + arco), mesma disciplina do selo numerado de seção.
+       Uso exclusivo: referência visual do Brand Guide / futuros templates que
+       usem ConfidentialityBanner — NÃO é embutida como imagem em documentos
+       (a árvore semântica da SDP não possui nó de imagem; ver ADR-011). -->
+  <path d="M24 6c-4.4 0-8 3.6-8 8v6h-2c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V22c0-1.1-.9-2-2-2h-2v-6c0-4.4-3.6-8-8-8zm0 4c2.2 0 4 1.8 4 4v6h-8v-6c0-2.2 1.8-4 4-4z"
+        fill="#5B6472"/>
+  <circle cx="24" cy="30" r="3" fill="#FFFFFF"/>
+</svg>

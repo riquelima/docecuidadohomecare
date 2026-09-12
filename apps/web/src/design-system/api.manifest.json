@@ -1,0 +1,1947 @@
+{
+  "versao": "1.0.0",
+  "congelado": "DS API Freeze v1",
+  "gerado": "automaticamente a partir dos .d.ts — não editar à mão",
+  "exports": {
+    "publicos": [
+      "Alert",
+      "AlertDescription",
+      "AlertTitle",
+      "BADGE_VOCABULARY",
+      "Badge",
+      "Button",
+      "Card",
+      "CardBody",
+      "CardFooter",
+      "CardHeader",
+      "CardSkeleton",
+      "Checkbox",
+      "Chip",
+      "Counter",
+      "CurrencyInput",
+      "DOMINIOS",
+      "DS_BUTTON_VARIANTS",
+      "DS_CATEGORIES",
+      "DS_COMPONENT_TOKENS",
+      "DS_FIELD_SIZES",
+      "DS_FIELD_STATES",
+      "DS_FIELD_VARIANTS",
+      "DS_QUALIFIERS",
+      "DS_QUALIFIER_PROPS",
+      "DS_SELECT_STATES",
+      "DS_TOKENS",
+      "DS_TONES",
+      "DS_VERSION",
+      "DatePicker",
+      "Dialog",
+      "DialogBody",
+      "DialogClose",
+      "DialogContent",
+      "DialogDescription",
+      "DialogFooter",
+      "DialogHeader",
+      "DialogTitle",
+      "DialogTrigger",
+      "EXPORT_TYPES",
+      "EmailInput",
+      "Empty",
+      "EmptyCard",
+      "ExportButton",
+      "ExportButtonGroup",
+      "Field",
+      "IconButton",
+      "InfoCard",
+      "Input",
+      "KpiCard",
+      "NumberInput",
+      "PRIORIDADE_TONS",
+      "PasswordInput",
+      "RadioGroup",
+      "RadioGroupItem",
+      "SearchInput",
+      "Select",
+      "SelectGroup",
+      "SelectOption",
+      "Skeleton",
+      "Sparkline",
+      "StatisticCard",
+      "StatusBadge",
+      "StatusDot",
+      "SummaryCard",
+      "Switch",
+      "Tag",
+      "TelInput",
+      "Textarea",
+      "UrlInput",
+      "WarningCard",
+      "mapaDeCategorias",
+      "resolveDsToken",
+      "tomDoEstado",
+      "valorPermitido"
+    ],
+    "internos": [
+      "DS_BADGE_FORMS",
+      "DS_BRIDGED_FIELDS",
+      "DS_BUTTON_SLOTS",
+      "DS_THEME_BRIDGE",
+      "DS_TOKENS_DERIVED",
+      "MASCARAS_PREVISTAS",
+      "PRESETS_PENDENTES",
+      "alinhamentoDe",
+      "aplicarMascara",
+      "bridgeThemeField",
+      "criarPreset",
+      "dsTokenDependencies",
+      "mascarasRegistradas",
+      "registrarMascara",
+      "resolverEstado",
+      "temMascara",
+      "tokensDoCampo",
+      "useFieldContext"
+    ]
+  },
+  "familias": [
+    {
+      "familia": "Button",
+      "arquivoDeTipos": "primitives/Button/Button.types.d.ts",
+      "unions": {
+        "ButtonVariant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "danger",
+          "success"
+        ],
+        "ButtonSize": [
+          "compact",
+          "default",
+          "icon",
+          "iconCompact",
+          "touch"
+        ]
+      },
+      "componentes": [
+        {
+          "interface": "ButtonProps",
+          "componente": "Button",
+          "estende": [
+            "Omit<ButtonHTMLAttributes<HTMLButtonElement>",
+            "'type'>"
+          ],
+          "props": [
+            {
+              "nome": "variant",
+              "categoria": "prop",
+              "tipo": "ButtonVariant",
+              "obrigatoria": false
+            },
+            {
+              "nome": "size",
+              "categoria": "prop",
+              "tipo": "ButtonSize",
+              "obrigatoria": false
+            },
+            {
+              "nome": "iconStart",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "iconEnd",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loading",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loadingLabel",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabledReason",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "fullWidth",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "type",
+              "categoria": "prop",
+              "tipo": "'button' | 'submit' | 'reset'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onClick",
+              "categoria": "evento",
+              "tipo": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "aria-label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "IconButtonProps",
+          "componente": "IconButton",
+          "estende": [
+            "Omit<ButtonProps",
+            "'size'>"
+          ],
+          "props": [
+            {
+              "nome": "aria-label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Field",
+      "arquivoDeTipos": "primitives/Field/Field.types.d.ts",
+      "unions": {
+        "FieldVariant": [
+          "default",
+          "filled",
+          "outline",
+          "ghost"
+        ],
+        "FieldState": [
+          "default",
+          "error",
+          "readonly",
+          "disabled",
+          "loading",
+          "success",
+          "warning"
+        ],
+        "FieldMask": [
+          "cpf",
+          "cnpj",
+          "phone",
+          "cep",
+          "date",
+          "time",
+          "currency"
+        ],
+        "FieldSize": [
+          "sm",
+          "md"
+        ]
+      },
+      "componentes": [
+        {
+          "interface": "FieldProps",
+          "componente": "Field",
+          "estende": [],
+          "props": [
+            {
+              "nome": "label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "htmlFor",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "hint",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "error",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "warning",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "success",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "optional",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "required",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "readOnly",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loading",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "InputProps",
+          "componente": "Input",
+          "estende": [
+            "FieldControlProps",
+            "Omit<InputHTMLAttributes<HTMLInputElement>",
+            "'type' | 'prefix' | 'className'>"
+          ],
+          "props": [
+            {
+              "nome": "variant",
+              "categoria": "prop",
+              "tipo": "FieldVariant",
+              "obrigatoria": false
+            },
+            {
+              "nome": "size",
+              "categoria": "prop",
+              "tipo": "FieldSize",
+              "obrigatoria": false
+            },
+            {
+              "nome": "state",
+              "categoria": "prop",
+              "tipo": "FieldState",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "readOnly",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loading",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loadingLabel",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabledReason",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "invalid",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "placeholder",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "type",
+              "categoria": "prop",
+              "tipo": "'text' | 'password' | 'search' | 'number' | 'email' | 'url' | 'tel'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "mask",
+              "categoria": "prop",
+              "tipo": "FieldMask",
+              "obrigatoria": false
+            },
+            {
+              "nome": "align",
+              "categoria": "prop",
+              "tipo": "'left' | 'right'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "numeric",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "prefix",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "suffix",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "validate",
+              "categoria": "prop",
+              "tipo": "(value: string) => string | null",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onValidationChange",
+              "categoria": "evento",
+              "tipo": "(message: string | null) => void",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "TextareaProps",
+          "componente": "Textarea",
+          "estende": [
+            "FieldControlProps",
+            "Omit<TextareaHTMLAttributes<HTMLTextAreaElement>",
+            "'className'>"
+          ],
+          "props": [
+            {
+              "nome": "variant",
+              "categoria": "prop",
+              "tipo": "FieldVariant",
+              "obrigatoria": false
+            },
+            {
+              "nome": "size",
+              "categoria": "prop",
+              "tipo": "FieldSize",
+              "obrigatoria": false
+            },
+            {
+              "nome": "state",
+              "categoria": "prop",
+              "tipo": "FieldState",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "readOnly",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loading",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loadingLabel",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabledReason",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "invalid",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "placeholder",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "rows",
+              "categoria": "prop",
+              "tipo": "number",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "CurrencyInputProps",
+          "componente": "CurrencyInput",
+          "estende": [],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "number | ''",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onChange",
+              "categoria": "evento",
+              "tipo": "(evento: {…}) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "name",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "placeholder",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "id",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Badge",
+      "arquivoDeTipos": "primitives/Badge/Badge.types.d.ts",
+      "unions": {
+        "Tone": [
+          "positive",
+          "attention",
+          "critical",
+          "info",
+          "neutral"
+        ],
+        "BadgeDomain": [
+          "paciente",
+          "pagamento",
+          "contrato",
+          "documento",
+          "escala"
+        ],
+        "Category": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "componentes": [
+        {
+          "interface": "BadgeProps",
+          "componente": "Badge",
+          "estende": [
+            "Omit<HTMLAttributes<HTMLSpanElement>",
+            "'onClick'>"
+          ],
+          "props": [
+            {
+              "nome": "tone",
+              "categoria": "prop",
+              "tipo": "Tone",
+              "obrigatoria": false
+            },
+            {
+              "nome": "icon",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "TagProps",
+          "componente": "Tag",
+          "estende": [
+            "Omit<HTMLAttributes<HTMLSpanElement>",
+            "'onClick'>"
+          ],
+          "props": [
+            {
+              "nome": "category",
+              "categoria": "prop",
+              "tipo": "Category",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "StatusBadgeProps",
+          "componente": "StatusBadge",
+          "estende": [
+            "Omit<BadgeProps",
+            "'tone' | 'children'>"
+          ],
+          "props": [
+            {
+              "nome": "domain",
+              "categoria": "prop",
+              "tipo": "BadgeDomain",
+              "obrigatoria": true
+            },
+            {
+              "nome": "status",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "ChipProps",
+          "componente": "Chip",
+          "estende": [
+            "HTMLAttributes<HTMLSpanElement>"
+          ],
+          "props": [
+            {
+              "nome": "onRemove",
+              "categoria": "evento",
+              "tipo": "() => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "removeLabel",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "CounterProps",
+          "componente": "Counter",
+          "estende": [
+            "HTMLAttributes<HTMLSpanElement>"
+          ],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "number",
+              "obrigatoria": true
+            },
+            {
+              "nome": "tone",
+              "categoria": "prop",
+              "tipo": "'neutral' | 'attention'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "StatusDotProps",
+          "componente": "StatusDot",
+          "estende": [
+            "HTMLAttributes<HTMLSpanElement>"
+          ],
+          "props": [
+            {
+              "nome": "tone",
+              "categoria": "prop",
+              "tipo": "Tone",
+              "obrigatoria": false
+            },
+            {
+              "nome": "label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Card",
+      "arquivoDeTipos": "primitives/Card/Card.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "CardProps",
+          "componente": "Card",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "floating",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "interactive",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onClick",
+              "categoria": "evento",
+              "tipo": "(event: React.SyntheticEvent) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "CardHeaderProps",
+          "componente": "CardHeader",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "title",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "description",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "KpiCardProps",
+          "componente": "KpiCard",
+          "estende": [
+            "Omit<HTMLAttributes<HTMLElement>",
+            "'onClick'>"
+          ],
+          "props": [
+            {
+              "nome": "label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string | number",
+              "obrigatoria": true
+            },
+            {
+              "nome": "unit",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "delta",
+              "categoria": "prop",
+              "tipo": "{…}",
+              "obrigatoria": false
+            },
+            {
+              "nome": "context",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "signal",
+              "categoria": "prop",
+              "tipo": "'attention' | 'critical'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "series",
+              "categoria": "prop",
+              "tipo": "number[]",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onClick",
+              "categoria": "evento",
+              "tipo": "(event: React.SyntheticEvent) => void",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "StatisticCardProps",
+          "componente": "StatisticCard",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "title",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string | number",
+              "obrigatoria": true
+            },
+            {
+              "nome": "unit",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "series",
+              "categoria": "prop",
+              "tipo": "number[]",
+              "obrigatoria": false
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "SummaryCardProps",
+          "componente": "SummaryCard",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "title",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "items",
+              "categoria": "prop",
+              "tipo": "Array<{…}>",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "InfoCardProps",
+          "componente": "InfoCard",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "title",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "description",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "WarningCardProps",
+          "componente": "WarningCard",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "title",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "description",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "tone",
+              "categoria": "prop",
+              "tipo": "'attention' | 'critical' | 'positive' | 'info' | 'recebimento' | 'pagamento' | 'documento' | 'assistencial' | 'conflito'",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "EmptyCardProps",
+          "componente": "EmptyCard",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "title",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "description",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            },
+            {
+              "nome": "icon",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "CardSkeletonProps",
+          "componente": "CardSkeleton",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "lines",
+              "categoria": "prop",
+              "tipo": "number",
+              "obrigatoria": false
+            },
+            {
+              "nome": "header",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Select",
+      "arquivoDeTipos": "primitives/Select/Select.types.d.ts",
+      "unions": {
+        "SelectVariant": [
+          "default",
+          "filled",
+          "outline",
+          "ghost"
+        ],
+        "SelectState": [
+          "default",
+          "error",
+          "readonly",
+          "disabled",
+          "loading",
+          "success",
+          "warning"
+        ],
+        "SelectSize": [
+          "md",
+          "sm"
+        ]
+      },
+      "componentes": [
+        {
+          "interface": "SelectProps",
+          "componente": "Select",
+          "estende": [
+            "Omit<ButtonHTMLAttributes<HTMLButtonElement>",
+            "'onChange' | 'value' | 'children'>"
+          ],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onChange",
+              "categoria": "evento",
+              "tipo": "(value: string) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "placeholder",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "variant",
+              "categoria": "prop",
+              "tipo": "SelectVariant",
+              "obrigatoria": false
+            },
+            {
+              "nome": "size",
+              "categoria": "prop",
+              "tipo": "SelectSize",
+              "obrigatoria": false
+            },
+            {
+              "nome": "state",
+              "categoria": "prop",
+              "tipo": "SelectState",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "readOnly",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loading",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loadingLabel",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "loadingState",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "emptyState",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabledReason",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "invalid",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "helpText",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "SelectOptionProps",
+          "componente": "SelectOption",
+          "estende": [],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "children",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "description",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabledReason",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        },
+        {
+          "interface": "SelectGroupProps",
+          "componente": "SelectGroup",
+          "estende": [],
+          "props": [
+            {
+              "nome": "label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Dialog",
+      "arquivoDeTipos": "primitives/Dialog/Dialog.types.d.ts",
+      "unions": {
+        "DialogSize": [
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "2xl"
+        ],
+        "DialogRole": [
+          "dialog",
+          "alertdialog"
+        ]
+      },
+      "componentes": [
+        {
+          "interface": "DialogProps",
+          "componente": "Dialog",
+          "estende": [],
+          "props": [
+            {
+              "nome": "open",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "defaultOpen",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onOpenChange",
+              "categoria": "evento",
+              "tipo": "(open: boolean) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogTriggerProps",
+          "componente": "DialogTrigger",
+          "estende": [],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "prop",
+              "tipo": "ReactElement",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogContentProps",
+          "componente": "DialogContent",
+          "estende": [
+            "HTMLAttributes<HTMLDivElement>"
+          ],
+          "props": [
+            {
+              "nome": "size",
+              "categoria": "prop",
+              "tipo": "DialogSize",
+              "obrigatoria": false
+            },
+            {
+              "nome": "initialFocusRef",
+              "categoria": "prop",
+              "tipo": "RefObject<HTMLElement>",
+              "obrigatoria": false
+            },
+            {
+              "nome": "role",
+              "categoria": "prop",
+              "tipo": "DialogRole",
+              "obrigatoria": false
+            },
+            {
+              "nome": "fecharAoClicarFora",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogHeaderProps",
+          "componente": "DialogHeader",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogTitleProps",
+          "componente": "DialogTitle",
+          "estende": [
+            "HTMLAttributes<HTMLHeadingElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogDescriptionProps",
+          "componente": "DialogDescription",
+          "estende": [
+            "HTMLAttributes<HTMLParagraphElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogBodyProps",
+          "componente": "DialogBody",
+          "estende": [
+            "HTMLAttributes<HTMLDivElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogFooterProps",
+          "componente": "DialogFooter",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "DialogCloseProps",
+          "componente": "DialogClose",
+          "estende": [],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "prop",
+              "tipo": "ReactElement",
+              "obrigatoria": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Empty",
+      "arquivoDeTipos": "primitives/Empty/Empty.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "EmptyProps",
+          "componente": "Empty",
+          "estende": [
+            "HTMLAttributes<HTMLDivElement>"
+          ],
+          "props": [
+            {
+              "nome": "icon",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "title",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "description",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "action",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": false
+            },
+            {
+              "nome": "tone",
+              "categoria": "prop",
+              "tipo": "'neutral' | 'critical'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Skeleton",
+      "arquivoDeTipos": "primitives/Skeleton/Skeleton.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "SkeletonProps",
+          "componente": "Skeleton",
+          "estende": [
+            "HTMLAttributes<HTMLDivElement>"
+          ],
+          "props": [
+            {
+              "nome": "delay",
+              "categoria": "prop",
+              "tipo": "number",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Alert",
+      "arquivoDeTipos": "primitives/Alert/Alert.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "AlertProps",
+          "componente": "Alert",
+          "estende": [
+            "HTMLAttributes<HTMLDivElement>"
+          ],
+          "props": [
+            {
+              "nome": "tone",
+              "categoria": "prop",
+              "tipo": "'attention' | 'critical' | 'positive' | 'info'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "AlertTitleProps",
+          "componente": "AlertTitle",
+          "estende": [
+            "HTMLAttributes<HTMLElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "AlertDescriptionProps",
+          "componente": "AlertDescription",
+          "estende": [
+            "HTMLAttributes<HTMLParagraphElement>"
+          ],
+          "props": [
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "DatePicker",
+      "arquivoDeTipos": "primitives/DatePicker/DatePicker.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "DatePickerProps",
+          "componente": "DatePicker",
+          "estende": [],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onChange",
+              "categoria": "evento",
+              "tipo": "(value: string) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "placeholder",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "fromYear",
+              "categoria": "prop",
+              "tipo": "number",
+              "obrigatoria": false
+            },
+            {
+              "nome": "toYear",
+              "categoria": "prop",
+              "tipo": "number",
+              "obrigatoria": false
+            },
+            {
+              "nome": "id",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "name",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Checkbox",
+      "arquivoDeTipos": "primitives/Checkbox/Checkbox.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "CheckboxProps",
+          "componente": "Checkbox",
+          "estende": [
+            "Omit<InputHTMLAttributes<HTMLInputElement>",
+            "'type' | 'checked' | 'onChange' | 'className'>"
+          ],
+          "props": [
+            {
+              "nome": "checked",
+              "categoria": "prop",
+              "tipo": "boolean | 'indeterminate'",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onCheckedChange",
+              "categoria": "evento",
+              "tipo": "(checked: boolean) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "id",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "name",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Radio",
+      "arquivoDeTipos": "primitives/Radio/Radio.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "RadioGroupProps",
+          "componente": "RadioGroup",
+          "estende": [],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onValueChange",
+              "categoria": "evento",
+              "tipo": "(value: string) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "name",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "aria-label",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "aria-labelledby",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "children",
+              "categoria": "slot",
+              "tipo": "ReactNode",
+              "obrigatoria": true
+            }
+          ]
+        },
+        {
+          "interface": "RadioGroupItemProps",
+          "componente": "RadioGroupItem",
+          "estende": [
+            "Omit<InputHTMLAttributes<HTMLInputElement>",
+            "'type' | 'checked' | 'onChange' | 'value' | 'className'>"
+          ],
+          "props": [
+            {
+              "nome": "value",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": true
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "id",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "familia": "Switch",
+      "arquivoDeTipos": "primitives/Switch/Switch.types.d.ts",
+      "unions": {},
+      "componentes": [
+        {
+          "interface": "SwitchProps",
+          "componente": "Switch",
+          "estende": [
+            "Omit<InputHTMLAttributes<HTMLInputElement>",
+            "'type' | 'checked' | 'onChange' | 'className'>"
+          ],
+          "props": [
+            {
+              "nome": "checked",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "onCheckedChange",
+              "categoria": "evento",
+              "tipo": "(checked: boolean) => void",
+              "obrigatoria": false
+            },
+            {
+              "nome": "disabled",
+              "categoria": "prop",
+              "tipo": "boolean",
+              "obrigatoria": false
+            },
+            {
+              "nome": "id",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "name",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            },
+            {
+              "nome": "className",
+              "categoria": "prop",
+              "tipo": "string",
+              "obrigatoria": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

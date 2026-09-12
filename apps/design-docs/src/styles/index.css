@@ -1,0 +1,37 @@
+/**
+ * index.css — Folha da aplicação de documentação
+ * ============================================================================
+ * Importa a fundação de tokens DIRETO da biblioteca. A doc app não tem tema
+ * próprio: ela mostra o tema real. Se algum valor aqui divergisse do que o
+ * ERP carrega, a documentação estaria mentindo.
+ *
+ * Nada do `index.css` do ERP é reaproveitado — aquele arquivo carrega o tema
+ * legado (shadcn/HSL), o Tema Global 2.0 e a personalização em runtime, que
+ * não pertencem a esta aplicação.
+ */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+@import '../../../web/src/design-system/tokens/tokens.css';
+@import '../../../web/src/design-system/tokens/components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-text-body-size);
+    line-height: var(--ds-text-body-lh);
+    color: var(--ds-text-color-secondary);
+    background-color: var(--ds-color-neutral-50);
+    -webkit-font-smoothing: antialiased;
+  }
+}

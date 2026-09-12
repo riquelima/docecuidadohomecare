@@ -1,0 +1,150 @@
+WEBVTT
+
+NOTE Academia Salutis Care OS — legendas geradas da linha do tempo da captura.
+
+1
+00:00:05.367 --> 00:00:10.971
+Esta é a tela de Profissionais. Antes de
+cadastrar, olhe as colunas: nome,
+
+2
+00:00:10.971 --> 00:00:16.500
+profissão, valor do plantão, status. A
+lista está dizendo o que o sistema
+
+3
+00:00:16.500 --> 00:00:22.863
+considera essencial sobre uma profissional
+— e repare que valor do plantão está ali,
+
+4
+00:00:22.863 --> 00:00:28.997
+ao lado do nome, e não escondido numa aba
+financeira. Guarde isso, porque daqui a
+
+5
+00:00:28.997 --> 00:00:30.967
+pouco vai fazer diferença.
+
+6
+00:00:30.967 --> 00:00:37.263
+O formulário é longo: vinte e dois campos,
+entre dados pessoais, endereço, informação
+
+7
+00:00:37.263 --> 00:00:43.189
+profissional e remuneração. Mas só cinco
+são obrigatórios, e o detalhe que causa
+
+8
+00:00:43.189 --> 00:00:48.893
+retrabalho é que eles não estão juntos.
+Estão espalhados pelo formulário, e o
+
+9
+00:00:48.893 --> 00:00:50.967
+último deles fica lá no fim.
+
+10
+00:00:50.967 --> 00:00:57.467
+Vamos aos cinco. Nome completo. Profissão,
+que vem de uma lista fechada e não é campo
+
+11
+00:00:57.467 --> 00:01:03.840
+livre — técnica de enfermagem, cuidadora,
+enfermeira, e assim por diante. Tipo de
+
+12
+00:01:03.840 --> 00:01:09.821
+contrato, que separa CLT de autônoma e
+muda como essa pessoa vai ser paga. E
+
+13
+00:01:09.821 --> 00:01:14.778
+status, que começa como ativo. Quatro
+deles estão aqui em cima.
+
+14
+00:01:14.967 --> 00:01:20.195
+E agora um campo que merece atenção
+justamente por não ter asterisco:
+
+15
+00:01:20.195 --> 00:01:26.407
+Classificação na Escala. É ele que diz se
+a pessoa é diurna, noturna, folguista ou
+
+16
+00:01:26.407 --> 00:01:32.620
+plantonista. O sistema deixa você salvar
+sem preencher — mas quem faz a escala não
+
+17
+00:01:32.620 --> 00:01:38.606
+vai encontrar essa profissional para
+alocar. Ou seja: o cadastro fica salvo e a
+
+18
+00:01:38.606 --> 00:01:42.167
+operação não enxerga a pessoa. Preencha
+sempre.
+
+19
+00:01:42.200 --> 00:01:48.239
+E aqui está o quinto, o que causa mais
+retrabalho nesta tela: Valor Plantão.
+
+20
+00:01:48.239 --> 00:01:54.739
+Repare no asterisco. Ele parece assunto do
+financeiro, está no fim do formulário, e
+
+21
+00:01:54.739 --> 00:02:00.698
+sem ele o cadastro simplesmente não
+conclui — o modal não fecha e você fica
+
+22
+00:02:00.698 --> 00:02:07.198
+olhando para vinte campos preenchidos sem
+entender o que faltou. Preencha o valor do
+
+23
+00:02:07.198 --> 00:02:10.297
+plantão junto com o nome, e não no fim.
+
+24
+00:02:10.567 --> 00:02:17.067
+Com os cinco preenchidos, é só cadastrar.
+E o sinal de que deu certo é o modal
+
+25
+00:02:17.067 --> 00:02:23.567
+fechar: enquanto ele continuar aberto,
+alguma coisa obrigatória ficou para trás.
+
+26
+00:02:23.800 --> 00:02:30.300
+E lá está ela, com profissão, valor de
+plantão e status. Um último aviso, que é o
+
+27
+00:02:30.300 --> 00:02:36.800
+assunto da próxima aula: cadastrada não
+quer dizer pagável. O valor do plantão que
+
+28
+00:02:36.800 --> 00:02:43.105
+você acabou de informar é a referência,
+mas a regra de pagamento — o ciclo, a
+
+29
+00:02:43.105 --> 00:02:48.919
+data, o centro de custo — vive numa
+configuração à parte. Sem ela, essa
+
+30
+00:02:48.919 --> 00:02:52.686
+profissional trabalha e não entra na
+apuração.

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 480 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Divisor institucional — especime de referência">
+  <!-- Doce Cuidado / Salutis Care OS — DDS v1.1 (ADR-012)
+       Especime do componente Divider (variante 'padrao'), extraído do filete
+       divisório observado no Golden Layout (Ata de Reunião v3.0): linha em
+       color.border.default (#D7DCE3) com acento central em color.brand.secondary
+       (#A98547) — mesmo losango sólido usado no selo de seção, aplicado aqui em
+       escala reduzida para manter uma única gramática geométrica na biblioteca.
+       Criação original — não reproduz nenhum asset de terceiros.
+       Uso exclusivo: ilustração de documentação. A renderização real do Divider
+       é 100% CSS/tokens (dds/component-library/index.js), sem imagem embutida. -->
+  <line x1="0" y1="12" x2="220" y2="12" stroke="#D7DCE3" stroke-width="1.5"/>
+  <rect x="232" y="4" width="16" height="16" fill="#A98547" transform="rotate(45 240 12)"/>
+  <line x1="260" y1="12" x2="480" y2="12" stroke="#D7DCE3" stroke-width="1.5"/>
+</svg>

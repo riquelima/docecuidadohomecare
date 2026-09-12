@@ -1,0 +1,57 @@
+<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Salutis Care OS — Logo oficial
+    Símbolo S: dois arcos com linecap arredondado formando S médico
+      • Arco superior (Ↄ, abre à direita): navy  #1B3C6F
+      • Arco inferior (C, abre à esquerda): teal  #48B0AB
+      • Cruz (+) no centro visual: teal
+    Construção dos arcos:
+      • Superior: centro círculo (174, 110) r=52 — de (226,65) a (226,155) antihorário 240°
+      • Inferior: centro círculo (226, 190) r=52 — de (174,145) a (174,235) horário 240°
+  -->
+
+  <!-- Arco superior — Ↄ abre à direita, navy -->
+  <path d="M 226,65 A 52,52 0 1,0 226,155"
+        fill="none"
+        stroke="#1B3C6F"
+        stroke-width="13"
+        stroke-linecap="round"/>
+
+  <!-- Arco inferior — C abre à esquerda, teal -->
+  <path d="M 174,145 A 52,52 0 1,1 174,235"
+        fill="none"
+        stroke="#48B0AB"
+        stroke-width="13"
+        stroke-linecap="round"/>
+
+  <!-- Cruz médica no centro visual (200, 150) -->
+  <line x1="187" y1="150" x2="213" y2="150"
+        stroke="#48B0AB" stroke-width="6" stroke-linecap="round"/>
+  <line x1="200" y1="137" x2="200" y2="163"
+        stroke="#48B0AB" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Salutis Care OS -->
+  <text x="200" y="293"
+        text-anchor="middle"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="37"
+        font-weight="600"
+        fill="#2D6A6C">Salutis Care OS</text>
+
+  <!-- INTELIGÊNCIA EM CUIDAR -->
+  <text x="200" y="323"
+        text-anchor="middle"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="11"
+        letter-spacing="3.5"
+        font-weight="400"
+        fill="#7AACAD">INTELIGÊNCIA EM CUIDAR</text>
+
+  <!-- powered by ISA -->
+  <text x="200" y="356"
+        text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="15"
+        font-style="italic"
+        fill="#BBBBBB">powered by ISA</text>
+</svg>

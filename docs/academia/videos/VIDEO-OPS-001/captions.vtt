@@ -1,0 +1,139 @@
+WEBVTT
+
+NOTE Academia Salutis Care OS — legendas geradas da linha do tempo da captura.
+
+1
+00:00:05.367 --> 00:00:11.867
+Todo o cuidado começa aqui. A tela de
+Pacientes fica no grupo Assistência, no
+
+2
+00:00:11.867 --> 00:00:18.367
+menu lateral. É dela que saem a escala, o
+plano assistencial e, no fim do mês, o
+
+3
+00:00:18.367 --> 00:00:19.967
+faturamento.
+
+4
+00:00:20.167 --> 00:00:26.600
+Antes de cadastrar, leia. Os três cartões
+do topo resumem a base inteira: quantos
+
+5
+00:00:26.600 --> 00:00:32.717
+pacientes estão ativos, quantos estão
+inativos e qual o valor médio diário. A
+
+6
+00:00:32.717 --> 00:00:37.800
+lista abaixo traz nome, valor de contrato
+e situação de cada um.
+
+7
+00:00:37.800 --> 00:00:44.300
+Aqui está a armadilha desta tela, e vale a
+pena vê-la acontecer. O botão em destaque
+
+8
+00:00:44.300 --> 00:00:50.800
+se chama Novo Paciente. Mas o que ele abre
+é um Estudo Comercial — repare no título
+
+9
+00:00:50.800 --> 00:00:57.300
+do modal e no botão de confirmação. Esse é
+o caminho de quem está vendendo um
+
+10
+00:00:57.300 --> 00:01:03.414
+contrato, não o de quem está cadastrando
+alguém que já vai ser atendido.
+
+11
+00:01:04.633 --> 00:01:11.133
+O caminho certo é o outro botão: Cadastrar
+Paciente Existente. E veja o que acontece
+
+12
+00:01:11.133 --> 00:01:17.500
+— o modal que abre se chama, este sim,
+Novo Paciente. Os nomes estão trocados em
+
+13
+00:01:17.500 --> 00:01:23.788
+relação ao que a gente espera, e é por
+isso que vale memorizar: para cadastrar,
+
+14
+00:01:23.788 --> 00:01:26.414
+use Cadastrar Paciente Existente.
+
+15
+00:01:26.600 --> 00:01:33.100
+Repare no asterisco: o único campo que o
+sistema exige é o Nome Completo. Todo o
+
+16
+00:01:33.100 --> 00:01:39.600
+resto ele deixa passar. Isso não quer
+dizer que o resto seja opcional na prática
+
+17
+00:01:39.600 --> 00:01:46.100
+— o diagnóstico orienta a equipe em campo,
+e o telefone é por onde a coordenação
+
+18
+00:01:46.100 --> 00:01:52.600
+resolve um problema às três da manhã. O
+sistema não vai cobrar; a operação vai.
+
+19
+00:01:53.400 --> 00:01:59.900
+Esta aba é a que liga o cadastro à
+operação. O tipo de atendimento definido
+
+20
+00:01:59.900 --> 00:02:06.400
+aqui é o que o motor de escalas vai usar
+para gerar os plantões do mês. Doze por
+
+21
+00:02:06.400 --> 00:02:12.900
+trinta e seis diurno gera uma escala;
+vinte e quatro horas gera outra, com o
+
+22
+00:02:12.900 --> 00:02:19.400
+dobro de turnos. Errar aqui não aparece
+agora — aparece na escala do mês inteiro.
+
+23
+00:02:20.633 --> 00:02:27.133
+Com os dados essenciais preenchidos, é só
+salvar. O sistema confirma e devolve para
+
+24
+00:02:27.133 --> 00:02:28.733
+a lista.
+
+25
+00:02:30.800 --> 00:02:37.270
+E aqui está a parte que muita gente pula:
+conferir. O paciente aparece na lista e o
+
+26
+00:02:37.270 --> 00:02:43.663
+contador de Pacientes Ativos subiu. Se as
+duas coisas aconteceram, o cadastro está
+
+27
+00:02:43.663 --> 00:02:49.665
+de pé. A partir daqui esse paciente pode
+receber plano assistencial, escala e
+
+28
+00:02:49.665 --> 00:02:50.367
+contrato.

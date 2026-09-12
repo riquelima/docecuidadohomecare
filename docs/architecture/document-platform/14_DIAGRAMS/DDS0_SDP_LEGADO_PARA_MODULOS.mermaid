@@ -1,0 +1,77 @@
+%% DDS-0 (2026-07-14) — SDP congelada + mapeamento do legado para os módulos de destino
+%% Fonte: DDS0_MATRIZ_DE_IMPACTO.md. Arquitetura conforme 00_INDEX.md (sem novos módulos).
+flowchart TB
+    subgraph SDP["SDP — Salutis Document Platform (arquitetura congelada)"]
+        subgraph DDS["DDS (aparência)"]
+            TOK["Design Tokens"]
+            ML["Master Layout"]
+            CL["Component Library"]
+            BL["Brand Layer / CompanyTheme"]
+        end
+        subgraph ENG["Document Engine (inteligência)"]
+            API["Document API"]
+            PH["Placeholder Engine"]
+            VAL["Validation"]
+            FMT["Formatting"]
+            RND["Render Engine"]
+        end
+        REG["Template Registry"]
+        EXP["Export Engine"]
+        PRT["Print Engine"]
+        STU["Document Studio (mero consumidor)"]
+    end
+
+    subgraph LEGADO_MIGRAR["Legado → MIGRAR"]
+        L1["documentEngine/index.js + logger/errorCodes/validator/explainer<br/>documentContextBuilder.js · documentEngineService.js (fachada)<br/>contratoDocumentoService.js"]
+        L2["placeholderResolver.js · placeholderCatalogService.js"]
+        L3["templatesService.js · collections templates (56) + template_versoes"]
+        L4["componentesDocumentaisService.js · componentes_documentais(+versoes)"]
+        L5["documentExportService.js (PDF html2canvas · .doc Word-HTML)"]
+        L6["DocumentoViewer.handleImprimir (pipeline nativo paginado, mig 111)"]
+        L7["GestaoDocumentosPage · BibliotecaComponentesPage · TemplateFormModal<br/>RichTextEditor (TipTap) · DocumentoViewer (viewer) · GerarDocumento/ContratoModal<br/>ContratoDocumentoEditorModal · PainelBibliotecaComponentes<br/>hooks useTemplates/useDocGerados/usePlaceholderCatalog/useContratoDocumentos<br/>documentPreviewSample.js"]
+    end
+
+    subgraph LEGADO_REMOVER["Legado → REMOVER (substituição integral ou consumo-zero)"]
+        R1["layouts_documento (pbc_doc_layouts):<br/>css_custom Theme v2 (mig 085) + appends V3.x (111/114/115/116/117/118)<br/>cabecalho + rodape (empresa hardcoded)"]
+        R2["layoutRepository · layoutService · layoutValidator · constants<br/>layoutsDocumentoService"]
+        R3["documentEngine.js (shim compat)"]
+        R4["schemaInspector.js (consumo-zero — artefato morto)"]
+    end
+
+    subgraph MANTER["Fora da SDP → MANTER (passam a consumir a Document API)"]
+        M1["documentos_gerados · doc_historico · contratos_documento(+versoes)"]
+        M2["workflowExecutor · ContratoViewModal · PropostaViewModal<br/>ContratoDocumentosSection"]
+        M3["DMS: documentos_arquivos · documento_vinculos · categorias_documento<br/>documentosService · AnexoViewer/DocumentosPage"]
+        M4["organization_settings (fonte de dados do Brand Layer)"]
+        M5["Relatórios: RelatorioPDF/Print/Preview (Melhorias Futuras v1.1+)"]
+    end
+
+    L1 --> API
+    L2 --> PH
+    L3 --> REG
+    L4 --> CL
+    L5 --> EXP
+    L6 --> PRT
+    L7 --> STU
+
+    R1 -. "substituído por" .-> TOK
+    R1 -. "substituído por" .-> ML
+    R1 -. "substituído por" .-> BL
+    R2 -. "substituído por contratos executáveis (DDS-0.5)" .-> VAL
+    R3 -. "substituído pela fachada única" .-> API
+    R4 -. "sem substituto (morto)" .-x SDP
+
+    M2 --> API
+    M1 --> API
+    M4 --> BL
+
+    %% DDS-0.7A (achado AR-10): removida a aresta direta STU --> REG — o Studio acessa o
+    %% Registry exclusivamente pela fachada da Document API (SC-ARQ-02 · CT-04 · 09 §5).
+    STU --> API
+    API --> REG
+    API --> PH
+    API --> VAL
+    API --> RND
+    RND --> DDS
+    API --> EXP
+    API --> PRT
