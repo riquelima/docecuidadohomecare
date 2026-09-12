@@ -119,6 +119,49 @@ trocar de ambiente de verdade, encerre a bandeja antiga junto:
 powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*SalutisTray.ps1*' } | Select-Object ProcessId, CommandLine"
 ```
 
+## `xlsx` não vem do npm
+
+`apps/web/package.json` aponta `xlsx` para um **tarball do CDN do SheetJS**,
+não para o registry:
+
+```
+https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
+```
+
+Não é preferência. O pacote no npm parou em **0.18.5**, e essa versão carrega
+duas falhas altas que o produto alcança pelo único ponto onde ele lê planilha
+de terceiro (`ImportacaoModal`, `XLSX.read` sobre o arquivo que o operador
+escolhe): poluição de protótipo, corrigida em 0.19.3, e ReDoS, corrigida em
+0.20.2. As duas correções existem só no CDN. `npm audit fix` não resolve —
+ele informa `fixAvailable: false`, porque do ponto de vista do registry não há
+para onde subir.
+
+O que isso custa, dito de frente:
+
+- **`npm ci` precisa alcançar `cdn.sheetjs.com`.** Sem rede para esse host, a
+  instalação falha. Verificado: com rede, `npm ci` fecha em 20 s e traz
+  `xlsx@0.20.3`.
+- **O pacote sai da proveniência do npm.** Em troca, o `package-lock.json`
+  guarda `integrity: sha512-…` do tarball — depois da primeira instalação, um
+  arquivo trocado no CDN é recusado pelo próprio npm.
+
+A alternativa seria trocar a biblioteca, o que mexeria em sete arquivos de
+exportação que hoje funcionam. Para o ganho de segurança, é a correção maior,
+não a menor.
+
+## O que o `npm audit` ainda aponta, e por quê
+
+Quatro pacotes, seis advisories, **nenhum alcançável pela aplicação em
+execução**: `brace-expansion`, `js-yaml`, `nanoid` e `postcss`. Todos entram
+por ferramenta de build e todos são negação de serviço por entrada
+controlada — uma máquina de build processando a própria árvore do projeto não
+tem atacante no caminho.
+
+Vale registrar o que **saiu** da lista, porque foi trabalho com risco real:
+`@tiptap` (a família inteira movida junto, de 3.28.0 para 3.30.6 — mover só
+parte dela quebra os peers, e foi o que o `npm audit fix` tentou fazer),
+`xlsx`, `dompurify` e `react-router`.
+
 ## O que o portão verifica antes de publicar
 
 ```bash
