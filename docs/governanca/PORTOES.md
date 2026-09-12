@@ -9,13 +9,25 @@ pule algum deles.
 | nível | comando | o que roda | quando |
 |---|---|---|---|
 | rápido | `npm run verificar` | segredo na árvore, segredo dentro de arquivo compactado | `pre-commit` |
-| completo | `npm run validar` | o rápido + lint e build de `apps/web`/`apps/site` e de `apps/design-docs` | `pre-push` e CI |
+| completo | `npm run validar` | o rápido + a suíte automatizada + lint e build de `apps/web`/`apps/site` e de `apps/design-docs` | `pre-push` e CI |
 
 O nível rápido não é um recorte arbitrário do completo: ele contém exatamente o
 que detecta **dano irreversível por publicação**. Um lint quebrado se conserta no
 commit seguinte; uma credencial publicada, não. O alvo de tempo dele é de poucos
 segundos — se passar de ~10s, corte escopo, porque hook lento é hook contornado
 com `--no-verify`.
+
+## Onde a suíte entra
+
+O passo `testes` (`npm test`) roda **antes** de lint e build: é o mais barato
+dos três e o único que fala do comportamento do sistema, não da forma dele.
+Fica só no nível completo — os testes de integração precisam do PocketBase de
+pé, e um `pre-commit` que exige serviço no ar é um `pre-commit` que vira
+`--no-verify`.
+
+Com o PocketBase fora do ar esses testes são pulados, cada linha dizendo por
+quê. O portão continua verde, e é honesto: o que não pôde ser verificado
+aparece como pulado, não como aprovado. Ver [TESTES.md](TESTES.md).
 
 ## Instalação dos hooks
 
@@ -44,8 +56,20 @@ conferência falhar em silêncio.
 lista de valores conhecidos:
 
 - chamada posicional de `authWithPassword`;
-- atribuição direta a um nome sensível;
-- padrão de falha-aberta.
+- atribuição direta a um nome sensível, entre aspas;
+- padrão de falha-aberta;
+- **linha `NOME=valor` sem aspas** — a forma de um arquivo `.env`.
+
+A quarta forma não estava lá no começo, e a ausência dela custou caro: as três
+primeiras exigem o valor **entre aspas**, e uma linha dotenv não tem aspas. A
+defesa contra `.env` real versionado dependia então só do NOME do arquivo, em
+`ehDotenvReal`. Verificado ao vivo: uma cópia de `apps/pocketbase/.env` chamada
+`teste-vazamento.txt` passou pelo `pre-commit` e o commit entrou, com a chave de
+criptografia dentro. Duas camadas, um mesmo ponto cego.
+
+Nessa forma `_KEY` conta como nome sensível, e um valor de classe única com 24+
+caracteres também vale — `PB_ENCRYPTION_KEY` tem 32 dígitos e nada mais, e pela
+regra geral (três classes de caractere) um número longo não é credencial.
 
 Ele reconhece como legítimos os nomes de variável de ambiente, `$(...)`,
 `${...}`, `process.env`, prefixos de placeholder e tokens de design. O valor
@@ -70,3 +94,9 @@ qualquer varredura que só olhe nomes de caminho.
 `npm install`: instalação reprodutível, obediente ao lockfile, e que falha se o
 lockfile estiver dessincronizado — que é exatamente o sinal que se quer no
 portão.
+
+Na CI o PocketBase não está de pé, então os testes de integração aparecem como
+**pulados** — e dizem por quê, linha a linha. Os testes estruturais rodam
+sempre. Quem quiser a suíte inteira em CI precisa subir o PocketBase no job
+antes de `npm run validar`; enquanto isso não existir, a camada de integração é
+verificada na máquina, onde o ambiente está no ar.
