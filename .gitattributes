@@ -1,2 +1,16 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# O site institucional é publicado como arquivo estático, e o selo de cache
+# (apps/site/tools/selar-assets.mjs) deriva a URL do sha256 dos BYTES do
+# arquivo. Com `text=auto`, o mesmo conteúdo chega ao disco com CRLF no Windows
+# e LF no Linux — dois hashes para o mesmo CSS. O efeito prático é que o build
+# passa a reescrever o `index.html` versionado a cada clone novo, e o selo
+# deixa de ser reproduzível.
+#
+# Fixar LF aqui faz os bytes do working tree serem os mesmos do blob em
+# qualquer máquina. É o único lugar do repositório onde o byte exato de um
+# arquivo de texto é observável pelo produto.
+apps/site/index.html     text eol=lf
+apps/site/assets/*.css   text eol=lf
+apps/site/assets/*.js    text eol=lf

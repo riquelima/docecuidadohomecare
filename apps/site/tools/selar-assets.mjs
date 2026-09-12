@@ -46,8 +46,24 @@ const HTML = path.join(RAIZ_SITE, 'index.html');
 /** Ativos com comportamento: uma versão velha destes quebra a página. */
 export const SELADOS = ['assets/site.css', 'assets/site.js'];
 
-/** 8 hex do sha256 — colisão irrelevante para dois arquivos de um site. */
-export const selo = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 8);
+/**
+ * 8 hex do sha256 — colisão irrelevante para dois arquivos de um site.
+ *
+ * O hash é do CONTEÚDO, não dos bytes crus: `\r\n` vira `\n` antes de medir.
+ * Sem isso o mesmo CSS produz selos diferentes conforme o checkout tenha
+ * chegado com CRLF (Windows) ou LF (Linux), e um clone novo passa a reescrever
+ * o `index.html` versionado só por ter nascido em outro sistema operacional.
+ * O `.gitattributes` já fixa LF nestes arquivos; esta normalização é a segunda
+ * barreira, para o caso de o arquivo chegar por fora do git.
+ *
+ * Cache-busting não exige que o hash descreva o byte servido — exige que ele
+ * MUDE quando o conteúdo muda. Normalizar preserva exatamente essa propriedade.
+ */
+export const selo = (bytes) =>
+	createHash('sha256')
+		.update(bytes.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
+		.digest('hex')
+		.slice(0, 8);
 
 const html = readFileSync(HTML, 'utf8');
 let saida = html;
