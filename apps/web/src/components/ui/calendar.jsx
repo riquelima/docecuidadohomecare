@@ -96,8 +96,11 @@ function Calendar({
           "text-muted-foreground select-none text-[0.8rem]",
           defaultClassNames.week_number
         ),
-        // Sem o `[&:first-child...]:rounded-l-md` / `[&:last-child...]:rounded-r-md`
-        // do template original: essas regras só fazem sentido em seleção de
+        // Sem as variantes de canto arredondado que o template original aplica ao
+        // primeiro e ao último dia da linha. (Os nomes dessas classes não são
+        // escritos aqui de propósito: o scanner do Tailwind varre comentários, e
+        // citá-las geraria CSS morto — duas regras que nada casa, e dois avisos do
+        // minificador a cada build.) Elas só fazem sentido em seleção de
         // intervalo (mode="range"), onde o primeiro/último dia de uma linha
         // que "corta" o range visualmente não deve ter o canto externo
         // arredondado. Em mode="single" (único uso deste Calendar hoje, via
