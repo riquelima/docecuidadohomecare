@@ -1,0 +1,16 @@
+#!/bin/sh
+#
+# pre-push — PORTÃO COMPLETO.
+#
+# O `pre-commit` protege contra o que não tem volta (segredo publicado). Este
+# aqui protege contra o que chega no remoto quebrado: lint e build das duas
+# frentes, mais os dois portões de segurança de novo.
+#
+# Custa mais de um minuto, e é de propósito: push é menos frequente que commit,
+# e é o ponto em que o erro deixa de ser local.
+#
+# Instalação: `npm run hooks:instalar` (define core.hooksPath).
+
+set -e
+
+exec node tools/portao/validar.mjs --completo
