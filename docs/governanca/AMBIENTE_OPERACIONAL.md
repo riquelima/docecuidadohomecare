@@ -34,7 +34,7 @@ Nenhum `.env` real é versionado. Copie de `.env.example` e preencha.
 | arquivo | o que define |
 |---|---|
 | `.env` (raiz) | `PB_URL`, `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD` — usados por `scripts/pb.mjs` |
-| `apps/pocketbase/.env` | `PB_ENCRYPTION_KEY`, `PB_SUPERUSER_*`, `PB_APP_ADMIN_PASSWORD`, `TURNSTILE_SECRET_KEY`, as seis `AGENT_*_TECH_PASSWORD` |
+| `apps/pocketbase/.env` | `PB_ENCRYPTION_KEY`, `TURNSTILE_SECRET_KEY`, as seis `AGENT_*_TECH_PASSWORD`, e a configuração de e-mail/template (`BUILDER_MAILER_*`, `TEMPLATE_*`) |
 | `apps/web/.env` | `VITE_POCKETBASE_URL`, `VITE_CAPTCHA_PROVIDER`, `VITE_TURNSTILE_SITE_KEY` |
 | `apps/agent-runtime/.env` | configuração do runtime dos agentes |
 | `apps/pocketbase-homolog/.env` | chave da instância de homologação |
@@ -42,7 +42,9 @@ Nenhum `.env` real é versionado. Copie de `.env.example` e preencha.
 Três guardas são **fail-closed** de propósito, e a ausência de variável
 interrompe a operação em vez de gerar um valor padrão:
 
-- o superusuário do PocketBase não nasce sem `PB_SUPERUSER_EMAIL`/`PB_SUPERUSER_PASSWORD`;
+- o superusuário do PocketBase não nasce sem `PB_SUPERUSER_EMAIL`/`PB_SUPERUSER_PASSWORD`
+  (exigidas só no **primeiro** boot, com `pb_data` vazio — num banco que já existe
+  elas são dispensáveis, e por isso não estão no `.env` deste ambiente);
 - as contas técnicas de agente não nascem sem `AGENT_*_TECH_PASSWORD`;
 - `/api/captcha/validate` recusa toda validação sem `TURNSTILE_SECRET_KEY`.
 
@@ -67,10 +69,54 @@ O Launcher resolve a raiz do projeto por `SALUTIS_ROOT`, depois por
 máquina com mais de um checkout do Salutis, **defina `SALUTIS_ROOT`** — sem isso
 ele opera o checkout de onde foi lançado, que pode não ser o oficial.
 
+## Entrar no sistema
+
+`VITE_CAPTCHA_PROVIDER` decide o desafio de segurança da tela de login:
+
+| valor | efeito |
+|---|---|
+| `turnstile` | Cloudflare Turnstile real. O botão **Entrar** só habilita depois que o widget resolve. |
+| `dummy` | Sem desafio: aprova sozinho em 300 ms e o front **não** chama `/api/captcha/validate`. Desenvolvimento e teste. |
+
+**Neste ambiente, com `turnstile`, não se entra pela interface.** O script da
+Cloudflare carrega (`window.turnstile` existe), mas o widget não monta: o
+hostname local não está autorizado no painel do widget — erro 110200. Sem
+widget não há token, e o botão fica desabilitado. Verificado em
+`127.0.0.1:3001` e em `localhost:3001`; a forma do endereço não muda nada.
+
+Duas saídas, e são de natureza diferente:
+
+1. **Autorizar o hostname** — Cloudflare Dashboard > Turnstile > widget >
+   Settings > Hostnames: acrescentar `localhost` e `127.0.0.1`. É a correção
+   real, e mantém o desafio de pé.
+2. **`VITE_CAPTCHA_PROVIDER=dummy`** — destrava o login local na hora, ao
+   preço de não haver desafio nenhum. Aceitável numa máquina de trabalho com
+   dados sintéticos; nunca em produção.
+
+O lado servidor é independente disso e **falha fechado**: sem
+`TURNSTILE_SECRET_KEY`, `/api/captcha/validate` recusa toda validação. Com o
+provedor `dummy` esse endpoint nem chega a ser chamado.
+
 ## Portas ocupadas
 
 `npm run salutis:diagnose` reporta conflito. Duas instâncias do PocketBase não
 sobem na mesma porta: a segunda falha no bind, não sobrescreve a primeira.
+
+## A bandeja não cai com o `stop`
+
+`npm run salutis:stop` encerra os serviços supervisionados — PocketBase, web,
+ISA — e **não** encerra `SalutisTray.ps1`, o ícone da bandeja. Ele é um
+processo de apresentação: lê `.salutis-launcher/status.json` e dispara comandos
+da CLI contra a raiz com que foi aberto.
+
+Consequência prática numa máquina com mais de um checkout: uma bandeja aberta
+a partir de um checkout antigo sobrevive ao `stop`, continua na área de
+notificação, e um clique nela levanta **aquele** checkout — não o atual. Para
+trocar de ambiente de verdade, encerre a bandeja antiga junto:
+
+```bash
+powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*SalutisTray.ps1*' } | Select-Object ProcessId, CommandLine"
+```
 
 ## O que o portão verifica antes de publicar
 

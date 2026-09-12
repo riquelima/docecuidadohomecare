@@ -67,6 +67,30 @@ com contagem idêntica, 0 divergentes, 0 ilegíveis** — 8.635 registros. A
 instância restaurada subiu com **0 migrations aplicadas e 0 erros**, o que
 também prova que o código atual lê o banco atual sem precisar convertê-lo.
 
+## O mesmo caminho serviu para mudar o banco de ambiente
+
+Este procedimento não é só para desastre. Foi ele que trouxe o banco para
+este checkout: snapshot nativo na instância antiga, extração no `pb_data`
+daqui, e conferência.
+
+A conferência não precisou ser por contagem. O `data.db` extraído do zip é
+**bit a bit igual** ao da origem — mesmo sha256, `7e38a5ad…` — e o mesmo vale
+para `auxiliary.db` e para os dois arquivos de `storage/`. Contagem prova
+equivalência; hash idêntico prova identidade, que é mais forte e mais barata.
+
+O que o snapshot **não** carrega, e é bom saber antes de precisar:
+
+- `pb_data/backups/` — os snapshots anteriores não entram no snapshot novo
+  (senão cada backup carregaria todos os anteriores). Se eles importam, são
+  um arquivo à parte.
+- os `.env`. A chave de criptografia viaja por fora, sempre.
+
+E carrega tudo o mais que estiver na pasta, inclusive lixo: o `pb_data` de
+origem tinha 14 arquivos `.fuse_hidden*` — restos de um mount FUSE, todos
+idênticos entre si e com a assinatura de índice WAL do SQLite zerada. Entraram
+no zip e foram descartados na extração. Vale olhar a lista de arquivos antes
+de aceitar um restore como fiel.
+
 ## `PB_ENCRYPTION_KEY` é parte do backup
 
 O PocketBase sobe com `--encryptionEnv=PB_ENCRYPTION_KEY` e cifra as
