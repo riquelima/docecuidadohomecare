@@ -644,10 +644,26 @@ export async function executarCli(argv) {
 
       // A deteccao de janela ja aberta (consulta WMI, ~680 ms) roda EM
       // PARALELO com a subida dos servicos: quando eles ficam prontos, a
-      // resposta ja esta disponivel e nao soma ao tempo de abertura.
+      // resposta ja esta disponivel e nao soma ao tempo de abertura. Ela e
+      // aguardada so em `abrirJanela`, que e onde a resposta importa.
       const deteccao = janelaAbertaAsync(registry.app);
-      const jaAberta = await Promise.race([deteccao, espera(120).then(() => undefined)]);
-      if (!jaAberta && !flags.has('sem-iniciar')) {
+      // A garantia dos servicos NAO depende mais de haver janela aberta.
+      //
+      // Antes a condicao era `if (!jaAberta && ...)`, e isso tratava "ja tem
+      // janela" como prova de "os servicos estao no ar". Sao estados
+      // independentes: `salutis stop` derruba os servicos e NAO fecha a
+      // janela (fecha-la e um comando a parte, `app --fechar`). Com uma
+      // janela sobrevivente e o sistema parado, `app` pulava exatamente a
+      // etapa que existe para nunca mostrar uma janela quebrada, e o unico
+      // start restante — o do fim deste bloco — vai por IPC ao supervisor
+      // com `.catch(() => null)`: sem supervisor vivo ele falha calado.
+      // Resultado observado: clicar no icone abria a aplicacao contra um
+      // back-end morto.
+      //
+      // `start` e idempotente (verificado: com tudo no ar devolve os MESMOS
+      // PIDs e exit 0), entao rodar sempre nao reinicia nada nem custa mais
+      // que uma ida ao supervisor quando ja esta tudo de pe.
+      if (!flags.has('sem-iniciar')) {
         // Nunca abrir uma janela quebrada: garante os servicos e espera o
         // frontend passar no health check antes de mostrar qualquer coisa.
         await garantirSupervisor();
