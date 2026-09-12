@@ -78,20 +78,21 @@ ele opera o checkout de onde foi lançado, que pode não ser o oficial.
 | `turnstile` | Cloudflare Turnstile real. O botão **Entrar** só habilita depois que o widget resolve. |
 | `dummy` | Sem desafio: aprova sozinho em 300 ms e o front **não** chama `/api/captcha/validate`. Desenvolvimento e teste. |
 
-**Neste ambiente, com `turnstile`, não se entra pela interface.** O script da
-Cloudflare carrega (`window.turnstile` existe), mas o widget não monta: o
-hostname local não está autorizado no painel do widget — erro 110200. Sem
-widget não há token, e o botão fica desabilitado. Verificado em
-`127.0.0.1:3001` e em `localhost:3001`; a forma do endereço não muda nada.
+O hostname local **está** autorizado no painel do widget: em `127.0.0.1:3001`
+o Turnstile monta e apresenta o desafio interativo ("Confirme que é humano").
+Um humano marca a caixa, o campo `cf-turnstile-response` recebe o token e o
+botão habilita.
 
-Duas saídas, e são de natureza diferente:
+**O widget demora alguns segundos para aparecer.** Medido aqui: aos 6 s a
+caixa ainda não estava na página, aos 11 s estava. Nesse intervalo o sintoma
+é idêntico ao de um domínio não autorizado — `window.turnstile` existe, nenhum
+iframe de desafio, botão desabilitado — e foi exatamente assim que esta seção
+chegou a afirmar, errado, que o login estava bloqueado. Antes de concluir que
+o widget não monta, espere.
 
-1. **Autorizar o hostname** — Cloudflare Dashboard > Turnstile > widget >
-   Settings > Hostnames: acrescentar `localhost` e `127.0.0.1`. É a correção
-   real, e mantém o desafio de pé.
-2. **`VITE_CAPTCHA_PROVIDER=dummy`** — destrava o login local na hora, ao
-   preço de não haver desafio nenhum. Aceitável numa máquina de trabalho com
-   dados sintéticos; nunca em produção.
+Para automação, `VITE_CAPTCHA_PROVIDER=dummy` é a saída própria do projeto:
+aprova sozinho e o front nem chama `/api/captcha/validate`. É o que serve para
+validar os fluxos autenticados sem contornar o desafio real. Nunca em produção.
 
 O lado servidor é independente disso e **falha fechado**: sem
 `TURNSTILE_SECRET_KEY`, `/api/captcha/validate` recusa toda validação. Com o
