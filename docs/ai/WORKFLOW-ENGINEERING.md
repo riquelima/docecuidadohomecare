@@ -89,13 +89,7 @@ duplicar nenhuma garantia de segurança já existente.
 
 ## 6. Garantia central: zero bypass de Policy/Permission/Identity (enunciado seção 5)
 
-Cada step, sem exceção, passa por `agent-os-core::executarAcaoDeAgente` — a MESMA função que
-`isaOrchestration.js` já usa para roteamento independente e que `isaPatientScaleFlow.js` já usa
-para a cadeia hardcoded. Isso é uma garantia ARQUITETURAL, não uma checagem adicional dentro do
-motor: `isaWorkflowEngine.js` não tem (e nunca teve) nenhum caminho de código que chame uma tool
-ou um Service diretamente. Ver prova por teste em `isaWorkflowEngine.test.js` (kill switch, agente
-não registrado, negação de permissão) e em `isaWorkflowExamples.e2e.test.js` (as mesmas negações
-contra os agentes reais ICRM/ICON/IPAD).
+Cada step, sem exceção, passa por `agent-os-core::executarAcaoDeAgente` — a MESMA função que `isaOrchestration.js` já usa para roteamento independente e que `isaPatientScaleFlow.js` já usa para a cadeia hardcoded. Isso é uma garantia ARQUITETURAL, não uma checagem adicional dentro do motor: `isaWorkflowEngine.js` não tem (e nunca teve) nenhum caminho de código que chame uma tool ou um Service diretamente.
 
 ## 7. Fidelidade ao Exemplo B sem lógica especial na engine (enunciado seção 12)
 
@@ -107,10 +101,3 @@ montarArgsItem }` — a contagem de filhos e o argumento de cada um são inteira
 pela definição do workflow (`isaWorkflowExamples.js`), nunca uma contagem fixa nem um agente
 mencionado dentro de `isaWorkflowEngine.js`. Ver `WORKFLOW-MODEL.md` §4 e `WORKFLOW-DEPENDENCIES.md`
 §3.
-
-## 8. Testes e evidência
-
-79 testes novos (ver `MULTIAGENT-WORKFLOW-FOUNDATION.md` §4 para a árvore completa), incluindo os
-dois E2E obrigatórios (`isaWorkflowExamples.e2e.test.js`) contra o código de domínio REAL (ICRM/
-ICON/IPAD/IESC/IOPS), mais a suíte completa pré-existente re-executada sem nenhuma regressão — 804
-testes totais no monorepo (108 `agent-os-core` + 696 `agent-runtime`), contra os 725 da Missão 020.

@@ -10,7 +10,6 @@
 
 | Módulo | Precisou mudar? | Por quê |
 |---|---|---|
-| `isaRouting.js` | **NÃO** | `MAPA_DOMINIO_AGENTE.PATIENTS = 'IPAD'` já existia desde a Missão 011; `registrado` é calculado dinamicamente via `obterAgente('IPAD')` a cada chamada — provado por `isaRoutingPatients.test.js` (antes/depois do registro) |
 | `isaOrchestration.js` | **NÃO** | `invocarAgentes`/`escolherToolDeConsulta`/`executarAcaoDeAgente` já eram genéricos o suficiente para qualquer agente com tool `modo:'read'` registrada e `recebeIdentidade` declarado |
 | `isaCore.js` | **NÃO** | Pipeline INGRESS→...→AUDIT já orquestrava tudo; nenhuma etapa precisou saber que IPAD existe |
 | `isaResponse.js` | **NÃO** | Consolidação já era agnóstica de domínio |
@@ -80,17 +79,4 @@ missão.
 
 ## 5. Multi-domínio
 
-Uma mensagem que menciona `paciente` E `contrato` roteia para
-`PATIENTS`+`CONTRACTS` simultaneamente (`ESTADOS_ROTEAMENTO.MULTI_DOMAIN`,
-Missão 011, inalterado) — IPAD resolve independentemente de ICON; a
-falha/pendência de um nunca bloqueia o outro. Nenhum teste novo desta
-missão exercitou esse caminho especificamente (já coberto estruturalmente
-por `isaOrchestration.test.js`/`iconIsa.e2e.test.js`, reconfirmados sem
-regressão).
-
-## 6. Estado de implementação
-
-Integração simples (ISA→IPAD) e integração de cadeia dependente
-(ISA→IPAD→IESC→IOPS) ambas completas e testadas — 4 testes de roteamento
-(`isaRoutingPatients.test.js`) + 11 testes E2E da cadeia
-(`isaPatientScaleFlow.test.js`).
+Uma mensagem que menciona `paciente` E `contrato` roteia para `PATIENTS`+`CONTRACTS` simultaneamente (`ESTADOS_ROTEAMENTO.MULTI_DOMAIN`, Missão 011, inalterado) — IPAD resolve independentemente de ICON; a falha/pendência de um nunca bloqueia o outro.

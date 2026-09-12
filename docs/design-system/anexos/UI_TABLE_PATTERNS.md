@@ -957,10 +957,6 @@ composto, sem quebrar nada.
  módulos, para não multiplicar a inconsistência.
 3. Extrair `TableToolbar`/`TableFilters`/`TableEmptyState`/`TableSkeleton`
  (item 6) — reduz o "molde" que cada tabela nova precisa copiar.
-4. Cobertura de teste automatizado mínima (Playwright) para pelo menos 2-3
- módulos críticos (Pacientes, Leads) validando: ordenação persiste ao
- trocar de página, filtro reseta página, paginação funciona — hoje zero
- cobertura de UI para tabelas.
 5. Critério de saída: 100% das tabelas CRUD do sistema (as 25 identificadas
  nesta auditoria, exceto as explicitamente fora de escopo) usando a
  infraestrutura oficial, sem exceção parcial.

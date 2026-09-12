@@ -88,8 +88,6 @@ permanecem fora do escopo de implementação, representadas apenas documentalmen
 2. **Checklist de taxonomia** (`AGENT-TAXONOMY.md` §3) — confirmar que o elemento proposto de fato
  satisfaz o critério de `AGENT`/`SUB-AGENT` (estado de decisão + Service subjacente já em código
  real) antes de prosseguir; caso contrário, é TOOL/SKILL/WORKFLOW, não um agente novo.
-3. **Implementação em shadow** (E2) — registro real (`registrarAgente()`), escopo real
- (`<agente>Scope.js`), Tool Registry, auditoria real, zero side effect, suíte de testes.
 4. **Validação real pontual** (E3) — execução real contra ambiente controlado.
 5. **Validação estatística** (E4) — volume real de produção atingindo os limiares de
  `SHADOW-EXIT-CRITERIA.md`.

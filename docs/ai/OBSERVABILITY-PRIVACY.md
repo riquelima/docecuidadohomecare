@@ -27,13 +27,7 @@ aninhamento:
 mensagem, message, texto, text, token, senha, password, apikey, api_key, secret, credential, credencial
 ```
 
-Por que uma segunda camada, se a Camada 1 já deveria garantir que esses campos nunca existem? Defesa
-em profundidade deliberada: se um bug futuro em algum sink de auditoria vier a gravar um desses
-campos por engano (regressão silenciosa), a camada de LEITURA ainda impede que o dado sensível
-chegue a quem consulta o trace — sem depender de uma auditoria manual de todo novo campo de metadata
-adicionado no futuro. Testado explicitamente (`traceQuery.test.js`, cenário "PRIVACY/minimização") —
-o teste injeta deliberadamente um campo proibido no `metadata` de uma linha `agent_audit` do mock e
-confirma que ele nunca aparece no objeto retornado por `obterTraceCompleto`.
+Por que uma segunda camada, se a Camada 1 já deveria garantir que esses campos nunca existem? Defesa em profundidade deliberada: se um bug futuro em algum sink de auditoria vier a gravar um desses campos por engano (regressão silenciosa), a camada de LEITURA ainda impede que o dado sensível chegue a quem consulta o trace — sem depender de uma auditoria manual de todo novo campo de metadata adicionado no futuro.
 
 ## 4. O que NÃO é minimizado (e por quê é seguro não ser)
 

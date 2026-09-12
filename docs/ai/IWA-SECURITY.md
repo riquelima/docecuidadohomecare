@@ -51,10 +51,6 @@ mesma limitação já documentada: janela fixa em memória de um único processo
 
 ## 6. LGPD / exposição de dados
 
-- `channelAudit.js` (estendido nesta missão) nunca grava o texto de nenhuma mensagem WhatsApp —
- testado explicitamente em `whatsapp.e2e.test.js` ("nunca grava o texto da mensagem em nenhuma
- das duas trilhas de auditoria"), usando uma mensagem com conteúdo sensível simulado e verificando
- a ausência da string em ambas as trilhas serializadas (`isaAudit.js` + `channelAudit.js`).
 - Mídia recebida nunca é baixada automaticamente (ver `WHATSAPP-INBOUND.md` §3) — nenhum dado
  binário de paciente/cuidadora é armazenado por este código.
 - `sender` (o `wa_id`/telefone) é o único dado pessoal que atravessa o pipeline sem transformação —

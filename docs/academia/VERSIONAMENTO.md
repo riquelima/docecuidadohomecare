@@ -217,12 +217,6 @@ sem conflito operacional — 12 meses é a **validade do certificado**, 6 meses 
 **recomendação de estudo** —, mas o comentário do código sugere que são a mesma
 coisa. Registrado para que a próxima revisão alinhe o texto, não o valor.
 
-`somarMeses` opera em UTC e devolve `null` para entrada inválida — a verificação de
-tipo antes da coerção existe porque `new Date(null)` **não** é *Invalid Date*: o
-`null` vira `1970-01-01`, e uma data de emissão ausente gerava, em silêncio, um
-certificado **nascido expirado** (achado corrigido em 28/08/2026, coberto em
-`__tests__/certificationEngine.test.js`).
-
 ### 3.4 Como a expiração é determinada
 
 ```js

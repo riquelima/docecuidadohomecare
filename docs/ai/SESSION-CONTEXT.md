@@ -1,7 +1,6 @@
 # SESSION-CONTEXT.md — Mecanismo Mínimo de Sessão (Missão 012)
 
-> Módulo: `apps/agent-runtime/src/isa/channel/channelSession.js`. Testes:
-> `channelSession.test.js` (7 casos). Avaliação de TD-002 exigida pelo enunciado, seção 5.
+> Módulo: `apps/agent-runtime/src/isa/channel/channelSession.js`. Avaliação de TD-002 exigida pelo enunciado, seção 5.
 
 ## 1. O que este módulo É
 
@@ -19,9 +18,7 @@ memória conversacional real (histórico de mensagens, resumo de conversa, conte
 missão violaria tanto essa trava quanto o NÃO FAZER do enunciado ("não criar memória avançada sem
 necessidade"). Por isso, `channelSession.js` deliberadamente:
 
-- **Nunca guarda o conteúdo de nenhuma mensagem** — só `ultimoCorrelationId` e `ultimoDominio`
- (array de domínios da última decisão de roteamento). Testado explicitamente
- (`channelSession.test.js`: "nunca guarda conteúdo de mensagem").
+- **Nunca guarda o conteúdo de nenhuma mensagem** — só `ultimoCorrelationId` e `ultimoDominio` (array de domínios da última decisão de roteamento).
 - **É perdido a cada restart do processo** — nunca é uma fonte de verdade, nunca persiste em
  PocketBase.
 - **Nenhuma etapa da ISA lê ou decide com base nele hoje** — é escrito depois de cada requisição

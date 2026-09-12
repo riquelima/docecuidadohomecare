@@ -1,9 +1,5 @@
 # Convenção Tipográfica da Plataforma
 
-**DS v1.0.0** · Criado em 2026-07-28 · Wave 4.5
-**Decisão:** [ADR-DS-007](../adrs/ADR-DS-007-Convencao-Tipografica.md)
-**Verificado por:** `design-system/__tests__/convencao-tipografica.test.js`
-
 > Esta convenção integra a **Fundação** do Design System. Componente novo nasce
 > obrigado a ela.
 
@@ -123,8 +119,7 @@ revisões.
 
 ## Como isto é verificado
 
-`design-system/__tests__/convencao-tipografica.test.js` varre todo o ERP e
-falha quando um literal em posição conhecida foge da régua. Cobre:
+Cobre:
 
 - `label="…"` de `Field` e `Select`, e conteúdo de `<Label>` → Title Case;
 - `<CardTitle>` e `<DialogTitle>` → Title Case;
@@ -136,9 +131,6 @@ inteiro fique vermelho.
 
 **O que ele não cobre:** texto vindo de variável, de serviço ou do banco. O que
 é estático é verificado estaticamente; o resto é revisão.
-
-`design-system/__tests__/tipografia-rotulos.test.jsx` cuida do outro lado — a
-FORMA — e mantém a lista de quem pode impor caixa alta.
 
 ---
 

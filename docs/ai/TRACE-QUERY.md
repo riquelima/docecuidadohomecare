@@ -41,15 +41,7 @@ malformado (isso vira `PARCIAL`, não exceção).
 
 ## 4. Fail-closed-to-`PARCIAL` (não fail-closed-to-throw) na leitura
 
-`listarComFiltro` (helper interno usado por toda consulta) NUNCA deixa uma exceção de sub-consulta
-propagar para fora de `obterTraceCompleto` — ela é capturada e vira uma entrada em `pendencias`, e o
-`estado` final cai para `PARCIAL`. Esta é uma escolha deliberada, DIFERENTE da disciplina
-fail-closed-throw usada no lado de ESCRITA (Missão 030: `isaAudit.js`/`channelAudit.js`/etc. lançam
-se um campo obrigatório faltar). O motivo: a consulta de observabilidade existe justamente para
-investigar incidentes (§11) — se ela também lançasse exceção diante de dado incompleto, o próprio
-propósito da ferramenta seria anulado no exato momento em que ela é mais necessária (um sistema
-parcialmente quebrado). Verificado por teste (`traceQuery.test.js`, cenário "uma sub-consulta
-falha, resiliência").
+`listarComFiltro` (helper interno usado por toda consulta) NUNCA deixa uma exceção de sub-consulta propagar para fora de `obterTraceCompleto` — ela é capturada e vira uma entrada em `pendencias`, e o `estado` final cai para `PARCIAL`. Esta é uma escolha deliberada, DIFERENTE da disciplina fail-closed-throw usada no lado de ESCRITA (Missão 030: `isaAudit.js`/`channelAudit.js`/etc. lançam se um campo obrigatório faltar). O motivo: a consulta de observabilidade existe justamente para investigar incidentes (§11) — se ela também lançasse exceção diante de dado incompleto, o próprio propósito da ferramenta seria anulado no exato momento em que ela é mais necessária (um sistema parcialmente quebrado).
 
 ## 5. Exemplo de uso (investigação de incidente)
 
@@ -61,16 +53,6 @@ console.log(trace.timeline.map(e => e.estagio)); // ['REQUEST','ISA','WORKFLOW',
 console.log(trace.isa.fasesLogicas.nlu); // { estado, provider, modelo, latenciaMs, tokensEntrada, tokensSaida }
 console.log(trace.workflow.steps); // [{ stepId, agentId, tool, resultado, duracaoMs, possivelmenteParaleloCom }]
 ```
-
-## 6. Testes
-
-`test/traceQuery.test.js` (23 testes, mock em memória — `test/traceQueryHelpers.js::makeMockTracePb`)
-cobre: argumentos inválidos, DIRECT_TOOL feliz, WORKFLOW feliz + paralelismo, `obterTraceDeWorkflow`,
-`NAO_ENCONTRADO`, 3 variações de `PARCIAL`, erro/timeout/negação preservados verbatim, handoff,
-privacidade/minimização, isolamento entre traces, as 4 funções de listagem. `test/traceQueryE2E.test.js`
-(2 testes, enunciado §13 mandatório) roda uma requisição REAL de ponta a ponta através do adapter
-conversacional completo (ISA + ICRM/ICON e ISA + IPAD/IESC/IOPS) e reconstrói o trace a partir dos
-sinks reais — não apenas do mock.
 
 ## 7. Ver também
 

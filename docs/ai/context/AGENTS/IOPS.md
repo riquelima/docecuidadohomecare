@@ -49,9 +49,6 @@ sem alteração nesta missão.
  qualquer I/O — gera `correlationId`/`actorId` e recusa execução se o agente estiver inativo ou a
  ação exceder o nível de autonomia registrado.
 
-Resultado: 20 testes originais + 11 novos testes de fundação (`iopsFoundation.test.js`) = 31/31
-passando, zero regressão, autonomia continua LOW.
-
 ## Correção de escopo (Missão 006 — D-023)
 
 `iopsScope.js` concedia apenas `agent_decisoes_cobertura: ['create']`, mas a checagem de idempotência

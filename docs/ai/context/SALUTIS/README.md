@@ -24,7 +24,6 @@ Regra fechada desde 2026-07-04 (`TASK-ARCH-002`): UI nunca importa Engine direta
 | Segurança — estado real vs. documentado | `DISCOVERY-SALUTIS.md` §8 |
 | Módulos de negócio classificados (EXISTENTE/PARCIAL/AUSENTE) | `DISCOVERY-SALUTIS.md` §10 |
 | Arquitetura TO-BE (BPS-005 etc.) vs. código real | `DISCOVERY-SALUTIS.md` §11 |
-| Dívida técnica com impacto direto em agentes (TD-001, TD-002, cache financeiro) | |
 
 ## Fatos que todo agente de domínio deve herdar sem exceção
 

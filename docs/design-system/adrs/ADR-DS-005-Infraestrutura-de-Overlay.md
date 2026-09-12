@@ -255,8 +255,6 @@ Reordenar `--ds-z-dropdown` de 30 para **55**, entre `--ds-z-modal` (50) e
 drawer(40) < modal(50) < dropdown(55) < toast(60) < tooltip(70)`.
 
 Continuam **oito** paradas — nenhuma foi criada ou removida, só reordenada.
-`tokens.contract.test.js` (a trava de inventário do Cap. 2) foi atualizado
-para a nova sequência de valores, com o motivo registrado no próprio teste.
 
 ### Alternativa descartada: aritmética por profundidade de aninhamento
 

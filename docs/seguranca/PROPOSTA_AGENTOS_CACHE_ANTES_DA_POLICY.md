@@ -124,9 +124,6 @@ vir com, no mínimo:
  `deCache: true` como hoje.
 4. Conforme a decisão §4, o caso HIGH.
 
-Suíte de referência: `apps/agent-os-core/test/salutisAgentAdapter*.test.js`
-(hoje 13 arquivos / 188 testes, todos verdes).
-
 ## 6. Achados vizinhos, do mesmo levantamento
 
 Registrados aqui para não se perderem; nenhum foi alterado.

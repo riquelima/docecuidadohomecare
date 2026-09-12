@@ -13,12 +13,7 @@ suficiente para demonstrar que nenhuma das duas guarda estado que a outra não v
 
 | Categoria | Mecanismo que impede bypass por memória local | Prova automatizada |
 |---|---|---|
-| Idempotência | Índice único em `cache_key` — a atomicidade vem do SQLite, não de nenhum `Map` de nenhum processo | `test/pocketbaseIdempotencyStore.test.js` (corrida simultânea de `set`) + validado contra PocketBase real |
-| Rate limit | Índice único em (`chave`,`janela_inicio`) + modificador nativo `contagem+` | `test/rateLimitStore.test.js` — teste "PROVA CENTRAL": duas instâncias, limite 3, 6 chamadas intercaladas → exatamente `[true,true,true,false,false,false]`, nunca 3 aprovações POR instância |
-| Workflow lifecycle | `workflow_execution.workflow_id` único; `workflow_steps` upsert por (`workflow_id`,`step_id`) | `test/workflowRecoveryIntegration.test.js` — "processo B" reinvoca o workflow de "processo A" pelo mesmo `pb` e vê o estado real (`PARTIAL`) que A deixou |
 | Audit | `agent_audit` é append-only — nenhuma escrita de uma instância pode sobrescrever/perder a de outra | Estrutural (índice nunca exige unicidade em `agent_audit` — cada evento é uma linha nova) |
-| Handoff | `handoff_id` único, upsert | `test/handoffPersistence.test.js` |
-| Approval | `approval_id` único, upsert | `test/approvalPersistence.test.js` (agent-os-core) |
 
 ## Por que "nenhuma duplicação" está garantido
 

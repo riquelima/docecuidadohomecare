@@ -25,9 +25,7 @@ timestamp — mesma forma de registro já usada pela Missão 012, apenas com os 
 
 ## 2. Duplicidade
 
-Cada replay do mesmo wamid gera exatamente 1 registro `DUPLICATA` adicional — nunca reprocessa a
-mensagem nem gera um novo `RECEBIDO`/`PROCESSADO_ISA`. Testado com verificação de contagem exata de
-eventos (`whatsappChannelAdapter.test.js`).
+Cada replay do mesmo wamid gera exatamente 1 registro `DUPLICATA` adicional — nunca reprocessa a mensagem nem gera um novo `RECEBIDO`/`PROCESSADO_ISA`.
 
 ## 3. Falhas e latência
 
@@ -59,7 +57,4 @@ casa as duas trilhas.
 
 ## 6. Estado de implementação
 
-Implementado e testado — 4 eventos novos de auditoria de canal, duplicidade com contagem exata,
-classificação de falha em cada tentativa, correlationId consistente entre as duas trilhas
-(`whatsapp.e2e.test.js`, `whatsappChannelAdapter.test.js`). Latência calculada e cruzamento
-status-de-entrega×envio ficam PENDENTES, sem consumidor/painel definido nesta missão.
+Latência calculada e cruzamento status-de-entrega×envio ficam PENDENTES, sem consumidor/painel definido nesta missão.

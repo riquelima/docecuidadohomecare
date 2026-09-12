@@ -42,7 +42,7 @@ O resultado de busca preenche `subtitle` com o **breadcrumb oficial completo** (
 
 ## 5. Decisão: Menu não foi tornado "consumidor" da árvore em código
 
-A ambição original da sprint ("o Menu passa a ser apenas um consumidor dessa árvore") foi avaliada e **não implementada como acoplamento em runtime** nesta entrega: fazer `menuConfig.js`/`Sidebar.jsx` importarem de `routeTree.js` tocaria diretamente a navegação/layout da Sidebar — proibido pela seção RESTRIÇÕES da sprint ("NÃO alterar navegação. NÃO alterar layout."). A alternativa escolhida — cada nó da árvore carrega `emMenu` (derivado por inspeção manual desta entrega) e há um teste de consistência (`routeTree.test.js`) que falha se `MENU_GROUPS` e `ROUTE_TREE` divergirem — entrega o mesmo valor prático (uma fonte, nunca duas listas divergentes) sem o risco de regressão na Sidebar. Ver relatório da sprint, seção de alternativas descartadas.
+A ambição original da sprint ("o Menu passa a ser apenas um consumidor dessa árvore") foi avaliada e **não implementada como acoplamento em runtime** nesta entrega: fazer `menuConfig.js`/`Sidebar.jsx` importarem de `routeTree.js` tocaria diretamente a navegação/layout da Sidebar — proibido pela seção RESTRIÇÕES da sprint ("NÃO alterar navegação. NÃO alterar layout."). Ver relatório da sprint, seção de alternativas descartadas.
 
 ## 6. RBAC
 
@@ -61,7 +61,3 @@ Command Palette: `CommandsProvider.js` (Fase 1.1) já é estruturalmente indepen
 ## 9. Cobertura
 
 Ver relatório da sprint (BUSCA GLOBAL — FASE 2) para a contagem exata de rotas indexadas antes/depois e o cálculo de cobertura.
-
-## Ver também
-
-`apps/web/src/lib/routeTree.js` (fonte, comentário de topo com o racional completo) · `apps/web/src/lib/globalSearch/providers/PagesProvider.js` · `apps/web/src/lib/globalSearch/providers/SettingsProvider.js` · `apps/web/src/pages/ConfiguracoesPage.jsx` (`?aba=`) · `apps/web/src/lib/globalSearch/__tests__/` ·

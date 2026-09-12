@@ -2,8 +2,6 @@
 
 ---
 
-## Termo de Recebimento de EPIs
-
 ## Objetivo
 
 Definir a estrutura, regras e comportamento do Termo de Recebimento de Equipamentos de Proteção Individual (EPIs) do Salutis Care OS.
@@ -92,8 +90,6 @@ A funcionalidade deverá permitir:
 Registrar todas as entregas de EPIs aos profissionais, garantindo controle patrimonial, conformidade legal e histórico completo das movimentações.
 
 ---
-
-## Termo de Recebimento de Equipamentos
 
 ## Objetivo
 

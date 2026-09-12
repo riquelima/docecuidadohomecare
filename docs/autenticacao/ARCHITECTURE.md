@@ -378,4 +378,3 @@ Sem re-trigger ao re-renderizar (animação é de entrada, não loop).
 - [ ] Notebook (1280px): layout completo ✅
 - [ ] Tablet (768px): card reduz, logo se adapta ✅
 - [ ] Mobile (375px): card 100% - margens, logo proporcional ✅
-

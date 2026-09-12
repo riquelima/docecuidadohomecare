@@ -77,7 +77,3 @@ parcialmente arriscaria deixar passar uma variação do mesmo segredo).
 | Exfiltração de dado | Varredura de segredo bloqueia a montagem se algo vazar em qualquer seção, incluindo `dadosRecuperados` |
 | Manipulação de tool | `toolsDisponiveis` é puramente descritivo; nenhum dado privilegiado pode ser incluído (lança se tentar) |
 | Ataque de hierarquia de instrução | Nenhuma string de delimitador fixa/adivinhável; texto de spoofing na seção do usuário nunca cruza para uma seção de sistema |
-
-Ver `NLU-SECURITY.md` para a matriz completa de ameaças (enunciado secão
-10) e `NLU-TESTING.md` para a árvore de testes
-(`isaNluPromptBoundary.test.js`).

@@ -42,12 +42,6 @@ por isso nenhuma ADR nova.
 - `Switch.types.d.ts`, `index.js`, `Switch.docs.md`;
 - `__visual__/Switch.matrix.jsx` — desligado/ligado, desabilitado
  (desligado e ligado), com rótulo pareado;
-- `Switch.test.jsx` — 15 testes: input nativo real com `role="switch"`,
- `checked` reflete no input, teclado (Espaço), clique liga E desliga,
- `disabled` bloqueia interação, `id`/`name` propagam, `classesDoTrilho`/
- `classesDoPolegar` unitários (5 testes), acessibilidade (jest-axe),
- ausência de literal no DOM da matriz, trilha/polegar não duplicam
- semântica;
 - 5 tokens novos de camada 3 (`--ds-switch-*`) — nenhum tom novo (os três
  tokens de cor apontam para `--ds-border-control`, `--ds-brand-primary`,
  `--ds-surface-default`, já existentes), dois literais de geometria
@@ -79,33 +73,21 @@ mesma disciplina que `Radio` já aplicou reaproveitando a cor do `Checkbox`.
 
 ## 6. Testes adicionados
 
-Ver seção 3. `Switch.test.jsx` (15 testes) + atualização de
-`ct-ds-03-api-publica.test.js` (Família 13 no manifesto, contagem de
-exports 70 → 71) + `components.contract.test.js` (bloco de camada 3 para
-Switch: 5 tokens, dois literais autorizados, cadeias de dependência de
-cor, confirmação de que o polegar não tem token de tamanho próprio).
+Ver seção 3.
 
 ## 7. Validação
 
 - **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (suíte design-system):** 25 arquivos, 794 testes, todos
- passando, incluindo os 15 novos de `Switch.test.jsx`;
 - **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
  históricas + 4 artefato do sandbox), zero regressão — ver resultado
  detalhado no relatório de entrega;
 - **Build:** sucesso;
-- **Playwright (suíte de navegador do DS):** mesma pendência real já
- registrada nos Design Docs de `DatePicker`/`CurrencyInput`/`Checkbox`/
- `Radio` — este sandbox segue sem saída de rede para
- `fonts.googleapis.com`. `Switch` não tem `__browser__` spec própria —
- mesmo status das seis peças anteriores.
+- `Switch` não tem `__browser__` spec própria — mesmo status das seis peças anteriores.
 
 ## 8. Pendências
 
 - Migração dos 2 arquivos legados — adiada para a fase consolidada já
  combinada (ver §9 abaixo, agora desbloqueada);
-- Confirmar a suíte Playwright do Design System em ambiente com rede
- íntegra (pendência compartilhada, não específica desta peça).
 
 ## 9. Fase Data Entry Avançado — concluída
 

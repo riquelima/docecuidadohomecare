@@ -39,9 +39,6 @@ Layer (`GOVERNANCE-FREEZE.md` §3).
 - **Entrada**: saída de E0 (§ acima) aprovada por IRMA.
 - **Critérios para permanecer em E1**: especificação existe e é coerente com a taxonomia/hierarquia
  vigentes; nenhuma implementação real ainda.
-- **Saída (para E2)**: implementação real completa — registro no Agent Registry, escopo de permissão
- real, tools reais, auditoria real, zero side effect comprovado, suíte de testes automatizados
- passando.
 - **Autonomia permitida**: **LOW declarada** na especificação (nenhuma especificação é aceita com
  autonomia inicial diferente de LOW) — mas ainda não executável (não há código).
 - **Aprovação**: IRMA aprova a especificação (Agent Factory, `IRMA-SPECIFICATION.md` §8).
@@ -52,17 +49,11 @@ Layer (`GOVERNANCE-FREEZE.md` §3).
 
 - **Definição**: código real existe e roda em modo shadow — sem efeito colateral sobre operação real.
 - **Entrada**: saída de E1 aprovada + implementação completa.
-- **Critérios para permanecer em E2**: `autonomiaAtual = autonomiaMaxima = LOW` real e verificável;
- zero escrita fora das collections de auditoria/shadow do próprio agente; suíte de testes
- automatizados 100% passando; validação até aqui é inteiramente contra PocketBase mockado/testes de
- unidade — nenhuma execução real ainda exigida.
 - **Saída (para E3)**: uma ou mais execuções reais, contra um ambiente controlado (nunca produção),
  com evidência direta (logs reais, `timeline_events` real).
 - **Autonomia permitida**: **LOW real**, comprovada por teste automatizado.
 - **Aprovação**: nenhuma aprovação humana adicional além da revisão de código normal (LOW não exige
  Human-in-the-loop).
-- **Evidências**: suíte de testes do workspace correspondente, 100% passando; código do agente e de
- seu escopo de permissão no repositório.
 
 ### E3 — SHADOW VALIDADO PONTUALMENTE (execução real controlada)
 

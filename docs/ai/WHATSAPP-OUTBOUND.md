@@ -18,7 +18,6 @@ ISA (consolidarRespostaCanal, Missão 012) → formatarSaida (sempre texto livre
 
 | Garantia | Implementação |
 |---|---|
-| `correlationId` | O envelope de saída carrega o `correlationId` de nível de CANAL (mesmo princípio de `ISA-CHANNEL-INTEGRATION.md` §3/D-057, Missão 012) — usado para casar a auditoria de canal com a auditoria interna da ISA (`auditRef`) na mesma correlationId, testado em `whatsapp.e2e.test.js` ("auditoria completa cobre canal + ISA para a mesma correlationId") |
 | `messageId` | O wamid devolvido pelo provider no envio (`dados.messages[0].id`) é registrado na auditoria `OUTBOUND_ENVIADO` — não inventado, só usado se o provider realmente o devolver |
 | Idempotência | O envio de saída não é re-disparado para a mesma invocação de `processarUmaMensagem` — uma mensagem de entrada duplicada (dedup por wamid, `WHATSAPP-INBOUND.md` §2) nunca chega a esta etapa uma segunda vez, então nunca há um segundo envio de saída para o mesmo evento de entrada |
 | Auditoria | `OUTBOUND_ENVIADO` (sucesso) / `OUTBOUND_FALHA` (cada tentativa falha, com a classificação do erro) — nunca grava o texto da mensagem enviada (mesma disciplina de LGPD de `channelAudit.js`, ver `IWA-SECURITY.md` §8) |
@@ -54,10 +53,3 @@ já aprovados pela Meta, que não existe no projeto — implementá-lo seria inv
 provider não confirmada para este ambiente. `enviarMensagem`/`whatsappProvider.js` já suportam o
 formato de payload de template (função testada isoladamente), mas nenhuma lógica de fallback
 automático decide usá-lo. Registrado como pendência explícita (ver relatório final, PENDÊNCIAS).
-
-## 5. Estado de implementação
-
-Implementado e testado — sucesso, falha permanente (1 tentativa, sem retry), falha transitória
-(retry até `maxTentativasEnvio`, testado com 2 tentativas), auditoria de ambos os desfechos,
-correlationId consistente entre as duas trilhas de auditoria (`whatsappChannelAdapter.test.js`,
-`whatsapp.e2e.test.js`).

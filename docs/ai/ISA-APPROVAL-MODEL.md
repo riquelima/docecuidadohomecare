@@ -25,7 +25,6 @@
 
 | Peça | Estado |
 |---|---|
-| Estrutura de dados + ciclo de vida (PENDENTE→APROVADO/REJEITADO/EXPIRADO) | ✅ Implementada e testada (12 testes, `approvalLayer.test.js`) |
 | Chamada automática por `policyLayer.js` ao negar ação HIGH/CRITICAL | Ver `HUMAN-IN-THE-LOOP.md` — fluxo desenhado |
 | Notificação real a um humano (e-mail/push/webhook) | ❌ Não existe — `ARCHITECTURAL-RISKS.md` RT-002 (ALTO, P0): "mecanismo de segurança central de HITL é hoje decorativo em termos de alerta" |
 | Tela/fila onde um coordenador vê e decide pendências | ❌ Não existe — decisão de produto, fora do escopo técnico puro |

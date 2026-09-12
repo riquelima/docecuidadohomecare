@@ -1,10 +1,6 @@
 # ISA-TOOL-SELECTION.md — Seleção Determinística de Tool (Missão 020)
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaToolSelection.js`. Testes:
-> (17), `isaToolSelectionAgentesReais.test.js`
-> (18, regressão nomeada por tool real de ICON/IPAD/ICRM). Resolve PD-49 (Missão 019). Ver
-> `TOOL-CAPABILITY-MODEL.md` para o metadado que este módulo consome, e `ISA-ORCHESTRATION.md` §2
-> para como `isaOrchestration.js::invocarAgentes` o invoca.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaToolSelection.js`. Resolve PD-49 (Missão 019). Ver `TOOL-CAPABILITY-MODEL.md` para o metadado que este módulo consome, e `ISA-ORCHESTRATION.md` §2 para como `isaOrchestration.js::invocarAgentes` o invoca.
 
 ## 1. Contrato
 

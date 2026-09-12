@@ -56,12 +56,7 @@ O que este arquivo precisou, de fato, mudar (tudo aditivo):
 
 ## 3. Segurança (enunciado seção 9) — nunca revelar dados através de mensagens de erro/negação
 
-Testado explicitamente em `isaResponseIntegrity.e2e.test.js` (cenário 4):
-um item em `negados` no corpo do canal nunca inclui `dados` — a mensagem
-de `resumoLegivel` para `NEGADO` é sempre o texto genérico "acesso
-negado: autorização insuficiente para esta consulta", nunca interpolando
-qualquer campo do recurso negado (ex.: número de contrato). O mesmo vale
-para `naoEncontrados` — nunca inclui `dados`.
+O mesmo vale para `naoEncontrados` — nunca inclui `dados`.
 
 ## 4. HTTP status — confirmação de que já estava correto
 
@@ -73,14 +68,6 @@ entrada inválida 400, duplicata 409) usam um código diferente de 200.
 Isto já implementava corretamente o princípio "HTTP 200 ≠ resultado de
 negócio" ANTES desta missão — confirmado, não alterado. A correção desta
 missão foi inteiramente no CORPO da resposta.
-
-## 5. Testes
-
-`channelResponse.test.js` (8, inalterados), `apiChannelAdapter.test.js`
-(14, inalterados), `isaResponseIntegrity.e2e.test.js` (10 novos,
-cenários 1-4 e 10-11 exercitam `consolidarRespostaCanal`/
-`criarAdapterApi` de ponta a ponta, incluindo a asserção explícita
-`httpStatus === 200` combinada com `corpo.status` de negócio negativo).
 
 ## 6. Missão 036 (Response Delivery Integrity) — o gap NÃO estava mais na origem
 
@@ -115,12 +102,6 @@ ou teve seu significado alterado):
  `workflowCandidate` — nunca `dados`/`erro` bruto/`candidatos` — em
  TODOS os baldes (`naoEncontrados`/`negados`/`erros`/`pendencias`/
  `ambiguidades`, este último também novo — ver item abaixo).
-- `resumoLegivel()` agora prefere, via `primeiraMensagemNegocio(itens)`,
- a `mensagemNegocio` do item que causou o resultado ao texto genérico
- por contagem — o texto genérico permanece como fallback quando não há
- `mensagemNegocio` (retrocompatibilidade total com os 7 testes
- pré-existentes de `channelResponse.test.js`, nenhum deles usa itens com
- `mensagemNegocio`).
 - Balde `ambiguidades` — NOVO. `TIPOS_RESPOSTA.AMBIGUIDADE` nunca tinha
  representação própria no contrato do canal (caía no fallback genérico
  `STATUS_SAIDA.ERRO`, indistinguível de uma falha técnica). Agora tem
@@ -134,16 +115,7 @@ ou teve seu significado alterado):
  026) — expor resultado de sucesso é uma decisão separada, não pedida
  nesta missão.
 
-`isaRealPilotCli.mjs` — terceira e última camada do mesmo gap: o CLI só
-lia `response.mensagem`/`response.pendencias`, nunca os baldes de nível
-superior (que antes desta missão nem chegavam ao corpo HTTP mesmo). Nova
-função `formatarItem(item)` (única, reusada por todos os baldes: prefere
-`mensagemNegocio` > `motivo` > `erro.mensagem`/`erro.nome` > fallback
-`dominio/agentId`) — `formatarResposta` agora imprime, na ordem exigida
-(mensagem principal, pendências, não encontrados, negados, erros,
-ambiguidades), cada balde quando presente. Nunca imprime `dados`/token/
-apiKey/payload bruto de tool — provado em
-`test/isaRealPilotCliFormatting.test.js`.
+`isaRealPilotCli.mjs` — terceira e última camada do mesmo gap: o CLI só lia `response.mensagem`/`response.pendencias`, nunca os baldes de nível superior (que antes desta missão nem chegavam ao corpo HTTP mesmo). Nova função `formatarItem(item)` (única, reusada por todos os baldes: prefere `mensagemNegocio` > `motivo` > `erro.mensagem`/`erro.nome` > fallback `dominio/agentId`) — `formatarResposta` agora imprime, na ordem exigida (mensagem principal, pendências, não encontrados, negados, erros, ambiguidades), cada balde quando presente.
 
 Também corrigido (Missão 036, seção 4 do enunciado): o texto residual "...
 ambiente de PILOTO, somente leitura, dados fictícios — nunca produção."
@@ -155,20 +127,7 @@ conectado ao PocketBase REAL (dados reais), somente LEITURA — nenhuma
 ação de escrita de negócio é exposta por este CLI, nunca produção
 pública."
 
-Testes novos: `channelResponse.test.js` (+8, preservação de
-`mensagemNegocio`/`motivo`/`workflowCandidate` em cada balde, preferência
-de `resumoLegivel`, balde/status `ambiguidades`/`AMBIGUO` novo, nunca
-expõe `dados`), `test/isaResponseDeliveryIntegrity.e2e.test.js` (novo, 3
-testes — TESTE PRINCIPAL/seção 5 e TESTES API/seção 6 do enunciado, prova
-de ponta a ponta via `criarAdapterConversacional.processarMensagem`, o
-MESMO nível que o piloto real usa via HTTP), `test/
-isaRealPilotCliFormatting.test.js` (novo, 12 testes — TESTES CLI/seção 7,
-extrai o código-fonte real de `formatarItem`/`formatarResposta` do
-arquivo em disco para testar sem nunca disparar `main()`/rede/PocketBase
-reais). Regressão completa: agent-os-core 120/120 (inalterado), agent-
-runtime 111 arquivos / 1197 passed + 1 skip (era 109/1174+1 antes desta
-missão — 23 testes novos, nenhum pré-existente removido/enfraquecido).
-Ver `MAPA.md` entrada 244 e `DECISIONS.md` §93.
+Regressão completa: agent-os-core 120/120 (inalterado), agent- runtime 111 arquivos / 1197 passed + 1 skip (era 109/1174+1 antes desta missão — 23 testes novos, nenhum pré-existente removido/enfraquecido). Ver `MAPA.md` entrada 244 e `DECISIONS.md` §93.
 
 Nenhuma alteração em Decision Engine, Workflow Engine, Entity Resolution,
 Preconditions, NLU, provider Anthropic, Policy Layer, Permission Model,

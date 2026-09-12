@@ -15,12 +15,7 @@
 
 ## Garantia central preservada (enunciado §10): approval nunca cria autorização por si só
 
-A persistência de `approval` é **puramente informativa**. Nenhum teste, nenhuma função de
-`approvalStore.js`/`approvalLayer.js` lê da collection `approval` para decidir se uma ação é
-autorizada — `policyLayer.js::autorizarExecucaoAutomatica` continua sendo o **único** ponto de
-decisão de autonomia, exatamente como antes desta missão. `test/approvalPersistence.test.js`
-documenta explicitamente esta garantia (nenhuma chamada a `policyLayer` em nenhum dos testes de
-persistência de approval).
+A persistência de `approval` é **puramente informativa**. Nenhum teste, nenhuma função de `approvalStore.js`/`approvalLayer.js` lê da collection `approval` para decidir se uma ação é autorizada — `policyLayer.js::autorizarExecucaoAutomatica` continua sendo o **único** ponto de decisão de autonomia, exatamente como antes desta missão.
 
 ## Por que a nova infraestrutura nunca aumenta autonomia (enunciado §18)
 

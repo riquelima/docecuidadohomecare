@@ -76,14 +76,6 @@ ainda mais rápida, sem reiniciar o processo: chamar
 - Qualquer aumento de autonomia — a ativação do NLU real não altera em nada os níveis de autonomia (permanece LOW/READ-ONLY, ver `LLM-PROVIDER-DECISION.md`/`DECISIONS.md`).
 - Rotação automática de credencial, alerta de custo, dashboard de observabilidade — PENDÊNCIAS explícitas para missões futuras (ver `LLM-CREDENTIALS.md` §5 e `LLM-OBSERVABILITY.md` §3).
 
-## 6. Referências cruzadas
-
-`LLM-PROVIDER-DECISION.md` (por que Anthropic) · `LLM-PROVIDER-ARCHITECTURE.md`
-(como o adapter funciona) · `LLM-CREDENTIALS.md` (variáveis) ·
-`LLM-COST-CONTROL.md` (limites) · `LLM-OBSERVABILITY.md` (o que é
-registrado) · `LLM-SECURITY.md` (defesas) · `NLU-FALLBACK.md` (o que
-acontece quando o provider falha) · `NLU-TESTING.md` (suíte de testes).
-
 ## 7. Ativação junto ao runtime conversacional (Missão 025)
 
 Tudo em §1-6 continua valendo sem alteração para `apiChannelAdapter.js`
@@ -100,12 +92,7 @@ criarAdapterConversacional({
 });
 ```
 
-O provider ativo (configurado via §1-2 deste documento,
-`configurarProviderAnthropicSeDisponivel`) é automaticamente usado em
-TODO turno de TODA sessão — não há configuração por sessão. O fallback
-determinístico da Missão 023 permanece idêntico: ausência de provider,
-falha do provider, ou resposta inválida nunca impedem um turno de
-avançar (`test/isaConversationalApiObservability.test.js`).
+O provider ativo (configurado via §1-2 deste documento, `configurarProviderAnthropicSeDisponivel`) é automaticamente usado em TODO turno de TODA sessão — não há configuração por sessão.
 
 Novo nesta missão: `nluEstado`/`nluProvider`/`nluModelo`/`nluLatenciaMs`
 (por turno) agora são correlacionáveis com `sessionId`/`turn` via

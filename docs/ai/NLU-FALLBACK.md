@@ -58,13 +58,6 @@ IDÊNTICO ao pipeline pré-Missão-023 — verificado pelos 866 testes
 pré-existentes passando sem nenhuma alteração de asserção
 (`NLU-TESTING.md`).
 
-## 5. Classificação (CONFIRMADO)
-
-- **CONFIRMADO por teste**: `isaCoreNlu.e2e.test.js` compara, byte a
- byte, o resultado de `processarSolicitacao` COM `usarNlu: true` (sem
- provider ativo) contra o mesmo payload SEM a flag — `intencao`,
- `entidadesDetectadas` e `resposta.tipo` são idênticos.
-
 ## 6. Atualização — Missão 024 (provider real)
 
 A introdução de um provider real (`isaNluProviderAnthropic.js`, Anthropic
@@ -77,14 +70,6 @@ esperado (output malformado) — se traduz em uma `Error` lançada por
 em um dos mesmos `ESTADOS_NLU` já definidos na Missão 023
 (`INDISPONIVEL`/`FALHA`/`INVALIDO`), acionando exatamente a mesma máquina
 de fallback determinístico descrita nas seções 1-5 acima.
-
-Isso foi verificado diretamente: `isaCoreNluRealProvider.e2e.test.js`
-simula um provider Anthropic real (adapter de produção, `fetchImpl`
-mockado) respondendo com 500 persistente em todas as tentativas, e
-confirma que o pipeline completo (`processarSolicitacao`) ainda produz
-`DECISOES.DIRECT_TOOL` corretamente via classificação lexical — nenhuma
-mudança de comportamento de fallback foi necessária para acomodar um
-provider real.
 
 Nenhuma solicitação é executada com base em uma resposta parcial do LLM
 (enunciado 7): se o provider Anthropic devolver 200 mas sem o

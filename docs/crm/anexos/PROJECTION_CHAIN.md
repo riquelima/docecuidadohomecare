@@ -33,26 +33,29 @@ Ramificações planejadas a partir do Contrato (nascem nas próximas fases):
 
 | # | Salto | Engine responsável | Método oficial | Consumidores | Doc/ADR | Teste permanente |
 |---|---|---|---|---|---|---|
-| 1 | (cálculo) → Pricing | **pricingEngine** | `calcularPrecificacao` | simulacaoService, PropostaFormModal, EC (todos via fachadas de delegação) | ADR-D002 | `lib/pricingEngine/index.test.js` (A1 — 7 tipos golden, PE001–PE008, memória, datas limite, regressão camelCase) + golden da projeção |
-| 2 | Cenário → Projeção | **commercialProjectionEngine** ⭐ | `buildScenarioProjection` | executor (GERAR_PROPOSTA_RASCUNHO), UI via fachada `cenarioService`, propostaVersioningService | E0 / `ARQUITETURA_ESPELHAMENTO_CENARIO_APROVADO.md` | `index.test.js` (regressão golden) + `contract.test.js` (chaves congeladas) |
 | 3 | Cenário → Proposta (espelho) | **commercialProjectionEngine** | `espelharCenarioNaProposta` (açúcar de №2) | idem | E0 | idem |
-| 4 | Negociação → Snapshot | **commercialProjectionEngine** | `buildNegotiationSnapshot` (Projection Schema Version por opção) | propostaVersioningService (envio congela; aceite marca escolhida/arquivadas) | E2.3 / `COMMERCIAL_STATE_MACHINE.md` | `snapshot-serialization.test.js` (roundtrip + freeze) |
-| 5 | Proposta → Contrato | **commercialProjectionEngine** | `espelharPropostaNoContrato` | executor (`criarContratoRascunhoWF`) | E2.4-Contrato / mig 110 (`decision_id`) | `espelhamento-financeiro.test.js` (1b — cadeia completa) |
-| 6 | Contrato → Financeiro | **commercialProjectionEngine** | `espelharContratoNoFinanceiro` | executor (`criarConfigFaturamentoWF`) **e** comercialEngine (`montarPayloadConfig` — criar/atualizar/sincronizar) | E2.4-Financeiro / DEC-007 | `espelhamento-financeiro.test.js` (4 garantias: espelho, paridade dupla, contrato congelado, invariantes INV-F1…F5) |
-| 7 | Config → Competência → Recebimentos | **competenciaEngine** (+ apuração/geração) | fluxo de fechamento mensal (lê contrato+config, NUNCA Cenário) | telas Financeiro | fora do escopo E2.4 (já consolidado) | `arquitetura-espelhamento.test.js` |
 | 8* | Contrato → PAD / Escalas / Documento | **commercialProjectionEngine** (planejado) | `espelharContratoNoPAD/NaEscala/NoDocumento` | (fases E2.4 seguintes, cada uma homologada) | pendente | nascem com a fase |
 
-## Guardas executáveis da cadeia (quebram `npm test`)
+## Regras da cadeia
 
-| Guarda | Arquivo | O que impede |
-|---|---|---|
-| Princípio do Espelhamento | `lib/__tests__/arquitetura-espelhamento.test.js` | Domínio operacional tocando a ENTIDADE Cenário ou as projeções que partem dela (`buildScenarioProjection`/`espelharCenarioNaProposta`/`buildNegotiationSnapshot`); consumo fora da allowlist |
-| ADT (decisões executáveis) | `lib/__tests__/decisoes-arquiteturais.test.js` | Reativação do WF-020; montagem manual de payload comercial (campo-sonda); impureza R4.1; favorito em decisão |
-| Contrato da projeção | `lib/commercialProjectionEngine/contract.test.js` | Mudança de shape do `ScenarioProjection` sem incrementar o Projection Schema Version |
-| Regressão de valores | `lib/commercialProjectionEngine/index.test.js` | Alteração silenciosa de valores comerciais projetados |
-| Serialização do snapshot | `lib/commercialProjectionEngine/snapshot-serialization.test.js` | Snapshot não-JSON-seguro; mutação acidental (freeze) |
-| Espelhamento financeiro | `lib/commercialProjectionEngine/espelhamento-financeiro.test.js` | Divergência entre os 2 consumidores da config; montagem manual renascendo; violação das invariantes INV-F1…F5 |
-| Invariantes de domínio | `lib/__tests__/scenario-invariants.test.js` | 2 aprovados; 2 favoritos; 2 Base; regressões de estado; códigos/ordens duplicados |
-| Fluxo dourado | + | Quebra do fluxo Lead→…→Contrato de ponta a ponta (E2E) |
+Cada uma delas nasceu de uma quebra real e continua valendo:
 
-**Nota de evolução (E2.4-Financeiro):** domínios operacionais podem importar o `commercialProjectionEngine` para consumir os SALTOS DO ESPELHO (`espelharPropostaNoContrato`, `espelharContratoNoFinanceiro`, …); continuam proibidos de usar as projeções que partem do Cenário. Regra fina automatizada no teste de arquitetura (`TOKENS_PROJECAO_DO_CENARIO`).
+- **Princípio do Espelhamento** — domínio operacional nunca toca a ENTIDADE
+ Cenário nem as projeções que partem dela (`buildScenarioProjection`,
+ `espelharCenarioNaProposta`, `buildNegotiationSnapshot`). Consumo fora da
+ allowlist é violação.
+- **Decisões arquiteturais executáveis** — o WF-020 não volta; payload comercial
+ não é montado à mão; a impureza R4.1 não reaparece; favorito não entra em
+ decisão.
+- **Contrato da projeção** — mudar o shape do `ScenarioProjection` exige
+ incrementar o Projection Schema Version.
+- **Valores comerciais** — nenhum valor projetado muda em silêncio.
+- **Serialização do snapshot** — o snapshot é JSON-seguro e congelado contra
+ mutação acidental.
+- **Espelhamento financeiro** — os dois consumidores da config não divergem, a
+ montagem manual não renasce, e as invariantes INV-F1…F5 valem sempre.
+- **Invariantes de domínio** — nunca 2 aprovados, 2 favoritos ou 2 Base; nenhum
+ código ou ordem duplicada; nenhuma regressão de estado.
+- **Fluxo dourado** — o caminho Lead → … → Contrato funciona de ponta a ponta.
+
+**Nota de evolução (E2.4-Financeiro):** domínios operacionais podem importar o `commercialProjectionEngine` para consumir os SALTOS DO ESPELHO (`espelharPropostaNoContrato`, `espelharContratoNoFinanceiro`, …); continuam proibidos de usar as projeções que partem do Cenário. A fronteira fina é a lista `TOKENS_PROJECAO_DO_CENARIO`.

@@ -78,12 +78,7 @@ aditivos e opcionais — `definirStoreExecucaoPersistente(store)` — chamados n
 configurado. **Nenhuma linha do laço de execução dos steps foi alterada** — a fundação existente
 (planejamento, dependências, fan-out, auditoria) permanece 100% como descrita acima.
 
-Isso habilita **recovery real após crash/restart**: reinvocar `executarWorkflow` com o MESMO
-`workflowId`/`correlationId` (suporte já existente desde a Missão 021, usado aqui sem nenhuma
-mudança) combinado com a idempotência agora persistível (`agent-os-core`) faz com que um step já
-`COMPLETED` nunca seja re-executado — provado de ponta a ponta em
-`test/workflowRecoveryIntegration.test.js`. A rotina de startup `isaWorkflowRecovery.js::
-recuperarExecucoesPendentes` automatiza essa reinvocação para toda execução encontrada em `RUNNING`.
+A rotina de startup `isaWorkflowRecovery.js:: recuperarExecucoesPendentes` automatiza essa reinvocação para toda execução encontrada em `RUNNING`.
 
 Ver `WORKFLOW-PERSISTENCE.md` e `RUNTIME-RECOVERY.md` para o detalhamento completo. Nenhuma mudança
 de topologia, nenhum agente novo, nenhum aumento de autonomia.

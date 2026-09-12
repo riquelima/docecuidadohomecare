@@ -46,7 +46,6 @@
 | Origem desconhecida | `sender` é sempre o `wa_id` bruto; identidade nunca é inferida (ver `IWA-SPECIFICATION.md`/`IDENTITY-INTEGRATION.md` §2) — resolvida pela ISA (Missão 011, inalterado) como `desconhecido`/`ambíguo`/`não autorizado`, nunca pelo IWA |
 | Mídia | Normalizada como `attachments: [{tipo, mediaId, mimeType, baixado:false}]` — conteúdo NUNCA baixado automaticamente no caminho de entrada (ver §3) |
 | Mensagens vazias | `extrairConteudoMensagem` retorna `{texto:'', anexos:[]}` para tipos sem payload reconhecido — segue o fluxo normal (a ISA decide se uma intenção vazia é válida, nada de especial no IWA) |
-| Timeout | Herdado da ISA (`isaOpts.timeoutMs`, Missão 011/012, inalterado) — classificado como `ERRO`, ainda assim uma resposta é enviada de volta ao usuário via WhatsApp (testado em `whatsapp.e2e.test.js`) |
 | Falha do provider | Ver `WHATSAPP-OUTBOUND.md` (falha é no ENVIO da resposta, não na recepção) |
 
 ## 3. Mídia — disciplina de não-download automático (PENDENTE, decisão deliberada)
@@ -62,18 +61,4 @@ armazenamento.
 
 ## 4. Escalonamento humano — contrato apenas (enunciado, seção 10)
 
-Quando `consolidarRespostaCanal` devolve `STATUS_SAIDA.APROVACAO_NECESSARIA` (a ação identificada
-pela ISA exigiria autonomia MEDIUM/HIGH e portanto passaria pelo Approval Layer — fora do escopo
-LOW desta fundação), o adaptador define um objeto `escalonamento = {necessario:true, motivo,
-canal:'whatsapp'}` e audita um novo evento `ESCALONAMENTO_HUMANO`. **Nenhuma infraestrutura real de
-atendimento humano foi criada** (enunciado: "não implementar atendimento humano completo se não
-existir infraestrutura") — apenas o contrato de sinalização. O envio da resposta (informando a
-pendência ao usuário) ainda acontece normalmente. Testado isoladamente em
-`whatsappEscalation.test.js`, com `isaCore.js` mockado (ver `IWA-TESTING.md` §3 — esta fundação só
-invoca ações LOW, então um estado real de `APROVACAO_NECESSARIA` não é alcançável ponta-a-ponta sem
-mock).
-
-## 5. Estado de implementação
-
-Implementado e testado — `whatsappChannelAdapter.test.js` (18 casos unitários) +
-`whatsapp.e2e.test.js` (8 casos, cobrindo os três exemplos literais do enunciado seção 7).
+Quando `consolidarRespostaCanal` devolve `STATUS_SAIDA.APROVACAO_NECESSARIA` (a ação identificada pela ISA exigiria autonomia MEDIUM/HIGH e portanto passaria pelo Approval Layer — fora do escopo LOW desta fundação), o adaptador define um objeto `escalonamento = {necessario:true, motivo, canal:'whatsapp'}` e audita um novo evento `ESCALONAMENTO_HUMANO`. **Nenhuma infraestrutura real de atendimento humano foi criada** (enunciado: "não implementar atendimento humano completo se não existir infraestrutura") — apenas o contrato de sinalização. O envio da resposta (informando a pendência ao usuário) ainda acontece normalmente.

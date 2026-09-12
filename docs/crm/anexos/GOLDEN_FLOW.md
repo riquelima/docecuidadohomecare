@@ -33,15 +33,7 @@ O roteiro original pede "Estudo Comercial → Criar Cenário →... → Salvar �
 
 - Item 1 (CPF sem máscara) — coberto por unit test (`inputFormatters` já tinha `formatCPF`/`isCPFValido` testados indiretamente; falta E2E dedicado, ver `TEST_MATRIX.md`).
 - Item 5/7/8 (Cenário não persistia / Duplicar preso em disabled) —.
-- Item 6 (duplicação de documento) — + unit test `documentoLogicoWritePath.test.js`.
-- Item 3 (scroll do modal) — coberto por component test (`BaseModal.scrollReset.test.jsx`), sem E2E dedicado ainda (candidato natural para).
 
 ## Execução
-
-```
-npm run seed:e2e # dados determinísticos (homologacao/seed-e2e.js)
-npm run test:e2e # roda toda a suíte (raiz do monorepo)
-npm run test:e2e -- crm/golden-commercial-flow # só o Golden Flow
-```
 
 Exige `apps/web/.env.e2e` preenchido (ver `apps/web/.env.e2e.example`) e PocketBase local com as migrations aplicadas. **Nunca executado neste ambiente de trabalho (sandbox) — ver `HOMOLOGACAO_COMERCIAL.md`, seção 1.**

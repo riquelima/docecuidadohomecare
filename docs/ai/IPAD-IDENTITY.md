@@ -65,13 +65,6 @@ PD-45). Isso é **separado, deliberadamente, do mecanismo em si**
 (enunciado: "separar claramente: mecanismo implementado de
 provisionamento operacional pendente"):
 
-- **Mecanismo**: 100% implementado e testado —
- `networkIdentity.e2e.test.js` (Missão 017, reconfirmado sem regressão
- nesta missão) já prova que QUALQUER agente registrado com seu próprio
- cliente de rede nunca toca o cliente de outro agente; o IPAD só precisa
- aparecer no catálogo (`agentCredentialsCatalog.js`) e no registro
- (`networkIdentityRegistry.js`) para herdar essa garantia — o que já foi
- feito nesta missão.
 - **Provisionamento operacional**: **PENDENTE** — criar a conta técnica
  real do IPAD em `agentes_tecnicos` (ou equivalente de infraestrutura) e
  popular as 2 variáveis de ambiente é uma ação de operação, fora do
@@ -89,8 +82,4 @@ nenhuma exceção a essa regra; apenas herda o mecanismo já validado.
 
 ## 5. Estado de implementação
 
-Agent Identity e Network Identity ambas implementadas e testadas
-(`ipadFoundation.test.js`, `isaPatientScaleFlow.test.js` — cadeia real
-verificando que cada agente na cadeia multiagente executa sob seu próprio
-`executarComoAgente`). Provisionamento real da conta técnica: PENDENTE
-(PD-46).
+Provisionamento real da conta técnica: PENDENTE (PD-46).

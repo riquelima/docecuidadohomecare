@@ -12,11 +12,6 @@
 AGENT → POLICY → PERMISSION → TOOL → SERVICE/ENGINE → RESULT → AUDIT
 ```
 
-Todo agente de domínio (IOPS/IESC/ICON) segue esta cadeia sem exceção, comprovado por leitura de
-código (nenhum destes três importa PocketBase ou um Engine diretamente dentro do núcleo de decisão
-— `iopsAgent.js`/`iescAgent.js`/`iconAgent.js` recebem tudo por injeção de dependência) e por teste
-(`engineTools.test.js` "REGRESSAO ZERO", `iconTools.test.js` "tool deny").
-
 ## 2. Duas formas de disparo — mesma cadeia por baixo
 
 | | IOPS/IESC (Missões 004/006/007) | ICON (Missão 015) |

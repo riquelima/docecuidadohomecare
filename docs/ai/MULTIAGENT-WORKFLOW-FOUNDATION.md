@@ -45,12 +45,6 @@ registradas como `modo:'read'` desde suas próprias missões de origem.
 
 | Arquivo | Testes | Cobre |
 |---|---|---|
-| `isaWorkflowModel.test.js` | 12 | Estados, `criarStep`/`criarWorkflow`, erros de definição |
-| `isaWorkflowGraph.test.js` | 13 | Sequência, paralelo, dependência composta, diamante, ciclo, duplicidade de `stepId`, determinismo |
-| `isaWorkflowAudit.test.js` | 8 | Campos obrigatórios, isolamento por `workflowId`, minimização de dado sensível |
-| `isaWorkflowRegistry.test.js` | 8 | Registro, validação fail-closed no registro, duplicidade de `missionId` |
-| `isaWorkflowEngine.test.js` | 26 | Workflow simples/sequencial/paralelo/dependente, propagação e validação de output, retry (transiente e permanente), timeout, cancelamento (antes e no meio), idempotência/duplicidade, agente indisponível, auditoria, correlação, propagação de identidade, agregação de status |
-| `isaWorkflowExamples.e2e.test.js` | 12 | Os DOIS E2E obrigatórios (ICRM→ICON, IPAD→IESC→IOPS) contra código real, incluindo cenários de segurança (policy deny, tool/agente errado, agente indisponível, auditoria consistente, falha parcial de fan-out) |
 
 Mais a suíte completa pré-existente (725 testes da Missão 020) re-executada em lote, sem nenhuma
 regressão — **804 testes totais no monorepo** (108 `agent-os-core` + 696 `agent-runtime`).

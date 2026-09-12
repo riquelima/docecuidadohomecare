@@ -94,12 +94,3 @@ real de segurança — a autorização de dado sensível nunca dependeu de
 identidade estar "resolvida", e sim do Policy Layer, que roda de qualquer
 forma dentro da ISA. Esta é uma decisão explícita, registrada como D-070
 (`DECISIONS.md`).
-
-## 6. Estado de implementação
-
-Implementado e testado — 21 testes unitários (`iwaIdentity.test.js`,
-`iwaAuthorization.test.js`) cobrindo os 5 estados, blocklist, falha de
-busca (nunca vira "conhecido"), normalização de telefone, e a
-implementação real de referência contra PocketBase (com cliente fake
-injetado). Integração completa testada em `whatsappChannelAdapter.test.js`
-(8 novos casos) e `whatsapp.e2e.test.js` (2 novos casos).

@@ -43,10 +43,3 @@ medição — nenhum tráfego real de produção existe ainda.
  implementado nesta missão; o rate limiter atual é por minuto, não por
  mês. PENDÊNCIA explícita para uma missão futura, se o volume real
  justificar.
-
-## Testes relevantes
-
-`isaNluProviderAnthropic.test.js` (timeout via AbortSignal; max_tokens no
-corpo da requisição; retry limitado a `maxRetries`; erro 4xx terminal sem
-retry) e `isaNluRateLimiter.test.js` (limite por janela; bloqueio antes da
-chamada de rede; expiração da janela deslizante) — ver `NLU-TESTING.md`.

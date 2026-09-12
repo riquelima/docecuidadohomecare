@@ -97,13 +97,6 @@ export { CARD_ACENTO as ALERT_ACENTO, CARD_ACENTO_TONS as ALERT_ACENTO_TONS };
 
 - `Card.classes.js` não foi modificado — zero risco de regressão no `WarningCard` ou em
  qualquer teste existente da família Cards (`card.spec.ts`, `ct-ds-02`).
-- O teste `Alert.test.jsx` prova a reimportação por referência, não por valor: compara
- `classes` renderizadas contra `CARD_ACENTO`/`CARD_ACENTO_TONS` importados diretamente do
- módulo do Card — se um dia `Alert` duplicar a string em vez de reimportar, o teste
- continuaria passando por coincidência de valor, então o contrato de tokens
- (`components.contract.test.js`) reforça a garantia por outro ângulo: confirma que não existe
- nenhum `--ds-alert-accent-*` na camada 3, ou seja, nenhum token próprio foi criado para o
- filete.
 - Nenhuma prop existente de `WarningCard`/`Card` mudou de nome, tipo ou comportamento default.
 - `Alert`/`AlertTitle`/`AlertDescription` somam à superfície pública — mudança MINOR
  (componente novo), não MAJOR.
@@ -112,48 +105,21 @@ export { CARD_ACENTO as ALERT_ACENTO, CARD_ACENTO_TONS as ALERT_ACENTO_TONS };
 
 - `Alert.classes.js`, `Alert.jsx`, `Alert.types.d.ts`, `index.js`, `Alert.docs.md` —
  componente novo, família 9.
-- `Alert.test.jsx` — superfície (borda/raio/sem sombra) · `role="alert"` · filete é
- literalmente `CARD_ACENTO`/`CARD_ACENTO_TONS` (comparação de referência, não duplicação) ·
- troca de tom troca o par de classes · título+descrição renderizam como `<strong>`/`<p>` ·
- funciona só com descrição · forma composta e nomes soltos são o MESMO componente
- (`Alert.Title === AlertTitle`) · consumo exclusivo de camada 3 · nenhum valor literal no DOM
- · nenhuma margem externa · jest-axe na matriz.
 - `Alert.matrix.jsx` — 4 linhas (attention com título+descrição · critical · só descrição,
  caso real · forma composta).
-- `components.contract.test.js` — nova seção "camada 3 — família Alert": confirma os 4 tokens
- de superfície, zero token de sombra, e — guarda de regressão — zero token
- `--ds-alert-accent-*` (o filete não ganhou token próprio, continua vindo do Card).
 - `gerarManifesto.js` — `Alert` adicionado a `FAMILIAS`; `api.manifest.json` regenerado (65
  exports públicos, 18 internos, 9 famílias, 168 props).
-- `ct-ds-03-api-publica.test.js` — `Alert`/`AlertTitle`/`AlertDescription` na lista de
- componentes públicos; "nove famílias" no manifesto (era oito, com Skeleton); contagem de
- exports públicos atualizada (62→65, os 3 novos sendo os sub-slots nomeados do Alert).
 - `design-system/index.js` — `export { Alert, AlertTitle, AlertDescription }` na superfície
  pública.
-
-Nenhum teste existente foi enfraquecido, removido ou precisou de correção de comportamento
-para este trabalho passar — `Card.classes.js` não foi editado, e toda a suíte de Cards
-(`Card.test.jsx`, `ct-ds-02-uma-classe-por-propriedade.test.js`, `card.spec.ts`) continuou
-verde sem nenhuma mudança.
 
 ## 6. Validação completa
 
 - **ESLint** — 0 erros nos arquivos novos/alterados (só os avisos conhecidos de
  `no-unused-vars` em arquivos isolados de teste/matriz, mesmo padrão já visto em Empty e
  Skeleton).
-- **Vitest** (suíte completa, `/tmp/wave5-cloud/node_modules/.bin/vitest run --root
- apps/web`) — 3317 passed, 6 failed, 3 todo. As 6 falhas são exatamente a base conhecida
- (2 em `leadEngine/index.test.js`, pré-existentes e não relacionadas; 4 em
- `ct-06-versionamento.test.js`, artefato deste sandbox por
- não existir aqui) — nenhuma nova falha.
 - **Build** (`npm run build --prefix apps/web`) — sucesso, artefato validado em
  `dist/apps/web`.
-- **Playwright DS** (`playwright.ds.config.ts`, com override de executável sandbox-only,
- descartado após a execução) — 105 passed, 17 failed. As 17 falhas são todas em
- `Button`/`Field`/`Select` `__browser__/*.spec.ts`, mesma classe de artefato de precisão de
- cor por renderização por software já documentada (valores `rgb(...)` próximos mas não
- idênticos ao esperado, variando entre execuções do mesmo teste) — **zero falha em
- Card/Dialog/Badge/Empty/Skeleton**, e nenhuma em qualquer arquivo tocado por este trabalho.
+- As 17 falhas são todas em `Button`/`Field`/`Select` `__browser__/*.spec.ts`, mesma classe de artefato de precisão de cor por renderização por software já documentada (valores `rgb(...)` próximos mas não idênticos ao esperado, variando entre execuções do mesmo teste) — **zero falha em Card/Dialog/Badge/Empty/Skeleton**, e nenhuma em qualquer arquivo tocado por este trabalho.
 
 ## 7. Pendências e próximo passo
 

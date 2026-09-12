@@ -49,15 +49,7 @@ real, nunca uma extrapolação automática.
 
 ## 4. Fora do escopo, deliberadamente: IPAD/PACIENTE
 
-`ipadAgent.js::localizarPaciente` é **restrito por desenho** a receber SOMENTE um
-`pacienteId` já resolvido — não existe, e não deve existir, nenhuma busca de paciente por
-nome/CPF/telefone/texto livre (privacidade do paciente, boundary documentado desde antes
-desta missão). `isaEntityResolution.js::RESOLVEDORES` NÃO inclui `ENTIDADES.PACIENTE` —
-confirmado por teste (`isaEntityResolution.test.js`, "NAO_TENTADO: tipo de entidade fora
-do escopo fechado (ex.: PACIENTE) -> nunca tenta resolver, mesmo com destino IPAD e
-dígitos no texto"). Isto não é uma lacuna a preencher em uma missão futura por simetria —
-é uma fronteira de segurança que só pode ser revisitada por uma decisão explícita e
-documentada, nunca por generalização automática do mecanismo de LEAD/CONTRATO.
+`ipadAgent.js::localizarPaciente` é **restrito por desenho** a receber SOMENTE um `pacienteId` já resolvido — não existe, e não deve existir, nenhuma busca de paciente por nome/CPF/telefone/texto livre (privacidade do paciente, boundary documentado desde antes desta missão). Isto não é uma lacuna a preencher em uma missão futura por simetria — é uma fronteira de segurança que só pode ser revisitada por uma decisão explícita e documentada, nunca por generalização automática do mecanismo de LEAD/CONTRATO.
 
 ## 5. Outros identificadores ICRM existentes, também fora do escopo desta missão
 

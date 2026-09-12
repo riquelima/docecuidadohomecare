@@ -78,21 +78,8 @@ todo) e implicitamente por `isaResponse.js::consolidarRespostaDeWorkflow`
 (via `derivarTipo`, que aplica a mesma lógica de prioridade sobre
 contagens de baldes). Regras:
 
-1. Lista vazia (fan-out com zero itens) → `SUCCESS` — não há nada
- ausente/negado a reportar (mesma semântica já validada em
- `isaWorkflowExamples.e2e.test.js`: "zero lacunas identificadas...
- workflow COMPLETED").
 2. Todos os valores iguais → aquele valor.
 3. Pelo menos um `SUCCESS` misturado com outros → `PARTIAL`.
 4. Nenhum `SUCCESS`, mistura de negativos → prioridade determinística e
  documentada: `DENIED > TIMEOUT > NOT_FOUND > AMBIGUOUS > PENDING > FAILED`
  (nunca "escolhida arbitrariamente" — enunciado seção 4).
-
-## 6. Testes
-
-`test/isaResultModel.test.js` (29 testes) — cobertura unitária completa
-de `classificarTransporte`/`classificarDominio`/`classificarNegocio`/
-`agregarBusinessOutcome`, incluindo os casos-armadilha explícitos: estado
-informacional desconhecido nunca vira falha; `NAO_ENCONTRADO` com
-`ok:true` (busca em lista) ainda é `NOT_FOUND`; convenção antiga sem
-`estado` continua `SUCCESS`.

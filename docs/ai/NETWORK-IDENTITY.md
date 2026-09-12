@@ -28,12 +28,7 @@ caminho do `escalaEngine`. Confirmado por leitura: `apps/web/src/lib/coverageEng
 arquivos) foram varridos e **nenhum** importa `@/lib/pocketbaseClient` — o coverageEngine nunca foi
 afetado, só o escalaEngine.
 
-**Confirmado**: zero teste pré-existente (das Missões 002-016) exercitava `aliasLoader.mjs`,
-`pocketbaseClientOverride.js` ou a resolução real do alias `@/` — nenhum `vitest.config.*` existe em
-`apps/agent-runtime`, e nenhum arquivo de teste importava `env.js`/`pocketbaseClientOverride.js`
-direta ou transitivamente. Isso significa que as mudanças desta missão não tinham nenhuma rede de
-segurança automatizada pré-existente — os testes novos desta missão (`networkIdentityRegistry.test.js`,
-`networkIdentityClient.test.js`, `networkIdentity.e2e.test.js`) são os PRIMEIROS desta área.
+**Confirmado**: zero teste pré-existente (das Missões 002-016) exercitava `aliasLoader.mjs`, `pocketbaseClientOverride.js` ou a resolução real do alias `@/` — nenhum `vitest.config.*` existe em `apps/agent-runtime`, e nenhum arquivo de teste importava `env.js`/`pocketbaseClientOverride.js` direta ou transitivamente.
 
 ## 2. ARQUITETURA
 
@@ -96,14 +91,7 @@ A identidade agora acompanha: **ISA → Agent Invocation (`executarAcaoDeAgente`
 mudam de forma neste caminho — `correlationId`/`actorId` continuam vindo exclusivamente de
 `autorizarExecucaoAutomatica` (Policy Layer), nunca do dispatcher de rede.
 
-**"Nunca permitir que uma tool altere a identidade de execução"** (enunciado, seção 4) — verificado
-por teste (`networkIdentityClient.test.js`, "identidade alterada"): um contexto aninhado
-(`executarComoAgente` chamado de dentro de outro) fica ISOLADO ao seu próprio escopo — ao sair do
-aninhamento, o contexto externo é restaurado automaticamente (comportamento nativo de
-`AsyncLocalStorage.run`, já testado isoladamente na Missão 016 em `agentExecutionContext.test.js`).
-Nenhuma tool tem acesso a `armazenamento` (a variável de `AsyncLocalStorage`) nem a qualquer função
-que a modifique — só `executarComoAgente`, chamado exclusivamente pelos dois pontos de entrada da
-seção 2 (código de infraestrutura, nunca uma tool).
+Nenhuma tool tem acesso a `armazenamento` (a variável de `AsyncLocalStorage`) nem a qualquer função que a modifique — só `executarComoAgente`, chamado exclusivamente pelos dois pontos de entrada da seção 2 (código de infraestrutura, nunca uma tool).
 
 ## 5. IOPS / IESC / ICON — identidade de rede própria
 
@@ -119,20 +107,7 @@ Todos os três passam a registrar o PRÓPRIO cliente (já existente, nenhum novo
  cliente já construído por `criarClienteAgente({techEmailVar:'AGENT_ICON_TECH_EMAIL',...})` desde
  a Missão 015.
 
-**Escopo mínimo / ausência de acesso cruzado / kill switch / auditoria** — todos preservados sem
-alteração: escopo mínimo continua sendo `permissionModel.js::definirEscopo` (Domain Authorization,
-inalterado); kill switch continua sendo `definirAtivo`/Policy Layer, que nega ANTES de qualquer
-chamada de tool ou rede (provado em `networkIdentity.e2e.test.js`, "agente inativo: PolicyDenyError
-acontece ANTES de qualquer chamada de rede — tool/cliente nunca são tocados"); auditoria
-(`correlationId`/`actorId`) continua vindo do Policy Layer, verificada intacta em
-`networkIdentity.e2e.test.js` ("auditoria permanece correta por agente, mesmo com Network Identity
-no meio da cadeia").
-
-**Prova de ausência de acesso cruzado** (`networkIdentityClient.test.js`,
-`networkIdentity.e2e.test.js`): um agente, executando dentro do próprio contexto, só consegue
-alcançar o próprio cliente de rede — nunca o de outro agente. Um agente SEM cliente de rede
-registrado (identidade de rede ausente/inválida) recebe **DENY** (`NetworkIdentityError`) — nunca
-usa silenciosamente o cliente de outro agente (nem o do IOPS como fallback implícito).
+Um agente SEM cliente de rede registrado (identidade de rede ausente/inválida) recebe **DENY** (`NetworkIdentityError`) — nunca usa silenciosamente o cliente de outro agente (nem o do IOPS como fallback implícito).
 
 **PENDENTE, sem alteração desta missão**: a conta técnica real do ICON
 (`AGENT_ICON_TECH_EMAIL`/`AGENT_ICON_TECH_PASSWORD` em `agentes_tecnicos`) nunca foi provisionada
@@ -149,9 +124,6 @@ inalterado) → **TOOL** (`toolRegistry.js`, inalterado).
 
 Qualquer inconsistência resulta em DENY, testado explicitamente:
 - Identidade de rede ausente/inválida → `NetworkIdentityError` (novo, esta missão).
-- Fora do escopo de domínio → `PermissaoNegadaError` (Client Guard, Missão 005 — testado nesta
- missão em composição com Network Identity: `networkIdentity.e2e.test.js`, "Client Guard, aplicado
- sobre o cliente resolvido por Network Identity, ainda bloqueia ação fora do escopo").
 - Agente inativo/não registrado → `PolicyDenyError` (Policy Layer, Missão 005 — testado em
  composição: rede nunca é tocada quando a Policy nega).
 

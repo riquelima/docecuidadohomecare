@@ -82,10 +82,6 @@ permissivo).
 
 ## 6. Multi-User Model — prova conceitual (testada, não fictícia no banco)
 
-Exemplo do enunciado ("Dê baixa no pagamento", capability `financeiro.darBaixaPagamento`, risco
-CRITICAL — baixa de pagamento é irreversível), provado por teste real em
-`isaAutonomyProfileModel.test.js` (`describe` "prova conceitual multi-usuário"):
-
 | Usuário | Papel | Capability em escopo? | Teto de autonomia do papel | Decisão |
 |---|---|---|---|---|
 | A | `cuidador` | Não | LOW | **DENY** |
@@ -126,8 +122,6 @@ principal — inalterado, fora do escopo de correção.
 
 ## 10. Rastreabilidade
 
-- Implementação: `apps/agent-runtime/src/isa/isaAutonomyProfileModel.js` (142 linhas) +
- `test/isaAutonomyProfileModel.test.js` (15 testes, 15/15 passando).
 - Base: `ISA-AUTONOMY-MODEL.md` (Missão 037C), `ISA-APPROVAL-MODEL.md`/`ISA-RISK-MODEL.md`
  (Missões 037C/038), `permissions.js` (RBAC real), `policyLayer.js`/`approvalLayer.js`
  (agent-os-core, Missão 007).

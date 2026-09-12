@@ -37,11 +37,9 @@ Mesma estrutura, adaptada ao domínio de planejamento (proativo, não reativo):
 |---|---|---|---|
 | **Volume de análises shadow** | `count(agent_analises_escala)` | ≥ 100 análises (todas as classificações) | mesma lógica de significância do IOPS |
 | **Taxa de concordância da classificação** (`alinhado`/`lacuna_parcial`/`ausencia_atendimento`/`sem_necessidade`) vs. revisão humana amostral | auditoria manual sobre amostra ≥ 20% dos achados `lacuna_parcial`/`ausencia_atendimento` | ≥ 85% | mesmo limiar do IOPS — mesma família de risco (falha de detecção de lacuna) |
-| **Fidelidade da simulação `recomendacaoSimulada` vs. IOPS real** (quando o mesmo caso ocorrer nos dois) | comparação `melhor_candidato_id`/`score` entre `agent_analises_escala` e `agent_decisoes_cobertura` do mesmo atendimento/turno | 100% idêntico | já **provado por teste automatizado** (`iesc-iops-integration.test.js`) que a função reusada produz resultado idêntico — este item mede se isso se sustenta também com dado de produção real, não só em teste |
 | **Falsos negativos de `ausencia_atendimento`** | auditoria manual sobre amostra | ≤ 5% | achado exclusivo do IESC (planejamento) — mesmo racional de custo assimétrico do IOPS |
 | **Cobertura de execução do trigger** | dias com `agent_trigger_iesc` executado com sucesso / dias no período | ≥ 95% | valida o mecanismo da Etapa 6 na prática, não só em teste |
 | **Falhas de processamento** | `agent_gatilho_iesc.status = 'error'` após `maxAttempts` | ≤ 1% | mesmo racional do IOPS |
-| **Zero efeitos colaterais** | nenhuma escrita fora de `agent_analises_escala`/`timeline_events`, e **nenhuma escrita em `agent_fila_analise`/`agent_decisoes_cobertura`** (exclusivas do IOPS) | 0 (obrigatório) | este último ponto é específico do IESC — prova de isolamento entre os dois agentes, já testado em `iesc-iops-integration.test.js`, mas deve seguir válido também em produção |
 | **Janela de calendário mínima** | tempo decorrido desde o início do trigger automático (Etapa 6) | ≥ 30 dias corridos | mesma lógica do IOPS |
 
 ## 4. Regra de decisão (quando todos os critérios acima são atingidos)

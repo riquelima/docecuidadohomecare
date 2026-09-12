@@ -3,10 +3,8 @@
 | Código / Versão / Data | ACAD-MTX-001 · 1.0.0 · 28/08/2026 |
 |---|---|
 
-Gerada **a partir do código**, não escrita à mão: a fonte é o cruzamento entre
-`lib/academy/featureRegistry.js` (as funcionalidades reais do produto) e o catálogo
-em `lib/academy/catalog/` (o conteúdo). Regenerar com
-`node tools/train-shots/gerar-matriz.mjs`.
+A fonte é o cruzamento entre `lib/academy/featureRegistry.js` (as funcionalidades
+reais do produto) e o catálogo em `lib/academy/catalog/` (o conteúdo).
 
 **Como ler:** cada linha é uma funcionalidade REAL do sistema, identificada por um
 Feature ID estável. As colunas dizem onde o aluno aprende aquilo e como isso é

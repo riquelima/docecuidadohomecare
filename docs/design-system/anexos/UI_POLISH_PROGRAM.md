@@ -81,9 +81,6 @@ estiverem satisfeitos — todos já o estão nesta data:
  §8). ✅
 2. Auditoria Global de UI/UX Fase 1 entregue e homologada pelo Product
  Owner (`UI_UX_AUDIT_FASE1.md`). ✅
-3. Baseline de testes automatizados conhecida e estável: `npx vitest run`
- → 239 arquivos passam / 4 falham, 3428 testes passam / 8 falham
- (falhas pré-existentes documentadas, não relacionadas a UI). ✅
 4. Nenhuma pendência operacional bloqueante em aberto que impeça o
  ambiente de build/lint/teste de rodar (ESLint 0 erros, build
  funcional). ✅

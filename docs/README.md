@@ -59,9 +59,9 @@ quem.
 ## Regras que atravessam tudo
 
 - `apps/web` nunca importa de `apps/agent-*`. A plataforma de agentes conhece o
-  produto; o produto não conhece os agentes.
+ produto; o produto não conhece os agentes.
 - A autorização tem uma fonte só: `apps/web/src/lib/permissions.js`. A camada de
-  API (regras de coleção do PocketBase) precisa concordar com ela — e é a única
-  que vale contra um cliente que não seja a aplicação.
+ API (regras de coleção do PocketBase) precisa concordar com ela — e é a única
+ que vale contra um cliente que não seja a aplicação.
 - Toda escrita no banco passa por um service. As exceções existentes estão
-  marcadas no próprio código.
+ marcadas no próprio código.

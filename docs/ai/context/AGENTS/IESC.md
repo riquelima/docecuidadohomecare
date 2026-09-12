@@ -50,9 +50,4 @@ avaliados) de `docs/ai/SHADOW-EXIT-CRITERIA.md` (Missão 007).
 
 ## Estado de implementação
 
-**IMPLEMENTADO (shadow/read-only) — Missão 006, gatilho automático desde a Missão 007.** Segundo
-agente de domínio a existir em código, e o primeiro a nascer já usando `agent-os-core` desde o
-primeiro commit. 34 testes próprios (Missão 006) + 3 testes de integração com o IOPS + 8 testes de
-Tool Registry (`engineTools.test.js`, Missão 007). Execução contínua/agendada agora existe (modo
-FILA, `iescIndex.js`) além do modo manual em lote original — verificação end-to-end contra um
-PocketBase real ainda pendente (PD-21, sem instância disponível nesta sessão).
+**IMPLEMENTADO (shadow/read-only) — Missão 006, gatilho automático desde a Missão 007.** Execução contínua/agendada agora existe (modo FILA, `iescIndex.js`) além do modo manual em lote original — verificação end-to-end contra um PocketBase real ainda pendente (PD-21, sem instância disponível nesta sessão).

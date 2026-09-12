@@ -13,10 +13,7 @@ desta missão é a CORRELAÇÃO por `sessionId`/`turn`.
 | Canal | `channelAudit.js` | por REQUISIÇÃO HTTP (inclui as que nunca chegam à ISA — auth negada, replay, rate limit) | 3 campos aditivos: `sessionId`, `turn`, `referenciasContextoUsadas` (contagem apenas) |
 | ISA | `isaAudit.js` | por solicitação PROCESSADA (`intent`, `route`, `decisao`, `nluEstado`/`nluProvider`/`nluModelo`/`nluLatenciaMs`, Missões 020/022/023/024) | nenhum campo novo — só agora alcançável via `auditRefIsa` a partir de um evento de canal com `sessionId`/`turn` |
 
-Correlação: `channelAudit` evento `PROCESSADO_ISA` → `auditRefIsa` →
-`isaAudit.obterAuditoria(evento.correlationId)` → registro completo com
-latência/provider/modelo. Verificado turno a turno em
-`test/isaConversationalApiObservability.test.js`.
+Correlação: `channelAudit` evento `PROCESSADO_ISA` → `auditRefIsa` → `isaAudit.obterAuditoria(evento.correlationId)` → registro completo com latência/provider/modelo.
 
 ## 2. Latência
 
@@ -51,10 +48,6 @@ missão alterar `isaAudit.js`).
  — uma referência ausente/não aplicável simplesmente não preenche
  nenhum argumento (o turno segue para o pipeline normal de
  pendência/clarificação da ISA, nunca uma exceção).
-- **NLU failures**: `nluEstado` (`FALHA`/`INVALIDO`/`INDISPONIVEL`,
- Missão 023) — fallback determinístico sempre aplicado, turno sempre
- avança normalmente (`test/isaConversationalApiObservability.test.js`
- "provider FALHA... turno continua e sessao avanca").
 
 ## 5. O que é PROPOSITALMENTE nunca registrado
 

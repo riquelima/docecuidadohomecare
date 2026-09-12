@@ -522,9 +522,6 @@ confirmou como necessários às 6 tools de leitura implementadas. Ficha atualiza
 somente o que o código real confirma — ver `CRM-DOMAIN-MAP.md` §4 (divergência registrada, não
 silenciada).
 
-**Zero mudança em `isaRouting.js`** — `CRM: 'ICRM'` já existia desde a Missão 011; provado por
-`isaRoutingCrm.test.js`, mesmo padrão de `isaRoutingPatients.test.js`/roteamento do ICON.
-
 ## Atualização Missão 020 (Intent -> Tool Routing + ISA Orchestration)
 
 **Nenhum campo de ficha mudou de valor** para nenhum agente — IOPS/IESC/ICON/IPAD/ICRM/IWA
@@ -636,17 +633,7 @@ IOP, IQA, IMG, IRH, IJUR, IDAT, ISEC, IADM) existe em código como agente.
 
 ## Atualização Missão 029 (Red Team P0 Hardening — P-027-1 corrigido + ICONT registrado como spec)
 
-**P-027-1 fechado.** A imprecisão documentada na "Atualização Missão 027" acima (as linhas
-`| parent | ISA |` de ICON/IESC/IOPS descreviam intenção arquitetural, não valor gravado em tempo de
-execução) **agora está corrigida em código**: `iconFoundation.js`, `iescFoundation.js` e
-`iopsFoundation.js` passam `parent: 'ISA'` explicitamente para `criarFundacaoAgente`, mesmo padrão
-já usado por `icrmFoundation.js`/`ipadFoundation.js`/`iwaFoundation.js`. Confirmado por leitura de
-código e por asserção de teste nova em `iconFoundation.test.js`/`iescFoundation.test.js`/
-`iopsFoundation.test.js`. Correção puramente aditiva — confirmado por grep exaustivo que nenhum
-teste pré-existente dependia da ausência de `parent` nesses três agentes; zero mudança de
-comportamento em qualquer outro campo/nível de autonomia. A partir desta missão, **todos os 7
-agentes implementados** (ISA, ICRM, IPAD, ICON, IESC, IOPS, IWA) gravam `parent` corretamente no
-Agent Registry — nenhuma exceção restante. Ver `P0-HARDENING.md` §4.
+**P-027-1 fechado.** A imprecisão documentada na "Atualização Missão 027" acima (as linhas `| parent | ISA |` de ICON/IESC/IOPS descreviam intenção arquitetural, não valor gravado em tempo de execução) **agora está corrigida em código**: `iconFoundation.js`, `iescFoundation.js` e `iopsFoundation.js` passam `parent: 'ISA'` explicitamente para `criarFundacaoAgente`, mesmo padrão já usado por `icrmFoundation.js`/`ipadFoundation.js`/`iwaFoundation.js`. Correção puramente aditiva — confirmado por grep exaustivo que nenhum teste pré-existente dependia da ausência de `parent` nesses três agentes; zero mudança de comportamento em qualquer outro campo/nível de autonomia. A partir desta missão, **todos os 7 agentes implementados** (ISA, ICRM, IPAD, ICON, IESC, IOPS, IWA) gravam `parent` corretamente no Agent Registry — nenhuma exceção restante. Ver `P0-HARDENING.md` §4.
 
 **ICONT (novo, SPECIFICATION ONLY)** — registrado nesta missão apenas como ficha de referência
 documental (nunca como `agentId` real em `agent-os-core`):

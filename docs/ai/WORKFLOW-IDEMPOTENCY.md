@@ -37,11 +37,7 @@ diferentes.
 
 ## 3. Cenário de duplicidade (enunciado seção 15)
 
-Chamar `executarWorkflow(missionId, input, {workflowId, correlationId})` DUAS VEZES com o MESMO
-`workflowId`+`correlationId` explícitos resulta em cada step sendo executado apenas UMA vez — a
-segunda chamada de `executarWorkflow` recebe, para cada step, o resultado em cache do adapter
-(`deCache:true`), nunca invoca a tool de novo. Coberto por
-`isaWorkflowEngine.test.js::"reexecutar o MESMO workflowId+correlationId não chama a tool de novo"`.
+Chamar `executarWorkflow(missionId, input, {workflowId, correlationId})` DUAS VEZES com o MESMO `workflowId`+`correlationId` explícitos resulta em cada step sendo executado apenas UMA vez — a segunda chamada de `executarWorkflow` recebe, para cada step, o resultado em cache do adapter (`deCache:true`), nunca invoca a tool de novo.
 
 Duas execuções com `workflowId`/`correlationId` DIFERENTES (o caso normal — gerados
 automaticamente a cada chamada) NUNCA compartilham cache — não é uma deduplicação global por

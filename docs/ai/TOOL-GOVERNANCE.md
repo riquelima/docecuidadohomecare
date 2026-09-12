@@ -65,13 +65,7 @@ RESULT — retorno síncrono ou assíncrono do Engine, propagado ao chamador
 AUDIT — timeline_events (actor, correlationId, decisao_id/analise_id — Etapa 5)
 ```
 
-**Nenhum ponto desta cadeia pode ser pulado por um agente**: o cliente PocketBase que o código de
-domínio recebe é sempre o proxy do Client Guard (nunca o cliente cru), e o Engine que o código de
-domínio recebe é sempre o wrapper do Tool Registry (nunca o `import` direto) — não existe um caminho
-de código, em `iopsAgent.js`/`iescAgent.js`, que alcance dado ou Engine sem atravessar as duas
-camadas. Isso é verificado por teste (`engineTools.test.js`, "REGRESSAO ZERO" — ver §5) e por leitura
-de código (nenhum `import` estático de `coverageEngine`/`escalaEngine`/`pocketbase` dentro desses dois
-arquivos).
+**Nenhum ponto desta cadeia pode ser pulado por um agente**: o cliente PocketBase que o código de domínio recebe é sempre o proxy do Client Guard (nunca o cliente cru), e o Engine que o código de domínio recebe é sempre o wrapper do Tool Registry (nunca o `import` direto) — não existe um caminho de código, em `iopsAgent.js`/`iescAgent.js`, que alcance dado ou Engine sem atravessar as duas camadas.
 
 **Negar por padrão em cada camada, independentemente**: `permissionModel.js` nega por escopo ausente;
 `toolRegistry.js` nega por tool não registrada; `policyLayer.js` nega por nível de autonomia excedido
@@ -87,11 +81,7 @@ Promise, mesmo quando a função real por trás é síncrona). O `coverageEngine
 wrapper do Tool Registry, porque `rank`/`explic` viravam objetos `Promise` não resolvidos, e
 `rank.ok`/`rank.dados` retornavam `undefined`).
 
-Detectado pelo próprio teste de regressão desta etapa (`engineTools.test.js`), **antes** de qualquer
-execução real, com a asserção `expected '' to be 'cd_2'`. **Corrigido** adicionando `await` antes das
-duas chamadas em `avaliarTurno` — seguro porque `await` sobre um valor que já não é uma Promise
-resolve imediatamente para esse valor (sem alterar o comportamento dos testes pré-existentes que usam
-duplos de teste síncronos). Registrado como **D-028** em `DECISIONS.md`.
+**Corrigido** adicionando `await` antes das duas chamadas em `avaliarTurno` — seguro porque `await` sobre um valor que já não é uma Promise resolve imediatamente para esse valor (sem alterar o comportamento dos testes pré-existentes que usam duplos de teste síncronos). Registrado como **D-028** em `DECISIONS.md`.
 
 ## 5. Testes (Etapa 8, cobertura desta etapa)
 

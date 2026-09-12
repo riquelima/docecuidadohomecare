@@ -66,14 +66,7 @@ apenas adições, seguindo o mesmo padrão já usado pelos campos de
 | Workflow Decision Engine (`isaDecisionEngine.js`/`isaWorkflowSelection.js`) | Byte-a-byte inalterado — continua recebendo `intent`/`entidadesDetectadas`/`operacoesDetectadas` pelos MESMOS parâmetros de sempre; não sabe se a origem foi lexical ou NLU. |
 | Policy / Permission (`agent-os-core`) | Byte-a-byte inalterado — toda invocação real continua passando por `executarAcaoDeAgente` (IDENTITY → NETWORK IDENTITY → POLICY → PERMISSION → TOOL → AUDIT). |
 | Identity (`isaIdentity.js`) | Byte-a-byte inalterado — resolvida ANTES do NLU (ETAPA 2) e repassada como contexto de leitura, nunca alterada pelo NLU. |
-| Audit (`isaAudit.js`) | Estendido apenas de forma aditiva (2 campos opcionais, default `null`) — os 4 testes pré-existentes de `isaAudit.test.js` passam sem alteração. |
 
 ## 5. Nenhum caminho paralelo
 
-Não existe nenhum segundo `processarSolicitacao`, nenhuma segunda função
-de roteamento/decisão para "quando o NLU está ativo". O MESMO
-`processarSolicitacao(...)` de sempre é chamado; o NLU apenas preenche,
-opcionalmente, as MESMAS três variáveis que os classificadores lexicais
-já preenchiam. Verificado por `isaCoreNlu.e2e.test.js` ("roteamento
-permanece idêntico com ou sem NLU, mesmo quando o NLU 'inventa'
-entidades diferentes").
+Não existe nenhum segundo `processarSolicitacao`, nenhuma segunda função de roteamento/decisão para "quando o NLU está ativo". O MESMO `processarSolicitacao(...)` de sempre é chamado; o NLU apenas preenche, opcionalmente, as MESMAS três variáveis que os classificadores lexicais já preenchiam.

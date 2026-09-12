@@ -90,11 +90,3 @@ IRRELEVANTE para `agent_isa_sessoes`, por três razões:
 
 Ver `ISA-CONVERSATIONAL-ARCHITECTURE.md` §2 e `DECISIONS.md` D-151 para o
 registro completo desta decisão.
-
-## 6. Arquivos
-
-`apps/pocketbase/pb_migrations/1787600200_233_created_agent_isa_sessoes.js`
-(collection) · `apps/agent-runtime/src/isa/isaSessionStore.js` (I/O) ·
-`apps/agent-runtime/src/isa/isaSession.js` (ciclo de vida) ·
-`apps/agent-runtime/src/isa/isaSessionBootstrap.js` (conta técnica
-`agente:isa`) · `test/isaSessionStore.test.js`, `test/isaSession.test.js`.

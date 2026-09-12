@@ -435,12 +435,7 @@ estava identificada como iniciativa própria na Fase 1 (ver
  como o item de maior risco arquitetural; pode exigir mudança na forma
  como Kanban busca/agrupa dados (por status paginado), fora do escopo
  deste documento.
-4. **Ausência de cobertura de teste automatizado** — hoje só existe
-; migrar 9+ tabelas para um componente novo
- sem nenhum teste de regressão de UI é um risco real de quebra
- silenciosa. Mitigação: a Fase 2A deveria vir acompanhada de ao menos um
- spec Playwright cobrindo o `DataTable` genericamente (não por módulo),
- testável uma vez e válido para todo consumidor.
+4. **Ausência de cobertura de teste automatizado** — hoje só existe; migrar 9+ tabelas para um componente novo sem nenhum teste de regressão de UI é um risco real de quebra silenciosa.
 5. **Escopo de `ExportButton`/`QuickFilters` (2C) colidir com soluções
  ad-hoc existentes** (ex. `ExcelExportAdiantamentos`) — mitigação:
  `ExportButton` deve ser posicionado como "exportar o que está na tela"
@@ -592,5 +587,3 @@ Fase 1.
 - [ ] Confirmado que `useDataTableController`/`ClickableRow`/
  `RowActionsCell`/`TablePagination`/`SortIcon`/`tableDefaults.js`
  permanecem inalterados (Fase 2 é aditiva, não substitutiva).
-- [ ] Plano de teste automatizado (Playwright) definido antes do primeiro
- módulo migrar para `DataTable`.

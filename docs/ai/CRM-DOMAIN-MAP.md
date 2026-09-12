@@ -93,10 +93,7 @@ pela qual `icrmAuthorization.js` nega, por padrão, qualquer identidade externa 
 
 ## 7. Roteamento ISA (CONFIRMADO, `isaRouting.js`)
 
-`MAPA_DOMINIO_AGENTE.CRM = 'ICRM'` e `{ dominio: 'CRM', palavras: ['lead', 'proposta', 'estudo
-comercial', 'simulacao comercial', 'cliente novo'] }` já existem desde a Missão 011 — **zero
-mudança de código nesta missão** (mesmo padrão já confirmado para `CONTRACTS→ICON`, Missão 015, e
-`PATIENTS→IPAD`, Missão 018). Ver `isaRoutingCrm.test.js`.
+`MAPA_DOMINIO_AGENTE.CRM = 'ICRM'` e `{ dominio: 'CRM', palavras: ['lead', 'proposta', 'estudo comercial', 'simulacao comercial', 'cliente novo'] }` já existem desde a Missão 011 — **zero mudança de código nesta missão** (mesmo padrão já confirmado para `CONTRACTS→ICON`, Missão 015, e `PATIENTS→IPAD`, Missão 018).
 
 ## 8. Mecanismo multi-domínio futuro (enunciado, seção 7 — não implementado nesta missão)
 

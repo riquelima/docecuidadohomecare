@@ -38,7 +38,7 @@ inserção no `Map` interno do registry, nunca de `Math.random`).
  qualquer sinal que mudaria silenciosamente ao longo do tempo — a mesma
  entrada sempre produz a mesma saída (determinismo puro).
 
-## Exemplo verificado (teste `isaWorkflowSelection.test.js`)
+## Exemplo
 
 Dois workflows fictícios `SEM_INTENT`/`COM_INTENT`, ambos elegíveis, mas
 só `COM_INTENT` declara o `intent` classificado da mensagem em

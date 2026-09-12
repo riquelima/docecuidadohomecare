@@ -61,15 +61,7 @@ uma entrada por chamada real a `executarAcaoDeAgente`:
 { ordem, agentId, tool, ok, correlationId,...contexto }
 ```
 
-Cada `correlationId` de linha é o "child execution id" gerado pelo Policy
-Layer PARA AQUELA chamada específica (`corr:<AGENT>:<uuid>`) — nunca
-reaproveitado entre agentes nem entre chamadas (mesmo o IOPS, chamado N
-vezes para N lacunas, recebe um `correlationId` distinto por chamada).
-`porAgente.{IPAD, IESC, IOPS}` guarda o envelope de resultado completo por
-agente, permitindo à ISA (ou a um chamador futuro) inspecionar
-separadamente o que cada um retornou — provado por teste
-(`isaPatientScaleFlow.test.js`, "a ISA deve conseguir distinguir o
-resultado de cada agente").
+Cada `correlationId` de linha é o "child execution id" gerado pelo Policy Layer PARA AQUELA chamada específica (`corr:<AGENT>:<uuid>`) — nunca reaproveitado entre agentes nem entre chamadas (mesmo o IOPS, chamado N vezes para N lacunas, recebe um `correlationId` distinto por chamada).
 
 ## 4. Failure handling (enunciado, seção 11 — "a ISA não deve mascarar falhas")
 
@@ -90,26 +82,11 @@ ESTADO, nunca uma exceção).
 
 ## 5. Correção aplicada — `ok` de transporte ≠ `ok` de domínio
 
-Ver `IPAD-IMPLEMENTATION.md` §4 para o relato completo. Resumo: checar
-apenas `resultadoIpad.ok` (nível de transporte de
-`executarAcaoDeAgente`) deixaria a cadeia continuar para IESC/IOPS mesmo
-quando o IPAD negou o acesso no nível de DOMÍNIO (`ipadAgent.js` nunca
-lança por regra de negócio). Corrigido verificando
-`resultadoIpad.ok && resultadoIpad.dados && resultadoIpad.dados.ok === true`
-— provado pelo teste "IPAD nega no nível de DOMÍNIO... prova da correção
-aplicada" (`isaPatientScaleFlow.test.js`).
+Ver `IPAD-IMPLEMENTATION.md` §4 para o relato completo. Resumo: checar apenas `resultadoIpad.ok` (nível de transporte de `executarAcaoDeAgente`) deixaria a cadeia continuar para IESC/IOPS mesmo quando o IPAD negou o acesso no nível de DOMÍNIO (`ipadAgent.js` nunca lança por regra de negócio).
 
 ## 6. Zero side effects (enunciado, seção 9 — "não alterar escala; não alocar cuidadora; não substituir plantão; não enviar comunicação; não alterar financeiro")
 
-As 3 tools envolvidas (`consultarPaciente`, `identificarLacunasEscala`,
-`analisarCoberturaAtendimento`) são, cada uma, comprovadamente
-somente-leitura — nenhuma chama `create`/`update`/`delete` em nenhuma
-collection. Provado por teste dedicado
-(`isaPatientScaleFlow.test.js`, suíte "zero side effects") que executa a
-cadeia REAL de código de domínio (não apenas fakes) contra um PocketBase
-espião (`makeMockPb(..., { escritaPermitida: [] })`) que lançaria em
-QUALQUER escrita, em QUALQUER das 3 etapas — o teste passa sem nenhuma
-chamada de escrita registrada.
+As 3 tools envolvidas (`consultarPaciente`, `identificarLacunasEscala`, `analisarCoberturaAtendimento`) são, cada uma, comprovadamente somente-leitura — nenhuma chama `create`/`update`/`delete` em nenhuma collection.
 
 ## 7. Não-alterações confirmadas (enunciado, seção 14 — NÃO FAZER)
 
@@ -119,11 +96,3 @@ em LOW, IESC/IOPS permanecem LOW), não executou nenhuma alteração
 operacional real, não modificou `coverageEngine`/`escalaEngine`, não
 alterou BPS-005, e não duplicou nenhuma regra já existente (as 2 novas
 funções reaproveitam funções puras já existentes — ver §2).
-
-## 8. Estado de implementação
-
-Fluxo completo implementado e testado — 11 testes E2E cobrindo o caminho
-feliz, zero lacunas, todas as falhas da tabela do §4, timeout, agente
-indisponível e zero side effects com código real
-(`isaPatientScaleFlow.test.js`), mais 8 testes das 2 novas funções puras
-e registro de tools (`patientScaleFlowAgents.test.js`).

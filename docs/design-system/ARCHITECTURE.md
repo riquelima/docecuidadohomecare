@@ -75,8 +75,6 @@ Cada garantia abaixo é **verificada por teste automatizado**. Nenhuma depende d
 | G10 | **Cobertura da camada 3 classificada.** Token novo sem decisão de configurabilidade quebra o build | `components.contract` |
 | G11 | **Contraste ≥ 4,5:1** nos cinco tons semânticos, com WCAG 2.1 implementado no teste | `Badge.test` |
 | G12 | **Acessibilidade sem violação crítica** em todas as variantes e estados das quatro famílias | jest-axe |
-| G13 | **Valor pintado correto em navegador real** — cor, geometria, foco, motion e repintura por token | Playwright · 61 testes |
-| G14 | **Tema Global repinta sem rebuild**, nas camadas 1 e 3, e "Restaurar Tema Oficial" devolve a identidade congelada | Playwright |
 | G15 | **Documentação consome só a API pública** — nenhum import do barrel interno nem por caminho interno | doc app · 2 contratos |
 
 ### Números
@@ -85,7 +83,6 @@ Cada garantia abaixo é **verificada por teste automatizado**. Nenhuma depende d
 |---|---|
 | Vitest · `design-system` + ponte | **403** |
 | Vitest · doc app | **30** |
-| Playwright · navegador real | **61** |
 | **Total** | **494** |
 
 | Cobertura (design-system) | |

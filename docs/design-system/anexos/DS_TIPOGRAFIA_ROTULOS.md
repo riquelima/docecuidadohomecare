@@ -134,8 +134,6 @@ O segundo passou a consumir `rotuloDoCampo` — **o mesmo formatador** do form r
 
 ## 6 · Testes
 
-`design-system/__tests__/tipografia-rotulos.test.jsx` — **6 testes**, cobrindo as três garantias pedidas:
-
 | Garantia do enunciado | Teste |
 |---|---|
 | nenhum rótulo usa caixa alta automaticamente | `nenhum componente impõe caixa alta, salvo a exceção registrada` — varre todos os `*.classes.js` da biblioteca e compara com uma lista de um item só |
@@ -151,7 +149,7 @@ Um guard-rail contra falso verde (`a varredura enxerga o Design System`) acompan
 
 **Assertivas de navegador atualizadas:** `select.spec.ts:179` media `text-transform: uppercase` e `font-size: 10px` no rótulo de grupo; agora mede `none`, `12px` e peso `500` — em navegador real, contra a mesma fixture estática que o componente usa. `badge.spec.ts:81` **permanece** medindo `uppercase`, porque o `Badge` não mudou.
 
-**Snapshot:** `Field.test.jsx.snap` registrava a forma antiga em 15 ocorrências. Atualizado; nenhuma outra diferença apareceu, o que confirma que só a classe do rótulo mudou.
+Atualizado; nenhuma outra diferença apareceu, o que confirma que só a classe do rótulo mudou.
 
 ---
 
@@ -174,7 +172,6 @@ O ponto de maior alavancagem, se o PO quiser seguir: `components/BaseModal.jsx:1
 | ESLint (`apps/design-docs`) | ✅ 0 erros |
 | Vitest (`apps/web`) | 3.238 ✅ · 2 ❌ · 3 todo — **as duas falhas históricas do `leadEngine`**, idênticas antes e depois |
 | Vitest (`apps/design-docs`) | 31 ✅ |
-| Playwright (DS) | **122 ✅ / 122** |
 
 O ESLint pegou um erro real durante o trabalho: `rotuloDoCampo` usado sem import em `ContratoDocumentoEditorModal.jsx`. Corrigido.
 
@@ -206,9 +203,6 @@ A alteração é uma troca de tokens de camada 3 em duas constantes de classe. S
 
 **Design System (3)**
 `primitives/Field/Field.classes.js` · `primitives/Select/Select.classes.js` · `primitives/Badge/Badge.classes.js` (só comentário — a justificativa de manter)
-
-**Testes (3)**
-`design-system/__tests__/tipografia-rotulos.test.jsx` (novo) · `primitives/Select/__browser__/select.spec.ts` · `primitives/Field/__snapshots__/Field.test.jsx.snap`
 
 **ERP (6)**
 `components/AtendimentoFormModal.jsx` · `components/smart-header/SmartHeaderBehaviorSection.jsx` · `components/smart-header/SmartHeaderPersonalizationSection.jsx` · `pages/PendenciasPage.jsx` · `components/ContratoDocumentoEditorModal.jsx` · `components/document-studio/FormularioContextoAutomatico.jsx`

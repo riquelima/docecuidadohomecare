@@ -61,7 +61,6 @@ Um domínio é uma chave de topo-nível em `PREFERENCE_DEFAULTS` (`theme`, `side
 1. Pergunte: essa configuração varia por USUÁRIO, PERFIL ou SISTEMA? Se a resposta for "não, é igual para todo mundo e não devia mudar em runtime" → **não é domínio da Engine**, é `system_settings` fixo ou uma constante de código.
 2. Se a coleção PocketBase (`user_preferences`, `profile_preferences`) ainda não tem um campo para esse domínio, crie uma migration (ver seção própria abaixo) adicionando o campo JSON.
 3. Registre o shape completo em `PREFERENCE_DEFAULTS.<dominio>` — isso é o schema oficial. `preferencesService.js` (`getUserPreferences`/`setUserPreferences`) precisa listar o novo campo explicitamente nos objetos que monta (ver `theme`/`sidebar`/`menu`/`modules` como exemplo — são campos nomeados, não um spread genérico).
-4. Escreva testes em `configurationEngine.inheritance.test.js` (ou um arquivo próprio, se o domínio for grande) cobrindo pelo menos: default aplicado quando nada foi definido, sobrescrita por usuário, e (se o domínio participar de herança Sistema/Perfil) os mesmos 5 cenários da suíte de tema.
 
 **Erro comum a evitar:** criar um novo React Context para o domínio (ex.: `DashboardConfigContext`). Isso é proibido pelo contrato (seção 7) — o domínio vive dentro de `preferences` (via `usePreferences`), nunca em um Context paralelo.
 
@@ -107,7 +106,6 @@ Isso é trabalho de Fase 2, mas o caminho já está desenhado para não exigir r
 2. Popular `companyOverrides` a partir de `companySettings.theme` (mesmo formato de `PREFERENCE_DEFAULTS.theme`), mantendo a posição atual no `deepMerge` (entre `systemTheme` e `profileClean`).
 3. **Não** alterar a assinatura de `resolveChain` nem a ordem dos parâmetros existentes — isso já está certo.
 4. Se o novo nível precisar de UI de escrita, reusar `<ThemeEditor mode="company"... />` (adicionar `MODE_COPY.company` e uma entrada em `permissionsService`/rota administrativa) — nunca criar um editor paralelo.
-5. Atualizar `configurationEngine.inheritance.test.js` com os cenários equivalentes (Empresa prevalece sobre Sistema, Perfil prevalece sobre Empresa, remoção em cascata).
 6. Atualizar o fluxograma oficial em `CONFIGURATION_ENGINE.md` § 4 e o Contrato (§ 3, § 8) — remover o rótulo "Status: Planned" e marcar como ativo.
 
 ---

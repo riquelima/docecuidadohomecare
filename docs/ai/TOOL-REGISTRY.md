@@ -48,17 +48,7 @@ Registry continuou candidato de próxima missão até a Missão 006.
 
 ## Estado de uso na Missão 006
 
-O **Salutis Agent Adapter** (`salutisAgentAdapter.js`, `AGENT-OS-FOUNDATION.md` §2) é o **primeiro
-código a efetivamente chamar `chamarTool(agentId, tool,...args)`** em um caminho governado completo
-(Policy Layer → Tool Registry → timeout/retry/idempotência) — comprovado pelos 10 testes de
-`salutisAgentAdapter.test.js`, que registram tools de teste via `registrarTool` e verificam o
-fail-closed de tool não registrada. Isto é **apenas o mecanismo do adapter** sendo exercitado — IOPS
-e IESC continuam, na Missão 006, chamando `coverageEngine`/`escalaEngine` diretamente por `import`,
-sem passar por nenhuma tool registrada para o seu próprio `agentId` (nenhuma tool `IOPS::*` ou
-`IESC::*` real foi registrada nesta missão). Migrar essa chamada real para o Tool Registry — o que
-tornaria IOPS/IESC também invocáveis via `executarAcaoDeAgente`, e portanto via um futuro shim
-OpenClaw — permanece candidato explícito de próxima missão (ver relatório final, seção PRÓXIMA
-MISSÃO).
+Isto é **apenas o mecanismo do adapter** sendo exercitado — IOPS e IESC continuam, na Missão 006, chamando `coverageEngine`/`escalaEngine` diretamente por `import`, sem passar por nenhuma tool registrada para o seu próprio `agentId` (nenhuma tool `IOPS::*` ou `IESC::*` real foi registrada nesta missão). Migrar essa chamada real para o Tool Registry — o que tornaria IOPS/IESC também invocáveis via `executarAcaoDeAgente`, e portanto via um futuro shim OpenClaw — permanece candidato explícito de próxima missão (ver relatório final, seção PRÓXIMA MISSÃO).
 
 ## Estado de uso na Missão 007
 

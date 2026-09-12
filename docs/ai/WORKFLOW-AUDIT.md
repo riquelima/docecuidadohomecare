@@ -47,13 +47,7 @@ calculados por `isaWorkflowEngine.js::resultadoMetadataDe`:
 { ok, temDados, tentativas, duracaoMs }
 ```
 
-`temDados` é um booleano (`resultado.dados !== undefined/null`) — nunca o CONTEÚDO de `dados`. A
-mesma filosofia de minimização já aplicada em `isaAudit.js` (que também nunca guarda `dados`
-brutos, só contagens de agentes/tools envolvidos). O campo `erro`, quando presente, guarda apenas
-`{nome, mensagem}` — nunca um objeto de erro nativo com stack trace nem dado de negócio embutido.
-Verificado por teste explícito (`isaWorkflowEngine.test.js`/`isaWorkflowExamples.e2e.test.js`:
-`JSON.stringify(auditoria)` nunca contém um valor de negócio real, ex.: número de proposta/
-contrato).
+`temDados` é um booleano (`resultado.dados !== undefined/null`) — nunca o CONTEÚDO de `dados`. A mesma filosofia de minimização já aplicada em `isaAudit.js` (que também nunca guarda `dados` brutos, só contagens de agentes/tools envolvidos). O campo `erro`, quando presente, guarda apenas `{nome, mensagem}` — nunca um objeto de erro nativo com stack trace nem dado de negócio embutido.
 
 ## 4. Uma entrada por step + uma de resumo (nunca omitida, nunca duplicada)
 

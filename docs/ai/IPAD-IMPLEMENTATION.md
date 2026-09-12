@@ -21,15 +21,7 @@ ver `MULTIAGENT-PATIENT-SCALE-FLOW.md` para o racional completo):
 | `patientFlowTools.js` (novo) | registra as duas funções acima como tools reais (`identificarLacunasEscala` no IESC, `analisarCoberturaAtendimento` no IOPS) — cada uma com seu próprio registro no Tool Registry |
 | `isa/isaPatientScaleFlow.js` (novo) | orquestração da cadeia DEPENDENTE ISA→IPAD→IESC→IOPS — deliberadamente separado de `isaOrchestration.js` (ver `ISA-IPAD-INTEGRATION.md` §3) |
 
-Nenhum módulo das Missões 011-017 foi alterado, com 4 exceções
-estritamente aditivas (nenhuma linha existente removida ou modificada):
-`iescAgent.js`, `iopsAgent.js` (nova função cada), `index.js` (bootstrap
-IOPS — 2 linhas: import + 1 chamada de registro de tool),
-`iescIndex.js` (idem). `agentCredentialsCatalog.js` ganhou 1 entrada nova
-(IPAD), mesma forma das 3 já existentes. Em particular,
-`isaRouting.js::MAPA_DOMINIO_AGENTE.PATIENTS = 'IPAD'` **já existia desde
-a Missão 011** — o roteamento de PATIENTS para IPAD não precisou de
-NENHUMA linha nova (ver `isaRoutingPatients.test.js`, prova direta).
+Nenhum módulo das Missões 011-017 foi alterado, com 4 exceções estritamente aditivas (nenhuma linha existente removida ou modificada): `iescAgent.js`, `iopsAgent.js` (nova função cada), `index.js` (bootstrap IOPS — 2 linhas: import + 1 chamada de registro de tool), `iescIndex.js` (idem). `agentCredentialsCatalog.js` ganhou 1 entrada nova (IPAD), mesma forma das 3 já existentes.
 
 ## 2. As 5 tools do IPAD (todas `modo: 'read'`, `recebeIdentidade: true`)
 
@@ -65,26 +57,7 @@ resultado de IPAD/IESC/IOPS (enunciado, seção 10) sem nenhum bypass
 
 ## 4. Achado de correção — `ok` de transporte ≠ `ok` de domínio
 
-Durante a implementação de `isaPatientScaleFlow.js`, foi identificado que
-`executarAcaoDeAgente` retorna `{ ok: true, dados,... }` sempre que a
-tool executa SEM LANÇAR — mas `ipadAgent.js` (mesma filosofia de toda a
-fundação ISA) nunca lança por regra de negócio: uma negação de
-autorização (`ACESSO_NEGADO`) ou um paciente inexistente
-(`NAO_ENCONTRADO`) são retornados como `{ ok: false, estado,... }`
-estruturado, não uma exceção. Checar somente `resultadoIpad.ok` (nível de
-transporte) deixaria a cadeia continuar para IESC/IOPS mesmo quando o
-IPAD negou o acesso — exatamente o que a seção 7 do enunciado proíbe
-("se IPAD não puder executar por falta de dados/autorização: retornar
-estado explícito. Não inventar resultado."). Corrigido verificando
-`resultadoIpad.ok && resultadoIpad.dados && resultadoIpad.dados.ok === true`
-antes de prosseguir — comportamento provado explicitamente pelo teste
-"IPAD nega no nível de DOMÍNIO... prova da correção aplicada"
-(`isaPatientScaleFlow.test.js`). A mesma distinção NÃO se aplica a
-`identificarLacunasEscala`/`analisarCoberturaAtendimento`: nenhuma das
-duas embrulha o próprio resultado em `{ ok }` — ou retornam dado
-diretamente ou lançam (capturado por `executarAcaoDeAgente`), então
-checar `resultado.ok` (transporte) já é suficiente e correto para essas
-duas etapas.
+Durante a implementação de `isaPatientScaleFlow.js`, foi identificado que `executarAcaoDeAgente` retorna `{ ok: true, dados,... }` sempre que a tool executa SEM LANÇAR — mas `ipadAgent.js` (mesma filosofia de toda a fundação ISA) nunca lança por regra de negócio: uma negação de autorização (`ACESSO_NEGADO`) ou um paciente inexistente (`NAO_ENCONTRADO`) são retornados como `{ ok: false, estado,... }` estruturado, não uma exceção. Checar somente `resultadoIpad.ok` (nível de transporte) deixaria a cadeia continuar para IESC/IOPS mesmo quando o IPAD negou o acesso — exatamente o que a seção 7 do enunciado proíbe ("se IPAD não puder executar por falta de dados/autorização: retornar estado explícito. Não inventar resultado."). A mesma distinção NÃO se aplica a `identificarLacunasEscala`/`analisarCoberturaAtendimento`: nenhuma das duas embrulha o próprio resultado em `{ ok }` — ou retornam dado diretamente ou lançam (capturado por `executarAcaoDeAgente`), então checar `resultado.ok` (transporte) já é suficiente e correto para essas duas etapas.
 
 ## 5. Testes — evidência de execução real
 
@@ -92,13 +65,6 @@ duas etapas.
 
 | Suíte | Testes | Cobre |
 |---|---|---|
-| `ipadFoundation.test.js` | 10 | Registro via fábrica compartilhada, kill switch, Policy Layer, Client Guard |
-| `ipadAuthorization.test.js` | 11 | Matriz de acesso por tipo de identidade (interno/próprio/cruzado/não reconhecido) |
-| `ipadAgent.test.js` | 15 | As 5 tools com Services FAKE — inclui asserções LGPD explícitas (diagnóstico/CPF nunca aparecem em `JSON.stringify` de nenhuma saída) |
-| `ipadTools.test.js` | 3 | Tool Registry — registro, `recebeIdentidade`, idempotência |
-| `isaRoutingPatients.test.js` | 4 | Prova de que `isaRouting.js` não precisou de NENHUMA linha nova |
-| `patientScaleFlowAgents.test.js` | 8 | As 2 novas funções puras (IESC/IOPS) + registro das 2 novas tools |
-| `isaPatientScaleFlow.test.js` | 11 | E2E completo da cadeia dependente — caminho feliz, zero lacunas, falha de transporte (kill switch), falha de domínio (prova da correção §4), falha do IESC, falha parcial do IOPS, critério ausente, timeout, agente indisponível, zero side effects com código real |
 
 Suíte pré-existente (51 arquivos de `agent-runtime` + 10 de
 `agent-os-core`, Missões 002-017) reconfirmada sem regressão, executada em

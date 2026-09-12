@@ -70,14 +70,4 @@ esperam — risco de regressão, fora do escopo autorizado desta missão). Ver
 
 ## 4. Multi-domínio
 
-Uma mensagem que menciona `contrato` E `fatura` roteia para
-`CONTRACTS`+`FINANCE` simultaneamente (`ESTADOS_ROTEAMENTO.MULTI_DOMAIN`,
-Missão 011, inalterado) — ICON resolve independentemente de IFIN (ainda
-`SPECIFICATION ONLY`, `AGENTE_NAO_IMPLEMENTADO`); a falha/pendência de um
-nunca bloqueia o outro. Testado em `iconIsa.e2e.test.js`.
-
-## 5. Estado de implementação
-
-Integração completa e testada — 7 testes E2E (`iconIsa.e2e.test.js`) + 6
-testes de integração direta com `isaOrchestration.js`
-(`iconIsaIntegration.test.js`).
+Uma mensagem que menciona `contrato` E `fatura` roteia para `CONTRACTS`+`FINANCE` simultaneamente (`ESTADOS_ROTEAMENTO.MULTI_DOMAIN`, Missão 011, inalterado) — ICON resolve independentemente de IFIN (ainda `SPECIFICATION ONLY`, `AGENTE_NAO_IMPLEMENTADO`); a falha/pendência de um nunca bloqueia o outro.

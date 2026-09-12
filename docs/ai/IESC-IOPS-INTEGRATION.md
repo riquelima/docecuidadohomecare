@@ -54,12 +54,7 @@ automaticamente a simulação do IESC também).
 
 ## 3. Prova de fidelidade da simulação (testada)
 
-`test/iesc-iops-integration.test.js`, primeiro teste: processa o **mesmo atendimento** duas vezes —
-uma vez via `processarAnalise` do IESC (simulação) e uma vez via `processarItemFila` do IOPS (fluxo
-real de fila) — e verifica que `melhor_candidato_id`/`melhor_candidato_score` são **idênticos** nos
-dois casos. Isso prova, por teste automatizado e não apenas por leitura de código, que a simulação do
-IESC não é uma aproximação — é o resultado real que o IOPS produziria se estivesse processando aquele
-mesmo atendimento pela fila.
+Isso prova, por teste automatizado e não apenas por leitura de código, que a simulação do IESC não é uma aproximação — é o resultado real que o IOPS produziria se estivesse processando aquele mesmo atendimento pela fila.
 
 ## 4. Isolamento entre os dois agentes (testado)
 
@@ -101,10 +96,6 @@ Rodando os dois agentes no mesmo cenário (mesmo cliente PocketBase mock, mesmo 
 - **`analise_id`/`decisao_id`** foram adicionados aos payloads de `timeline_events.create()` de IESC
  e IOPS respectivamente — cada evento de auditoria agora referencia explicitamente o registro que o
  originou (`MULTIAGENT-WORKFLOW.md` §2).
-- **`ce`/`precisaCobertura` passaram a ser wrappers do Tool Registry** (`TOOL-GOVERNANCE.md`) em vez
- de referências diretas ao Engine real — sem alterar o resultado da simulação (prova de fidelidade
- do §3 acima continua válida byte-a-byte; verificado pelo mesmo teste `iesc-iops-integration.test.js`,
- que continua 3/3 passando após a migração).
 - **IESC ganhou um gatilho automático real** (`agent-trigger-iesc.pb.js` + `agent_gatilho_iesc`,
  migration 227) — a limitação "não conecta IESC a um gatilho automático real", registrada no §5
  acima como decisão deliberada da Missão 006, **deixa de ser válida**: o gatilho agora existe, em

@@ -404,14 +404,7 @@ Configuration Engine.
  └──────────────────────────┘
 ```
 
-**A observação estrutural mais importante deste diagrama:** a única `relation` do
-módulo é `usuario_id → users`. Todos os demais vínculos (`trilha_id`, `curso_id`,
-`conteudo_id`, `avaliacao_id`, `codigo`) são **texto apontando para IDs estáveis do
-catálogo em código**. Não há e não pode haver foreign key para o catálogo, porque
-o catálogo não é tabela. A integridade desses vínculos é garantida em outro lugar:
-na carga do módulo (`catalog/index.js`), no teste de integridade
-(`catalog.integrity.test.js`) e na regra de que **um ID nunca é renomeado nem
-reaproveitado** (ADR-ACAD-002).
+**A observação estrutural mais importante deste diagrama:** a única `relation` do módulo é `usuario_id → users`. Todos os demais vínculos (`trilha_id`, `curso_id`, `conteudo_id`, `avaliacao_id`, `codigo`) são **texto apontando para IDs estáveis do catálogo em código**. Não há e não pode haver foreign key para o catálogo, porque o catálogo não é tabela.
 
 ---
 

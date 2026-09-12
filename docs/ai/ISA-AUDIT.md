@@ -1,8 +1,6 @@
 # ISA-AUDIT.md — Auditoria (Missão 011)
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaAudit.js`. Testes:
-> (4 testes) + verificação end-to-end em
-> `test/isaCore.e2e.test.js`. Implementa o enunciado seção 10.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaAudit.js`. Implementa o enunciado seção 10.
 
 ## 1. Escopo desta v0 — mesmo padrão já em produção
 

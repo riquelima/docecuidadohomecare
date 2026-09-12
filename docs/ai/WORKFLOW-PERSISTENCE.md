@@ -45,7 +45,7 @@ PENDING (nunca observado nesta missão — todo workflow desta base já nasce RU
 RUNNING/WAITING/COMPLETED/FAILED/PARTIAL/CANCELLED — os mesmos 7 estados já modelados por
 `isaWorkflowModel.js::ESTADOS` desde a Missão 021, agora também persistidos.
 
-## Testes (`test/workflowRecoveryIntegration.test.js`, prova de ponta a ponta)
+## Comportamento garantido de ponta a ponta
 
 Um workflow real de 2 steps (`s1`→`s2`, dependência declarada) é executado com o motor REAL, a
 idempotência REAL (`pocketbaseIdempotencyStore.js`) e a persistência REAL

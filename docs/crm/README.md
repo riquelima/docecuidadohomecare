@@ -41,7 +41,7 @@ originais preservados de documentos já fundidos em um mestre acima. Ver
 - [ADITIVO_CONTRATUAL.md](anexos/ADITIVO_CONTRATUAL.md) — template legal
 - [AUTOMATION_BLUEPRINT.md](anexos/AUTOMATION_BLUEPRINT.md)
 - [BPS-001_Jornada_Comercial.md](anexos/BPS-001_Jornada_Comercial.md)
-- [COMMERCIAL_PLAYBOOK.md](anexos/COMMERCIAL_PLAYBOOK.md)
+- COMMERCIAL_PLAYBOOK.md
 - COMMERCIAL_STATE_MACHINE.md — fundido em `WORKFLOW.md`
 - [CONTRATO_PRESTACAO_SERVICOS.md](anexos/CONTRATO_PRESTACAO_SERVICOS.md) — template legal
 - CRM_ARCHITECTURE.md — fundido em `ARCHITECTURE.md`

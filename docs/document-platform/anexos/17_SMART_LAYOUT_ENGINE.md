@@ -89,4 +89,4 @@ Módulo interno da SDP, camada `platform` (par de `template-registry`/`print-eng
 
 ## 8. Testes
 
-`platform/smart-layout/index.test.js` cobre: os 6 perfis produzindo árvore estruturalmente válida (`validarArvore`); posição do `Cover` como primeiro conteúdo; `MetadataBar`/`Watermark`/`ConfidentialityBanner` como nós de raiz únicos (`maxPorDocumento: 1`, herdado da Validation); quebra de página automática por documento longo; aplicação/preservação de variante de tabela extensa; posicionamento de assinatura padrão vs. `apos-aprovacao` (PAD); anexos com `PageBreak` + subseções; ambos os fail-closed (categoria desconhecida, componente não permitido pelo perfil). Suíte completa `__contracts__` (CT-01 a CT-13 + harness) reexecutada sem alteração — zero regressão, pois nenhum arquivo de `engine/dds` foi tocado nesta sprint.
+`apos-aprovacao` (PAD); anexos com `PageBreak` + subseções; ambos os fail-closed (categoria desconhecida, componente não permitido pelo perfil).

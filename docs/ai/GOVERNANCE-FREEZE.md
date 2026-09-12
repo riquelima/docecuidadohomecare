@@ -84,12 +84,7 @@ nega por padrão) → TOOL (toolRegistry.js, fail-closed se não registrada para
 SERVICE/ENGINE (real, nunca reimplementado) → RESULT → AUDIT (timeline_events)
 ```
 
-4 camadas de defesa em profundidade, cada uma negando por padrão, independentemente das demais (a
-falha de uma nunca abre brecha nas outras): (1) Policy/Permission Layer, (2) Tool Registry/allowlist,
-(3) API Rules do PocketBase por collection, (4) `pb_hooks bloqueio-*` (nunca contornados por
-`pb.collection()` direto). Confirmado por leitura de código e por teste (`engineTools.test.js`,
-blocos "REGRESSAO ZERO") que não existe caminho de código, em nenhum agente real, que alcance dado ou
-Engine sem atravessar as camadas 1-2.
+4 camadas de defesa em profundidade, cada uma negando por padrão, independentemente das demais (a falha de uma nunca abre brecha nas outras): (1) Policy/Permission Layer, (2) Tool Registry/allowlist, (3) API Rules do PocketBase por collection, (4) `pb_hooks bloqueio-*` (nunca contornados por `pb.collection()` direto).
 
 ## 8. Human-in-the-loop (congelado)
 

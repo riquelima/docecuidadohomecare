@@ -50,8 +50,6 @@
 
 ## 4. Como o congelamento é verificado
 
-Proponho `__contracts__/ct-ds-03-api-publica.test.js` + um **manifesto** — o artefato que de fato congela:
-
 ```
 design-system/api.manifest.js
  Button: { props: ['variant','size','iconStart',…],
@@ -68,7 +66,7 @@ O contrato compara o manifesto com **três fontes ao mesmo tempo**:
 
 Mudança não declarada quebra o build. Mudança intencional é uma linha no manifesto — e a linha aparece no diff da revisão, que é exatamente onde ela deve ser discutida.
 
-Custo estimado: um dia. É o mesmo mecanismo do `tokens.contract.test.js`, que já provou funcionar quatro vezes.
+Custo estimado: um dia.
 
 ---
 

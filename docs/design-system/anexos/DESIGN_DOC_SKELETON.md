@@ -89,11 +89,6 @@ Confirmado seguro antes de mover:
 
 - `SKELETON_BASE` **não é exportado** pelo barrel público (`design-system/index.js`) — só
  `CardSkeleton` (o componente) é público, e seu comportamento não mudou.
-- Os únicos 4 arquivos no repositório que referenciam `SKELETON_BASE` foram checados um a
- um: `Card.classes.js` (agora reimporta), `Card/variants.jsx` (importa de `Card.classes.js`,
- caminho inalterado), `Card/__browser__/card.spec.ts` (idem) e
- `ct-ds-02-uma-classe-por-propriedade.test.js` (acessa via `card.SKELETON_BASE`, que
- continua existindo porque `Card.classes.js` reexporta) — **nenhum precisou de edição**.
 - Nenhuma prop existente de `CardSkeleton` mudou de nome, tipo ou comportamento default.
 - `Skeleton` soma à superfície pública (`export { Skeleton }`) — mudança MINOR (componente
  novo), não MAJOR.
@@ -102,22 +97,11 @@ Confirmado seguro antes de mover:
 
 - `Skeleton.classes.js`, `Skeleton.jsx`, `Skeleton.types.d.ts`, `Skeleton.docs.md` —
  componente novo, família 8.
-- `Skeleton.test.jsx` — não renderiza antes de 200ms (fake timers) · aparece depois do delay
- · `delay={0}` aparece de imediato · `aria-hidden` sempre · `motion-reduce:animate-none` ·
- geometria vem do `className` do chamador · **é literalmente a mesma referência de classe
- que `Card.classes.js` exporta** (`SKELETON_BASE === SKELETON_BASE_DO_CARD`) · consumo
- exclusivo de camada 3 · nenhum valor literal no DOM · jest-axe na matriz.
 - `Skeleton.matrix.jsx` — 4 linhas (linha de texto · bloco · avatar circular · parágrafo com
  larguras irregulares).
 - `Card.classes.js` — `SKELETON_BASE` agora reexportado de `Skeleton.classes.js` (era
  definido ali).
-- `components.contract.test.js` — nova seção "camada 3 — família Skeleton": confirma ZERO
- tokens novos e que os 2 tokens (`--ds-skeleton-bg`/`--ds-skeleton-radius`) continuam
- exatamente os mesmos valores de antes — guarda de regressão contra duplicação futura.
 - `gerarManifesto.js` — `Skeleton` adicionado a `FAMILIAS`; `api.manifest.json` regenerado.
-- `ct-ds-03-api-publica.test.js` — `Skeleton` na lista de componentes públicos; "oito
- famílias" no manifesto (era sete, com Empty); contagem de exports públicos atualizada
- (61→62).
 - `design-system/index.js` — `export { Skeleton }` na superfície pública.
 
 Nenhum teste existente foi enfraquecido, removido ou precisou de correção de comportamento

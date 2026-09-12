@@ -4,7 +4,7 @@
 
 ## Contexto
 
-No legado, o TipTap é a fonte da verdade: `templates.conteudo` e componentes documentais são HTML serializado pelo editor. Incidente real e recorrente (mig 119): a serialização TipTap **destrói** classes `doc-*` ao salvar — a Ata precisou ser restaurada por migration e o teste-sentinela `template-snapshot.test.js` nasceu desse acidente. Enquanto o editor for dono do formato, todo save pela UI pode corromper o design system silenciosamente.
+No legado, o TipTap é a fonte da verdade: `templates.conteudo` e componentes documentais são HTML serializado pelo editor. Enquanto o editor for dono do formato, todo save pela UI pode corromper o design system silenciosamente.
 
 ## Decisão
 

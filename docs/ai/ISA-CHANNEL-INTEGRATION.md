@@ -41,9 +41,3 @@ desfechos que NUNCA alcançam a ISA (autenticação negada, rate limit, duplicat
 inválida). Quando um evento de canal de fato chama a ISA, o registro de `channelAudit.js` carrega
 `auditRefIsa` apontando para o `auditId` correspondente em `isaAudit.js` — nunca duplica o conteúdo
 da trilha ISA, apenas referencia. Ver `OMNICHANNEL-SECURITY.md` §5.
-
-## 5. Estado de implementação
-
-Integração completa e testada — `channel.e2e.test.js` (8 casos) exercita o caminho inteiro
-Canal→ISA→Resposta, incluindo os dois correlationIds e as duas trilhas de auditoria, sem nenhuma
-alteração no código da Missão 011 (confirmado por zero regressão nos 66 testes daquela missão).

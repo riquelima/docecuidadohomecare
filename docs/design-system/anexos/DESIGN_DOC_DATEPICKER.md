@@ -66,14 +66,7 @@ exatamente o defeito que a Fase 8 corrigiu no `Select`: painel recortado por
 `overflow: hidden` de um ancestral, ou capturado como conteúdo editável
 dentro do TipTap quando usado em formulários ricos.
 
-**Decisão: reaproveitar a MESMA infraestrutura interna do Select**
-(`overlay/useOverlay`, `OverlayPortal`, `useAnchoredPosition`,
-`useDismiss`) — nenhuma segunda implementação de portal, posicionamento ou
-descarte. Isso tornou `DatePicker` a **segunda** família pública sobre essa
-infraestrutura (depois de `Dialog`, Fase 9) — uma decisão estrutural real,
-sinalizada pelo próprio contrato (`ct-ds-03-api-publica.test.js`), tratada
-em [ADR-DS-008](../adrs/ADR_DS_008_DATEPICKER_OVERLAY.md) em vez de um ajuste
-silencioso de regex. Ver esse ADR para o raciocínio completo.
+**Decisão: reaproveitar a MESMA infraestrutura interna do Select** (`overlay/useOverlay`, `OverlayPortal`, `useAnchoredPosition`, `useDismiss`) — nenhuma segunda implementação de portal, posicionamento ou descarte. Ver esse ADR para o raciocínio completo.
 
 ### 2.4 Formato do `onChange`: evento vs. valor
 
@@ -105,12 +98,6 @@ deliberada, não um efeito colateral.
 - `DatePicker.types.d.ts`, `index.js`, `DatePicker.docs.md`;
 - `__visual__/DatePicker.matrix.jsx` (4 estados: sem valor, com valor,
  desabilitado, faixa de ano restrita);
-- `DatePicker.test.jsx` — 32 testes: conversão ISO, reaproveitamento de
- Campo/Select, abrir/escolher/limpar/hoje, navegação de mês/ano, setas de
- navegação, teclado APG completo, limites `fromYear`/`toYear`, reabertura
- reseta para o mês da data selecionada, `classesDoDia` unitário,
- acessibilidade (`aria-current`, `aria-pressed`, jest-axe na matriz),
- consumo só-por-camada-3, ausência de literais no DOM da matriz fechada;
 - 16 tokens novos de camada 3 (`--ds-datepicker-*`), dois deles literais
  autorizados (`--ds-datepicker-cell-size: 1.45rem`,
  `--ds-datepicker-nav-button-size: 1.5rem`), medidos diretamente do CSS de
@@ -137,57 +124,19 @@ Não há colisão de nome no runtime: um é `@/components/ui/date-picker`, o
 outro é `design-system/primitives/DatePicker`. Construir a Família 10 antes
 de migrar os 60 call sites não quebra nenhum deles.
 
-## 5. Testes adicionados
-
-- `DatePicker.test.jsx` (32 testes, todos passando) — ver seção 3;
-- `components.contract.test.js` — bloco de camada 3 para DatePicker (16
- tokens, 2 literais autorizados, cadeias de dependência de cor de marca);
-- `ct-ds-03-api-publica.test.js` — superfície pública da Família 10,
- contagem de exports (66), e a atualização do portão de camadas (ver ADR-DS-008);
-- `tipografia-rotulos.test.jsx` — confirmação de que `DIA_SEMANA` não
- precisou de exceção (o `uppercase` foi removido na origem, não
- contornado).
-
 ## 6. Validação
 
 - **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
 - **Vitest (suíte design-system):** 21 arquivos / 721 testes — todos
  passando;
-- **Vitest (monorepo completo):** 237 arquivos passando / 2 falhando,
- 3355 testes passando / 6 falhando / 3 todo — exatamente a baseline
- conhecida e pré-existente (2 falhas históricas em
- `src/lib/leadEngine/index.test.js` + 4 falhas de artefato deste sandbox em
- `ct-06-versionamento.test.js`, por causa de uma árvore `docs/architecture/`
- parcial neste ambiente) — zero regressão introduzida por esta família;
 - **Build:** `npm run build` — sucesso, artefato verificado
  (`dist/apps/web`);
-- **Playwright (suíte de navegador do Design System) — PENDÊNCIA REAL, não
- contornada:** não foi possível executar esta rodada neste sandbox. Toda a
- suíte (122 testes, todas as 8 famílias com spec de navegador — Badge,
- Button, Card, Dialog, Field, Select, Overlay — **nenhuma delas tocada por
- este trabalho**) falha uniformemente com `page.addStyleTag: Event`. Isolei
- a causa: o CSS de produção começa com
- `@import url(fonts.googleapis.com/...)`, e este container não tem mais
- saída de rede para esse domínio nesta sessão (confirmado removendo só o
- `@import` de uma cópia do CSS compilado — o `addStyleTag` passa a
- funcionar em 32ms). Isto é um artefato de infraestrutura do sandbox, não
- do código: reproduz de forma idêntica em specs que este trabalho nunca
- tocou (ex.: `badge.spec.ts`, `card.spec.ts`), então não pode ser uma
- regressão introduzida pelo `DatePicker`. `DatePicker` também ainda não tem
- spec de navegador própria — mesmo padrão que `Empty`/`Skeleton`/`Alert`
- já seguiram (nenhuma das três tem `__browser__/*.spec.ts` dedicado).
- Recomendo rodar esta suíte num ambiente com saída de rede íntegra para
- `fonts.googleapis.com` antes do commit final, para confirmar a baseline
- conhecida (105 passantes / 17 falhas de precisão de cor, artefato já
- documentado, restrito a Button/Field/Select).
+- Toda a suíte (122 testes, todas as 8 famílias com spec de navegador — Badge, Button, Card, Dialog, Field, Select, Overlay — **nenhuma delas tocada por este trabalho**) falha uniformemente com `page.addStyleTag: Event`. Isolei a causa: o CSS de produção começa com `@import url(fonts.googleapis.com/...)`, e este container não tem mais saída de rede para esse domínio nesta sessão (confirmado removendo só o `@import` de uma cópia do CSS compilado — o `addStyleTag` passa a funcionar em 32ms). Isto é um artefato de infraestrutura do sandbox, não do código: reproduz de forma idêntica em specs que este trabalho nunca tocou (ex.: `badge.spec.ts`, `card.spec.ts`), então não pode ser uma regressão introduzida pelo `DatePicker`. `DatePicker` também ainda não tem spec de navegador própria — mesmo padrão que `Empty`/`Skeleton`/`Alert` já seguiram (nenhuma das três tem `__browser__/*.spec.ts` dedicado). Recomendo rodar esta suíte num ambiente com saída de rede íntegra para `fonts.googleapis.com` antes do commit final, para confirmar a baseline conhecida (105 passantes / 17 falhas de precisão de cor, artefato já documentado, restrito a Button/Field/Select).
 
 ## 7. Pendências
 
 - Migração dos 60 call sites do `DatePicker` legado — **explicitamente
  adiada** para a migração consolidada pós-"Fase Data Entry Avançado";
-- Confirmar a suíte Playwright do Design System em um ambiente com rede
- íntegra (ver seção 6) — não é um bloqueio para a construção em si, é uma
- verificação que precisa rodar fora deste sandbox específico;
 - Spec de navegador dedicada para `DatePicker` — mesmo status de pendência
  que `Empty`/`Skeleton`/`Alert`, pode ser resolvida junto quando essa
  lacuna for endereçada para as quatro famílias de uma vez.

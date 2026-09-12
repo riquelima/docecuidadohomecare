@@ -85,10 +85,3 @@ uma consulta direta futura; nenhuma tool desta missão o utiliza.
 O Domain Contract já acomoda uma futura tool que precise de mais campos
 autorizados — mas nenhuma tool de escrita, nem clínica/financeira, foi
 criada nesta missão, nem como stub inerte (NÃO FAZER, enunciado seção 14).
-
-## 8. Estado de implementação
-
-5 tools, todas `modo:'read'`, `recebeIdentidade: true`, testadas em
-`ipadAgent.test.js` (15 testes) e `ipadTools.test.js` (3 testes, Tool
-Registry) e exercitadas ponta-a-ponta como ETAPA 1 do fluxo multiagente em
-`isaPatientScaleFlow.test.js`.

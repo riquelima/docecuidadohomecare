@@ -142,14 +142,7 @@ Checklist de auditoria (Missão 012, adicional ao §6):
 
 ## Atualização Missão 027 (Architecture Baseline V1 — correção de staleness + pipeline)
 
-**Correção 1 (WhatsApp)**: a linha 57 acima ("WhatsApp | IWA | **DESIGN, especificado**") estava
-correta na Missão 009, mas ficou desatualizada a partir da Missão 013, quando IWA foi efetivamente
-implementado (`isa/channel/whatsapp/`: adapter, provider, identity, authorization, handoff, session
-— 8 módulos reais, suíte de testes própria). **Estado real confirmado nesta missão: WhatsApp é
-IMPLEMENTADO (fundação, Missões 013/014) — não está em operação real com usuários finais.** Ver
-`ARCHITECTURE-BASELINE-V1.md` §7.2 para a matriz completa de canais (Telegram/E-mail/SMS/
-Formulário/Portal/Webhook genérico permanecem DESIGN, sem código, confirmado por auditoria
-exaustiva).
+**Estado real confirmado nesta missão: WhatsApp é IMPLEMENTADO (fundação, Missões 013/014) — não está em operação real com usuários finais.** Ver `ARCHITECTURE-BASELINE-V1.md` §7.2 para a matriz completa de canais (Telegram/E-mail/SMS/ Formulário/Portal/Webhook genérico permanecem DESIGN, sem código, confirmado por auditoria exaustiva).
 
 **Correção 2 (pipeline)**: o pipeline de 9 etapas do §2 acima (`INGRESS → IDENTITY → INTENT →
 CONTEXT → ROUTING → ISA/IRMA → AGENT → WORKFLOW/EVENT/TOOL → SALUTIS CORE`) foi o congelamento

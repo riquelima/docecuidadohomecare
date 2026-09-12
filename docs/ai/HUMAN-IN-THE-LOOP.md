@@ -56,11 +56,7 @@ solicitarAprovacao → PENDENTE
 `['HIGH', 'CRITICAL']`. Uma falha ao registrar a solicitação (`try/catch`) é logada mas **nunca**
 mascara a negação original — o `PolicyDenyError` é sempre lançado, com ou sem `approvalId` disponível.
 
-**Não se conecta em**: negações de nível `MEDIUM` (essas seguem exatamente como antes da Missão 007 —
-sem criar nenhuma solicitação de aprovação; MEDIUM tem um desenho de aprovação item-a-item próprio,
-Fase 2 de `AUTONOMY-MATRIX.md` §3, ainda não construído e não antecipado aqui). Verificado por teste
-(`policyLayer.test.js`: uma negação MEDIUM não cria nenhuma entrada em
-`listarAprovacoesPendentes`).
+**Não se conecta em**: negações de nível `MEDIUM` (essas seguem exatamente como antes da Missão 007 — sem criar nenhuma solicitação de aprovação; MEDIUM tem um desenho de aprovação item-a-item próprio, Fase 2 de `AUTONOMY-MATRIX.md` §3, ainda não construído e não antecipado aqui).
 
 ## 5. Escopo v0 — em memória, não persistido (mesmo racional de D-017)
 
@@ -73,13 +69,7 @@ missão, quando houver um agente elevado a MEDIUM/HIGH de fato aguardando decis�
 
 ## 6. Testes (12 testes)
 
-Cobrem: criação e validação de campos obrigatórios; fail-closed de `risco` fora de HIGH/CRITICAL;
-expiração determinística via fake timers; todas as regras fail-closed de `decidirAprovacao`
-(inexistente, estado terminal, aprovador ausente, decisão inválida); filtragem de
-`listarAprovacoesPendentes` por `agentId`. Mais 4 testes de integração em `policyLayer.test.js`
-provando o acoplamento correto com o Policy Layer (cria aprovação para HIGH/CRITICAL negados, não
-cria para MEDIUM, nunca mascara a negação). 62/62 testes de `apps/agent-os-core` passando
-(verificado nesta sessão).
+Cobrem: criação e validação de campos obrigatórios; fail-closed de `risco` fora de HIGH/CRITICAL; expiração determinística via fake timers; todas as regras fail-closed de `decidirAprovacao` (inexistente, estado terminal, aprovador ausente, decisão inválida); filtragem de `listarAprovacoesPendentes` por `agentId`.
 
 ## 7. O que esta etapa explicitamente NÃO fez
 

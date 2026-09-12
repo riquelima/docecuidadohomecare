@@ -1,15 +1,6 @@
 # MULTIAGENT-ROUTING.md — Roteamento Multi-Domínio Genérico (Missão 011, reforçado na Missão 020)
 
-> **NOVO (este documento).** Não confundir com `MULTIAGENT-PATIENT-SCALE-FLOW.md` (Missão 018) nem
-> `MULTIAGENT-WORKFLOW.md` (Missão 007) — ambos descrevem uma **cadeia dependente** específica, onde
-> o resultado de um agente é insumo do próximo. Este documento descreve o mecanismo **genérico e
-> sempre disponível** de `isaRouting.js`/`isaOrchestration.js`: uma ÚNICA mensagem que menciona mais
-> de um domínio é despachada para TODOS os destinos, cada um resolvido de forma **independente**
-> (nunca uma cadeia, nunca paralelismo silencioso escondido). Código:
-> `apps/agent-runtime/src/isa/isaRouting.js` (inalterado nesta missão) +
-> `apps/agent-runtime/src/isa/isaOrchestration.js` (Missão 020: cada destino agora também resolve
-> sua PRÓPRIA tool). Testes: `isaRoutingCrm.test.js`, `isaRoutingPatients.test.js`,
-> `isaOrchestrationCapability.test.js` (cenários multi-domínio).
+> **NOVO (este documento).** Não confundir com `MULTIAGENT-PATIENT-SCALE-FLOW.md` (Missão 018) nem `MULTIAGENT-WORKFLOW.md` (Missão 007) — ambos descrevem uma **cadeia dependente** específica, onde o resultado de um agente é insumo do próximo. Este documento descreve o mecanismo **genérico e sempre disponível** de `isaRouting.js`/`isaOrchestration.js`: uma ÚNICA mensagem que menciona mais de um domínio é despachada para TODOS os destinos, cada um resolvido de forma **independente** (nunca uma cadeia, nunca paralelismo silencioso escondido). Código: `apps/agent-runtime/src/isa/isaRouting.js` (inalterado nesta missão) + `apps/agent-runtime/src/isa/isaOrchestration.js` (Missão 020: cada destino agora também resolve sua PRÓPRIA tool).
 
 ## 1. O mecanismo (enunciado seção 6, inalterado desde a Missão 011)
 
@@ -60,10 +51,6 @@ entidadesDetectadas = [PROPOSTA, CONTRATO]
  ▼ (cada um executa e resulta INDEPENDENTEMENTE — ver isaOrchestration.js)
 resultadosInvocacao = [ICRM: OK/consultarProposta, ICON: OK/consultarContrato]
 ```
-
-Provado por teste: `icrmIsa.e2e.test.js` ("multi-domínio: CRM + CONTRACTS juntos") e
-`isaOrchestrationCapability.test.js` ("multi-dominio: cada destino faz sua PROPRIA selecao de
-tool").
 
 ## 3. O que NUNCA muda neste mecanismo
 

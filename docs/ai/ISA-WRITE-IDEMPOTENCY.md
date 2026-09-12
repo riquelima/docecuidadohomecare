@@ -23,14 +23,7 @@ Se o chamador passa `idempotencyKey`, a função compõe `chaveCache =
 de reexecutar a tool; em sucesso, grava o resultado nessa chave (nunca em falha — uma tentativa
 falha deixa o claim `IN_PROGRESS` até expirar, por design, não por lacuna).
 
-A implementação padrão (`criarIdempotencyStoreMemoria`) é um `Map` em processo. A implementação
-real para produção multi-processo é `pocketbaseIdempotencyStore.js` (Missão 030, RT-001),
-apoiada na collection `idempotency_keys` (migration `1787700300_237`) com **índice único em
-`cache_key`** — o claim atômico entre processos é garantido pelo próprio SQLite subjacente ao
-PocketBase (uma violação de unicidade decide a corrida, nunca lógica de aplicação). O teste
-`pocketbaseIdempotencyStore.test.js` já prova isso, inclusive com uma corrida real
-(`Promise.all` de duas instâncias) — **reexecutado nesta missão, 9/9 passando**, incluindo o
-caso `corrida real (Promise.all, duas instancias) — exatamente UMA vence, a outra perde`.
+A implementação padrão (`criarIdempotencyStoreMemoria`) é um `Map` em processo. A implementação real para produção multi-processo é `pocketbaseIdempotencyStore.js` (Missão 030, RT-001), apoiada na collection `idempotency_keys` (migration `1787700300_237`) com **índice único em `cache_key`** — o claim atômico entre processos é garantido pelo próprio SQLite subjacente ao PocketBase (uma violação de unicidade decide a corrida, nunca lógica de aplicação).
 
 **Correção de fato**: isso não é "dedup de mensagem de canal". O único chamador real hoje
 (`isaWorkflowEngine.js:170`) usa `idempotencyKey` para não duplicar a execução do MESMO passo de

@@ -7,7 +7,7 @@ disponível, cada um com sua própria sintaxe.
 
 - `apps/web` — front-end Vite/React.
 - `apps/pocketbase` — PocketBase e hooks JS em `pb_hooks/`. Sobe em `127.0.0.1:8091`.
-  É o substrato de persistência ÚNICO, do produto e da plataforma de agentes.
+ É o substrato de persistência ÚNICO, do produto e da plataforma de agentes.
 - `apps/pocketbase-homolog` — instância isolada de homologação (não é app).
 - `apps/design-docs` — documentação navegável do Design System.
 - `apps/site` — site institucional estático, sem dependências, destacável.

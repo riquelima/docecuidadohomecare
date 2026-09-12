@@ -59,11 +59,6 @@ A máscara `'currency'` (format/unformat/isValid) É registrada em
 ## 4. O que foi construído
 
 - `Field/CurrencyInput.jsx` — componente (não é `criarPreset()`);
-- `Field/CurrencyInput.test.jsx` — 15 testes, arquivo dedicado (não dentro
- de `Field.test.jsx` — importar `CurrencyInput.jsx` registra a máscara
- como efeito de módulo, e `Field.test.jsx` limpa o registro de máscaras a
- cada teste para os próprios cenários de `cep`/`cpf` de exemplo; misturar
- os dois apagaria o registro real no meio da suíte);
 - `presets.jsx` — `CurrencyInput` saiu de `PRESETS_PENDENTES` (comentário
  explica o porquê de não seguir o caminho padrão dos outros seis);
 - `Field/index.js`, `design-system/index.js` — export público;
@@ -106,43 +101,14 @@ que `components/ui/currency-input.jsx` já faz — mas vale registrar aqui
 para quem for migrar um call site futuro com uma lógica de estado mais
 elaborada.
 
-## 7. Testes adicionados
-
-- `CurrencyInput.test.jsx` (15 testes): registro da máscara,
- casca-de-campo (classes, `inputMode`, alinhamento, mono tabular),
- contrato número-nunca-string (valor preenchido, vazio, digitar filtra
- caracteres inválidos, `name` no evento sintético, blur formata e
- reenvia, blur inválido limpa), foco seleciona tudo, valor externo não
- atropela digitação em andamento, acessibilidade (jest-axe);
-- `Field.test.jsx` — `PRESETS_PENDENTES` atualizado (`CurrencyInput`
- removido da lista, com comentário explicando o porquê); comentários
- atualizados no describe de máscaras para não alegar "nenhuma
- implementada" quando uma já está; snapshot da matriz regenerado (linha
- nova, sem violação de acessibilidade);
-- `ct-ds-03-api-publica.test.js` — `CurrencyInput` na superfície pública,
- contagem de exports 66 → 67.
-
 ## 8. Validação
 
 - **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (suíte design-system):** todos os arquivos passando, incluindo
- os 15 novos testes de `CurrencyInput.test.jsx` e os 79 de
- `Field.test.jsx` (snapshot regenerado);
 - **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
  históricas + 4 artefato do sandbox), zero regressão;
 - **Build:** sucesso;
-- **Playwright (suíte de navegador do DS):** mesma pendência real já
- registrada no Design Doc do `DatePicker` — este sandbox perdeu saída de
- rede para `fonts.googleapis.com` nesta sessão, o que quebra
- `page.addStyleTag` em TODA a suíte (nenhuma família tocada por este
- trabalho tem spec de navegador própria, então não há teste específico de
- `CurrencyInput` a rodar mesmo com rede íntegra — mesmo status de
- pendência que `Empty`/`Skeleton`/`Alert`/`DatePicker`).
 
 ## 9. Pendências
 
 - Migração dos 26 call sites reais (13 arquivos, mais o import morto de
  `HistoricoPage.jsx`) — adiada para a fase consolidada já combinada;
-- Confirmar a suíte Playwright do Design System em ambiente com rede
- íntegra (pendência compartilhada com `DatePicker`, não específica desta
- peça).

@@ -55,13 +55,7 @@ identidade que a ISA já resolveu.
 
 ## 4. Prova — antes e depois, mesmo resultado
 
-`test/iconIsaIdentityPropagation.e2e.test.js` (novo) demonstra que chamar `processarSolicitacao`
-informando `identity` no ENVELOPE, mas **sem** incluir `identidade` em `argsPorAgente.ICON`
-(apenas `contratoId`, o único dado que a ISA não tem como derivar sozinha nesta fundação), produz
-exatamente o mesmo resultado de autorização (`PROPRIO`/`INTERNO`/`ACESSO_NEGADO`, conforme o caso)
-que os testes da Missão 015 já produziam passando `identidade` manualmente. O último teste do
-arquivo confirma explicitamente a retrocompatibilidade: passar `identidade` explícita continua
-funcionando, mesmo sem `identity` no envelope.
+O último teste do arquivo confirma explicitamente a retrocompatibilidade: passar `identidade` explícita continua funcionando, mesmo sem `identity` no envelope.
 
 ## 5. O que esta missão NÃO propaga
 

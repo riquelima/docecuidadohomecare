@@ -67,7 +67,7 @@ Uma família só começa quando a anterior atende os sete critérios de aceite.
 
 ## Regras invioláveis
 
-1. **Zero valor cru.** Só `var(--ds-*)` ou classe `ds-*`. Verificado por `__contracts__/ct-ds-01-zero-valor-cru.test.js`.
+1. **Zero valor cru.** Só `var(--ds-*)` ou classe `ds-*`.
 2. **Componente não cria token.** Falta valor → sobe para revisão de fundação (Cap. 15) e vira ADR (D21).
 3. **Sem margem externa.** Espaçamento é do container.
 4. **Acessibilidade é aceite, não melhoria.**
@@ -93,32 +93,3 @@ Camada 3 · Componente --ds-button-primary-bg components.css
 ```
 
 Componente lê **só** da camada 3. É o que permite ao Theme Global repintar um componente sem repintar link, foco e gráfico junto. A camada 3 nunca carrega valor literal — sempre referencia a camada 1 ou 2.
-
-## Testes
-
-```bash
-npm run test:ds --prefix apps/web
-```
-
-```bash
-npm run test:ds:browser --prefix apps/web
-```
-
-| Arquivo | Cobre |
-|---|---|
-| `tokens/tokens.parity.test.js` | paridade CSS ↔ JS das camadas 1 e 2 |
-| `tokens/tokens.contract.test.js` | inventário congelado, D1, D2, D6, D7, D21 |
-| `tokens/components.contract.test.js` | camada 3: paridade, regra de composição, ponte (D23, D26, D27) |
-| `__contracts__/ct-ds-01-zero-valor-cru.test.js` | zero hex/px/ms/rgba/classe arbitrária fora dos arquivos de token |
-| `__contracts__/ct-ds-02-uma-classe-por-propriedade.test.js` | uma única classe por propriedade CSS em cada namespace de variante |
-| `__contracts__/ct-ds-03-api-publica.test.js` | manifesto × barrel público × barrel interno × `.d.ts`; fronteira público/interno; vocabulário tone × state × signal |
-| `primitives/Button/Button.test.jsx` | matriz da família, axe, D11, snapshot da matriz visual |
-| `primitives/Button/__browser__/button.spec.ts` | **valor pintado** em navegador real: tokens, estados, Tema Global nas duas camadas, reduced-motion |
-| `primitives/Field/Field.test.jsx` | matriz da família, axe, D11, validação no blur, registro de máscaras, snapshot |
-| `primitives/Field/__browser__/field.spec.ts` | valor pintado, halo de foco de 3px, hover, Tema Global |
-| `primitives/Badge/Badge.test.jsx` | quatro formas, vocabulário fechado, contraste WCAG, axe, snapshot |
-| `primitives/Badge/__browser__/badge.spec.ts` | par fundo/tinta pintado, geometria das quatro formas, Tema Global em duas camadas |
-| `primitives/Card/Card.test.jsx` | regras duras, KPI, sparkline, empty, skeleton, axe, snapshot |
-| `primitives/Card/__browser__/card.spec.ts` | superfície sem sombra, cabeçalho 36, inset 16, filete 3px, pulso do skeleton |
-
-A suíte de navegador exige o CSS de produção — rode `npm run build` antes.

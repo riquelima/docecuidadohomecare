@@ -8,8 +8,8 @@
 >
 > As arestas que existem, medidas nas duas pontas: `apps/agent-runtime` →
 > `apps/web` (36 ocorrências, 32 arestas distintas, via `src/aliasLoader.mjs`);
-> `apps/design-docs` → `apps/web` (17, via o alias `@ds`); `tools/train-shots`
-> → `apps/web` (8 em 4 arquivos). `apps/site`, `apps/pocketbase` e
+> `apps/design-docs` → `apps/web` (17, via o alias `@ds`). `apps/site`,
+> `apps/pocketbase` e
 > `apps/agent-os-core` estão **fora** do grafo de imports.
 >
 > Inventário completo: REESTRUTURACAO_FASE7_2026-09.md §Q e §Y.
@@ -144,7 +144,6 @@ Depois da Fase 3:
 | `start` | pocketbase |
 | `lint` | web |
 | `test` | **web + agentes + site** |
-| `test:web` · `test:site` | individuais |
 | `test:agents` | agent-os-core + agent-runtime |
 | `test:agent-core` · `test:agent-runtime` | individuais |
 | `salutis*` | Launcher (ecossistema completo, com health check) |

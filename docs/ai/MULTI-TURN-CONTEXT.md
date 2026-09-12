@@ -83,17 +83,8 @@ eliminaria ambiguidade de "qual proposta" ao reusar), capado em
 
 ## 8. Cenários obrigatórios (enunciado secão 11) — status
 
-- **Cenário A** (proposta → contrato → status assinatura): 3 turnos, 1
- sessão, `PR-001`→`CT-001` provados via instrumentação do serviço fake
- (não via corpo de resposta — ver `CONVERSATIONAL-TESTING.md` §3).
- `test/isaConversationalApi.e2e.test.js`.
+- **Cenário A** (proposta → contrato → status assinatura): 3 turnos, 1 sessão, `PR-001`→`CT-001` provados via instrumentação do serviço fake (não via corpo de resposta — ver `CONVERSATIONAL-TESTING.md` §3).
 - **Cenário B** (paciente → cobertura de escala, IPAD→IESC→IOPS): 2
  turnos, o segundo aciona o workflow `PATIENT_SCALE_COVERAGE_CHAIN`
  (Missão 022) via `entradaWorkflow.pacienteId` injetado do turno 1 —
  todos os 3 steps completam com o MESMO `pacienteId`. Mesmo arquivo.
-
-## 9. Arquivos
-
-`apps/agent-runtime/src/isa/isaConversationContext.js` (extração/merge/
-injeção) · `test/isaConversationContext.test.js` (15 testes unitários) ·
-`test/isaConversationalApi.e2e.test.js` (Cenários A/B ponta-a-ponta).

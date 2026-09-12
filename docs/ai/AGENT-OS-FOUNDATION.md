@@ -76,18 +76,9 @@ desde a Missão 004 (`IOPS-IMPLEMENTATION.md` §"Kill switch").
 
 ## 5. Testes
 
-**Missão 005**: 36/36 testes (`apps/agent-os-core/test/*.test.js`): `agentRegistry` (9),
-`permissionModel` (7), `clientGuard` (7), `policyLayer` (7), `toolRegistry` (6). Cobrem:
-registro/duplicidade/autonomia inválida, matriz de permissão, proxy fail-closed (allow/deny,
-incluindo bug de throw síncrono corrigido — ver `DECISIONS.md` §13), autorização/negação por Policy
-Layer, fail-closed de tool não registrada.
+Cobrem: registro/duplicidade/autonomia inválida, matriz de permissão, proxy fail-closed (allow/deny, incluindo bug de throw síncrono corrigido — ver `DECISIONS.md` §13), autorização/negação por Policy Layer, fail-closed de tool não registrada.
 
-**Missão 006**: `apps/agent-os-core` passa a **46/46** (+10 em `test/salutisAgentAdapter.test.js` —
-caminho feliz, erro de programação, negação por agente inativo/autonomia insuficiente, tool não
-registrada, timeout, retry até sucesso, retry até esgotar tentativas, idempotência com/sem chave
-repetida). `apps/agent-runtime` passa a **58/58** (34 novos testes de IESC + 1 teste de regressão
-sobre o IOPS — ver `DECISIONS.md` D-023 — somados aos 23 já existentes da Missão 005). Nenhum teste
-pré-existente foi alterado ou removido em nenhuma das duas missões.
+`apps/agent-runtime` passa a **58/58** (34 novos testes de IESC + 1 teste de regressão sobre o IOPS — ver `DECISIONS.md` D-023 — somados aos 23 já existentes da Missão 005). Nenhum teste pré-existente foi alterado ou removido em nenhuma das duas missões.
 
 ## 6. Casos reais de uso: IOPS e IESC
 

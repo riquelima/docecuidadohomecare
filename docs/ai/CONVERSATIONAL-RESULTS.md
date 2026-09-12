@@ -17,10 +17,6 @@ de turno 2 teria transporte OK (a tool rodou) mas domínio `NAO_ENCONTRADO`
 
 ## 2. O teste (enunciado, exemplo literal da seção 8)
 
-`test/isaConversationalApi.e2e.test.js`, describe "Missão 026 (PD-56/
-PD-57, enunciado seção 8 — CONVERSAÇÃO) — resultado técnico do turno 1
-nunca vira resultado de negócio falso no turno 2":
-
 1. Turno 1 — "Mostre a proposta da Maria." com `propostaId: 'prop-2'`
  (fixture nova: uma proposta REAL cujo `contrato_id` aponta para
  `'ctr-fantasma'`, que não existe no serviço fake do ICON). Sucesso de
@@ -59,10 +55,3 @@ A instrumentação honesta (`chamadasIcrmProposta`/`chamadasIconContrato`/
 NENHUM caminho de bypass: os testes "SEGURANÇA — sem sessão" (Cenário A e
 B) continuam passando sem alteração — uma sessão nova nunca herda
 referência de outra, com ou sem a correção de classificação de negócio.
-
-## 5. Testes
-
-`isaConversationalApi.e2e.test.js`: 5→6 testes (novo cenário de
-NOT_FOUND multi-turno); `isaConversationalApiSecurity.test.js` (11,
-inalterados); `isaConversationalApiObservability.test.js` (5,
-inalterados).

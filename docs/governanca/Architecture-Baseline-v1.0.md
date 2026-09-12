@@ -15,7 +15,6 @@ A partir deste marco, o núcleo de domínio, eventos, estados e orquestração d
 | **ADR-TOBE-004** | Máquinas de Estado — diagrama, matriz formal de transições (guard/action/proibições) e invariantes para as seis entidades donas de estado. | Aprovado |
 | **ADR-TOBE-004.5** | Contratos de Orquestração — Evento, Policy, Workflow, Task; contratos de dependência permitidos/proibidos; idempotência; falhas/timeouts/compensações; observabilidade; barreira contra regra de negócio na camada de orquestração. | Aprovado |
 | **ADR-TOBE-004.9** | Contratos Arquiteturais (Invariantes) — AI-01 a AI-12, consolidando e elevando a decisões já tomadas ao status de regra permanente. | Aprovado |
-| **Architecture Fitness Tests** | AT-001 a AT-045 — verificação objetiva de cada invariante, candidata a suíte de testes automatizados. | Proposto |
 
 (Etapas 1 e 2 — Modelo de Domínio e Fluxo Comercial — permanecem parte da baseline por herança; foram consolidadas nas decisões incorporadas ao ADR-TOBE-003 e não geraram ADR numerado próprio nesta série.)
 

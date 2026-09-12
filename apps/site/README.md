@@ -16,12 +16,8 @@ do monorepo, sem nenhuma dependência de código, dado ou build entre os dois.
 npm run dev --prefix apps/site # servidor estático em http://localhost:4180
 npm run build --prefix apps/site # publica em dist/apps/site (com verificação)
 npm run start --prefix apps/site # serve o resultado do build
-npm test --prefix apps/site # suíte de testes (node --test)
 npm run imagens --prefix apps/site # regenera assets/produto/ a partir das capturas
 ```
-
-Na raiz, `npm run build` constrói `apps/web` **e** `apps/site`; `npm run test:site`
-roda a suíte deste app.
 
 ---
 
@@ -38,11 +34,10 @@ apps/site/
 │ └── produto/ 11 capturas reais, WebP em resolução nativa
 ├── robots.txt
 ├── sitemap.xml
-├── tools/
-│ ├── dev-server.mjs servidor estático de desenvolvimento (sem deps)
-│ ├── build.mjs publicação + verificação do artefato
-│ └── preparar-imagens.mjs pipeline de imagens (executado sob demanda)
-└── tests/site.test.mjs testes de conteúdo, acessibilidade e integridade
+└── tools/
+ ├── dev-server.mjs servidor estático de desenvolvimento (sem deps)
+ ├── build.mjs publicação + verificação do artefato
+ └── preparar-imagens.mjs pipeline de imagens (executado sob demanda)
 ```
 
 ---
@@ -53,7 +48,7 @@ apps/site/
 
 O site é HTML + CSS + JS escritos à mão. Não há React, bundler, pré-processador
 nem nenhum pacote de terceiros — `package.json` não tem `dependencies` nem
-`devDependencies`, e a suíte roda no test runner nativo do Node.
+`devDependencies`.
 
 **Por quê.** O conteúdo é fixo e não há estado de servidor: um bundler
 adicionaria uma etapa de build, uma árvore de dependências e uma superfície de
@@ -77,7 +72,7 @@ imagens**, que lê arquivos de origem (`docs/treinamento/screenshots/` e a logo 
 **Por quê.** O briefing exige separação arquitetural clara. Compartilhar o design
 system da aplicação acoplaria a evolução do site a refatorações internas de
 produto — e o site usa outra linguagem visual (o sistema "Industry" do handoff),
-não a da aplicação. Um teste em trava essa fronteira.
+não a da aplicação. Essa fronteira é regra, não conveniência.
 
 ### D-03 · Estrutura do handoff, paleta do produto
 
@@ -134,10 +129,7 @@ Densidade resultante, medida no navegador:
 Peso: **2.071 KB → 910 KB**, dos quais só o hero (97 KB) entra na carga inicial —
 os outros dez são `loading="lazy"`.
 
-O encoder é o Chromium que o Playwright já traz (devDependency da raiz), via
-`canvas.toDataURL('image/webp', q)`. Nenhum pacote novo foi instalado: não
-existe encoder WebP no `zlib` do Node, e adicionar `sharp` traria uma dependência
-binária ao monorepo por causa de 11 arquivos.
+Nenhum pacote novo foi instalado: não existe encoder WebP no `zlib` do Node, e adicionar `sharp` traria uma dependência binária ao monorepo por causa de 11 arquivos.
 
 A imagem de Open Graph sai separada, em **JPEG 1200×630** — vários consumidores
 de OG (prévias de WhatsApp, LinkedIn, clientes de e-mail) ainda não decodificam
@@ -217,17 +209,15 @@ entre site e aplicação, sem abrir mão do caráter editorial do handoff.
 **O dourado** `#A98547` permanece como único valor fora do design system: é o
 acento institucional do material comercial, usado uma vez, como pontuação.
 
-Dois testes travam essa fronteira: um compara valor a valor os tokens do site
-contra `tokens.css`, outro compara os três gradientes. Se o design system mudar,
-eles falham — e obrigam a revisitar o site em vez de deixá-lo defasado em
-silêncio.
+Os valores são transcritos, não derivados: se o design system mudar, o site
+precisa ser revisitado — não há derivação automática que o mantenha em dia.
 
 ---
 
 ## Conteúdo: o que pode e o que não pode
 
 O site só afirma o que o produto realmente faz e só publica contatos oficiais.
-Estas regras estão travadas por teste, não só por convenção:
+Estas regras são vinculantes:
 
 - **Contatos.** Apenas WhatsApp `(16) 99703-1567` e `comercial@salutiscareos.com.br`.
  Nenhum outro e-mail, telefone, endereço, CNPJ ou rede social.

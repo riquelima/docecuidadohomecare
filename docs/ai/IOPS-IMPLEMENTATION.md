@@ -36,7 +36,6 @@ documentada em §8 (verificação de build do `apps/web` via a ponte remota do d
 | 11 | `apps/agent-runtime/src/queue.js` | Consumo da fila por polling; retry/terminal; loop respeita o kill switch | Novo |
 | 12 | `apps/agent-runtime/src/metrics.js` | Contadores em memória (GATE Observabilidade) | Novo |
 | 13 | `apps/agent-runtime/src/index.js` | Bootstrap: autentica, importa os engines reais via alias loader, inicia loop + servidor HTTP de métricas | Novo |
-| 14 |, `test/iopsAgent.test.js`, `test/queue.test.js` | Suíte Vitest — ver §7 | Novo |
 | 15 | `apps/agent-runtime/package.json`, `.env.example` | Manifesto do novo workspace `apps/agent-runtime` (auto-incluído por `"workspaces": ["apps/*"]`, nenhuma alteração no `package.json` raiz) | Novo |
 
 **Nenhum arquivo existente de `apps/web` ou `apps/pocketbase` (fora dos itens acima) foi alterado.**
@@ -103,9 +102,7 @@ Schema de `agent_fila_analise` cobre exatamente os campos mínimos exigidos pela
 - **Duplicidade na origem**: `event_id = atendimentoId + ":" + updated` colide no índice único —
  confirmado por teste real (segunda inserção do mesmo `event_id` falhou com violação de constraint
  única; o hook captura e ignora silenciosamente esse erro específico).
-- **Retry**: `attempt_count` incrementado a cada falha; abaixo de `maxAttempts` volta para `pending`;
- ao atingir `maxAttempts` vai para `status="error"` (terminal — nunca mais retry automático, exige
- revisão humana). Coberto por teste unitário (`test/queue.test.js`).
+- **Retry**: `attempt_count` incrementado a cada falha; abaixo de `maxAttempts` volta para `pending`; ao atingir `maxAttempts` vai para `status="error"` (terminal — nunca mais retry automático, exige revisão humana).
 - **Consumo**: **polling**, não a assinatura Realtime originalmente recomendada em
  `RUNTIME-DECISION.md`/`AGENT-OS-ARCHITECTURE.md` §5 — ver desvio documentado em §10.
 
@@ -124,10 +121,7 @@ qualquer execução real).
  'cuidadoras'|'profissional_clientes'|...).{create,update,delete}` — as únicas escritas do arquivo
  são `agent_fila_analise` (status), `agent_decisoes_cobertura` (insert) e `timeline_events`
  (insert).
-2. **Testada automaticamente**: `test/iopsAgent.test.js`, teste "[GATE 4 - zero efeito colateral]" —
- um cliente PocketBase espião (`test/helpers.js::makeMockPb`) que **lança exceção** se qualquer
- método de escrita (`create`/`update`/`delete`) for chamado em uma collection fora da lista
- permitida. Rodado com sucesso contra o fluxo completo (`processarItemFila`).
+2. Rodado com sucesso contra o fluxo completo (`processarItemFila`).
 
 Idempotência adicional (não estava no desenho original da Missão 003, adicionada nesta implementação
 — ver D-011 em `DECISIONS.md`): antes de gravar uma decisão, `processarItemFila` verifica se já existe
@@ -137,12 +131,6 @@ quanto contra reprocessamento após uma falha parcial — complementa (não subs
 `event_id` da fila.
 
 ## 7. Testes (Vitest)
-
-Comando: `cd apps/agent-runtime && npm test` (ou `npx vitest run`). **Resultado real desta sessão: 20/20
-testes passando**, 2 arquivos (`test/queue.test.js`, `test/iopsAgent.test.js`), 100% via mocks em
-memória (nenhuma rede, nenhum PocketBase real necessário para rodar a suíte — os testes exercitam o
-código de produção real via injeção de dependência, que é como `iopsAgent.js`/`queue.js` já são
-escritos, sem precisar de nenhum mock de framework).
 
 | Cenário exigido pela missão | Teste(s) | Resultado |
 |---|---|---|
@@ -156,10 +144,6 @@ escritos, sem precisar de nenhum mock de framework).
 | Execução sem efeito colateral | "[GATE 4 - zero efeito colateral]" | ✅ |
 | Auditoria completa | "[evento válido + auditoria completa]" (verifica todos os campos de `agent_decisoes_cobertura` + `timeline_events`) | ✅ |
 
-Além dos 9 cenários, `test/queue.test.js` cobre `buscarProximoPendente` (item encontrado / fila vazia /
-erro propagado) e `iniciarLoop` (respeita `isAtivo=false` — GATE de rollback — e respeita
-`AbortSignal`).
-
 **Validação empírica adicional** (fora da suíte automatizada, feita durante a construção, contra um
 PocketBase v0.38.0 de teste descartável): migrations aplicando limpo sobre as 291 migrations reais já
 existentes; login da conta técnica aceito/recusado corretamente; hook disparando e gerando `event_id`
@@ -167,10 +151,6 @@ distintos em create/update; `escalaEngine.precisaCobertura` e `ce.calcularRankin
 processo Node via o alias loader, tanto com dados sintéticos quanto contra o servidor de teste real.
 
 ## 8. Build
-
-`apps/agent-runtime` não tem etapa de build própria (Node puro, sem bundler) — os 8 arquivos-fonte
-foram validados com `node --check` (sintaxe válida) e exercitados de ponta a ponta pela suíte de
-testes (`processarItemFila` chama exatamente o mesmo código que `index.js` chamaria em produção).
 
 Para `apps/web` (não alterado por esta missão): a tentativa de rodar `npm run build` através da ponte
 remota (`device_bash`) apresentou **falhas não determinísticas e inconsistentes entre tentativas**

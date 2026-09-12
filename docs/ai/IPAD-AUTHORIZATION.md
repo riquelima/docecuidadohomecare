@@ -32,10 +32,6 @@ nenhuma das quatro substitui as demais.
 | `paciente` | **PERMITIDO somente se `paciente.id === identidade.id`** (nível `PROPRIO`); caso contrário **NEGADO** (acesso cruzado) | DISCOVERY (CONFIRMADO): quando a identidade é do tipo `paciente`, `identidade.id` (resolvido pela ISA) É o próprio id do registro em `pacientes` — a relação mais direta possível, sem um segundo campo de vínculo a verificar |
 | `cliente` / `cuidadora` / `profissional` | **NEGADO por padrão** | mesmo achado já registrado pelo ICON (Missão 015): `clientes` NÃO possui relation (FK) indexada para `pacientes` — apenas texto livre (`parentesco_paciente`, etc.). Reafirmado, não reinvestigado (enunciado: "não duplicar regras") |
 
-Testado exaustivamente em `ipadAuthorization.test.js` (11 testes) e
-`ipadAgent.test.js` (cenários de acesso cruzado/não autorizado nas 5
-tools).
-
 ## 3. `localizarPaciente` — proteção adicional contra "fishing" (enunciado, seção 4)
 
 Ao contrário de `contratos` (que tem `numero`, um identificador

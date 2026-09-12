@@ -27,11 +27,6 @@ e do workflow) NUNCA era igual ao `correlationId` recebido do canal no passo 2. 
 `source=CHANNEL, evento=RECEBIDO` e a linha `source=ISA` da MESMA requisição carregavam
 `correlation_id` diferentes.
 
-Confirmado empiricamente (não apenas por leitura de código): o primeiro rascunho do teste E2E
-mandatório (`traceQueryE2E.test.js`) falhava com `trace.estado === 'PARCIAL'` e `trace.request ===
-null` antes da correção — prova de que `obterTraceCompleto` não conseguia juntar as duas metades da
-jornada.
-
 ## 3. Segundo ponto do mesmo bug: workflow não herdava o `correlationId` da ISA
 
 Mesmo depois de a ISA ter o `correlationId` correto (`autorizacaoIsa.correlationId`), a chamada em
@@ -50,13 +45,7 @@ do canal quanto da ISA.
 | `isaCore.js` (ETAPA 0) | `autorizarExecucaoIsa()` | `autorizarExecucaoIsa({ correlationId: payloadBruto && payloadBruto.correlationId })` |
 | `isaCore.js` (branch WORKFLOW) | `executarWorkflow(missionId, input, opts)` sem `correlationId` | `executarWorkflow(missionId, input, {...opts, correlationId: autorizacaoIsa.correlationId })` |
 
-Garantia de retrocompatibilidade: o parâmetro é **opcional** em todos os pontos — quando omitido, o
-comportamento é byte-a-byte idêntico ao anterior (gera `corr:${agentId}:<uuid>` novo). Verificado por
-grep: os únicos outros chamadores de `autorizarExecucaoAutomatica` são as invocações por
-sub-agente de domínio em `agentFoundationFactory.js`/`salutisAgentAdapter.js`, que **nunca** passam
-`correlationId` — permanecem gerando um novo por chamada, exatamente como antes. Prova por teste:
-`policyLayer.test.js` (+2), `isaFoundation.test.js` (+2), `isaCore.e2e.test.js` (+1),
-`isaCoreDecisionEngine.e2e.test.js` (+asserções nos 2 testes E2E mandatórios já existentes).
+Garantia de retrocompatibilidade: o parâmetro é **opcional** em todos os pontos — quando omitido, o comportamento é byte-a-byte idêntico ao anterior (gera `corr:${agentId}:<uuid>` novo). Verificado por grep: os únicos outros chamadores de `autorizarExecucaoAutomatica` são as invocações por sub-agente de domínio em `agentFoundationFactory.js`/`salutisAgentAdapter.js`, que **nunca** passam `correlationId` — permanecem gerando um novo por chamada, exatamente como antes.
 
 ## 5. O que permanece deliberadamente NÃO unificado
 

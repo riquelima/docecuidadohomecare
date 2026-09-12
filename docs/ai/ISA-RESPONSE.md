@@ -1,8 +1,6 @@
 # ISA-RESPONSE.md — Response Consolidation (Missão 011)
 
-> **NOVO.** Código: `apps/agent-runtime/src/isa/isaResponse.js`. Testes cobertos em
-> e `test/isaCore.e2e.test.js`. Implementa o
-> enunciado seção 9.
+> **NOVO.** Código: `apps/agent-runtime/src/isa/isaResponse.js`. Implementa o enunciado seção 9.
 
 ## 1. Princípio: nunca afirmar execução sem evidência
 

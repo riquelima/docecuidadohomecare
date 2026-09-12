@@ -79,10 +79,6 @@ autorização opaca vedada pelo enunciado secão 7).
 
 ## 4. Classificação (enunciado — CONFIRMADO/INFERIDO/PENDENTE)
 
-- **CONFIRMADO**: a interface `{id, interpretar, metadata}` é suficiente
- para o `isaNluAdapter.js` desta missão — verificado pelos testes de
- `isaNluAdapter.test.js`/`isaCoreNlu.e2e.test.js` usando um provider
- fake (`test/nluHelpers.js`) que implementa exatamente essa interface.
 - **PENDENTE**: qual provider real registrar, quando, e com quais
  credenciais — depende de decisão de negócio/infraestrutura fora do
  escopo desta missão (nenhuma capability foi inventada além do que o

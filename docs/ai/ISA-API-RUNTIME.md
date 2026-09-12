@@ -15,11 +15,7 @@ confirmado por construção (o arquivo só importa e chama, nunca reimplementa).
 
 ## Processo (seção 5)
 
-- **Comando oficial**: `npm run start:real-api` (a partir de `apps/agent-runtime/`) — equivalente a
- `node --env-file-if-exists=.env --import./src/registerLoader.mjs isaRealApiBootstrap.mjs`. A flag
- `--env-file-if-exists=.env` foi adicionada nesta correção (achado: nem `registerLoader.mjs` nem
- `env.js` jamais carregaram `.env` — ver §Environment) — mesmo mecanismo nativo do Node já usado por
- `apps/pocketbase` (`apps/pocketbase/scripts/start-with-env.mjs`) e pelo `test:e2e` da raiz.
+- **Comando oficial**: `npm run start:real-api` (a partir de `apps/agent-runtime/`) — equivalente a `node --env-file-if-exists=.env --import./src/registerLoader.mjs isaRealApiBootstrap.mjs`.
 - **Porta**: 8095 por padrão (`apiPort`), configurável via parâmetro.
 - **Host**: `127.0.0.1` fixo por padrão (nunca `0.0.0.0`) — ver §Segurança.
 - **Shutdown**: `Ctrl+C` (SIGINT) encerra o processo Node; o servidor HTTP não implementa handler de
@@ -59,12 +55,6 @@ bootstrap real injeta um `healthCheck` que informa, 100% leitura, nunca secret/d
  "operationalState": { "agentesOk": [...], "agentesFalha": [...] }
 }
 ```
-
-Coberto por 6 testes novos em `test/isaConversationalApiServer.test.js` (host default, `/health` com
-e sem `healthCheck`, `healthCheck` que lança, ausência de secret no corpo, rota POST preservada) —
-todos passando; suíte pré-existente do arquivo (`isaConversationalApi.e2e.test.js`,
-`isaConversationalApiSecurity.test.js`, `isaConversationalApiObservability.test.js`, 22 testes) sem
-regressão.
 
 ## Segurança de rede (achado desta missão)
 

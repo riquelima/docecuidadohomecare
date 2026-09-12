@@ -8,15 +8,7 @@ que rege toda a Missão 026: **transporte não é resultado de negócio**.
 Até esta missão, a fundação ISA confundia três coisas distintas sob um
 único sinal — o sucesso de TRANSPORTE:
 
-- `isaResponse.js::consolidarResposta` classificava um item como
- `confirmados` sempre que `resultado.status === STATUS_INVOCACAO.OK &&
- resultado.ok && resultado.dados !== undefined` — **nunca** inspecionava
- `resultado.dados.ok`/`resultado.dados.estado`, o resultado de NEGÓCIO
- que ICRM/ICON/IPAD já emitem desde as Missões 015-019. Uma consulta com
- transporte OK mas `ACESSO_NEGADO`/`NAO_ENCONTRADO`/`CRITERIO_AUSENTE` no
- domínio caía em `confirmados` (PD-56). Prova documentada, ANTES desta
- missão, em `iconIsa.e2e.test.js`/`icrmIsa.e2e.test.js` (comentário:
- "isaResponse.js não entende semântica de domínio").
+- `isaResponse.js::consolidarResposta` classificava um item como `confirmados` sempre que `resultado.status === STATUS_INVOCACAO.OK && resultado.ok && resultado.dados !== undefined` — **nunca** inspecionava `resultado.dados.ok`/`resultado.dados.estado`, o resultado de NEGÓCIO que ICRM/ICON/IPAD já emitem desde as Missões 015-019. Uma consulta com transporte OK mas `ACESSO_NEGADO`/`NAO_ENCONTRADO`/`CRITERIO_AUSENTE` no domínio caía em `confirmados` (PD-56).
 - `isaCore.js::consolidarRespostaDecisao`, ramo `WORKFLOW`, sempre
  devolvia `confirmados: Object.freeze([])`, **mesmo para um workflow
  100% bem-sucedido** — o canal nunca soube o que um workflow de fato

@@ -6,15 +6,7 @@ de resolução de entidade (`isaEntityResolution.js`).
 
 ## 1. NLU nunca fabrica ID
 
-`extrairReferenciaDeTexto` (a única função que produz uma "referência candidata") é
-puramente lexical sobre `envelope.message` — nunca lê `structuredRequest`, nunca lê
-qualquer campo produzido por `isaNluAdapter.js`/`isaNluProviderAnthropic.js`. O ID final
-devolvido por `resolverReferenciaParaDestino` (`entityId`) vem SEMPRE de
-`resultado.dados[campoResultado][0].id`, ou seja, de um registro real devolvido pelo
-Service de domínio (`servicos.leads.listar`/`servicos.contratos.listar`), nunca de um
-valor derivado do texto. Testado explicitamente: `isaEntityResolution.test.js` ("entityId
-vem do Service real, nunca do texto") verifica que o `id` resolvido (`lead-real-id-002`)
-não é igual, nem deriva de, nenhuma substring da mensagem original.
+`extrairReferenciaDeTexto` (a única função que produz uma "referência candidata") é puramente lexical sobre `envelope.message` — nunca lê `structuredRequest`, nunca lê qualquer campo produzido por `isaNluAdapter.js`/`isaNluProviderAnthropic.js`. O ID final devolvido por `resolverReferenciaParaDestino` (`entityId`) vem SEMPRE de `resultado.dados[campoResultado][0].id`, ou seja, de um registro real devolvido pelo Service de domínio (`servicos.leads.listar`/`servicos.contratos.listar`), nunca de um valor derivado do texto.
 
 ## 2. Resolução nunca escapa do escopo do agente/domínio
 
@@ -61,12 +53,7 @@ também nega a resolução antes de qualquer tentativa de leitura — testado.
 - **Na resposta ao usuário**: o `entityId` resolvido só entra em `argsPorAgente` como
  argumento interno para a PRÓXIMA chamada (`consultarStatusLead`, etc.) — nunca é
  devolvido como um campo próprio na resposta consolidada da ISA.
-- **Na auditoria**: o campo aditivo `resolucoesEntidade` guarda `{tipo, agentId,
- referenciaResolvida, estado, entityIdResolvido?}` — a referência JÁ NORMALIZADA (mesma
- categoria de dado que um `leadId` isolado, já auditado em outros campos existentes),
- **nunca a mensagem de texto original do usuário**. Testado: `isaCoreEntityResolution.
- e2e.test.js` confirma `JSON.stringify(auditoria)` não contém o texto da mensagem
- original ("isa me mostre...").
+- **Na auditoria**: o campo aditivo `resolucoesEntidade` guarda `{tipo, agentId, referenciaResolvida, estado, entityIdResolvido?}` — a referência JÁ NORMALIZADA (mesma categoria de dado que um `leadId` isolado, já auditado em outros campos existentes), **nunca a mensagem de texto original do usuário**.
 - **No log de erro do provider Anthropic (Problema C)**: ver `PILOT-NOTES-034.md` seção
  2 — o corpo de erro HTTP nunca inclui a API key (enviada só no header `x-api-key`,
  nunca ecoada pela API), e o código já trunca qualquer corpo de resposta a 200
@@ -76,8 +63,3 @@ também nega a resolução antes de qualquer tentativa de leitura — testado.
 
 | Propriedade | Arquivo de teste | Cenário |
 |---|---|---|
-| NLU nunca fabrica ID | `isaEntityResolution.test.js` | "RESOLVIDO:... entityId vem do Service real" |
-| Nunca escapa do escopo | `isaEntityResolution.test.js` | "NAO_TENTADO:... PACIENTE" / "... destino de OUTRO agente" |
-| Ambiguidade nunca executa | `isaEntityResolution.test.js`, `isaCoreEntityResolution.e2e.test.js` | "FALHOU/AMBIGUO" / "referência ambígua" |
-| Zero bypass de autorização | `isaEntityResolution.test.js`, `isaCoreEntityResolution.e2e.test.js` | "ACESSO_NEGADO" / "policy deny" / "sem identidade confirmada" |
-| Zero exposição desnecessária | `isaCoreEntityResolution.e2e.test.js` | "AUDIT/TRACE E2E completo... sem PII" |

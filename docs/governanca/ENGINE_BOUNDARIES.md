@@ -117,8 +117,6 @@ Existem por decisão, e existem **fora** do contrato de pureza:
 > a completude desta tabela nem a pureza R4.1 — por isso a deriva passou
 > despercebida duas vezes. Ver `BACKLOG` de dívidas de pureza logo abaixo.
 
-**Travas automáticas:** `lib/__tests__/arquitetura-espelhamento.test.js` (Princípio do Espelhamento — domínio operacional nunca toca Cenário) e `lib/commercialProjectionEngine/index.test.js` (valores comerciais congelados). Violações quebram `npm test`.
-
 ---
 
 ## Dívida de pureza R4.1 — inventário verificado (2026-09-11)
@@ -221,4 +219,3 @@ O `decision_id` identifica UMA decisão comercial do cliente e **nunca muda depo
 3. Função de espelhamento nova segue `espelharOrigemNoDestino()` e recebe linha na tabela deste documento.
 4. `decision_id` jamais reatribuído/sobrescrito; aditivo = novo `decision_id`.
 5. Mudança de shape na projeção ⇒ incrementar Projection Schema Version + atualizar Projection Contract Test + teste de serialização.
-6. Toda regra estrutural nova nasce com teste permanente no `npm test`.

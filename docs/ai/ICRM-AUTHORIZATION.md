@@ -35,7 +35,7 @@ ambiguidade — mesmo padrão já usado por `iconAuthorization.js` para `contrat
 `propostas.cliente_id`/`lead_id` (migration 046) são texto livre — por isso `cliente` continua
 NEGADO mesmo em `proposta`.
 
-## 5. Zero bypass — cenários testados (`icrmAuthorization.test.js`, 15 testes)
+## 5. Zero bypass — cenários cobertos
 
 Identidade ausente/não confirmada/tipo não reconhecido; interno permitido nos 3 tipos; externo
 (paciente/cliente/cuidadora) negado em `lead`/`estudo_comercial`; PROPRIO permitido em `proposta`

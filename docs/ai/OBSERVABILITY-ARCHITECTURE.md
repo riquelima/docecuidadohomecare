@@ -54,9 +54,6 @@ novo). `isaCore.js` ETAPA 0 agora passa `payloadBruto.correlationId`. Um segundo
 foi corrigido em paralelo: a chamada a `executarWorkflow(...)` em `isaCore.js` não propagava
 `opts.correlationId` — também corrigido.
 
-Este achado foi CONFIRMADO (não INFERIDO) via um teste E2E que falhava com `trace.estado ===
-'PARCIAL'` antes da correção e passou a `'COMPLETO'` depois — ver `traceQueryE2E.test.js`.
-
 ## 4. Os quatro níveis de `correlationId` (por design, não todos unificados)
 
 | Nível | Quem gera | Escopo | Esta missão alterou? |

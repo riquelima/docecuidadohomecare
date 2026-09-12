@@ -52,16 +52,9 @@ verdade em um diretório de dados descartável: um `create` duplicado retorna
 `{status:400, data:{data:{cache_key:{code:'validation_not_unique'}}}}` — exatamente o formato que
 `pocketbaseIdempotencyStore.js` trata como "perdeu a corrida, não é um erro real."
 
-## Testes (`test/pocketbaseIdempotencyStore.test.js`, 13 testes)
+## Comportamento garantido
 
-Cache-hit em `COMPLETED`; claim ainda válido em `IN_PROGRESS` (nunca reexecuta); claim expirado
-(`claimStaleMs`) é reclamável; corrida simultânea de duas "instâncias" tentando `set` a mesma chave
-— exatamente uma vence. +4 testes (ISA-055 Frente R): classificação de domínio sobrevive ao
-replay servido do cache; nenhum campo de `dados` além de `ok`/`estado`/`motivo` é persistido
-(prova negativa contra vazamento de payload de negócio). `test/salutisAgentAdapter.test.js` (+4 testes): default continua sendo o
-`Map` em memória; store customizado é genuinamente usado quando injetado; store inválido (sem
-`has`/`get`/`set`) é rejeitado com erro claro; `_resetCacheIdempotenciaParaTeste()` continua
-funcionando com qualquer store.
+Cache-hit em `COMPLETED`; claim ainda válido em `IN_PROGRESS` (nunca reexecuta); claim expirado (`claimStaleMs`) é reclamável; corrida simultânea de duas "instâncias" tentando `set` a mesma chave — exatamente uma vence. +4 testes (ISA-055 Frente R): classificação de domínio sobrevive ao replay servido do cache; nenhum campo de `dados` além de `ok`/`estado`/`motivo` é persistido (prova negativa contra vazamento de payload de negócio).
 
 ## Rollback
 

@@ -31,15 +31,7 @@ funções quase-idênticas. Ver `ICRM-AUTHORIZATION.md`.
 
 ## 4. Ordem de registro das tools
 
-`consultarLead` é registrada primeiro — mesma convenção de `iconTools.js`/`ipadTools.js`:
-`isaOrchestration.js::escolherToolDeConsulta` escolhe a primeira tool `modo:'read'` quando a ISA
-roteia genericamente (sem `argsPorAgente` explícito). **Achado confirmado por teste** (ver
-`icrmIsa.e2e.test.js`): isso significa que o roteamento GENÉRICO do domínio CRM sempre invoca
-`consultarLead`, independentemente do texto da mensagem mencionar proposta/estudo comercial — as
-demais 5 tools são alcançáveis apenas por chamada explícita (`chamarTool`/`executarAcaoDeAgente`).
-Esta é a MESMA limitação já presente (e nunca corrigida) para ICON/IPAD, cujos testes E2E também
-exercitam só a tool primária — registrada aqui como achado, não uma regressão desta missão (ver
-`DECISIONS.md`, nova pendência PD-49).
+`consultarLead` é registrada primeiro — mesma convenção de `iconTools.js`/`ipadTools.js`: `isaOrchestration.js::escolherToolDeConsulta` escolhe a primeira tool `modo:'read'` quando a ISA roteia genericamente (sem `argsPorAgente` explícito). Esta é a MESMA limitação já presente (e nunca corrigida) para ICON/IPAD, cujos testes E2E também exercitam só a tool primária — registrada aqui como achado, não uma regressão desta missão (ver `DECISIONS.md`, nova pendência PD-49).
 
 ## 5. Services reais reutilizados — nenhum novo criado
 
@@ -56,13 +48,7 @@ arquivo) — nenhum precisou de alteração. `CRM: 'ICRM'` já existia desde a M
 
 ## 7. Testes
 
-71 testes novos: `icrmFoundation.test.js` (10), `icrmAuthorization.test.js` (15),
-`icrmAgent.test.js` (21), `icrmTools.test.js` (4), `isaRoutingCrm.test.js` (4),
-`icrmIsaIntegration.test.js` (7), `icrmIsa.e2e.test.js` (8), mais 2 asserções adicionadas a
-`agentCredentialsCatalog.test.js` (contagem de testes inalterada, 2). **647 testes totais passando
-no monorepo** (105 `agent-os-core` + 542 `agent-runtime`), incluindo todos os testes pré-existentes
-sem nenhuma regressão. Ver `ICRM-SECURITY.md` §5 para o detalhe de cobertura por categoria exigida
-pelo enunciado (seção 11).
+**647 testes totais passando no monorepo** (105 `agent-os-core` + 542 `agent-runtime`), incluindo todos os testes pré-existentes sem nenhuma regressão. Ver `ICRM-SECURITY.md` §5 para o detalhe de cobertura por categoria exigida pelo enunciado (seção 11).
 
 ## 8. Atualização (Missão 047) — ICRM deixou de ser somente leitura
 

@@ -28,13 +28,6 @@ opts.usarDecisionEngine // boolean, default false
 opts.entradaWorkflow // object, inputInicial repassado a executarWorkflow quando a decisão for WORKFLOW
 ```
 
-**Quando ausente ou `false`**: `isaCore.js` executa exatamente o mesmo
-código das Missões 020/021 (branch `else` no código-fonte, nenhuma linha
-compartilhada com o branch novo além do que já existia antes) — verificado
-pelos 758 testes pré-existentes passando sem nenhuma alteração de
-asserção, incluindo os 30 testes de `test/isa*` e os 12 de
-`isaWorkflowExamples.e2e.test.js` (Missão 021).
-
 **Quando `true`**: a ETAPA 5.5 chama `isaDecisionEngine.js::decidir(...)`
 com o `intent`/`entidadesDetectadas`/`operacoesDetectadas`/
 `decisaoRoteamento` já calculados (nenhum reclassificação), e ramifica:

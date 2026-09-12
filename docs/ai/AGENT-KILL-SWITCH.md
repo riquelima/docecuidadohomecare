@@ -25,21 +25,14 @@ cópias idênticas, cada uma fechada sobre a constante `AGENT_ID` do seu própri
 `config.agentId` — cada `{agent}Foundation.js` continua exportando `sincronizarAtivo` com o mesmo
 nome e a mesma assinatura, apenas delegando.
 
-**Nenhum comportamento observável mudou.** Prova: `iopsFoundation.test.js`/`iescFoundation.test.js`/
-`iconFoundation.test.js` (26 testes, incluindo os cenários explícitos de kill switch —
-"[kill switch via Policy Layer] nega quando o agente foi sincronizado como inativo") passam sem
-nenhuma alteração de linha contra a nova implementação.
+**Nenhum comportamento observável mudou.**
 
 ## 3. Propriedades verificadas (auditáveis, nunca corrompe estado)
 
 - Desativar um agente NUNCA apaga nem corrompe seu registro no Agent Registry — `definirAtivo`
  produz um novo registro congelado com `{...agente, ativo: false}`, preservando todos os demais
  campos (`registradoEm`, `escopo`, `actorId`, etc.).
-- Desativar um agente impede IMEDIATAMENTE qualquer nova autorização via Policy Layer
- (`autorizarExecucaoAutomatica` lança `PolicyDenyError` fail-closed) — nunca "sucesso parcial".
- Verificado por teste em todos os quatro agentes com código real (IOPS/IESC/ICON via
- `agentFoundationFactory.test.js` + os três arquivos de teste específicos; IWA via
- `iwaFoundation.test.js`, inalterado por esta missão).
+- Desativar um agente impede IMEDIATAMENTE qualquer nova autorização via Policy Layer (`autorizarExecucaoAutomatica` lança `PolicyDenyError` fail-closed) — nunca "sucesso parcial".
 - Reativar (`ativo: true`) restaura autorização imediatamente, sem necessidade de re-registro.
 - Toda decisão de autorização (negada ou concedida) já é auditável via `correlationId`/`actorId`
  gerados pelo Policy Layer — nenhuma mudança nesta missão.

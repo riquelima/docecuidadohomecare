@@ -82,11 +82,7 @@ hífen. Cobre tanto a forma falada ("GL003 Lead 002") quanto a forma já no padr
 `codigo`/`numero` do banco ("GL003-LEAD-002") — mesmo resultado final, confirmado por
 amostragem real do PocketBase (ver `ENTITY-RESOLUTION-ICRM.md`).
 
-**A NLU pode informar `intent`/`entidade`/`operação` (Missão 023/024), mas NUNCA um ID**
-— nenhuma linha deste módulo lê `structuredRequest`/resultado de NLU. O ID final SEMPRE
-vem de uma consulta real ao domínio (`localizarLead`/`localizarContratos`), nunca de
-inferência de texto — provado em teste (`isaEntityResolution.test.js`, "entityId vem do
-Service real, nunca do texto").
+**A NLU pode informar `intent`/`entidade`/`operação` (Missão 023/024), mas NUNCA um ID** — nenhuma linha deste módulo lê `structuredRequest`/resultado de NLU.
 
 ## 5. Auditoria (campo aditivo)
 

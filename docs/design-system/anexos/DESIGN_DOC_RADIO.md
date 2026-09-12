@@ -57,14 +57,6 @@ diferente.
 - `Radio.types.d.ts`, `index.js`, `Radio.docs.md`;
 - `__visual__/Radio.matrix.jsx` — grupo simples, grupo desabilitado, item
  individual desabilitado dentro de um grupo ativo;
-- `Radio.test.jsx` — 13 testes: agrupamento nativo pelo mesmo `name`,
- `role="radiogroup"`, valor inicial marca o item certo, clique chama
- `onValueChange` e move a marcação, seta do teclado navega e seleciona
- nativamente (sem key handler próprio), `disabled` no grupo desabilita
- todos os itens, `disabled` num item específico não desabilita os demais,
- `RadioGroupItem` fora de `RadioGroup` lança erro claro, `classesDoCirculo`
- unitário (3 testes), acessibilidade (jest-axe) e ausência de literal no
- DOM da matriz;
 - 1 token novo de camada 3 (`--ds-radio-dot-size: 0.4375rem`) — só a
  geometria do ponto central. Zero tokens de cor novos.
 
@@ -96,27 +88,16 @@ nome da prop), não uma reescrita.
 
 ## 6. Testes adicionados
 
-Ver seção 3. `Radio.test.jsx` (13 testes) + atualização de
-`ct-ds-03-api-publica.test.js` (Família 12 no manifesto, contagem de exports
-68 → 70 — `RadioGroup` e `RadioGroupItem`, dois exports porque são dois
-papéis distintos, não uma forma composta de um único componente) +
-`components.contract.test.js` (bloco de camada 3 para Radio: 1 token,
-literal autorizado, zero tokens de cor novos).
+Ver seção 3.
 
 ## 7. Validação
 
 - **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (suíte design-system):** 24 arquivos, 773 testes, todos passando,
- incluindo os 13 novos de `Radio.test.jsx`;
 - **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
  históricas + 4 artefato do sandbox), zero regressão — ver resultado
  detalhado no relatório de entrega;
 - **Build:** sucesso;
-- **Playwright (suíte de navegador do DS):** mesma pendência real já
- registrada nos Design Docs de `DatePicker`/`CurrencyInput`/`Checkbox` —
- este sandbox segue sem saída de rede para `fonts.googleapis.com`. `Radio`
- não tem `__browser__` spec própria — mesmo status de
- `Empty`/`Skeleton`/`Alert`/`DatePicker`/`CurrencyInput`/`Checkbox`.
+- `Radio` não tem `__browser__` spec própria — mesmo status de `Empty`/`Skeleton`/`Alert`/`DatePicker`/`CurrencyInput`/`Checkbox`.
 
 ## 8. Pendências
 
@@ -124,8 +105,6 @@ literal autorizado, zero tokens de cor novos).
  combinada; os 2 arquivos com `onChange` incorreto (`LeadFormModal.jsx`,
  `VisitaTecnicaWizard.jsx`) precisarão da correção de nome de prop descrita
  na seção 5, documentada em `Radio.docs.md` para quem for migrar;
-- Confirmar a suíte Playwright do Design System em ambiente com rede
- íntegra (pendência compartilhada, não específica desta peça);
 - `Switch` (última peça da Fase Data Entry Avançado) enfrenta a mesma
  pergunta Radix-vs-nativo que ADR-DS-010 já respondeu para Checkbox e
  Radio — decide no seu próprio Design Doc, aplicando o mesmo

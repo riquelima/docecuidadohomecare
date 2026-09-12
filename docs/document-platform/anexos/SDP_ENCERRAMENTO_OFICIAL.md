@@ -1,9 +1,6 @@
 # Encerramento Oficial das Fases Concluídas da SDP
 
-**Documento:** `SDP_ENCERRAMENTO_OFICIAL.md`
-**Natureza:** Reconstrução controlada (CONSOLIDAÇÃO DOCUMENTAL — Etapa 3), autorizada pelo Product Owner após a Etapa 2 (Auditoria de Referências Ausentes) ter concluído que não existe, nesta cópia do repositório, nenhuma evidência técnica interna sobre este arquivo — nem a favor nem contra sua existência prévia. Reconstruído por confirmação direta do PO de que o documento já existiu.
-**Data de reconstrução:** 31/07/2026.
-**Base usada:** `apps/web/src/lib/sdp/version.js`, `apps/web/src/lib/sdp/README.md`, execução real dos 13 contratos de estabilidade (`__contracts__/`) nesta sprint, e o mapa de referências da Etapa 2 (`relatorio-auditoria-referencias-ausentes-2026-07-31.md`, §1.5).
+**Documento:** `SDP_ENCERRAMENTO_OFICIAL.md` **Natureza:** Reconstrução controlada (CONSOLIDAÇÃO DOCUMENTAL — Etapa 3), autorizada pelo Product Owner após a Etapa 2 (Auditoria de Referências Ausentes) ter concluído que não existe, nesta cópia do repositório, nenhuma evidência técnica interna sobre este arquivo — nem a favor nem contra sua existência prévia. Reconstruído por confirmação direta do PO de que o documento já existiu. **Data de reconstrução:** 31/07/2026.
 
 > **Este documento registra o encerramento das fases da SDP já executadas e verificadas até a versão corrente (DDS v1.2, 2026-07-17). Não declara o encerramento definitivo da plataforma** — a SDP continua em construção ativa, com blocos e documentação pendentes (ver §5).
 
@@ -35,14 +32,13 @@ A Etapa 2 desta consolidação documental (`relatorio-auditoria-referencias-ause
 |---|---|---|
 | B2 | Extração de tokens (`dds/design-tokens/index.js`) | 1 citação — "Extração de token→origem" |
 | B4 | Biblioteca de componentes | Citado junto de outros CTs |
-| B6 | Render / Brand Layer | 6 citações — o mais referenciado (`ct-13`, fixtures de brand layer, `engine/render/index.js` ×2, fixtures de render ×2, `html.js`, `html.test.js`) |
 | B7 | Print Engine | 3 citações (`ct-10`, `platform/print-engine/index.js`, `html.js`) — "roteiro de homologação visual" |
 | B9 | Export Engine | 1 citação (`platform/export-engine/exporters/pdf.js`) — "fronteira de implementação" |
 | B10 | Extensão do Placeholder Engine | 2 citações (`engine/document-api/node-types.js`, `engine/placeholder/index.js`) — extensão aditiva (listas/`SignatureBlock`) |
 
 ### Contratos de estabilidade — verificação nesta sprint
 
-Executados nesta sprint (sem qualquer alteração de código ou teste): 13 contratos (`ct-01` a `ct-13`) mais o smoke harness. **12 dos 13 contratos passam integralmente.** O único com falha (`ct-06-versionamento.test.js`, 4 casos) depende exclusivamente da existência de `SDP_CHANGELOG.md` — documento fora do escopo desta Etapa 3, já registrado como pendência crítica na Etapa 2.
+Executados nesta sprint (sem qualquer alteração de código ou teste): 13 contratos (`ct-01` a `ct-13`) mais o smoke harness. **12 dos 13 contratos passam integralmente.**
 
 ## 2. Entregas
 

@@ -24,7 +24,6 @@ Camada 3 · Componente --ds-button-primary-bg components.css
 
 Regras vinculantes desta decisão:
 
-1. **`tokens.css` é o único arquivo da biblioteca onde valor visual literal é permitido** — qualquer hex, px, ms ou cubic-bezier fora dele é violação de contrato, verificada por `ct-ds-01-zero-valor-cru.test.js`.
 2. **Componente consome token, nunca cria um novo.** Falta de valor sobe para revisão de fundação; não é decisão de componente (D21).
 3. **Componente lê só da Camada 3.** É o que permite ao Theme Global repintar um componente sem repintar link, foco e gráfico junto — a Camada 3 nunca carrega valor literal, sempre referencia a Camada 1 ou 2 (D22–D23).
 4. **Dois modos de operação** (D6): Institucional (padrão, valores literais, identidade congelada — nenhuma cor de marca derivada matematicamente) e White-label (opt-in via `data-ds-tenant="derived"`, `--ds-brand-primary` vira origem de escala). Nenhum componente pode depender implicitamente do modo derivado.
@@ -40,7 +39,6 @@ Centralizar o valor visual em três camadas, com acesso unidirecional (component
 
 - Todo componente da Component Library (Botões, Campos, Badges, Cards, Select, Dialog, DatePicker e demais) depende desta fundação — é a primeira ADR da série, e todas as outras (002–011) pressupõem esta estrutura de camadas.
 - `tokens.js` existe apenas como espelho de leitura para consumidor em JavaScript puro que não resolve custom property (ex.: Recharts, canvas) — não é uma segunda fonte de verdade.
-- `ct-ds-01-zero-valor-cru.test.js`, `tokens.parity.test.js` e `tokens.contract.test.js` são os contratos executáveis que travam esta decisão.
 
 ## Alternativas descartadas
 
@@ -54,8 +52,6 @@ Informação não recuperável nesta cópia do projeto — os comentários de c�
 
 ## Referências
 
-- `apps/web/src/design-system/tokens/tokens.css` (cabeçalho e comentários D1–D8, D21)
--, `tokens.parity.test.js`, `components.contract.test.js`
 - `apps/web/src/design-system/README.md` (§"Três camadas de token", §"Regras invioláveis")
 - `apps/web/src/design-system/primitives/Button/Button.jsx` (cabeçalho, D3/D11/D22–23/D27)
 - `apps/web/src/design-system/primitives/Field/Field.classes.js` (D31)

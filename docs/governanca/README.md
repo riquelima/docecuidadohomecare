@@ -19,7 +19,7 @@ Governança do projeto: fonte da verdade, backlog oficial, protocolos de trabalh
 
 Entrada / Governança geral:
 - [MANDATO_PO_PMO.md](MANDATO_PO_PMO.md)
-- [CLAUDE.md](CLAUDE.md)
+- [CLAUDE.md](../../CLAUDE.md)
 
 Estratégia / Produto:
 

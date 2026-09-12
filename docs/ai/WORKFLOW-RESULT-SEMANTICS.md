@@ -19,15 +19,7 @@ WORKFLOW agregar isso corretamente.
 
 ## 2. `status` de um step continua sendo EXECUÇÃO pura — deliberadamente
 
-`status` (`COMPLETED`/`FAILED`/`PARTIAL`/`CANCELLED`,
-`isaWorkflowModel.js::ESTADOS`) responde "o step rodou até o fim (ou foi
-bloqueado antes de rodar)?" — nunca "o resultado foi bom para o
-negócio?". Isso já era INTENCIONAL e testado explicitamente ANTES desta
-missão: `isaWorkflowExamples.e2e.test.js` tem um caso — "consultarProposta
-nega dominio (ok:false) mas step continua COMPLETED" — com o comentário
-`// sucesso de TRANSPORTE`. A Missão 026 preserva esse contrato
-byte-a-byte (nenhum teste de `status` foi alterado) e adiciona um campo
-NOVO, SEPARADO, ao lado dele.
+`status` (`COMPLETED`/`FAILED`/`PARTIAL`/`CANCELLED`, `isaWorkflowModel.js::ESTADOS`) responde "o step rodou até o fim (ou foi bloqueado antes de rodar)?" — nunca "o resultado foi bom para o negócio?". A Missão 026 preserva esse contrato byte-a-byte (nenhum teste de `status` foi alterado) e adiciona um campo NOVO, SEPARADO, ao lado dele.
 
 ## 3. `businessOutcome` — o campo novo, por step e por workflow
 
@@ -65,7 +57,7 @@ implementações divergentes da mesma regra de prioridade. Um step
 `CANCELLED` vira `pendencias` (trabalho não feito, não uma falha); um
 step `FAILED` por erro de EXECUÇÃO (sem `result`) vira `erros`.
 
-## 5. Exemplo concreto (testado em `isaResponseIntegrity.e2e.test.js`, cenário 5)
+## 5. Exemplo concreto
 
 Workflow `ICRM_CONTRATO_VIA_PROPOSTA`: `consultarProposta` encontra a
 proposta (domínio SUCCESS) mas o `contratoId` associado aponta para um
@@ -80,14 +72,3 @@ recebe `NAO_ENCONTRADO` do ICON.
  tem 1 item (a proposta); `resposta.naoEncontrados` tem 1 item (o
  contrato) — nunca `CONFIRMADO` para os dois, como ocorria antes de
  PD-57 ser corrigido.
-
-## 6. Testes
-
-`isaWorkflowEngine.test.js` (26, inalterados — `status` nunca mudou),
-`isaWorkflowExamples.e2e.test.js` (12, inalterados), `isaCoreDecisionEngine.e2e.test.js`
-(15, inalterados — os workflows "caminho feliz" continuam `CONFIRMADO`,
-agora por um cálculo correto de negócio, não só por transporte),
-`isaResponseIntegrity.e2e.test.js` cenários 5 e 6 (workflow PARTIAL/FAILED,
-novos nesta missão), `isaConversationalApi.e2e.test.js` (novo describe
-"resultado tecnico do turno 1 nunca vira resultado de negocio falso no
-turno 2", ver `CONVERSATIONAL-RESULTS.md`).

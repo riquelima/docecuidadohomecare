@@ -41,14 +41,3 @@ Esta correção é estritamente de SEMÂNTICA DE RESPOSTA — não altera:
  `iwaSession.js`/`iwaHandoff.js` (Missões 013-014) — intocados.
 - `whatsappProvider.js`/`whatsappChannelAdapter.js` — intocados (ver
  seção 1: nenhuma mudança necessária).
-- Nenhuma integração de WhatsApp em produção foi criada ou habilitada —
- a suíte de testes do canal WhatsApp continua rodando 100% contra o
- provider FAKE (`whatsappProvider.test.js`), exatamente como antes.
-
-## 4. Testes
-
-`whatsapp.e2e.test.js` (10), `whatsappChannelAdapter.test.js` (26),
-`whatsappProvider.test.js` (28), `whatsappEscalation.test.js` (2) — todos
-executados nesta missão como parte da suíte de regressão completa, **zero
-alteração, zero regressão** — a prova de que a correção realmente é
-transparente para este canal.

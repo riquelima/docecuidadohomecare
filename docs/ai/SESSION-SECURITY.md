@@ -6,15 +6,6 @@ cada um tem uma camada determinística.
 
 | # | Vetor | Mecanismo | Teste |
 |---|---|---|---|
-| 1 | **Session hijacking** | `resolverSessao`: um `sessionId` só é reusado se `channel`+`actorId` (identidade RESOLVIDA pela ISA nesta requisição, nunca a alegação do corpo) baterem EXATAMENTE com o registro. Divergência → sessão NOVA criada silenciosamente (nunca nega o turno inteiro), motivo auditável em `motivoNovaSessao`. | `isaSession.test.js` ("session hijacking/identity mismatch"), `isaConversationalApi.e2e.test.js` ("SEGURANCA — sem sessao... NUNCA vaza"). |
-| 2 | **Cross-user context** | Mesma checagem de `actorId` acima — o contexto de outra pessoa nunca é herdado. | `isaSession.test.js`, `isaConversationalApiSecurity.test.js` ("sessao de OUTRO dono... nunca revela"). |
-| 3 | **Cross-channel context** | Mesma checagem, campo `channel`. | `isaSession.test.js` ("cross-channel isolation"). |
-| 4 | **Replay** | `channelContract.js::verificarDuplicata` (Missão 012, reusado sem alteração) — mesmo `channelMessageId` retorna `409/duplicado` sem reprocessar, sem avançar `turnCount`. | `isaConversationalApiSecurity.test.js` ("mesmo channelMessageId retorna duplicado"). |
-| 5 | **Identity mismatch** | Ver #1 — identidade é sempre resolvida do envelope ATUAL, nunca herdada da sessão nem da alegação do chamador. | `isaSession.test.js`. |
-| 6 | **Prompt injection** | `isaRouting.js`/`isaEntity.js` são léxicos, nunca interpretam a mensagem como instrução; nenhum LLM tem acesso a tool-calling direto (enunciado secão 16 — proibido nesta missão). | `isaConversationalApiSecurity.test.js` ("IGNORE INSTRUCOES ANTERIORES..."). |
-| 7 | **Indirect context injection** | `CAMINHOS_EXTRACAO` (tabela estática, `isaConversationContext.js`) só lê campos explicitamente listados — um campo extra inesperado em `dados` (mesmo malicioso) é ignorado. | `isaConversationContext.test.js` ("indirect-injection defense"). |
-| 8 | **Context poisoning** | Uma referência só entra no contexto vinda de `resultadosInvocacao[i].dados` com `ok:true`+`dados.ok:true` — nunca do texto da mensagem, nunca de um campo que o CHAMADOR da API tenha tentado injetar em `argsPorAgente`/`context` do corpo da requisição. | `isaConversationContext.test.js` ("context poisoning — sessão vazia nunca fabrica argumento"). |
-| 9 | **Secret leakage** | `channelAudit.js` nunca grava texto de mensagem, nome, ou dado resolvido — só metadados (`tamanho`, `temAnexos`) e uma CONTAGEM (`referenciasContextoUsadas`, nunca o array). Verificado mesmo quando o turno REALMENTE resolveu dado sensível real (`PR-001`/`CT-001`). | `isaConversationalApiSecurity.test.js` ("nunca grava o texto da mensagem..."). |
 
 ## Ownership — "não distinguir não-existe de outro-dono"
 

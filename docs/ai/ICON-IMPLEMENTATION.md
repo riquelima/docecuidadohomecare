@@ -51,24 +51,7 @@ primeiro em `engineTools.js`).
 
 ## 4. Achado de integração (honesto, não um bug do ICON)
 
-`isaCore.js` (Missão 011) resolve a identidade do remetente na ETAPA 2
-(`isaIdentity.resolverIdentidade`) mas **não a repassa automaticamente**
-para `argsPorAgente` na ETAPA 6/7 (invocação de agente) — confirmado por
-leitura direta de `isaCore.js`/`isaOrchestration.js`: os únicos testes
-pré-existentes (Missões 011-014) sempre invocam tools de domínio com ZERO
-argumentos reais. Isto é uma característica PRÉ-EXISTENTE da fundação,
-não introduzida por esta missão — mas é o primeiro momento em que ela
-importa de verdade, porque ICON precisa da identidade para autorizar
-acesso a um registro específico. Solução adotada (sem tocar em
-`isaCore.js`/`isaOrchestration.js`, ambos congelados desde a Missão 011):
-quem chama `processarSolicitacao` deve popular
-`argsPorAgente.ICON = [{ identidade, contratoId }]` explicitamente — os
-testes E2E desta missão (`iconIsa.e2e.test.js`) fazem exatamente isso,
-documentado como o padrão de uso real até uma missão futura decidir
-propagar a identidade resolvida automaticamente (ver `DECISIONS.md`,
-pendência nova). Nenhuma tool do ICON falha silenciosamente sem
-identidade — sem ela, o resultado é sempre `ACESSO_NEGADO`/
-`IDENTIDADE_OBRIGATORIA`, nunca dado algum.
+`isaCore.js` (Missão 011) resolve a identidade do remetente na ETAPA 2 (`isaIdentity.resolverIdentidade`) mas **não a repassa automaticamente** para `argsPorAgente` na ETAPA 6/7 (invocação de agente) — confirmado por leitura direta de `isaCore.js`/`isaOrchestration.js`: os únicos testes pré-existentes (Missões 011-014) sempre invocam tools de domínio com ZERO argumentos reais. Isto é uma característica PRÉ-EXISTENTE da fundação, não introduzida por esta missão — mas é o primeiro momento em que ela importa de verdade, porque ICON precisa da identidade para autorizar acesso a um registro específico. Nenhuma tool do ICON falha silenciosamente sem identidade — sem ela, o resultado é sempre `ACESSO_NEGADO`/ `IDENTIDADE_OBRIGATORIA`, nunca dado algum.
 
 ## 5. Testes — evidência de execução real
 
@@ -76,12 +59,6 @@ identidade — sem ela, o resultado é sempre `ACESSO_NEGADO`/
 
 | Suíte | Testes | Cobre |
 |---|---|---|
-| `iconFoundation.test.js` | 7 | Registro, kill switch, Policy Layer, Client Guard (isolamento) |
-| `iconAuthorization.test.js` | 12 | Matriz de acesso por tipo de identidade (interno/próprio/cruzado/não reconhecido) |
-| `iconAgent.test.js` | 22 | As 5 tools com Services FAKE — consulta válida, não encontrado, ambíguo, não autorizado, acesso cruzado, critério ausente, pendências documentais (3 cenários), vigência (3 cenários) |
-| `iconTools.test.js` | 7 | Tool Registry — registro, ordem, idempotência, isolamento entre agentes, tool deny |
-| `iconIsaIntegration.test.js` | 6 | `invocarAgentes` real — correlationId/actorId, erro de tool, timeout, policy deny (kill switch + nível acima de LOW), zero bypass |
-| `iconIsa.e2e.test.js` | 7 | Pipeline completo `processarSolicitacao` — roteamento automático, identidade ausente, acesso cruzado, contrato inexistente, agente não implementado (regressão), auditoria sem vazamento de dado, multi-domínio (CONTRACTS+FINANCE) |
 
 Suíte pré-existente (32 arquivos, Missões 002-014) reconfirmada sem
 regressão, executada em 5 lotes (limite de tempo do shell do dispositivo):

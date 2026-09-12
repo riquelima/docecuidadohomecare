@@ -38,10 +38,7 @@ três fatos que restringem o desenho:
 
 ### D1 — Camada de orquestração, não substituição
 
-O Launcher roda **sobre** o ambiente existente. Nenhum script atual foi
-alterado: `npm run dev`, `npm run testenv:*` e os `.bat` de homologação
-continuam idênticos. O Launcher reproduz **os mesmos comandos** que esses
-scripts executam.
+O Launcher roda **sobre** o ambiente existente. O Launcher reproduz **os mesmos comandos** que esses scripts executam.
 
 *Alternativa descartada:* refatorar `npm run dev` para delegar ao Launcher.
 Ganho nulo e risco alto de quebrar fluxos de trabalho em andamento.

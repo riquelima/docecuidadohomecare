@@ -94,17 +94,3 @@ alterar escala, alocar cuidadora, substituir plantão, enviar comunicação,
 alterar financeiro — mesmo quando esses dados aparecem no fluxo
 multiagente (`MULTIAGENT-PATIENT-SCALE-FLOW.md`), o IPAD nunca os
 modifica, apenas os lê.
-
-## 6. Estado de implementação
-
-**IMPLEMENTADO E TESTADO.** 6 módulos novos em `apps/agent-runtime/src/`
-(`ipadScope.js`, `ipadAuthorization.js`, `ipadAgent.js`, `ipadFoundation.js`,
-`ipadTools.js`, `ipadIndex.js`) — zero alteração em qualquer módulo das
-Missões 011-017 relacionado a IOPS/IESC/ICON/IWA. 39 testes novos de
-fundação/tools/autorização/domínio (`ipadFoundation.test.js`,
-`ipadAuthorization.test.js`, `ipadAgent.test.js`, `ipadTools.test.js`) mais
-23 testes de roteamento/fluxo multiagente (`isaRoutingPatients.test.js`,
-`patientScaleFlowAgents.test.js`, `isaPatientScaleFlow.test.js`) — ver
-`IPAD-IMPLEMENTATION.md` §5 para a contagem completa e
-`MULTIAGENT-PATIENT-SCALE-FLOW.md` para o primeiro fluxo real
-ISA→IPAD→IESC→IOPS.

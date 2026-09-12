@@ -47,20 +47,4 @@ Esse envelope de decisão chega intacto até:
 
 ## Garantia central: nenhuma invocação ocorre
 
-Quando a decisão é `NEEDS_CLARIFICATION` (seja de ambiguidade de workflow,
-seja passthrough do próprio roteamento), `isaCore.js` **não chama**
-`invocarAgentes` nem `executarWorkflow` — `resultadosInvocacao` permanece
-`[]` e `resultadoWorkflow` permanece `null`. Verificado por teste
-(`isaCoreDecisionEngine.e2e.test.js`, cenário "ambiguidade entre
-workflows").
-
-## Teste de prova (missionIds fictícios, nunca os workflows reais)
-
-`isaDecisionEngine.test.js` registra dois workflows fictícios `W1`/`W2`
-com o MESMO capability completo (`requiredAgents`, `entities`, `intents`,
-`specificity` idênticos) cobrindo os mesmos dois agentes roteados —
-`decidir(...)` retorna `NEEDS_CLARIFICATION` com os dois missionIds em
-`candidatos`, nunca escolhendo um deles "porque foi registrado primeiro"
-(a ordem de registro no `Map` nunca influencia a decisão — o desempate
-final por `missionId` alfabético só se aplica quando NÃO há ambiguidade,
-isto é, quando o ranking já diferenciou os candidatos).
+Quando a decisão é `NEEDS_CLARIFICATION` (seja de ambiguidade de workflow, seja passthrough do próprio roteamento), `isaCore.js` **não chama** `invocarAgentes` nem `executarWorkflow` — `resultadosInvocacao` permanece `[]` e `resultadoWorkflow` permanece `null`.

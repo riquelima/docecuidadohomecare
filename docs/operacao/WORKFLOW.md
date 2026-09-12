@@ -722,4 +722,3 @@ Cada execução completa deste processo — de `ALOCACAO_PROPOSTA` até um estad
 **Regra de escopo:** este documento descreve um único processo coeso — a execução de uma Ocorrência já materializada, do momento em que ganha um profissional alocado até seu desfecho. Não modela geração (BPS-003), cobertura de ausência (BPS-005) nem faturamento (BPS-006) — apenas publica os Fatos que os inicia. Registros assistenciais detalhados (evoluções, anexos) estão fora do escopo desta versão por decisão explícita, não por lacuna — ver §0 e `Salutis-CareOS_Backlog-Arquitetural.md`.
 
 **Este documento está fechado dentro do escopo atual:** cobre consumo da Ocorrência, check-in, check-out, transições de estado, publicação de Eventos, atualização da Alocação via Policy, e encerramento operacional — nada além disso, e nada a menos.
-

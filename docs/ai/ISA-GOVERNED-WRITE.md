@@ -75,18 +75,7 @@ over-engineering para este caso único e está fora de escopo desta frente.
 
 ## 5. Limite honesto do candidato para provar APPROVAL_REQUIRED
 
-Por ser LOW risk (critério objetivo, não escolhido para "caber" na demonstração), esta capability
-específica, com papéis reais, só produzirá **ALLOW** (papel com a capability no escopo e teto ≥ LOW
-— ex.: comercial, coordenação) ou **DENY** (papel sem a capability no escopo — ex.: cuidador,
-visualização) em uso real — nunca APPROVAL_REQUIRED, porque nenhum papel real tem teto de autonomia
-abaixo de LOW. Forçar um risco mais alto só para exercitar APPROVAL_REQUIRED seria inventar um fato
-sobre a ação (ela não passa a ter mais impacto financeiro/de terceiro só porque queremos testar um
-caminho de código) — violaria a mesma disciplina de "nunca inventar fatos" já aplicada em
-`ISA-RESPONSE-INTELLIGENCE.md`. O caminho ALLOW/DENY/APPROVAL_REQUIRED completo (o "mesmo capability,
-usuários diferentes, decisões diferentes" do enunciado da Missão 039) já está provado — com risco
-sintético, nunca contra registros reais — em `isaAutonomyProfileModel.test.js` (Missão 039) e
-continua a fonte de verdade para essa prova; a Frente B prova a cadeia de EXECUÇÃO real de um ALLOW/
-DENY, não reprova o modelo de autorização em si.
+Por ser LOW risk (critério objetivo, não escolhido para "caber" na demonstração), esta capability específica, com papéis reais, só produzirá **ALLOW** (papel com a capability no escopo e teto ≥ LOW — ex.: comercial, coordenação) ou **DENY** (papel sem a capability no escopo — ex.: cuidador, visualização) em uso real — nunca APPROVAL_REQUIRED, porque nenhum papel real tem teto de autonomia abaixo de LOW. Forçar um risco mais alto só para exercitar APPROVAL_REQUIRED seria inventar um fato sobre a ação (ela não passa a ter mais impacto financeiro/de terceiro só porque queremos testar um caminho de código) — violaria a mesma disciplina de "nunca inventar fatos" já aplicada em `ISA-RESPONSE-INTELLIGENCE.md`.
 
 ## 6. Alternativas consideradas
 
@@ -167,14 +156,6 @@ cliente protegido — não um bloqueador desta entrega.
 - Novo: (5 testes — ALLOW real, DENY estrutural,
  idempotência com cache-hit, replay seguro com payload diferente, confirmação estrutural de
  inalcançabilidade pelo roteamento genérico).
-- Estendido: `icrmAgent.test.js` (+8 testes unitários da tool nova), `icrmTools.test.js` (+1 teste
- via Tool Registry; 2 testes existentes atualizados de "7 tools, todas read" para "8 tools, só a
- nova é write").
-- Ajustados (regressão pré-existente que testava explicitamente "ICRM nunca escreve" — correção
- necessária, nunca enfraquecimento: o "nunca" virou "nunca, exceto a única exceção aprovada"):
- `crossAgentAccessIsolation.test.js` (a asserção de update-sempre-bloqueado foi separada da de
- create/delete-sempre-bloqueado, com a exceção ICRM/leads explícita e comentada), `icrmFoundation.
- test.js` (mesmo racional, teste local).
 - Regressão completa: `agent-os-core` 137/137 (inalterado — nada neste pacote foi tocado por esta
  frente); `agent-runtime` 114 arquivos / 1251 passed + 1 skip (de 113/1234+1 — +17, zero
  regressão real; os 2 testes "falhos" no meio do processo eram exatamente as regressões

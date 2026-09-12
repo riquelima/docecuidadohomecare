@@ -69,14 +69,7 @@ mesmo quando IESC invoca o núcleo do IOPS para simular uma recomendação (a re
 rotulada `recomendacaoSimulada`, nunca gravada como decisão real — ver `IESC-IOPS-INTEGRATION.md`
 §1/§6). `autonomiaAtual = autonomiaMaxima = LOW` para IESC, idêntico ao IOPS, sem exceção.
 
-**Handoff IESC→IOPS não é uma nova fase de autonomia para nenhum dos dois agentes.** A simulação
-calculada por IESC nunca é lida nem consumida automaticamente pelo IOPS real — o IOPS continua
-autorizando e gravando sua própria decisão de forma completamente independente, no seu próprio fluxo
-de fila (`agent_fila_analise`, alimentada exclusivamente pelo `pb_hook` real desde a Missão 004).
-Não há, portanto, nenhum aumento de autonomia operacional do IOPS nesta missão — requisito explícito
-do enunciado, verificado por teste (`iesc-iops-integration.test.js`, isolamento de escrita entre os
-dois agentes) e por leitura de código (nenhuma chamada de IESC a `processarItemFila`/
-`autorizarExecucaoIops` em nenhum ponto).
+**Handoff IESC→IOPS não é uma nova fase de autonomia para nenhum dos dois agentes.** A simulação calculada por IESC nunca é lida nem consumida automaticamente pelo IOPS real — o IOPS continua autorizando e gravando sua própria decisão de forma completamente independente, no seu próprio fluxo de fila (`agent_fila_analise`, alimentada exclusivamente pelo `pb_hook` real desde a Missão 004).
 
 **Critérios de avanço de IESC fora do escopo desta missão** — nenhuma Fase 2/3 foi definida para
 IESC ainda (diferente do IOPS, que já tem os critérios do §3 registrados desde a Missão 003); isso é
@@ -134,17 +127,7 @@ há `SHADOW-EXIT-CRITERIA.md` para IPAD ainda — mesma pendência honesta já
 registrada para o ICON (§8): nenhum volume de uso real foi coletado para
 propor limiares.
 
-**Nenhum aumento de autonomia para IESC/IOPS neste fluxo.** O primeiro
-fluxo multiagente dependente (`MULTIAGENT-PATIENT-SCALE-FLOW.md`) invoca
-IESC e IOPS através de 2 tools NOVAS e ADITIVAS
-(`identificarLacunasEscala`/`analisarCoberturaAtendimento`), mas ambas
-continuam classificadas `nivelAcao: 'LOW'` e `modo:'read'` — IESC e IOPS
-permanecem exatamente em `LOW/LOW`, sem nenhuma mudança de teto. A cadeia
-em si não é uma "nova fase de autonomia": é uma nova FORMA DE INVOCAÇÃO
-(dependente, em vez de independente) de tools já classificadas no mesmo
-nível de risco de sempre — verificado por teste (`isaPatientScaleFlow.test.js`,
-suíte "zero side effects", que prova que nenhuma das 3 etapas escreve em
-nenhuma collection, com código real de domínio).
+**Nenhum aumento de autonomia para IESC/IOPS neste fluxo.** O primeiro fluxo multiagente dependente (`MULTIAGENT-PATIENT-SCALE-FLOW.md`) invoca IESC e IOPS através de 2 tools NOVAS e ADITIVAS (`identificarLacunasEscala`/`analisarCoberturaAtendimento`), mas ambas continuam classificadas `nivelAcao: 'LOW'` e `modo:'read'` — IESC e IOPS permanecem exatamente em `LOW/LOW`, sem nenhuma mudança de teto.
 
 ## 10. Missão 019 — ICRM nasce em LOW (terceiro agente de domínio real; domínio comercial multi-entidade)
 

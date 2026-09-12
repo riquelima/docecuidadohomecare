@@ -41,19 +41,7 @@ lógica de validação de conteúdo (isso é responsabilidade exclusiva de
 > "workflowHint é apenas sinal. Nunca é autorização para executar
 > workflow."
 
-`workflowHint` é modelado como metadado **opaco** (`string | null`).
-Nenhum módulo desta missão o dereferencia contra `isaWorkflowRegistry.js`
-— ele é capturado apenas para auditoria/depuração humana. Isso é
-verificado explicitamente em `isaCoreNlu.e2e.test.js` ("workflowHint
-alucinado/hostil nunca é dereferenciado"): mesmo quando um provider
-malicioso ou alucinado preenche `workflowHint` com um `missionId`
-inexistente ou de um workflow diferente do que a ISA de fato executaria,
-o Decision Engine (`isaDecisionEngine.js`, Missão 022, **inalterado**)
-continua escolhendo o workflow real via seu próprio ranking determinístico
-— `workflowHint` nunca é lido por ele. Dereferenciar `workflowHint` contra
-o registro real fica explicitamente **PENDENTE** para uma missão futura
-que justifique o risco adicional (evita alterar o algoritmo de ranking
-congelado desde a Missão 022).
+`workflowHint` é modelado como metadado **opaco** (`string | null`). Nenhum módulo desta missão o dereferencia contra `isaWorkflowRegistry.js` — ele é capturado apenas para auditoria/depuração humana. Dereferenciar `workflowHint` contra o registro real fica explicitamente **PENDENTE** para uma missão futura que justifique o risco adicional (evita alterar o algoritmo de ranking congelado desde a Missão 022).
 
 ## 3. `confidenceMetadata` — nunca usado para autorização (enunciado secão 7)
 
@@ -79,9 +67,4 @@ export const CAMPOS_PROIBIDOS = [
 ];
 ```
 
-Nenhum campo da denylist aparece na allowlist — a denylist é redundante
-com a allowlist por construção, e isso é DELIBERADO: testar a intenção de
-bloqueio explicitamente (`isaStructuredRequest.test.js`), em vez de
-confiar apenas na ausência implícita, torna a garantia auditável mesmo se
-a allowlist mudar no futuro. Ver `NLU-VALIDATION.md` para como a
-allowlist/denylist são aplicadas ao output bruto de um provider.
+Ver `NLU-VALIDATION.md` para como a allowlist/denylist são aplicadas ao output bruto de um provider.

@@ -400,18 +400,6 @@ inteiramente nos componentes pai, em `ConfiguracoesPage.jsx`:
 | (Fase 1.6) | Modules (reset/merge/fallback com o schema corrigido), Dashboard (`dashboard.layoutAtivoId` — persistência e herança), Feature Flags (trava a decisão de remoção: `feature_flags` nunca sobrevive à resolução) | `node` (lógica pura) |
 | | Renderização por modo, callback `onChange`, buffer de hex inválido, `livePreview` ligado/desligado por modo, `disabled`, `showResetButton`, controle "Modo" claro/escuro (Fase 1.6) | `jsdom` (component testing) |
 
-`ThemeEditor.test.jsx` é o único teste de COMPONENTE React do projeto —
-requer `jsdom` + `@testing-library/react` (adicionados a `devDependencies`
-na Fase 1) e roda com `// @vitest-environment jsdom` só nesse arquivo (o
-resto do projeto continua em `environment: 'node'`, sem DOM). Rodar com
-`npm run test` (dentro de `apps/web`) executa todos. **Nota operacional
-(Fase 1.6):** neste ciclo, `npx vitest run` executou normalmente para todos
-os arquivos `node` (93 testes, incluindo os novos desta fase) — mas
-`jsdom` continua ausente do `node_modules` do ambiente usado nesta entrega,
-então `ThemeEditor.test.jsx` permanece syntax-checked (via `esbuild`) mas
-NÃO executado; rodar `npm install` localmente/CI antes de confiar no
-resultado desse arquivo especificamente.
-
 ---
 
 ## 7. Fluxo de Cache
@@ -502,14 +490,7 @@ import { podeAcessar } from '@/lib/roles';
 if (!podeAcessar(role, '/agenda')) return <Navigate to="/dashboard" />;
 ```
 
-**O campo `profile_preferences.feature_flags` (migration 065) continua
-existindo fisicamente na coleção PocketBase** — removê-lo exigiria uma
-migration tocando uma coleção usada por outras partes do sistema, fora do
-escopo mínimo desta fase. Ele está e permanece **inerte**: nenhum código do
-frontend o lê ou grava, e `resolveChain` já o descartava antes mesmo
-desta fase (`_stripMeta` sempre removeu `feature_flags` do objeto
-resolvido — ver seção 14.2). Testado e travado em
-`configurationEngine.platform.test.js`.
+**O campo `profile_preferences.feature_flags` (migration 065) continua existindo fisicamente na coleção PocketBase** — removê-lo exigiria uma migration tocando uma coleção usada por outras partes do sistema, fora do escopo mínimo desta fase. Ele está e permanece **inerte**: nenhum código do frontend o lê ou grava, e `resolveChain` já o descartava antes mesmo desta fase (`_stripMeta` sempre removeu `feature_flags` do objeto resolvido — ver seção 14.2).
 
 ---
 
@@ -652,11 +633,6 @@ Auditoria executada como parte do encerramento da Fase 1. Resultado:
  `theme` passa por `updatePreference`/`setProfilePreferences`/`setSystemSetting`
  (services), nunca por `pb.collection(...).update` direto em componente.
 
-**Achado fora do escopo desta entrega (não corrigido — ver "NÃO ALTERAR"):**
-ao rodar a suíte já existente (`configurationEngine.test.js` +
-`configurationEngine.migration.test.js`, 68 testes, preexistentes a este
-hardening) como baseline antes de adicionar os novos testes, 2 testes já
-falhavam antes de qualquer mudança desta entrega:
 1. `deepMerge > não propaga null — mantém valor do base` — o comentário de
  `deepMerge` documenta que `null` não deveria sobrescrever, mas o código
  só protege contra `undefined`; um valor explicitamente `null` em um
@@ -713,15 +689,7 @@ resultante. Resumo da verificação de conformidade após as mudanças:
  `setProfilePreferences`, `setSystemSetting`, `ThemeEditor` continuam
  sendo exatamente as únicas APIs de uso permitido em componentes/páginas —
  ver seção 16.2.
-- **Suíte de testes:** `npx vitest run` nos 4 arquivos de teste pura-lógica
- do Configuration Engine (`configurationEngine.test.js`,
- `.migration.test.js`, `.inheritance.test.js`, `.platform.test.js`, novo
- nesta fase) — 91 passando, 2 falhando. As 2 falhas são as MESMAS já
- registradas na seção 14.1 (`deepMerge` não propaga `null`; `_stripMeta`
- não remove `migrated_from`), pré-existentes à Fase 1.6, dentro da regra
- "NÃO ALTERAR `resolveChain`/`deepMerge`" — não foram tocadas.
- `ThemeEditor.test.jsx` permanece syntax-checked apenas (ambiente sem
- `jsdom` — ver seção 6.1.5).
+- As 2 falhas são as MESMAS já registradas na seção 14.1 (`deepMerge` não propaga `null`; `_stripMeta` não remove `migrated_from`), pré-existentes à Fase 1.6, dentro da regra "NÃO ALTERAR `resolveChain`/`deepMerge`" — não foram tocadas.
 
 ---
 
@@ -733,13 +701,7 @@ resultante. Resumo da verificação de conformidade após as mudanças:
  (`AbaConfigSistema`), reaproveitando um único `ThemeEditor` (ver seção
  6.1). Antes só o nível Usuário tinha tela. `resolveChain`/`deepMerge`
  não foram alterados — o motor já suportava os 4 níveis.
-- [x] **Hardening da Configuration Engine — Fase 1 (2026-07-19)** — suíte de
- testes automatizados da cadeia de herança (`configurationEngine.inheritance.test.js`,
- 8 cenários) e do `ThemeEditor` (`ThemeEditor.test.jsx`, component
- testing); seção 6.1 expandida com props/modos/testes; fluxograma
- oficial da cadeia atualizado (seção 4, agora terminando em
- `applyThemeToDom`); comentário de proteção arquitetural em
- `ThemeEditor.jsx`. Nenhuma mudança de comportamento — ver seção 14.1.
+- Nenhuma mudança de comportamento — ver seção 14.1.
 - [x] **Platform Stabilization — Fase 1.5 (2026-07-19)** — auditoria completa
  de configuração fora da Engine em todo o frontend, `CONFIGURATION_ENGINE_CONTRACT.md`
  (contrato formal: responsabilidades, APIs públicas/internas, regras

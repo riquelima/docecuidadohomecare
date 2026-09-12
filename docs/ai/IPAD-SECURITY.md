@@ -6,13 +6,7 @@
 
 ## 1. Least privilege (Client Guard)
 
-`ipadScope.js` concede **somente leitura**, em 2 collections: `pacientes`,
-`documento_vinculos`. Deliberadamente AUSENTES: `clientes`, `contratos`,
-`atendimentos`, qualquer collection financeira — o IPAD nunca precisa
-delas para nenhuma das suas 5 tools. Testado explicitamente
-(`ipadFoundation.test.js`): `protegerClienteIpad` permite `getOne` em
-`pacientes` mas rejeita escrita e rejeita qualquer leitura em `contratos`
-(domínio do ICON, deliberadamente fora do escopo do IPAD).
+`ipadScope.js` concede **somente leitura**, em 2 collections: `pacientes`, `documento_vinculos`. Deliberadamente AUSENTES: `clientes`, `contratos`, `atendimentos`, qualquer collection financeira — o IPAD nunca precisa delas para nenhuma das suas 5 tools.
 
 ## 2. Duas camadas de autorização, nunca confundidas
 
@@ -32,20 +26,7 @@ tools (mesmo para identidade `INTERNO`, já autorizada):
  pessoal de terceiro
 - todo campo financeiro (`valor_diario`, `valor_*`, `tipo_cobranca`, etc.)
 
-`consultarDadosAutorizados` acrescenta apenas 3 campos NÃO-clínicos/NÃO-
-financeiros (data de nascimento, número/status de contrato) — continua
-excluindo os itens acima. Nenhuma tool desta missão expõe dado clínico ou
-financeiro do paciente — decisão explícita, não uma omissão (ver
-`IPAD-SPECIFICATION.md` §2, item 5, e `DECISIONS.md`). Testado
-explicitamente em `ipadAgent.test.js`: para cada uma das 5 tools,
-`JSON.stringify(resultado)` é verificado para NUNCA conter `diagnostico`,
-o CPF do responsável, nem qualquer campo `valor_*`.
-
-## 4. Matriz de acesso por tipo de identidade
-
-Ver `IPAD-AUTHORIZATION.md` §2 — tabela completa (interno/próprio/
-cruzado/não reconhecido), testada em `ipadAuthorization.test.js` (11
-testes).
+`consultarDadosAutorizados` acrescenta apenas 3 campos NÃO-clínicos/NÃO- financeiros (data de nascimento, número/status de contrato) — continua excluindo os itens acima. Nenhuma tool desta missão expõe dado clínico ou financeiro do paciente — decisão explícita, não uma omissão (ver `IPAD-SPECIFICATION.md` §2, item 5, e `DECISIONS.md`).
 
 ## 5. Busca (`localizarPaciente`) — proteção contra "fishing"
 
@@ -54,17 +35,6 @@ livre (enunciado, seção 4, requisito mais estrito que o do ICON, que ao
 menos aceita `numero` de contrato como identificador não-pessoal). Exige
 identidade `CONFIRMADO`; nega busca de paciente de terceiro mesmo para
 identidade tipo `paciente`.
-
-## 6. Zero side effects no fluxo multiagente
-
-O primeiro fluxo multiagente (`MULTIAGENT-PATIENT-SCALE-FLOW.md`) invoca
-IPAD→IESC→IOPS em sequência, mas nenhuma das 3 tools envolvidas
-(`consultarPaciente`, `identificarLacunasEscala`,
-`analisarCoberturaAtendimento`) escreve em nenhuma collection — provado
-por teste dedicado (`isaPatientScaleFlow.test.js`, suíte "zero side
-effects") usando um PocketBase espião (`makeMockPb(..., { escritaPermitida: [] })`)
-que lançaria em QUALQUER `create`/`update`/`delete`, em qualquer das 3
-etapas, com o CÓDIGO REAL de domínio (não apenas fakes de teste).
 
 ## 7. Auditoria
 
@@ -76,22 +46,11 @@ Cada invocação do IPAD via ISA deixa, na trilha de nível ISA
 
 ## 8. Zero bypass
 
-`autorizarExecucaoIpad()` (Policy Layer) roda a CADA tentativa de
-`executarAcaoDeAgente`, antes de qualquer chamada a `chamarTool` —
-testado explicitamente: agente inativo (kill switch) ou não registrado
-nunca resulta em nenhuma chamada às funções de `ipadAgent.js`
-(`isaPatientScaleFlow.test.js`, cenário de kill switch e de agente
-indisponível). O gate de entidade (`ipadAuthorization.js`) roda DEPOIS do
-Policy Layer mas SEMPRE ANTES de qualquer dado ser retornado.
+O gate de entidade (`ipadAuthorization.js`) roda DEPOIS do Policy Layer mas SEMPRE ANTES de qualquer dado ser retornado.
 
 ## 9. Kill switch / rollback
 
-Idêntico ao padrão de IOPS/IESC/ICON/IWA: `sincronizarAtivo(false)`
-desativa o IPAD imediatamente (em memória) — próxima chamada a
-`autorizarExecucaoIpad` lança `PolicyDenyError` antes de qualquer tool ser
-chamada, e, na cadeia multiagente, interrompe o fluxo inteiro em
-`FALHA_IPAD` sem que IESC/IOPS sejam sequer invocados. Testado em
-`ipadFoundation.test.js` e `isaPatientScaleFlow.test.js`.
+Idêntico ao padrão de IOPS/IESC/ICON/IWA: `sincronizarAtivo(false)` desativa o IPAD imediatamente (em memória) — próxima chamada a `autorizarExecucaoIpad` lança `PolicyDenyError` antes de qualquer tool ser chamada, e, na cadeia multiagente, interrompe o fluxo inteiro em `FALHA_IPAD` sem que IESC/IOPS sejam sequer invocados.
 
 ## 10. LGPD — resumo de conformidade desta missão
 

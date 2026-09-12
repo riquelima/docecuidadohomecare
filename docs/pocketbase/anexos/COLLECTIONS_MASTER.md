@@ -388,4 +388,3 @@ Dois campos de data na collection de alertas: `data_criacao` (manual) e `created
 2. **`historico_pagamentos` vs `adiantamentos`** — avaliar se o histórico de pagamentos poderia ser um filtro em `adiantamentos`.
 3. **`alertas`** — hoje gerada por hooks do PocketBase e também consultada diretamente. A falta de TTL (tempo de vida) dos alertas pode causar acúmulo indefinido.
 4. **`pendencias_operacionais`** — verificar se é gravada no banco ou calculada em memória em cada acesso.
-

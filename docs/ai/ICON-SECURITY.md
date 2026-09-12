@@ -5,16 +5,7 @@
 
 ## 1. Least privilege (Client Guard)
 
-`iconScope.js` concede **somente leitura**, em 6 collections:
-`contratos`, `contrato_aditivos`, `reajustes_contratos`,
-`planos_assistenciais`, `contratos_documento`, `contratos_documento_versoes`.
-Deliberadamente AUSENTES: `pacientes`, `clientes` — ICON nunca precisa ler
-o cadastro completo de paciente/cliente para autorizar acesso a um
-contrato (a checagem usa o `paciente_id` já presente no próprio registro
-de `contratos`, nunca uma segunda consulta). Testado explicitamente
-(`iconFoundation.test.js`): `protegerClienteIcon` permite `getOne` em
-`contratos` mas rejeita `create` (escrita) e rejeita qualquer leitura em
-`pacientes`/`clientes`.
+`iconScope.js` concede **somente leitura**, em 6 collections: `contratos`, `contrato_aditivos`, `reajustes_contratos`, `planos_assistenciais`, `contratos_documento`, `contratos_documento_versoes`. Deliberadamente AUSENTES: `pacientes`, `clientes` — ICON nunca precisa ler o cadastro completo de paciente/cliente para autorizar acesso a um contrato (a checagem usa o `paciente_id` já presente no próprio registro de `contratos`, nunca uma segunda consulta).
 
 ## 2. Duas camadas de autorização, nunca confundidas
 
@@ -38,10 +29,6 @@ aqui para dado (registro) vs. ação.
 | `colaborador` / `sistema` | **PERMITIDO** (nível `INTERNO`) | equivalente ao que as próprias API Rules do banco já concedem hoje a qualquer usuário autenticado (`contratos`: `@request.auth.id != ''`) — não é um aumento de acesso |
 | `paciente` | **PERMITIDO somente se `contrato.paciente_id === identidade.id`** (nível `PROPRIO`); caso contrário **NEGADO** (acesso cruzado) | `paciente_id` é uma RELATION real e indexada (migration 006) — correspondência confiável, 1 hop |
 | `cliente` / `cuidadora` / `profissional` | **NEGADO por padrão** | **achado CONFIRMADO por leitura de schema**: `clientes` (migration 040) não possui NENHUMA relation (FK) para `pacientes`/`contratos` — apenas texto livre (`lead_id`, `parentesco_paciente`); `contratos.cliente_pagador` também é texto livre. Não existe hoje um vínculo indexado e confiável entre uma identidade tipo `cliente` e um contrato específico. Inventar uma correspondência por texto (nome/CPF/telefone) seria exatamente o que o enunciado proíbe — por isso a decisão é negar, não aproximar. Ver `DECISIONS.md` (pendência de schema, não um bug do ICON) |
-
-Testado exaustivamente em `iconAuthorization.test.js` (12 testes) e
-`iconAgent.test.js` (cenários de acesso cruzado/não autorizado em todas as
-5 tools).
 
 ## 4. Busca (`localizarContratos`) — proteção contra "fishing"
 
@@ -79,33 +66,13 @@ requisição HTTP ao PocketBase). Ver `DECISIONS.md` (pendência nova) —
 `criarClienteAgente` usado por IESC/IWA) para quando essa generalização
 do alias loader for decidida.
 
-## 6. Auditoria
-
-Cada invocação de ICON via ISA deixa, na trilha de nível ISA
-(`isaAudit.js`, inalterado): `correlationId` próprio (`corr:ICON:...`),
-`actorId` (`agente:icon`), a tool usada, e o resultado consolidado —
-**nunca o conteúdo do contrato** (testado explicitamente em
-`iconIsa.e2e.test.js`: `JSON.stringify(auditoria)` não contém o número do
-contrato consultado).
-
 ## 7. Zero bypass
 
-`autorizarExecucaoIcon()` (Policy Layer) roda a CADA tentativa de
-`executarAcaoDeAgente`, antes de qualquer chamada a `chamarTool` — testado
-explicitamente: agente inativo (kill switch) ou não registrado nunca
-resulta em nenhuma chamada às funções de `iconAgent.js`
-(`iconIsaIntegration.test.js`). O gate de entidade
-(`iconAuthorization.js`) roda DEPOIS do Policy Layer mas SEMPRE ANTES de
-qualquer dado ser retornado — mesma disciplina de dois-níveis já
-estabelecida por IWA (Missão 014).
+O gate de entidade (`iconAuthorization.js`) roda DEPOIS do Policy Layer mas SEMPRE ANTES de qualquer dado ser retornado — mesma disciplina de dois-níveis já estabelecida por IWA (Missão 014).
 
 ## 8. Kill switch / rollback
 
-Idêntico ao padrão de IOPS/IESC/IWA: `sincronizarAtivo(false)` desativa
-ICON imediatamente (em memória) — próxima chamada a `autorizarExecucaoIcon`
-lança `PolicyDenyError` antes de qualquer tool ser chamada. Testado em
-`iconFoundation.test.js`/`iconIsaIntegration.test.js`. Nenhum mecanismo
-novo — reaproveita o Policy Layer já validado desde a Missão 005.
+Idêntico ao padrão de IOPS/IESC/IWA: `sincronizarAtivo(false)` desativa ICON imediatamente (em memória) — próxima chamada a `autorizarExecucaoIcon` lança `PolicyDenyError` antes de qualquer tool ser chamada. Nenhum mecanismo novo — reaproveita o Policy Layer já validado desde a Missão 005.
 
 ## 9. Estado de implementação
 

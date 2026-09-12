@@ -36,11 +36,7 @@ expor o conteúdo da mensagem em nenhum sistema de métricas agregadas.
 
 ## 2. O que NUNCA é registrado
 
-- Conteúdo da mensagem do usuário (texto livre) — nem na auditoria, nem
- em log, nem em métrica. Verificado por teste:
- `isaCoreNluRealProvider.e2e.test.js` afirma explicitamente que
- `JSON.stringify(auditoria)` nunca contém o texto original da mensagem
- de exemplo.
+- Conteúdo da mensagem do usuário (texto livre) — nem na auditoria, nem em log, nem em métrica.
 - A chave de API (`ISA_NLU_ANTHROPIC_API_KEY`) — nunca em log, erro,
  auditoria ou métrica (ver `LLM-CREDENTIALS.md` §4).
 - O corpo completo da resposta do provider — apenas os campos
@@ -58,11 +54,3 @@ persistência inalterado, fora de escopo desta missão trocar). Nenhum
 sistema de métricas externo (Prometheus, Datadog, etc.) foi integrado —
 PENDÊNCIA explícita, natural extensão futura que consumiria os mesmos
 campos já estruturados aqui, sem exigir mudança no código de captura.
-
-## 4. Testes relevantes
-
-`isaNluBootstrap.test.js`, `isaNluProviderAnthropic.test.js` (métricas
-corretas em sucesso e falha), `isaNluAdapter.test.js` (propagação de
-`provider`/`metricas` nos 4 estados), `isaCoreNluRealProvider.e2e.test.js`
-(auditoria contém `nluProvider`/`nluLatenciaMs`, nunca o texto da
-mensagem) — ver `NLU-TESTING.md`.

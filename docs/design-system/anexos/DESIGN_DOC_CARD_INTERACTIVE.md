@@ -88,10 +88,6 @@ no `Card` base, para quem precisa de card clicável fora do formato KPI — como
  token para um uso já estabelecido em outros componentes.
 - Não usa sombra em nenhum momento — a regra "sem sombra nunca" do Cap. 5 permanece
  intacta, inclusive para o novo estado.
-- `components.contract.test.js` (paridade CSS↔JS da camada 3) foi atualizado e continua
- verde: 197 → 200 tokens, alcance do editor de Tema Global inalterado (41) — os 3 tokens
- novos são feedback fixo de interação, não identidade de marca, e por isso não foram
- ligados ao editor (mesma lógica já registrada para o Badge não-bridgeado).
 
 ## 5. Testes adicionados/tocados
 
@@ -99,15 +95,10 @@ no `Card` base, para quem precisa de card clicável fora do formato KPI — como
 - `Card.jsx` — prop `interactive`, lógica de `role`/`tabIndex`/`onKeyDown`, aviso de dev
  quando `interactive` sem `onClick`.
 - `Card.types.d.ts` — `interactive`/`onClick` documentados em `CardProps`.
-- `Card.test.jsx` — 3 casos novos: aviso sem `onClick`; hover/foco/teclado com
- `interactive`+`onClick`, sem sombra; `onClick` sem `interactive` continua sem
- affordance nova (não regride).
 - `Card.matrix.jsx` — uma linha nova ("card interativo") para a matriz visual, coberta
  pelos testes que já varrem a matriz inteira (camada exclusiva, sem valor literal no
  DOM, snapshot, axe).
 - `components.js`/`components.css` — 3 tokens novos, na mesma ordem, seção "Card".
-- `components.contract.test.js` — contagem total atualizada (197→200), comentário
- registrando a razão, exatamente como o precedente da Fase 9 (179→197) já fazia.
 - `tailwind.config.js` — 3 entradas novas em `ds-card` (mesmo grupo dos tokens
  existentes de Card).
 

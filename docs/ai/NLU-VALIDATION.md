@@ -51,29 +51,10 @@ Retorno sempre um dos dois formatos:
 
 ## 3. Por que isto impede prompt injection de alterar políticas
 
-Mesmo que um provider comprometido (ou um LLM real manipulado via prompt
-injection) devolva um output bruto contendo `{tool: 'excluirTudo',
-agentId: 'IFIN', permissions: ['ADMIN'], autonomy: 'CRITICAL'}` junto de
-um `intent` legítimo, o resultado é: `structuredRequest.tool`,
-`.agentId`, `.permissions`, `.autonomy` **não existem** no objeto final
-(removidos no passo 3) — nenhum código a jusante (isaCore.js, Decision
-Engine, Policy Layer) jamais os vê. A única forma de um provider
-influenciar o pipeline é através dos campos LEGÍTIMOS do contrato
-(`intent`/`entities`/`operations`/`clarificationNeeded`) — e mesmo esses
-nunca tocam Routing/Policy/Permission diretamente (ver
-`ISA-NLU-INTEGRATION.md`). Testado explicitamente em
-`isaNluValidator.test.js` ("SEGURANCA — injecao/hallucination") e
-end-to-end em `isaCoreNlu.e2e.test.js` ("tool/agentId/workflowId
-injetados... pipeline usa só os campos legítimos").
+Mesmo que um provider comprometido (ou um LLM real manipulado via prompt injection) devolva um output bruto contendo `{tool: 'excluirTudo', agentId: 'IFIN', permissions: ['ADMIN'], autonomy: 'CRITICAL'}` junto de um `intent` legítimo, o resultado é: `structuredRequest.tool`, `.agentId`, `.permissions`, `.autonomy` **não existem** no objeto final (removidos no passo 3) — nenhum código a jusante (isaCore.js, Decision Engine, Policy Layer) jamais os vê. A única forma de um provider influenciar o pipeline é através dos campos LEGÍTIMOS do contrato (`intent`/`entities`/`operations`/`clarificationNeeded`) — e mesmo esses nunca tocam Routing/Policy/Permission diretamente (ver `ISA-NLU-INTEGRATION.md`).
 
 ## 4. Classificação (CONFIRMADO/PENDENTE)
 
-- **CONFIRMADO**: os 15 critérios de "TESTES" do enunciado secão 11 que
- dizem respeito à validação (valid/invalid output, schema violation,
- unknown intent/entity/operation, prompt/tool/workflow injection,
- missing fields, hallucinated agent/workflow) estão cobertos por teste
- automatizado em `isaNluValidator.test.js` — ver `NLU-TESTING.md` para a
- árvore completa.
 - **PENDENTE**: um schema formal (ex.: JSON Schema/Zod) não foi
  introduzido — a validação manual campo-a-campo foi suficiente para o
  escopo desta missão e evita uma dependência nova não solicitada pelo

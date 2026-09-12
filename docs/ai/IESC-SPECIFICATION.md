@@ -59,12 +59,7 @@ Não dispara nem consome workflow algum. Escreve em `timeline_events` (auditoria
 
 ## 7. Permissões (`iescScope.js`)
 
-Leitura: `atendimentos`, `pacientes`, `cuidadoras`, `profissional_clientes`, `turnos`,
-`tipos_atendimento`, `tipos_escala`, `regras_escala` — **idênticas às 8 do IOPS**, porque IESC invoca
-diretamente o núcleo do IOPS para a simulação (§2). Escrita: `agent_analises_escala` (create + read
-para a própria checagem de idempotência), `timeline_events` (create). **Nunca**
-`agent_fila_analise`/`agent_decisoes_cobertura` — exclusivas do IOPS, omissão deliberada verificada
-por teste (`test/iescFoundation.test.js`, `test/iesc-iops-integration.test.js`).
+Leitura: `atendimentos`, `pacientes`, `cuidadoras`, `profissional_clientes`, `turnos`, `tipos_atendimento`, `tipos_escala`, `regras_escala` — **idênticas às 8 do IOPS**, porque IESC invoca diretamente o núcleo do IOPS para a simulação (§2). Escrita: `agent_analises_escala` (create + read para a própria checagem de idempotência), `timeline_events` (create).
 
 ## 8. Autonomia
 
@@ -100,12 +95,3 @@ pacientes + um intervalo de datas via variáveis de ambiente (`IESC_PACIENTE_IDS
 próxima missão (§ "Próxima Missão" do relatório final) — possivelmente via cron nativo do OpenClaw,
 uma vez que o SDK real seja confirmado (`OPENCLAW-INTEGRATION.md`), ou via `pb_hook` cron do próprio
 PocketBase.
-
-## 13. Testes
-
-34 testes cobrindo IESC: `test/iescAgent.test.js` (11 — classificação pura, handoff, idempotência,
-zero efeito colateral, propagação de erro), `test/iescFoundation.test.js` (12 — identidade, registro,
-kill switch, Policy Layer, Client Guard/isolamento), `test/iesc-iops-integration.test.js` (3 —
-consistência da simulação com o resultado real do IOPS, isolamento entre agentes, zero efeito
-colateral de ponta a ponta). Mais 1 teste de regressão adicionado a `iopsFoundation.test.js` (ver
-`DECISIONS.md` D-023) descoberto durante esta implementação.

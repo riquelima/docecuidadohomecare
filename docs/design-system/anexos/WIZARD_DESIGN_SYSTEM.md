@@ -573,14 +573,7 @@ ver nota de segurança abaixo):
  (Pessoas, Local, Avaliação Assistencial, Comercial) — **aceito pela
  collection `leads` real, todos os campos persistidos corretamente**,
  confirmando que a refatoração do Wizard não alterou o contrato de API.
-- **Não foi possível** executar `npm run test:e2e` (Playwright) de fato
- neste ambiente: (a) os binários do Chromium não estão instalados neste
- sandbox e instalá-los excede o tempo disponível por chamada; (b) processos
- em background (o servidor Vite + PocketBase) não sobrevivem entre chamadas
- de shell separadas neste ambiente — cada chamada tem um teto de 45s, e um
- boot completo de Vite + PocketBase + Chromium + navegação real não cabe
- nesse orçamento de forma confiável. Isso é uma limitação do ambiente de
- execução desta sessão, não do código ou dos testes.
+- Isso é uma limitação do ambiente de execução desta sessão, não do código ou dos testes.
 - **Nota de segurança**: deliberadamente **não** foi usado o `pb_data`
  montado do projeto do usuário para nenhum teste — ele parece ser uma base
  ativa (arquivos `.fuse_hidden*` recentes), e rodar um segundo processo
@@ -588,10 +581,3 @@ ver nota de segurança abaixo):
  arrisca corrupção (limitação conhecida do SQLite sobre filesystems de
  rede). Toda a homologação usou uma cópia isolada, em `/tmp`, descartada ao
  fim da sessão.
-
-**Pendência explícita**: rodar `npm run test:e2e` localmente (ambiente do
-usuário, onde PocketBase e o servidor Vite já rodam nativamente e o Chromium
-do Playwright pode ser instalado uma vez) para validar `tests/wizard/
-wizard-layout.spec.ts` e de fato
-na UI. Instruções: `npx playwright install chromium` (uma vez) seguido de
-`npm run test:e2e`.

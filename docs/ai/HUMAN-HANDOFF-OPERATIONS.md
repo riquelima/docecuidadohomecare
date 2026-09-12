@@ -79,23 +79,13 @@ AGENT → HANDOFF (solicitarHandoff) → PENDING (ESTADOS_HANDOFF.ABERTO)
 
 ## 4. Garantias (nunca violadas por este mecanismo)
 
-1. **Alerta nunca vira aprovação automática** — `registrarResultadoAlerta` só grava
- `alertaStatus`/`alertaDetalhe`; nunca toca `estadoConversa` nem `agenteResponsavel`. Verificado
- por teste explícito (`iwaHandoff.test.js`, descrição "Missao 029 (RT-002)").
-2. **Alerta nunca lança e nunca bloqueia a resposta ao usuário** — falha de rede/timeout no envio do
- alerta é um resultado esperado (`STATUS_ALERTA.FALHA`), nunca uma exceção. A resposta ao usuário
- via WhatsApp acontece de forma totalmente independente do resultado do alerta. Verificado por
- teste explícito (`whatsappEscalation.test.js`, cenário 3 — alerta falha, resposta ao usuário
- continua HTTP 200).
+1. **Alerta nunca vira aprovação automática** — `registrarResultadoAlerta` só grava `alertaStatus`/`alertaDetalhe`; nunca toca `estadoConversa` nem `agenteResponsavel`.
+2. **Alerta nunca lança e nunca bloqueia a resposta ao usuário** — falha de rede/timeout no envio do alerta é um resultado esperado (`STATUS_ALERTA.FALHA`), nunca uma exceção. A resposta ao usuário via WhatsApp acontece de forma totalmente independente do resultado do alerta.
 3. **Payload do alerta é mínimo e não-sensível** — nunca inclui `contextoTransferido` nem qualquer
  dado de negócio (paciente, contrato, valor financeiro); apenas metadados de roteamento
  (`handoffId, correlationId, agentId, motivo, prioridade, canal, criadoEm`). Mesma disciplina de
  não-vazamento já usada em `channelAudit.js`/`isaAudit.js`.
-4. **100% retrocompatível** — `AGENT_HANDOFF_ALERT_WEBHOOK_URL` é uma variável de ambiente
- **opcional** (nunca adicionada ao array `required` de `env.js`); sem ela, o dispatcher retorna
- `NAO_CONFIGURADO` sem nenhuma tentativa de rede. Todo ambiente/teste pré-existente que não
- configura alerta continua funcionando exatamente como antes. Verificado por teste explícito
- (`whatsappEscalation.test.js`, cenário 1).
+4. **100% retrocompatível** — `AGENT_HANDOFF_ALERT_WEBHOOK_URL` é uma variável de ambiente **opcional** (nunca adicionada ao array `required` de `env.js`); sem ela, o dispatcher retorna `NAO_CONFIGURADO` sem nenhuma tentativa de rede. Todo ambiente/teste pré-existente que não configura alerta continua funcionando exatamente como antes.
 5. **Nenhuma elevação de autonomia** — o mecanismo de alerta é puramente informativo; nenhuma
  decisão de negócio passa a ser tomada automaticamente por causa dele.
 
@@ -132,7 +122,6 @@ AGENT → HANDOFF (solicitarHandoff) → PENDING (ESTADOS_HANDOFF.ABERTO)
 
 ## 7. Como validar
 
-1. `cd apps/agent-runtime && npx vitest run test/iwaHandoff.test.js test/iwaHandoffAlert.test.js test/whatsappEscalation.test.js`.
 2. Cenário manual (ambiente real futuro): configurar `AGENT_HANDOFF_ALERT_WEBHOOK_URL` apontando
  para um Incoming Webhook de teste (ex.: `https://hooks.slack.com/services/...` ou um endpoint de
  captura como `webhook.site`); provocar um handoff (mensagem que force

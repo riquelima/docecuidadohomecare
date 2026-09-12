@@ -39,8 +39,6 @@ Endereço estruturado da marca (`CompanyTheme.address` — logradouro/numero/com
 
 `builder.Header()`/`builder.Footer()` (as 9 operações fluentes congeladas do `DocumentBuilder`, `04_DOCUMENT_API.md` §2) são anteriores à v1.2 e só conhecem `variante`/`mostrarSlogan` e `mostrarPaginacao`/`mostrarDadosLegais` — não foram alteradas (API congelada). `montarDocumento()` já usa o mecanismo de nó literal (`builder.anexar({ tipo, props })`) para os demais nós de raiz (Cover/MetadataBar/Watermark/ConfidentialityBanner); a mesma técnica agora constrói `DocHeader`/`DocFooter`, permitindo repassar `headerOpcoes.documento` e `footerOpcoes.documento`/`footerOpcoes.dataGeracao` quando o chamador os fornece — sem qualquer alteração ao `DocumentBuilder`. A validação continua fail-closed via `validarArvoreOuFalhar()` em `build()`, exatamente como antes.
 
-Retrocompatibilidade: chamadas sem os novos campos produzem árvore idêntica à v1.1 (testes em `platform/smart-layout/index.test.js`, `engine/render/renderers/html.test.js`, `dds/component-library/index.test.js`).
-
 ## 2. Perfis reconfigurados — características por categoria
 
 ### 2.1 Contrato
@@ -84,7 +82,6 @@ Derivado do perfil Contrato, reaproveitando o máximo possível de sua configura
 
 ## 4. Checklist de aderência
 
-- [x] Nenhum perfil define aparência, token ou valor visual literal (`Zero duplicação`, teste automatizado em `platform/smart-layout/index.test.js`).
 - [x] Todos os 6 perfis reaproveitam integralmente o Master Layout, a Brand Layer, a Component Library v1.1/v1.2 e o `DocumentBuilder` — nenhum componente novo, nenhum token novo, nenhuma operação nova no builder.
 - [x] A extensão de `DocHeader`/`DocFooter` é aditiva e opcional — árvore idêntica à v1.1 quando os novos campos não são fornecidos (retrocompatibilidade testada).
 - [x] A única adição de código nesta fase (`regrasEditoriais.assinatura.quebraAntes`) reaproveita o mesmo mecanismo de `PageBreak` já usado por `documentoLongo`/`anexos` — nenhuma operação nova, nenhum nó novo.

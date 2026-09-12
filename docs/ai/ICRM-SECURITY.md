@@ -4,16 +4,11 @@
 
 - Escopo de collection (`icrmScope.js`): somente `read`, somente 5 collections do domínio CRM.
  `clientes`/`contratos`/`proposta_itens`/`leads_catalogos` deliberadamente ausentes.
-- Campo (LGPD): toda função de resumo (`resumirLead`/`resumirEstudoComercial`/`resumirProposta`)
- exclui contato pessoal, dado próximo de saúde, financeiro e texto livre — mesmo para identidade
- INTERNA. Verificado por asserção negativa em `icrmAgent.test.js` (nenhum campo sensível vaza no
- resumo) e em `icrmIsa.e2e.test.js` (`JSON.stringify` da auditoria nunca contém o código do lead).
+- Campo (LGPD): toda função de resumo (`resumirLead`/`resumirEstudoComercial`/`resumirProposta`) exclui contato pessoal, dado próximo de saúde, financeiro e texto livre — mesmo para identidade INTERNA.
 
 ## 2. Policy Layer / Permission Model
 
-`icrmFoundation.js::autorizarExecucaoIcrm` lança `PolicyDenyError` se o ICRM não estiver
-registrado ou estiver inativo (kill switch) — nunca "sucesso parcial". Classificação fixa em LOW;
-qualquer `nivelAcao` acima de LOW é negado (`icrmIsaIntegration.test.js`).
+`icrmFoundation.js::autorizarExecucaoIcrm` lança `PolicyDenyError` se o ICRM não estiver registrado ou estiver inativo (kill switch) — nunca "sucesso parcial".
 
 ## 3. Network Identity
 
@@ -28,25 +23,15 @@ nome/telefone/e-mail/texto.
 
 ## 5. Tool Registry
 
-6 tools, todas `modo:'read'`, todas `recebeIdentidade:true`. Registro idempotente (chamar duas
-vezes não duplica — `icrmTools.test.js`).
+6 tools, todas `modo:'read'`, todas `recebeIdentidade:true`.
 
 ## 6. Auditoria (enunciado, seção 9)
 
-Herdada de `isaAudit.js` (Missão 011, inalterado): `agentId`, `actorId`, `correlationId`,
-`intent`, `route`, `tools`, `resultado`, `erros`, `timestamps`. Verificado por teste dedicado que
-a auditoria nunca carrega o código/nome do lead consultado (`icrmIsa.e2e.test.js`).
+Herdada de `isaAudit.js` (Missão 011, inalterado): `agentId`, `actorId`, `correlationId`, `intent`, `route`, `tools`, `resultado`, `erros`, `timestamps`.
 
 ## 7. Kill switch
 
-`agentes_tecnicos.ativo` é a fonte de verdade real; `sincronizarAtivo` mantém o Agent Registry em
-memória alinhado. Agente inativo nega ANTES de qualquer chamada de tool (`icrmIsaIntegration.test.js`).
-
-## 8. Cross-domain denial
-
-Identidade `tipo:'cliente'` negada em `lead`/`estudo_comercial`/`proposta`; identidade
-`tipo:'paciente'` de OUTRA proposta negada na própria proposta (`icrmAgent.test.js`,
-`icrmAuthorization.test.js`).
+`agentes_tecnicos.ativo` é a fonte de verdade real; `sincronizarAtivo` mantém o Agent Registry em memória alinhado.
 
 ## 9. LGPD
 
@@ -58,22 +43,6 @@ tools, em nenhum nível de acesso.
 
 | Cenário exigido | Onde está coberto |
 |---|---|
-| registro | `icrmFoundation.test.js` |
-| identidade / network identity | `icrmFoundation.test.js` §Network Identity, `ICRM-IDENTITY.md` |
-| autorização | `icrmAuthorization.test.js` (15) |
-| tools | `icrmTools.test.js`, `icrmAgent.test.js` |
-| routing | `isaRoutingCrm.test.js` |
-| ISA→ICRM | `icrmIsaIntegration.test.js`, `icrmIsa.e2e.test.js` |
-| entidade inexistente | `icrmAgent.test.js` (NAO_ENCONTRADO), `icrmIsa.e2e.test.js` |
-| entidade ambígua | `icrmAgent.test.js::localizarLead` (AMBIGUO) |
-| usuário não autorizado | `icrmAuthorization.test.js`, `icrmIsa.e2e.test.js` |
-| cross-domain | `icrmAgent.test.js::consultarProposta` (paciente de outra proposta) |
-| tool deny / policy deny | `icrmIsaIntegration.test.js` |
-| timeout | `icrmIsaIntegration.test.js` |
-| erro | `icrmAgent.test.js` (ERRO estruturado do Service de timeline) |
-| auditoria / correlationId / actorId | `icrmIsaIntegration.test.js`, `icrmIsa.e2e.test.js` |
-| zero bypass / zero side effects | `icrmFoundation.test.js::protegerClienteIcrm` (bloqueia escrita e collections fora do escopo) |
-| E2E completo | `icrmIsa.e2e.test.js` (8 cenários, incluindo multi-domínio) |
 
 ## Atualização (Missão 047) — "bloqueia escrita" não é mais absoluto
 

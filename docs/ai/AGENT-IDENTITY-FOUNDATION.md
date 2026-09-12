@@ -49,15 +49,7 @@ função em JavaScript — a fábrica não precisou de dois modos distintos.
 
 ## 3. Refatoração dos três `{agent}Foundation.js` — zero mudança de comportamento
 
-`iopsFoundation.js`, `iescFoundation.js`, `iconFoundation.js` foram reescritos para delegar
-internamente à fábrica, mas **cada um continua exportando exatamente os mesmos 4 nomes de função,
-com exatamente as mesmas assinaturas, e cada `registrar{X}()` continua produzindo um `descriptor`
-com os mesmos valores de `nome`/`dominio`/`versao`/`papelRbac`/`autonomiaAtual`/`autonomiaMaxima`
-byte-a-byte idênticos aos anteriores a esta missão** (comparação campo a campo feita durante a
-implementação, não apenas assumida). Prova objetiva: os três arquivos de teste pré-existentes
-(`iopsFoundation.test.js`, `iescFoundation.test.js`, `iconFoundation.test.js`, 26 testes ao todo)
-**não foram alterados em nenhuma linha** e passam 100% contra a nova implementação — ver
-`docs/governanca/DECISIONS.md` §45 para o registro da decisão e a evidência de execução.
+`iopsFoundation.js`, `iescFoundation.js`, `iconFoundation.js` foram reescritos para delegar internamente à fábrica, mas **cada um continua exportando exatamente os mesmos 4 nomes de função, com exatamente as mesmas assinaturas, e cada `registrar{X}()` continua produzindo um `descriptor` com os mesmos valores de `nome`/`dominio`/`versao`/`papelRbac`/`autonomiaAtual`/`autonomiaMaxima` byte-a-byte idênticos aos anteriores a esta missão** (comparação campo a campo feita durante a implementação, não apenas assumida).
 
 ## 4. O que esta missão NÃO fez
 

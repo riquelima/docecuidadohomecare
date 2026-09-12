@@ -50,30 +50,8 @@ de registro de negócio), não apenas uma convenção documentada.
 
 ## 4. Isolamento por identidade e sessão (enunciado)
 
-A chave usada por `iwaSession.js` é **sempre** a mesma `chaveSessao` de
-`channelSession.montarChaveSessao` (Missão 012, inalterado) — que já
-incorpora tipo+id da identidade resolvida (`iwaIdentity.js`, Missão 014)
-ou, na ausência dela, o `sender` bruto. Isso torna o vazamento de
-contexto entre conversas de remetentes diferentes **estruturalmente
-impossível** — não há nenhuma chave global nem compartilhada. Testado
-explicitamente (`iwaSession.test.js`: "isolamento estrutural — chaves
-diferentes nunca compartilham contexto").
+A chave usada por `iwaSession.js` é **sempre** a mesma `chaveSessao` de `channelSession.montarChaveSessao` (Missão 012, inalterado) — que já incorpora tipo+id da identidade resolvida (`iwaIdentity.js`, Missão 014) ou, na ausência dela, o `sender` bruto. Isso torna o vazamento de contexto entre conversas de remetentes diferentes **estruturalmente impossível** — não há nenhuma chave global nem compartilhada.
 
 ## 5. Uma identidade CONHECIDA muda a chave, não o conteúdo
 
-Quando `iwaIdentity.resolverIdentidadeWhatsapp` classifica CONHECIDO, a
-chave de sessão passa a ser `whatsapp::<tipo>:<id>` (a mesma pessoa,
-reconhecida de forma estável, mesmo que o número mude no futuro — embora
-essa migração de sessão entre números não seja implementada nesta
-missão, PENDENTE) em vez de `whatsapp::sender:<telefone>`. O CONTEÚDO da
-janela (só metadados de roteamento) não muda — apenas a chave sob a qual
-ele é agrupado. Testado em `whatsapp.e2e.test.js`.
-
-## 6. Estado de implementação
-
-Implementado e testado — 6 testes unitários (`iwaSession.test.js`:
-janela vazia inicial, registro correto, campos restritos — nunca texto,
-FIFO no limite, isolamento estrutural, imutabilidade do retorno) +
-integração real em `whatsappChannelAdapter.test.js`/`whatsapp.e2e.test.js`
-(turnos de entrada/saída registrados por mensagem processada, nunca
-guarda texto sensível, chave usa identidade real quando CONHECIDA).
+Quando `iwaIdentity.resolverIdentidadeWhatsapp` classifica CONHECIDO, a chave de sessão passa a ser `whatsapp::<tipo>:<id>` (a mesma pessoa, reconhecida de forma estável, mesmo que o número mude no futuro — embora essa migração de sessão entre números não seja implementada nesta missão, PENDENTE) em vez de `whatsapp::sender:<telefone>`. O CONTEÚDO da janela (só metadados de roteamento) não muda — apenas a chave sob a qual ele é agrupado.

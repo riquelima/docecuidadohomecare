@@ -124,13 +124,7 @@ A fronteira exata, campo a campo, está em [DATA_MODEL.md](DATA_MODEL.md).
  Uma aula de Competências descreve um procedimento com efeito financeiro. Ela
  merece diff, revisor, histórico e reversão — exatamente o que um PR dá e um
  formulário não dá.
-2. **Validação antes do aluno, não na frente dele.** `catalog/schema.js` valida
- cada nó na construção (aula sem objetivo, questão cuja alternativa correta não
- existe, Feature ID inexistente) e `catalog/index.js` valida integridade
- referencial na carga do módulo (curso publicado fora de trilha, exercício órfão,
- ID duplicado, módulo duplicado entre cursos). O mesmo é reafirmado como teste
- em `lib/academy/__tests__/catalog.integrity.test.js`. Um catálogo inconsistente
- quebra no desenvolvimento, não na tela do aluno.
+2. **Validação antes do aluno, não na frente dele.** `catalog/schema.js` valida cada nó na construção (aula sem objetivo, questão cuja alternativa correta não existe, Feature ID inexistente) e `catalog/index.js` valida integridade referencial na carga do módulo (curso publicado fora de trilha, exercício órfão, ID duplicado, módulo duplicado entre cursos). Um catálogo inconsistente quebra no desenvolvimento, não na tela do aluno.
 3. **O dado por usuário precisa de persistência e RBAC.** Progresso em
  `localStorage` some ao trocar de máquina; nota de avaliação em `localStorage` é
  editável pelo próprio avaliado. As coleções aplicam "dono ou admin" na leitura
@@ -457,12 +451,7 @@ Enquanto isso não for exigido, a limitação é aceita e declarada.
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Onde o PocketBase entra — e onde não entra.** Ele entra em exatamente uma
-camada: o serviço. Nem o catálogo, nem os motores puros, nem `schema.js`
-importam `pb`. É isso que permite à suíte de testes do módulo
-(`lib/academy/__tests__/`) rodar em `environment: 'node'`, sem backend, e o que
-garante que a regra de "quando uma aula conta como concluída" exista em um único
-lugar testável.
+**Onde o PocketBase entra — e onde não entra.** Ele entra em exatamente uma camada: o serviço. Nem o catálogo, nem os motores puros, nem `schema.js` importam `pb`.
 
 **Fluxo de leitura.** Catálogo (síncrono, do bundle) + dado do aluno (assíncrono,
 uma viagem no `useAcademia`) → índice em memória (`indexarProgresso`, um `Map`) →
@@ -560,14 +549,7 @@ Certificados /academia/certificados Award
 Gestão da Academia /academia/admin Settings
 ```
 
-Duas razões registradas no próprio arquivo: (a) a estrutura de 6 grupos da Sidebar
-é contrato verificado por teste (`Sidebar.documentStudio.test.jsx` afirma a lista
-exata e a ordem dos 6 rótulos; `ux002.consolidation.test.jsx` afirma os 5
-separadores da Sidebar colapsada) — um 7º grupo quebraria os dois; (b) "Gerencial"
-já contém `/dashboard`, a única rota liberada aos 8 perfis, então o grupo já
-aparece para todo mundo. Pendurar a Academia ali não torna nenhum grupo visível
-para quem não o via. O item de administração se chama "Gestão da Academia", e não
-"Administração", porque já existe um **grupo** com esse rótulo.
+Pendurar a Academia ali não torna nenhum grupo visível para quem não o via. O item de administração se chama "Gestão da Academia", e não "Administração", porque já existe um **grupo** com esse rótulo.
 
 ### 5.4 Árvore de rotas e Busca Global (`apps/web/src/lib/routeTree.js`)
 
@@ -576,10 +558,6 @@ Academia aparecer na Busca Global (Ctrl+K) por "treinamento", "curso", "trilha",
 "onboarding", "certificado". As rotas com parâmetro **não** entram na árvore, pelo
 mesmo motivo que `/pacientes/:id` nunca entrou: um resultado de busca cuja rota é
 um molde com `:param` navegaria para uma URL literal inexistente.
-
-Os dois testes de consistência de `routeTree.test.js` exigem o espelhamento nos
-dois sentidos entre `ROUTE_ROLES`, `MENU_GROUPS` e `routeTree` — por isso as três
-rotas com entrada própria são exatamente as mesmas nos três arquivos.
 
 ### 5.5 Ajuda contextual — "Aprender esta funcionalidade" (`components/HelpPanel.jsx`)
 
@@ -607,16 +585,8 @@ leva a `/academia/aula/:id` e fecha o painel na navegação, já que ele é
 
 ## 6. Testes
 
-`apps/web/src/lib/academy/__tests__/` cobre os motores puros e a integridade do
-catálogo, sem backend e sem React:
-
 | Arquivo | O que garante |
 |---|---|
-| `catalog.integrity.test.js` | integridade referencial do catálogo (a mesma validação que roda na carga, promovida a falha de suíte) |
-| `featureRegistry.test.js` | resolução de rota → Feature ID, incluindo especificidade e rota com parâmetro |
-| `progressEngine.test.js` | transições de estado da aula, percentuais, não-regressão de concluído |
-| `assessmentEngine.test.js` | correção, nota, limite de tentativas, melhor tentativa |
-| `certificationEngine.test.js` | elegibilidade, pendências, código do certificado, `somarMeses` com entrada inválida |
 
 Fora de `lib/academy/`, o módulo tem mais dois arquivos de teste:
 
@@ -624,16 +594,6 @@ Fora de `lib/academy/`, o módulo tem mais dois arquivos de teste:
 |---|---|
 | | orquestração do hook: carga em uma viagem, escrita otimista e reversão, idempotência de `matricular`, bloqueio por limite de tentativas, emissão de certificado |
 | | contrato da DAL: filtros, upsert de progresso, corrida de índice único, retornos nulos sem usuário autenticado |
-
-Não há teste de componente nem de página para as telas da Academia
-(`components/academia/`, `pages/Academia*.jsx`) — a cobertura automatizada dessas
-camadas hoje vem dos roteiros de `tools/train-shots/`, não de unitários.
-
-Ferramentas de apoio em `tools/train-shots/`: `gerar-matriz.mjs` (regenera a
-matriz de rastreabilidade a partir do código), `academia-e2e.mjs`,
-`academia-qa.mjs`, `axe-academia-detail.mjs`.
-
----
 
 ## 7. Achados registrados durante a implementação
 

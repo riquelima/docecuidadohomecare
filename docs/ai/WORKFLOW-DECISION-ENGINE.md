@@ -84,10 +84,7 @@ Módulos existentes estendidos de forma **puramente aditiva**:
 - `isaToolSelection.js` **não foi alterado** — continua resolvendo QUAL
  tool dentro de UM agente já escolhido, seja pelo caminho legado ou pelo
  caminho DIRECT_TOOL do Decision Engine.
-- `isaDecisionEngine.js` nunca chama `executarAcaoDeAgente`/
- `executarWorkflow`/`chamarTool` — só devolve um envelope de decisão.
- Verificado por teste explícito (`isaDecisionEngine.test.js` — "não
- invoca nenhuma tool/agente").
+- `isaDecisionEngine.js` nunca chama `executarAcaoDeAgente`/ `executarWorkflow`/`chamarTool` — só devolve um envelope de decisão.
 - Quando `opts.usarDecisionEngine` está ausente/`false`, `isaCore.js`
  segue exatamente o código das Missões 020/021 — verificado pelos 758
  testes pré-existentes (696 agent-runtime + a suíte completa) passando

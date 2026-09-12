@@ -10,8 +10,6 @@
 
 ---
 
-## Contrato Autônomo
-
 ## Objetivo
 
 Definir a estrutura, regras e comportamento do Contrato de Prestação de Serviços para profissionais autônomos do Salutis Care OS.
@@ -108,8 +106,6 @@ A funcionalidade deverá permitir:
 Gerar contratos padronizados para profissionais autônomos, garantindo conformidade documental, integração com os módulos do sistema e controle completo do vínculo profissional.
 
 ---
-
-## Contrato CLT
 
 ## Objetivo
 
@@ -209,8 +205,6 @@ A funcionalidade deverá permitir:
 Gerar contratos de trabalho CLT padronizados, integrados ao cadastro do profissional e aos módulos de Recursos Humanos, Financeiro e Operacional.
 
 ---
-
-## Contrato CLT Temporário
 
 ## Objetivo
 
@@ -314,8 +308,6 @@ Gerar contratos CLT por prazo determinado de forma padronizada, garantindo contr
 
 ---
 
-## Contrato MEI
-
 ## Objetivo
 
 Definir a estrutura, regras e comportamento do Contrato de Prestação de Serviços para profissionais MEI do Salutis Care OS.
@@ -414,8 +406,6 @@ A funcionalidade deverá permitir:
 Gerar contratos padronizados para profissionais MEI, garantindo segurança jurídica, rastreabilidade e integração com os módulos operacional, financeiro e documental.
 
 ---
-
-## Contrato PJ
 
 ## Objetivo
 

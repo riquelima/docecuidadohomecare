@@ -29,7 +29,6 @@ Sem esta ponte formalizada, o caminho mais fácil para "deixar o administrador m
 
 - `apps/web/src/lib/configurationEngine.js` é o único módulo autorizado a escrever tokens de Camada 3 em nome do usuário administrador.
 - Badges, Cards e Field herdam automaticamente qualquer alteração feita pelo Theme Global, sem código específico de tema em cada família (evidência: `Badge.docs.md`, `Card.docs.md`, `Field.classes.js`, `Field.docs.md` citam esta ADR).
-- `configurationEngine.dsBridge.test.js` é o contrato que verifica esta ponte (D26 — a ponte em si; D27 — ausência de campo novo; D22 — o que o Theme Global pode mudar).
 
 ## Alternativas descartadas
 

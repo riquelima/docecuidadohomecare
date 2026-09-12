@@ -19,7 +19,6 @@ O sistema possuía **dois workflows capazes de criar uma Proposta a partir de um
 | Chamadores (`executar(WORKFLOW_IDS.APROVACAO_SIMULACAO)`) | **Zero** em `pages/`, `components/`, `hooks/`, `services/`, `lib/` — incluindo imports dinâmicos |
 | Evento inicial (`simulacao.aprovacao_solicitada`) | Nunca publicado em nenhum arquivo — só citado no próprio registry |
 | Handlers usados por outros workflows | **Nenhum** — os 6 handlers eram exclusivos (verificado handler a handler em `workflowDefinitions.js`) |
-| Testes (unit `lib/__tests__`, e2e `tests/`, seeds `homologacao/`) | Zero referências |
 | Simulador (`workflowSimulator.js`) | Sem case para o WF-020 |
 | Consumo indireto | `simulacaoService.aprovarCenario` era chamado APENAS pelo handler morto |
 

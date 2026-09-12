@@ -36,7 +36,7 @@ e `channelAudit` usam o sink simples (`agentAuditStore.js`), só `agent_audit`.
 agregados (`agentsEnvolvidos`, `toolsUsadas`, `intent`, `route`, `nluEstado`, `mensagemMetadata`),
 nunca o corpo da mensagem do usuário nem dado de paciente/contrato.
 
-## Garantias testadas (`test/operationalAuditPersistence.test.js`, 11 testes)
+## Garantias
 
 - Sem sink configurado: comportamento 100% síncrono e inalterado (zero regressão).
 - Com sink configurado: cada chamada dispara `enviar` exatamente uma vez, com o `source` correto

@@ -44,12 +44,6 @@ Nenhuma outra variável de ambiente é lida por este subsistema.
 
 ## 4. Nunca fazer
 
-- Nunca imprimir o valor de `ISA_NLU_ANTHROPIC_API_KEY` em log, erro,
- auditoria ou resposta de API — verificado por teste
- (`isaNluBootstrap.test.js`: o retorno de
- `configurarProviderAnthropicSeDisponivel` nunca contém a string literal
- da chave; `isaNluProviderAnthropic.test.js`: mensagens de erro de HTTP
- 401 nunca contêm a chave).
 - Nunca passar a chave como parte do corpo (`body`) da requisição — ela
  vai exclusivamente no header `x-api-key` (verificado por teste).
 - Nunca versionar um `.env.local` ou qualquer arquivo com valor real.

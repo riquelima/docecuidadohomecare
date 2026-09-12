@@ -1,8 +1,6 @@
 # CHANNEL-ADAPTERS.md — Interface Genérica + Primeiro Adaptador Real (Missão 012)
 
-> Módulos: `apps/agent-runtime/src/isa/channel/channelAdapter.js` (interface genérica),
-> `apiChannelAdapter.js` (primeiro adaptador real). Testes: `channelAdapter.test.js` (7 casos),
-> `apiChannelAdapter.test.js` (14 casos), `channel.e2e.test.js` (8 casos).
+> Módulos: `apps/agent-runtime/src/isa/channel/channelAdapter.js` (interface genérica), `apiChannelAdapter.js` (primeiro adaptador real).
 
 ## 1. Interface genérica (`channelAdapter.js`)
 

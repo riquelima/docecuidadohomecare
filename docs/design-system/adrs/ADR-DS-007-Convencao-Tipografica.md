@@ -70,10 +70,7 @@ nome de um controle: termo único de vocabulário fechado, curto por contrato
 (Cap. 7), lido por varredura numa coluna. É a caixa alta com mono tabular que
 faz a coluna "Situação" virar padrão em vez de texto corrido.
 
-A exceção não se espalha porque está numa **lista de um item só**, verificada
-por `tipografia-rotulos.test.jsx`. Um componente novo que imponha
-`text-transform: uppercase` reprova até ser adicionado à lista — e adicioná-lo
-exige justificar por que aquele texto é dado, e não nome.
+Um componente novo que imponha `text-transform: uppercase` reprova até ser adicionado à lista — e adicioná-lo exige justificar por que aquele texto é dado, e não nome.
 
 E-01 (Counter em micro 10 caixa alta) permanece integralmente em vigor.
 
@@ -138,11 +135,6 @@ fazer.
 
 ## Anexo — Listas de referência: siglas e ligações reconhecidas
 
-- **Siglas** que permanecem em caixa alta em qualquer posição do Title Case: `CPF`,
- `CNPJ`, `RG`, `CRM`, `COREN`, `PIX`, `CID`, `LGPD`, `SUS`, `PAD`, `CEP`, `UF`, `ID`,
- `CNS`, `RQE`, `IR`, `INSS`, `FGTS`, `DRE`, `KPI`, `PDF`, `CSV`, `JSON`, `API`, `URL`,
- `SLA`, `ERP`, `NF`, `NFS`, `ANS`, `OS` (lista viva em `convencao-tipografica.test.js`,
- `SIGLAS`).
 - **Ligações do português** que permanecem minúsculas fora da primeira palavra: `de`,
  `do`, `da`, `dos`, `das`, `e`, `em`, `no`, `na`, `nos`, `nas`, `para`, `por`, `com`,
  `a`, `o`, `ao`, `à`, `ou`, `vs`, `pela`, `pelo`.

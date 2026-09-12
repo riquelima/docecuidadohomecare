@@ -368,4 +368,3 @@ Um estorno (`ESTORNO_LANCAMENTO_SOLICITADO`), por ser sempre uma decisão humana
 - ☑ Fitness Tests continuam válidos — em particular AT-005/AT-006 (monotonicidade) e AT-013 (Financeiro não altera Ocorrência) são diretamente exercitados; nenhuma Task/Policy/Workflow deste BPS viola AT-001 a AT-045.
 
 **Regra de escopo:** este documento descreve um único processo coeso — a liquidação de um Lançamento Financeiro e sua eventual correção compensatória. Não modela recebimento bancário, repasse ao profissional, renegociação, inadimplência ou cobrança judicial — todos registrados como fora de escopo (§0) ou no backlog arquitetural.
-

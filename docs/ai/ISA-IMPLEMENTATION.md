@@ -44,14 +44,7 @@ criou nenhuma infraestrutura paralela ao Agent OS (`apps/agent-os-core`) — 100
 
 ## 4. Zero bypass — como foi garantido
 
-`isaCore.js::processarSolicitacao()` chama `autorizarExecucaoIsa()` (Policy Layer) como a
-**primeira** linha de execução, antes de tocar em qualquer conteúdo da solicitação. Se a ISA
-estiver inativa ou não registrada, a solicitação é negada ali — nunca chega a IDENTITY/INTENT/
-CONTEXT/ROUTING/AGENT INVOCATION. Cada invocação de agente de domínio (`isaOrchestration.js`)
-passa, sem exceção, por `executarAcaoDeAgente` (`agent-os-core`), que já impõe Policy Layer + Tool
-Registry — nenhum caminho de código chama uma tool ou um Service diretamente. Testado
-explicitamente em `test/isaCore.e2e.test.js` ("zero bypass") e `test/isaOrchestration.test.js`
-("agente inativo... nunca chama a tool").
+`isaCore.js::processarSolicitacao()` chama `autorizarExecucaoIsa()` (Policy Layer) como a **primeira** linha de execução, antes de tocar em qualquer conteúdo da solicitação. Se a ISA estiver inativa ou não registrada, a solicitação é negada ali — nunca chega a IDENTITY/INTENT/ CONTEXT/ROUTING/AGENT INVOCATION. Cada invocação de agente de domínio (`isaOrchestration.js`) passa, sem exceção, por `executarAcaoDeAgente` (`agent-os-core`), que já impõe Policy Layer + Tool Registry — nenhum caminho de código chama uma tool ou um Service diretamente.
 
 ## 5. Agentes de domínio ainda não implementados — tratamento honesto
 
@@ -64,10 +57,7 @@ destino como `AGENTE_NAO_IMPLEMENTADO` sem nenhuma tentativa de chamada, consoli
 
 ## 6. Testes
 
-66 testes novos em 9 arquivos (`test/isa*.test.js`), cobrindo os 16+ cenários do enunciado seção
-12 — ver [`ISA-AUDIT.md`](ISA-AUDIT.md) e os demais documentos desta missão para o detalhe por
-etapa. Suítes existentes (69 em `agent-runtime`, 62 em `agent-os-core`) reconfirmadas sem nenhuma
-alteração — 135 + 62 = **197 testes passando** no total do monorepo após esta missão.
+Suítes existentes (69 em `agent-runtime`, 62 em `agent-os-core`) reconfirmadas sem nenhuma alteração — 135 + 62 = **197 testes passando** no total do monorepo após esta missão.
 
 ## 7. Estado de implementação
 

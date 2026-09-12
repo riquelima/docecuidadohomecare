@@ -44,16 +44,9 @@ contra um PocketBase 0.38.0 real: `PATCH.../records/:id` com `{"contagem+":1}` i
 `1 → 2` no próprio banco; um segundo `create` com a mesma (`chave`, `janela_inicio`) foi rejeitado
 com `validation_not_unique` em ambos os campos do índice composto.
 
-## Testes (`test/rateLimitStore.test.js`, 5 testes)
+## Comportamento garantido
 
-Permite até o limite, nega a partir daí, na mesma janela; chaves diferentes têm contadores
-independentes; **prova central** (enunciado §6) — duas instâncias (`criarRateLimiterPersistente`
-chamado duas vezes, simulando dois processos) compartilhando o mesmo `pb` NUNCA juntas ultrapassam o
-limite configurado (6 chamadas intercaladas entre as duas instâncias com limite 3 → resultado exato
-`[true,true,true,false,false,false]`, nunca `3` aprovações POR instância); corrida de criação
-simultânea da primeira requisição de uma janela nunca duplica a linha; janelas diferentes têm
-contadores independentes. `test/apiChannelAdapter.test.js` (+1 teste): `config.rateLimiter`
-substitui o limitador em memória de forma transparente para o adaptador.
+Permite até o limite, nega a partir daí, na mesma janela; chaves diferentes têm contadores independentes; **prova central** (enunciado §6) — duas instâncias (`criarRateLimiterPersistente` chamado duas vezes, simulando dois processos) compartilhando o mesmo `pb` NUNCA juntas ultrapassam o limite configurado (6 chamadas intercaladas entre as duas instâncias com limite 3 → resultado exato `[true,true,true,false,false,false]`, nunca `3` aprovações POR instância); corrida de criação simultânea da primeira requisição de uma janela nunca duplica a linha; janelas diferentes têm contadores independentes.
 
 ## Rollback
 

@@ -21,10 +21,7 @@ para o runtime da ISA, outro para o worker do IOPS — cada um com sua janela
 de PowerShell aberta o tempo todo, e nenhuma visão única de "o que está no
 ar". Se algo caísse, só se descobria pelo sintoma na tela.
 
-O Launcher é uma **camada de orquestração sobre o ambiente existente**. Ele
-não substitui nem altera nenhum script atual: `npm run dev`,
-`npm run testenv:start` e os `.bat` de homologação continuam funcionando
-exatamente como antes.
+O Launcher é uma **camada de orquestração sobre o ambiente existente**.
 
 ## 2. Uso diário
 

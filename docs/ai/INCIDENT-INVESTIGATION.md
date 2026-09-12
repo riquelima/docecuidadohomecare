@@ -9,11 +9,7 @@ logs desconexos"), que `traceQuery.js` resolve isso hoje.
 
 ## 2. Cenário
 
-Um responsável relata: "a ISA respondeu algo estranho para o correlationId
-`isa:channel:e2e-cenario-b`, sobre uma verificação de paciente e cobertura de escala". É exatamente
-o Cenário B do teste E2E mandatório (`traceQueryE2E.test.js`) — usado aqui como demonstração real,
-não hipotética, porque roda de ponta a ponta contra o pipeline completo (ISA + IPAD + IESC + IOPS),
-não contra um mock construído à mão para o exemplo.
+Um responsável relata: "a ISA respondeu algo estranho para o correlationId `isa:channel:e2e-cenario-b`, sobre uma verificação de paciente e cobertura de escala".
 
 ## 3. Passo único de investigação
 
@@ -40,12 +36,7 @@ Uma única chamada — nenhum log a abrir manualmente, nenhuma correlação feit
 
 ## 5. Se a investigação encontrar um `PARCIAL`
 
-Exemplo real coberto por teste (`traceQuery.test.js`): um `workflow_id` referenciado pela linha ISA,
-mas sem `workflow_execution` correspondente (órfão — por exemplo, o processo caiu entre gravar a
-decisão e iniciar o workflow). `trace.estado === 'PARCIAL'` e `trace.pendencias` explicita, em texto,
-exatamente qual peça está faltando — o investigador sabe imediatamente ONDE olhar em seguida (por
-exemplo, `isaWorkflowRecovery.js`/logs de processo, Missão 030), em vez de receber um erro genérico
-ou um objeto silenciosamente incompleto.
+`trace.estado === 'PARCIAL'` e `trace.pendencias` explicita, em texto, exatamente qual peça está faltando — o investigador sabe imediatamente ONDE olhar em seguida (por exemplo, `isaWorkflowRecovery.js`/logs de processo, Missão 030), em vez de receber um erro genérico ou um objeto silenciosamente incompleto.
 
 ## 6. Por que isso resolve RT-003 sem abrir "dezenas de logs desconexos"
 
@@ -55,8 +46,3 @@ descrito em `TRACE-PROPAGATION.md`) e não encontrar nada; (3) mesmo corrigido o
 manualmente `workflow_execution` e `workflow_steps` por `workflow_id`, calculando latências e ordem
 à mão. `obterTraceCompleto` faz as três coisas numa chamada, já ordenada, já com latências
 calculadas, já com paralelismo sinalizado.
-
-## 7. Ver também
-
-`traceQueryE2E.test.js` (o cenário real usado aqui, executável), `TRACE-QUERY.md`,
-`DISTRIBUTED-TRACE-MODEL.md`, `OBSERVABILITY-PRIVACY.md`.

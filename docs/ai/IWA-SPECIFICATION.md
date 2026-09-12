@@ -32,9 +32,6 @@ ISA/`isaRouting.js`, Missão 011, inalterado).
 | `papelRbac` | `'agente_sistema'` |
 | `versao` | Identifica esta missão como fundação webhook inbound/outbound sobre o Channel Adapter da Missão 012 |
 
-`registrarIWA()` é **idempotente** — uma segunda chamada devolve o registro já existente, nunca
-lança nem duplica (mesma regra de `isaFoundation.registrarISA`, testado em `iwaFoundation.test.js`).
-
 ## 3. Lifecycle e kill switch
 
 `sincronizarAtivo(ativoNoBanco)` — mesmo padrão de `isaFoundation.sincronizarAtivo`: espelha o
@@ -73,7 +70,4 @@ segunda trilha, de nível de CANAL (`channelAudit.js`, Missão 012, estendido ne
 
 ## 6. Estado de implementação
 
-**IMPLEMENTADO** (antes: SPECIFICATION ONLY / DESIGN, `AGENT-REGISTRY.md`/
-`context/AGENTS/IWA.md`, Missão 005). `camada: ESPECIALISTA`, `autonomiaAtual: LOW`,
-`autonomiaMaxima: LOW`, `parent: ISA` — exatamente como especificado, nenhum desvio. 7 testes em
-`iwaFoundation.test.js` (registro/idempotência/rollback/zero-bypass), todos verdes.
+**IMPLEMENTADO** (antes: SPECIFICATION ONLY / DESIGN, `AGENT-REGISTRY.md`/ `context/AGENTS/IWA.md`, Missão 005).

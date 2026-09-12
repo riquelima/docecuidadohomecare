@@ -40,8 +40,7 @@
 
 # COMMERCIAL_STATE_MACHINE.md — Máquina de Estados oficial do Comercial
 
-> 2026-07-13 (E2.2) · Documento ÚNICO das máquinas de estado da cadeia Lead → EC → Cenário → Proposta → Contrato.
-> Fontes de verdade no código: `leadEngine`, `estudoComercialService`, `simulacaoEngine` (Cenário), `propostaVersioningEngine`, `contratosShared`/`useContratos`. Invariantes protegidos por testes permanentes (`scenario-invariants.test.js`, ADT). Alterar qualquer transição = revisão deste documento + teste correspondente.
+> 2026-07-13 (E2.2) · Documento ÚNICO das máquinas de estado da cadeia Lead → EC → Cenário → Proposta → Contrato. Fontes de verdade no código: `leadEngine`, `estudoComercialService`, `simulacaoEngine` (Cenário), `propostaVersioningEngine`, `contratosShared`/`useContratos`. Alterar qualquer transição = revisão deste documento + teste correspondente.
 
 ---
 

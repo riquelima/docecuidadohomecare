@@ -152,8 +152,6 @@ Ganchos transversais preservados em toda geração (SC-ARQ-07): gancho pré `pod
 
 Codinome oficial: **SDP** (arquitetura: "Document Platform"). **Fase atual (na congelação original, 2026-07-14): DDS-1 (implementação). Nenhuma alteração estrutural na v1.0; necessidades novas → registro para DDS v1.1+.
 
-### Estrutura do repositório documental (preenchida fase a fase — mapa de onde cada peça vive hoje)
-
 ### Fases e gates (sequência histórica)
 
 | Fase | Entrega | Gate |

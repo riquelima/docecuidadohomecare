@@ -64,12 +64,3 @@ humano. `solicitarHandoff` → `atribuirHandoff` (quando um humano assume) →
 `resolverHandoff` (com ou sem retorno ao agente automático). Nenhuma
 função executa a ação de negócio original — isso segue bloqueado pela
 mesma `APROVACAO_NECESSARIA` que gerou o handoff.
-
-## 5. Estado de implementação
-
-Implementado e testado — 11 testes unitários (`iwaHandoff.test.js`:
-contrato completo, validações fail-closed, ciclo de vida, heurística de
-prioridade) + integração real em `whatsappEscalation.test.js` (verifica
-que o handoff é aberto com os campos corretos a partir de um resultado
-`APROVACAO_NECESSARIA` real do pipeline, e que o audit de canal referencia
-o `handoffId`).

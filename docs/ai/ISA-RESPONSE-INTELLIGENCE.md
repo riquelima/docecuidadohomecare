@@ -85,9 +85,7 @@ comportamento anterior (zero regressão). Wired em `isaResponse.js::consolidarRe
 ganha `mensagemNegocio` quando o formato bate; `isaRealPilotCli.mjs::formatarItem` já lê esse campo
 preferencialmente (não precisou de nenhuma mudança no CLI).
 
-**Evidência**: `test/isaResultModel.test.js` +5 testes (34 total no arquivo). Regressão completa:
-`agent-os-core` 120/120 (inalterado), `agent-runtime` 113 arquivos/1228 passed+1 skip (de
-113/1223+1 — +5, zero regressão).
+Regressão completa: `agent-os-core` 120/120 (inalterado), `agent-runtime` 113 arquivos/1228 passed+1 skip (de 113/1223+1 — +5, zero regressão).
 
 ## 6. Correção — Missão 046A/046B (o ramo `CONFIRMADO` de `channelResponse.js` não usava a `mensagemNegocio` já produzida)
 
@@ -107,11 +105,7 @@ real bem-sucedida mostrou texto técnico genérico em vez da frase de negócio e
 fallback antigo preservado quando nenhum item do bucket tem `mensagemNegocio` reconhecida (zero
 regressão para os formatos ainda não cobertos pela tabela fechada da Missão 040).
 
-**Evidência**: `test/channelResponse.test.js` +4 testes (preferência por `mensagemNegocio` sobre a
-contagem; fallback preservado quando ausente; prioridade multi-ação — o primeiro item com
-`mensagemNegocio` reconhecida vence; ausência de vazamento de campos internos —
-`agentId`/`tool`/`correlationId`/ids internos/`dados` — na mensagem final). Detalhamento completo
-em `DECISIONS.md` §123 e `MAPA.md` §273.
+Detalhamento completo em `DECISIONS.md` §123 e `MAPA.md` §273.
 
 ## 7. Decisão (Missão 049) — Business Response Engine NÃO generalizado agora (BACKLOG explícito)
 

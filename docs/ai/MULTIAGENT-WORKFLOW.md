@@ -111,13 +111,7 @@ desta missão. O `pb_hook` **só enfileira**; quem decide é sempre o Agent Runt
 
 ## 5. `queue.js` generalizado — reuso sem duplicação
 
-`buscarProximoPendente`, `marcarProcessando`, `marcarSucesso`, `marcarFalha`, `iniciarLoop` ganharam um
-parâmetro opcional `filaCollection` (default `'agent_fila_analise'`, preservando 100% do
-comportamento do IOPS sem alteração de assinatura de chamada existente). O IESC passa
-`filaCollection: 'agent_gatilho_iesc'` — reusa o **mesmo** mecanismo de polling/retry/GATE 1 (conta
-técnica) sem duplicar uma única linha de lógica de fila. Testado: 3 novos testes em `queue.test.js`
-("generalizacao aditiva — parametro filaCollection") + todos os testes pré-existentes de `queue.js`
-inalterados e passando.
+`buscarProximoPendente`, `marcarProcessando`, `marcarSucesso`, `marcarFalha`, `iniciarLoop` ganharam um parâmetro opcional `filaCollection` (default `'agent_fila_analise'`, preservando 100% do comportamento do IOPS sem alteração de assinatura de chamada existente). O IESC passa `filaCollection: 'agent_gatilho_iesc'` — reusa o **mesmo** mecanismo de polling/retry/GATE 1 (conta técnica) sem duplicar uma única linha de lógica de fila.
 
 ## 6. Verificação end-to-end (limitação declarada)
 

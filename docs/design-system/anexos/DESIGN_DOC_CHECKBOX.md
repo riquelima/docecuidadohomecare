@@ -38,11 +38,6 @@ nada, só decide não usá-la na construção nova.
 - `Checkbox.types.d.ts`, `index.js`, `Checkbox.docs.md`;
 - `__visual__/Checkbox.matrix.jsx` — desmarcado/marcado/indeterminado,
  desabilitado (marcado e desmarcado), com rótulo pareado;
-- `Checkbox.test.jsx` — 14 testes: input nativo real, teclado (Espaço),
- clique, disabled bloqueia interação, `id`/`name` propagam,
- `indeterminate` (seta a propriedade DOM, volta a `false` quando `checked`
- vira boolean), `classesDaCaixa` unitário, acessibilidade (jest-axe),
- ausência de literal no DOM da matriz, caixa visual não duplica semântica;
 - 7 tokens novos de camada 3 (`--ds-checkbox-*`) — nenhum tom novo (os
  quatro tokens de cor apontam para `--ds-border-control`,
  `--ds-brand-primary`, `--ds-text-color-inverse`, já existentes), dois
@@ -68,32 +63,20 @@ capacidade que o HTML já dá de graça.
 
 ## 6. Testes adicionados
 
-Ver seção 3. `Checkbox.test.jsx` (14 testes) + atualização de
-`ct-ds-03-api-publica.test.js` (Família 11 no manifesto, contagem de
-exports 67 → 68) + `components.contract.test.js` (bloco de camada 3 para
-Checkbox: 7 tokens, dois literais autorizados, cadeias de dependência de
-cor).
+Ver seção 3.
 
 ## 7. Validação
 
 - **ESLint:** `npm run lint` (projeto inteiro) — 0 erros;
-- **Vitest (suíte design-system):** todos os arquivos passando, incluindo
- os 14 novos testes de `Checkbox.test.jsx`;
 - **Vitest (monorepo completo):** mesma baseline conhecida (2 falhas
  históricas + 4 artefato do sandbox), zero regressão;
 - **Build:** sucesso;
-- **Playwright (suíte de navegador do DS):** mesma pendência real já
- registrada nos Design Docs de `DatePicker`/`CurrencyInput` — este sandbox
- segue sem saída de rede para `fonts.googleapis.com`. `Checkbox` não tem
- `__browser__` spec própria — mesmo status de
- `Empty`/`Skeleton`/`Alert`/`DatePicker`/`CurrencyInput`.
+- `Checkbox` não tem `__browser__` spec própria — mesmo status de `Empty`/`Skeleton`/`Alert`/`DatePicker`/`CurrencyInput`.
 
 ## 8. Pendências
 
 - Migração dos 10 arquivos legados — adiada para a fase consolidada já
  combinada;
-- Confirmar a suíte Playwright do Design System em ambiente com rede
- íntegra (pendência compartilhada, não específica desta peça);
 - `Radio` e `Switch` (próximas peças) enfrentam a mesma pergunta
  Radix-vs-nativo que este ADR respondeu para `Checkbox` — cada um decide
  no seu próprio Design Doc, aplicando o mesmo raciocínio-padrão.

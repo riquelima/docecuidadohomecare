@@ -44,10 +44,6 @@ CONTEXT → ROUTING → DECISION ENGINE → POLICY → PERMISSION → EXECUTION 
 ```
 
 Nenhuma camada abaixo de `isaNluValidator.js` foi tocada nesta missão.
-`isaRouting.js` continua decidindo domínio por palavra-chave direto de
-`envelope.message`, nunca a partir de `intent`/`entities` (fato de
-segurança por construção, já verificado na Missão 023 e reconfirmado
-nesta — ver `isaCoreNluRealProvider.e2e.test.js`).
 
 ## 3. `isaNluProviderAnthropic.js` — o adapter real
 
@@ -168,12 +164,7 @@ Se a variável estiver presente, o bootstrap constrói o provider via
 
 ## 6. `isaNluAdapter.js` — extensão retrocompatível (forma de envelope)
 
-A Missão 023 definia `provider.interpretar(...)` como devolvendo o
-StructuredRequest bruto diretamente. A Missão 024 precisava que o
-provider real também devolvesse métricas de observabilidade
-(`latenciaMs`, `tokensEntrada`, etc. — ver `LLM-OBSERVABILITY.md`) sem
-quebrar esse contrato nem os 15 testes pré-existentes de
-`isaNluAdapter.test.js` que usam a forma antiga.
+A Missão 023 definia `provider.interpretar(...)` como devolvendo o StructuredRequest bruto diretamente.
 
 Solução: uma nova forma opcional de retorno, `{ resultado, metricas }`,
 distinguida da forma legada (objeto bruto direto) pela presença da chave

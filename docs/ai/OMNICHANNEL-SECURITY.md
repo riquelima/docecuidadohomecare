@@ -37,12 +37,7 @@ identidade não-ambígua (ver `IDENTITY-INTEGRATION.md` §2).
 
 ## 5. Proteção contra replay / idempotência
 
-Mesma implementação cobre os dois: dedup por `channel::channelMessageId` (`channelContract.js`
-§4). Uma segunda requisição com o mesmo `channelMessageId` **nunca invoca a ISA/agente de domínio
-uma segunda vez** — devolve HTTP 409, `status: 'duplicado'`, com o MESMO `correlationId` da
-primeira vez (ver `ISA-CHANNEL-INTEGRATION.md` §3). Testado com verificação explícita de que a tool
-do agente é chamada exatamente 1 vez mesmo com 3 requisições idênticas
-(`channel.e2e.test.js`/`apiChannelAdapter.test.js`).
+Mesma implementação cobre os dois: dedup por `channel::channelMessageId` (`channelContract.js` §4). Uma segunda requisição com o mesmo `channelMessageId` **nunca invoca a ISA/agente de domínio uma segunda vez** — devolve HTTP 409, `status: 'duplicado'`, com o MESMO `correlationId` da primeira vez (ver `ISA-CHANNEL-INTEGRATION.md` §3).
 
 ## 6. Least privilege
 
@@ -61,14 +56,7 @@ e correlationId.
 
 ## 8. LGPD
 
-`channelAudit.js` **nunca grava o texto de nenhuma mensagem** — apenas metadados (`tamanho`,
-`temAnexos`). Testado explicitamente (`apiChannelAdapter.test.js`: "nunca grava o texto da
-mensagem na auditoria de canal", usando uma mensagem com "informação sigilosa" e verificando que a
-string não aparece em nenhum registro serializado). Isto espelha a mesma disciplina já aplicada em
-`isa/isaAudit.js` (Missão 011), que também nunca grava o conteúdo da mensagem, só intent/route
-resumidos. A questão mais ampla de tratamento de dado sensível de paciente por canal externo
-permanece **PENDENTE**, fora do escopo técnico desta missão (mesma nota já registrada em
-`OMNICHANNEL-ARCHITECTURE.md` §4 desde a Missão 005/009).
+`channelAudit.js` **nunca grava o texto de nenhuma mensagem** — apenas metadados (`tamanho`, `temAnexos`). Isto espelha a mesma disciplina já aplicada em `isa/isaAudit.js` (Missão 011), que também nunca grava o conteúdo da mensagem, só intent/route resumidos. A questão mais ampla de tratamento de dado sensível de paciente por canal externo permanece **PENDENTE**, fora do escopo técnico desta missão (mesma nota já registrada em `OMNICHANNEL-ARCHITECTURE.md` §4 desde a Missão 005/009).
 
 ## 9. Estado de implementação
 

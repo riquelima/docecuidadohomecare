@@ -92,9 +92,3 @@ de escrita (ex.: `gerarDocumentoContrato`, `enviarParaAssinatura`) na
 MESMA forma INPUT→PROCESSING→OUTPUT — mas nenhuma delas foi criada nesta
 missão, nem como stub inerte (NÃO FAZER, item 3: "não implementar geração
 automática de contratos"; item 6: "não habilitar ações HIGH/CRITICAL").
-
-## 8. Estado de implementação
-
-5 tools, todas `modo:'read'`, testadas em `iconAgent.test.js` (22 testes)
-e `iconTools.test.js` (7 testes, Tool Registry) e exercitadas ponta-a-ponta
-em `iconIsaIntegration.test.js`/`iconIsa.e2e.test.js`.

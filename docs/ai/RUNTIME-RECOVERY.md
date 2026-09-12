@@ -5,7 +5,6 @@
 | Cenário | Mecanismo de recuperação |
 |---|---|
 | Processo caiu **durante** um step | `workflow_execution` fica `RUNNING`; `idempotency_keys` da chave do step fica `IN_PROGRESS`. Na retomada, o claim `IN_PROGRESS` mais velho que `claimStaleMs` (default 30s) é reclamável — o step é re-executado do zero, com segurança, pois nunca chegou a `COMPLETED`. |
-| Processo caiu **após** um step (antes do próximo) | O step concluído tem `idempotency_keys.status='COMPLETED'` — a retomada (mesmo `workflowId`/`correlationId`) recebe cache-hit e NUNCA re-executa a tool. Prova de ponta a ponta em `test/workflowRecoveryIntegration.test.js`. |
 | Workflow ficou `WAITING` | Estado persistido em `workflow_execution.status` (o campo aceita `WAITING` no schema). **Honestidade de escopo**: `listarExecucoesEmAndamento` (a rotina de startup) hoje só busca `status = "RUNNING"` — nenhum workflow real desta base produz `WAITING` ainda (nenhuma feature de espera humana usa este estado), então estender a busca para incluir `WAITING` fica registrado como pendência (`PD-030-1`, ver `DECISIONS.md`), não implementado especulativamente. |
 | Retry pendente | Coberto pelo mesmo mecanismo de idempotência — um retry nunca é "cego": ou encontra um claim `IN_PROGRESS` fresco (aguarda/nega) ou um claim expirado (reclama) ou um `COMPLETED` (cache-hit). |
 | Handoff pendente | `handoff.estado_conversa` sobrevive a restart (`HANDOFF-PERSISTENCE.md`) — um coordenador humano consultando a collection após um restart vê o mesmo handoff `ABERTO` que via antes, nunca perdido. |
@@ -48,14 +47,7 @@ automaticamente pelo cache-hit, e só os pendentes/falhos realmente re-executam.
 
 ## Prova de ponta a ponta
 
-`test/workflowRecoveryIntegration.test.js` — motor real (`isaWorkflowEngine.js`), idempotência real
-PocketBase-backed (`pocketbaseIdempotencyStore.js`), persistência real de ciclo de vida
-(`workflowExecutionStore.js`), tudo contra um único `pb` fake compartilhado simulando o mesmo banco
-visto antes e depois de um "crash" simulado. `toolA` (step já concluído antes do crash): chamada
-**exatamente 1 vez no total**. `toolB` (step que tinha falhado): re-executado corretamente (2ª
-chamada, agora com sucesso). Mais 3 testes unitários de `recuperarExecucoesPendentes`: encontra
-`RUNNING` e reinvoca com os parâmetros persistidos corretos; uma falha isolada nunca impede as
-demais; lista vazia não faz nenhuma chamada.
+`toolA` (step já concluído antes do crash): chamada **exatamente 1 vez no total**. `toolB` (step que tinha falhado): re-executado corretamente (2ª chamada, agora com sucesso). Mais 3 testes unitários de `recuperarExecucoesPendentes`: encontra `RUNNING` e reinvoca com os parâmetros persistidos corretos; uma falha isolada nunca impede as demais; lista vazia não faz nenhuma chamada.
 
 ## Regressão completa após a fundação de recovery
 

@@ -100,21 +100,12 @@ só resolve um bloqueio pontual.
 
 - `Empty.classes.js`, `Empty.jsx`, `Empty.types.d.ts`, `Empty.docs.md` — componente novo,
  família 7.
-- `Empty.test.jsx` — superfície sem borda/raio/fundo, renderização de ícone/título/
- descrição/ação, ícone ausente não renderiza chip, `action` opcional não avisa, título que
- nomeia a ausência avisa, tons neutral/critical, consumo exclusivo de camada 3, nenhum
- valor literal no DOM, sem margem externa, jest-axe sozinho e na matriz.
 - `Empty.matrix.jsx` — 4 linhas (sem ícone/ação · com descrição · com ação · tom crítico).
 - `components.js`/`components.css` — 6 tokens novos (`--ds-empty-icon-*`).
-- `components.contract.test.js` — nova seção "camada 3 — família Empty" (sem sombra,
- reaproveita semânticos de camada 2, geometria vem de camada 1, só dois tons); contagem
- total atualizada (200→206), `alcance do editor` inalterado (41).
 - `tailwind.config.js` — 4 entradas de cor em `ds-empty` + 2 de geometria (altura/largura e
  raio do chip do ícone).
 - `gerarManifesto.js` — `Empty` adicionado a `FAMILIAS`; `api.manifest.json` regenerado
  (`npm run ds:api`).
-- `ct-ds-03-api-publica.test.js` — `Empty` na lista de componentes públicos; "sete
- famílias" no manifesto (era seis).
 - `design-system/index.js` — `export { Empty }` na superfície pública.
 
 Nenhum teste existente foi enfraquecido ou removido para este trabalho passar.

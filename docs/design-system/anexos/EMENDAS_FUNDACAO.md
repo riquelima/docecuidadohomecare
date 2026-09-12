@@ -174,7 +174,7 @@ O enunciado do hotfix pedia "manter: tamanho". Cumpri-lo ao pé da letra exigiri
 
 **O que NÃO acompanhou:** `Badge` e `Counter` mantêm micro 10 em caixa alta. Neles o texto **é** o dado — termo único de vocabulário fechado, escaneado numa coluna —, não o nome de um controle. E-01 permanece integralmente em vigor.
 
-**Consequência:** o micro-label deixa de ser tipografia de rótulo e passa a ser tipografia de dado curto. Um teste de arquitetura (`design-system/__tests__/tipografia-rotulos.test.jsx`) mantém a lista de quem pode impor caixa alta e falha se ela crescer.
+**Consequência:** o micro-label deixa de ser tipografia de rótulo e passa a ser tipografia de dado curto.
 
 ---
 

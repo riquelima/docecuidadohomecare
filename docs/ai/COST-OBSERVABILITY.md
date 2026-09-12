@@ -28,11 +28,6 @@ em `agent_audit`. Esta missão fechou essa lacuna, puramente aditiva:
 - `traceQuery.js` — a fase lógica `nlu` projetada de cada trace agora expõe
  `tokensEntrada`/`tokensSaida` junto de `provider`/`modelo`/`latenciaMs` (já existentes).
 
-Teste: `isaAudit.test.js` (+2), `operationalAuditPersistence.test.js` (sink recebe os campos),
-`isaCoreNluRealProvider.e2e.test.js` (valores reais do provider fake — 60 tokens de entrada, 12 de
-saída — chegam intactos até a auditoria), `traceQuery.test.js`/`traceQueryE2E.test.js` (tokens
-aparecem no trace reconstruído).
-
 ## 4. O que NÃO foi feito nesta missão (PENDENTE, deliberadamente fora de escopo)
 
 - Conversão de tokens para valor monetário (preço por token varia por provider/modelo/contrato —

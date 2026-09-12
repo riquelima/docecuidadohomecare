@@ -42,13 +42,7 @@ uma conta técnica dedicada mas não um papel RBAC formal de 9ª categoria — v
 
 ## 4. Least privilege — aplicado, não apenas declarado
 
-Cada agente declara um `escopo` (`definirEscopo({collection: ['read',...]})`) e todo acesso a dado
-passa pelo `clientGuard.js` antes de tocar a rede. Caso real: `iopsScope.js` espelha exatamente as
-API Rules das migrations 219-221 — leitura em 8 collections operacionais, escrita apenas nas 3
-collections de auditoria/fila do piloto (`agent_fila_analise` read/update,
-`agent_decisoes_cobertura` create, `timeline_events` create). Qualquer tentativa de escrita em
-`atendimentos`, ou qualquer acesso a `pagamentos_cuidadoras`/`contratos`, é barrada pelo proxy antes
-da chamada real — verificado por teste (`iopsFoundation.test.js`).
+Cada agente declara um `escopo` (`definirEscopo({collection: ['read',...]})`) e todo acesso a dado passa pelo `clientGuard.js` antes de tocar a rede. Caso real: `iopsScope.js` espelha exatamente as API Rules das migrations 219-221 — leitura em 8 collections operacionais, escrita apenas nas 3 collections de auditoria/fila do piloto (`agent_fila_analise` read/update, `agent_decisoes_cobertura` create, `timeline_events` create).
 
 ## 5. Human-in-the-loop
 
@@ -88,23 +82,7 @@ negação do Policy Layer ou do Client Guard é uma exceção lançada (`PolicyD
 
 ## 10. Achado de governança — Missão 006 (D-023): lacuna real no escopo do IOPS
 
-Ao construir o primeiro teste **de ponta a ponta** que exercita `iopsAgent.js::processarItemFila`
-através do `clientGuard.js` real (nenhum teste anterior tinha feito isso — os testes da Missão
-004/005 exercitavam a lógica pura sem guarda, ou o guarda com cenários sintéticos, nunca os dois
-juntos), descobriu-se que `iopsScope.js` concedia apenas `agent_decisoes_cobertura: ['create']`,
-mas a checagem de idempotência (D-011, Missão 004) dentro de `processarItemFila` também chama
-`.getFirstListItem` (uma ação de **leitura**) na mesma collection. Resultado: se o IOPS tivesse sido
-executado end-to-end pelo Client Guard real (o que nunca havia acontecido em teste até agora), a
-checagem de idempotência teria sido barrada por `PermissaoNegadaError` em toda execução — um
-**auto-bloqueio silencioso**, não uma falha de segurança (o efeito seria "nada é processado", não
-"algo indevido é processado"), mas ainda assim uma divergência real entre o escopo declarado em
-código e a API Rule real do banco (migration 220: `listRule`/`viewRule`/`createRule` já incluíam
-leitura). **Corrigido** adicionando `'read'` ao escopo (`iopsScope.js`), com teste de regressão
-específico (`iopsFoundation.test.js`). Registrado como decisão D-023 (`DECISIONS.md`) — não como bug
-silenciosamente corrigido, porque a causa raiz (nenhum teste anterior cobria o caminho guardado de
-ponta a ponta) é uma lição de processo, não só um ajuste de uma linha: **least privilege só é
-verificável de verdade quando testado através do mecanismo de enforcement real, não apenas contra a
-lógica de negócio isolada dele.**
+Ao construir o primeiro teste **de ponta a ponta** que exercita `iopsAgent.js::processarItemFila` através do `clientGuard.js` real (nenhum teste anterior tinha feito isso — os testes da Missão 004/005 exercitavam a lógica pura sem guarda, ou o guarda com cenários sintéticos, nunca os dois juntos), descobriu-se que `iopsScope.js` concedia apenas `agent_decisoes_cobertura: ['create']`, mas a checagem de idempotência (D-011, Missão 004) dentro de `processarItemFila` também chama `.getFirstListItem` (uma ação de **leitura**) na mesma collection. Resultado: se o IOPS tivesse sido executado end-to-end pelo Client Guard real (o que nunca havia acontecido em teste até agora), a checagem de idempotência teria sido barrada por `PermissaoNegadaError` em toda execução — um **auto-bloqueio silencioso**, não uma falha de segurança (o efeito seria "nada é processado", não "algo indevido é processado"), mas ainda assim uma divergência real entre o escopo declarado em código e a API Rule real do banco (migration 220: `listRule`/`viewRule`/`createRule` já incluíam leitura). Registrado como decisão D-023 (`DECISIONS.md`) — não como bug silenciosamente corrigido, porque a causa raiz (nenhum teste anterior cobria o caminho guardado de ponta a ponta) é uma lição de processo, não só um ajuste de uma linha: **least privilege só é verificável de verdade quando testado através do mecanismo de enforcement real, não apenas contra a lógica de negócio isolada dele.**
 
 ## 11. Governança do Salutis Agent Adapter (Missão 006)
 
@@ -138,13 +116,7 @@ seguiria: Policy Layer primeiro (`autorizarExecucaoAutomatica`, nunca pulável),
  real (além do Salutis Agent Adapter, Missão 006), sem que `iopsAgent.js`/`iescAgent.js` (núcleo já
  testado) tenham sido alterados — migração inteiramente de bootstrap, habilitada pelo desenho de
  injeção de dependência já existente desde a Missão 004.
-- **Auditoria de "sem bypass" (Etapa 3) — verificação explícita**: para qualquer execução real de
- IOPS/IESC, não existe caminho de código que alcance dado (`pb.collection`) ou Engine
- (`coverageEngine`/`escalaEngine`) sem atravessar, respectivamente, o Client Guard e o Tool Registry
- — confirmado por leitura de código (nenhum `import` estático de PocketBase ou Engine dentro de
- `iopsAgent.js`/`iescAgent.js`) e por teste (`engineTools.test.js`, blocos "REGRESSAO ZERO").
- Nenhuma das três camadas de negação (Permission Model, Tool Registry, Policy Layer) pode ser
- contornada isoladamente — cada uma nega por padrão, de forma independente das demais.
+- Nenhuma das três camadas de negação (Permission Model, Tool Registry, Policy Layer) pode ser contornada isoladamente — cada uma nega por padrão, de forma independente das demais.
 - **Human-in-the-loop ganha fundação executável** — ver §5 (atualizado) e `HUMAN-IN-THE-LOOP.md`.
 - **Achado de governança auto-descoberto (D-028)**: mismatch síncrono/assíncrono entre
  `chamarTool()` (sempre `async`) e as chamadas sem `await` a `ce.calcularRanking`/`ce.explicar`
@@ -164,7 +136,6 @@ seguiria: Policy Layer primeiro (`autorizarExecucaoAutomatica`, nunca pulável),
 | Item exigido pelo enunciado | Verificação realizada | Resultado |
 |---|---|---|
 | **Least privilege** | Leitura de `iopsScope.js`/`iescScope.js` (inalterados nesta missão) + novas tools registradas por `agentId` (chave `${agentId}::${nome}`, isolada por agente) | Sem alteração de escopo de dado; tools isoladas por agente, nenhuma tool compartilhada entre `IOPS::*` e `IESC::*` na prática (cada um registra sua própria cópia) |
-| **Isolamento entre agentes** | `iesc-iops-integration.test.js` (Missão 006, ainda passando) + novos testes de `engineTools.test.js`/`approvalLayer.test.js` | IESC nunca escreve nas collections exclusivas do IOPS e vice-versa; aprovações são filtráveis por `agentId`, sem vazamento cruzado |
 | **Secrets** | Leitura de `pocketbaseClientOverride.js::criarClienteAgente` — credenciais continuam vindo exclusivamente de variáveis de ambiente (`AGENT_IOPS_TECH_*`/`AGENT_IESC_TECH_*`), nenhuma nova credencial hardcoded, nenhum secret novo introduzido pelo trigger (`agent-trigger-iesc.pb.js` não lê nem grava credencial alguma) | Sem regressão |
 | **Policy bypass** | Ver §12, "Auditoria de sem bypass" acima | Nenhum caminho de bypass encontrado; 3 camadas de negação independentes |
 | **Acesso cruzado de domínio** | `iopsScope.js`/`iescScope.js` inalterados; novo campo `agent_id` em `agentes_tecnicos` é metadado, não usado por nenhuma API Rule para conceder acesso amplo (`AGENT-RBAC.md` §3) | Sem regressão; nenhuma permissão ampla concedida "por conveniência" |
@@ -184,14 +155,7 @@ segurança — o efeito do bug era resultado incorreto/`undefined`, nunca acesso
 - **Três noções de identidade nomeadas formalmente pela primeira vez**: AGENT IDENTITY (correta,
  generalizada), DOMAIN AUTHORIZATION (correta, deliberadamente não generalizável), NETWORK
  IDENTITY (PENDENTE, PD-39 reafirmado — ver `AGENT-SCOPES.md`).
-- **Propagação automática de identidade ISA→agente** (`AGENT-ID-PROPAGATION.md`) resolve PD-40
- (Missão 015) de forma aditiva — `toolRegistry.js` ganha o metadado opcional `recebeIdentidade`
- (default `false`, zero efeito em tools que não o declaram); `isaOrchestration.js`/`isaCore.js`
- passam a preencher `identidade` automaticamente SOMENTE quando o chamador não a informou
- explicitamente. Prova por teste: os 6 cenários de `iconIsa.e2e.test.js` (Missão 015, que sempre
- passavam `identidade` manualmente) continuam passando sem nenhuma alteração; um novo arquivo
- (`iconIsaIdentityPropagation.e2e.test.js`) demonstra o mesmo resultado de autorização SEM a
- passagem manual.
+- **Propagação automática de identidade ISA→agente** (`AGENT-ID-PROPAGATION.md`) resolve PD-40 (Missão 015) de forma aditiva — `toolRegistry.js` ganha o metadado opcional `recebeIdentidade` (default `false`, zero efeito em tools que não o declaram); `isaOrchestration.js`/`isaCore.js` passam a preencher `identidade` automaticamente SOMENTE quando o chamador não a informou explicitamente.
 - **Catálogo de contas técnicas** (`agentCredentials.js`) é puramente descritivo (nomes de
  variável, nunca valor) — não é um mecanismo de enforcement novo, não substitui `agentes_tecnicos`
  nem o carregamento real de ambiente (`env.js`/`criarClienteAgente`, que continuam sendo os únicos
@@ -325,9 +289,7 @@ governança.
  opcional `correlationId`, usado só para o VALOR retornado, nunca para a DECISÃO de autorizar); a
  lógica de decisão de autonomia em si (LOW/LOW, `NIVEIS_AUTONOMIA`) não foi tocada. Ver
  `TRACE-PROPAGATION.md`.
-- **Regressão completa**: `agent-os-core` 120/120 testes (118 + 2 novos em `policyLayer.test.js`);
- `agent-runtime` regressão direcionada aos módulos alterados/novos 100% verde (ver `DECISIONS.md`
- §83). Ver `MAPA.md` entrada 236.
+- Ver `MAPA.md` entrada 236.
 
 ## Atualização — Missão 032A (OpenClaw Runtime Decision)
 

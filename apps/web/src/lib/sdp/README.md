@@ -32,7 +32,6 @@ sdp/
 1. **Import externo permitido**: somente `@/lib/sdp` (que expõe a Document API). Import de qualquer caminho interno (`sdp/engine/*`, `sdp/dds/*`, `sdp/platform/*`) por código fora de `sdp/` é violação de SC-ARQ-02, detectada pelo CT-04 (B8).
 2. **Collections**: toda collection da SDP usa o prefixo **`sdp_`** e nasce em migration própria, separada das legadas — **zero migration destrutiva** durante a coexistência (plano §7-8). Nenhuma collection é criada no B0; os schemas nascem nos blocos B1/B8 conforme `04`/`09`.
 3. **Legado intocado**: `documentEngine/`, `placeholderResolver.js`, `documentContextBuilder.js` etc. permanecem funcionais até o cutover homologado por tipo de documento (plano §7). Nada em `sdp/` importa código legado documental.
-4. **Contratos executáveis**: `__contracts__/` contém os 13 CTs do `02_DDS_STABILITY_CONTRACT.md` §7. CT ativo falhando **bloqueia merge** (rodam no `npm test` padrão).
 5. Divergência de especificação descoberta durante a implementação → registrar proposta para **DDS v1.1+** (ADR-006); nunca ajuste silencioso.
 
 ---
