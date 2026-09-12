@@ -23,6 +23,14 @@ A decisão foi recomeçar o Git a partir do estado bom, sem herdar história.
 | branch | `main`, única · 0 tags |
 | primeiro commit | `ec89570` — 11/09/2026 |
 
+> **Os dois nomes acima são históricos e ficam como estão.** Era assim que a
+> pasta e o repositório se chamavam durante a migração, e reescrevê-los aqui
+> apagaria a rastreabilidade de quem for conferir um commit ou um relatório de
+> fase. Terminada a migração, o sufixo perdeu a razão de existir e a instalação
+> foi renomeada em 12/09/2026: a pasta passou a `Salutis Care OS` e o
+> repositório a `admdocecuidadohomecare-dev/SalutisCareOS`. O rename foi só de
+> nome — mesmo repositório, mesmo histórico, `HEAD a8ca1a6` preservado.
+
 ## Independência do Git
 
 O histórico novo **não deriva** do antigo. Verificado por amostragem de 10
