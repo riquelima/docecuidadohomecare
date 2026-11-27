@@ -165,11 +165,12 @@ export async function criarEstudo(dados = {}) {
       ...(dados.cliente_id ? { cliente_id: dados.cliente_id } : {}),
       lead_referencia: dados.leadReferencia || {},
       responsavel_referencia: dados.responsavelReferencia || {},
-      paciente_nome_referencia: dados.pacienteNomeReferencia || '',
+      paciente_nome_referencia: dados.pacienteNomeReferencia || dados.paciente_nome || '',
       cidade: dados.cidade || '',
       // TASK-CRM-004/HML-001: campos do pré-cadastro (zero redigitação Lead→EC)
-      // Campos select/date usam || null (PocketBase rejeita string vazia em selects)
-      paciente_nome: dados.paciente_nome || dados.pacienteNomeReferencia || '',
+      // Campos select/date usam || null; o nome de referência do paciente
+      // é persistido exclusivamente em `paciente_nome_referencia` (PostgREST
+      // rejeita colunas inexistentes em `estudos_comerciais`).
       paciente_idade: dados.paciente_idade || null,
       paciente_sexo: dados.paciente_sexo || null,
       paciente_data_nascimento: dados.paciente_data_nascimento || null,

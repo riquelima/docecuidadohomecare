@@ -249,7 +249,7 @@ const VisitaTecnicaWizard = ({ lead, onClose }) => {
       render: () => (
         <StepShell titulo="Dados do Paciente" dica="Preenchido automaticamente a partir do Lead/Estudo Comercial — nada a redigitar.">
           <Recap itens={[
-            ['Nome', estudo?.paciente_nome || lead.paciente_nome || lead.nome],
+            ['Nome', estudo?.paciente_nome_referencia || estudo?.paciente_nome || lead.paciente_nome || lead.nome],
             ['Idade', idadePaciente != null ? `${idadePaciente} anos` : null],
             ['Sexo', estudo?.paciente_sexo || lead.paciente_sexo],
             ['Endereço', estudo?.paciente_endereco],
@@ -606,7 +606,7 @@ const VisitaTecnicaWizard = ({ lead, onClose }) => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
-                ['Paciente', estudo?.paciente_nome || lead.paciente_nome || lead.nome],
+                ['Paciente', estudo?.paciente_nome_referencia || estudo?.paciente_nome || lead.paciente_nome || lead.nome],
                 ['Tipo de atendimento', formAvaliacao.avaliacao_tecnica_tipo_atendimento],
                 ['Complexidade', formAvaliacao.avaliacao_tecnica_complexidade],
                 ['Escala sugerida', formAvaliacao.avaliacao_tecnica_escala],
