@@ -87,7 +87,7 @@ const iniciaisDe = (nome) => {
   return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase();
 };
 
-const UserPopover = ({ textSecondary, textFaint, userBg, institucional = false }) => {
+const UserPopover = ({ textSecondary, textFaint, userBg, institucional = false, compact = false }) => {
   const { currentUser, role, logout } = useAuth();
   const navigate = useNavigate();
   const [perfilOpen, setPerfilOpen] = useState(false);
@@ -155,21 +155,23 @@ const UserPopover = ({ textSecondary, textFaint, userBg, institucional = false }
                 />
               )
             )}
-            <div className="flex flex-col justify-center leading-tight whitespace-nowrap">
-              <span
-                style={{
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  color: textSecondary,
-                  filter: `brightness(${PROFILE_DIM_BRIGHTNESS})`,
-                }}
-              >
-                {nomeCompleto}
-              </span>
-              <span style={{ fontSize: '10px', fontWeight: 400, color: textFaint }}>
-                {ROLES[role] || 'Administrador'}
-              </span>
-            </div>
+            {!compact && (
+              <div className="flex flex-col justify-center leading-tight whitespace-nowrap">
+                <span
+                  style={{
+                    fontSize: '13px',
+                    fontWeight: 500,
+                    color: textSecondary,
+                    filter: `brightness(${PROFILE_DIM_BRIGHTNESS})`,
+                  }}
+                >
+                  {nomeCompleto}
+                </span>
+                <span style={{ fontSize: '10px', fontWeight: 400, color: textFaint }}>
+                  {ROLES[role] || 'Administrador'}
+                </span>
+              </div>
+            )}
           </button>
         </DropdownMenuTrigger>
 

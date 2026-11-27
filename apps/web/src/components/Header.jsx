@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Menu } from 'lucide-react';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import HeaderBreadcrumbRegion from '@/components/header/HeaderBreadcrumbRegion';
 import HeaderCenterRegion from '@/components/header/HeaderCenterRegion';
@@ -7,9 +8,14 @@ import HeaderProfileRegion from '@/components/header/HeaderProfileRegion';
 import HeaderSystemStatus from '@/components/header/HeaderSystemStatus';
 import HeaderAlertStatus from '@/components/header/HeaderAlertStatus';
 import HeaderGlobalSearchTrigger from '@/components/header/HeaderGlobalSearchTrigger';
+import GlobalSearchBar from '@/components/header/GlobalSearchBar';
+import GlobalSearchResultsPanel from '@/components/header/GlobalSearchResultsPanel';
+import UserPopover from '@/components/user/UserPopover';
 import { useHeaderStatusCounts } from '@/hooks/useHeaderStatusCounts';
 import { useBadgeRegistrar } from '@/contexts/BadgeContext';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
+import { COMPANY_NAME, PLATFORM_NAME } from '@/lib/branding';
+import logoSalutisHeader from '@/assets/logo-salutis-header.png';
 import { SYSTEM_THEME } from '@/lib/designTokens';
 // DS-020C — Consolidação Institucional do Theme: os fallbacks de última
 // instância abaixo (usados só quando `preferences.theme.*` chega vazio)
@@ -59,8 +65,8 @@ const buildHeaderBgGradientCss = (direction, from, mid, to) => {
 // do PARÂMETRO aqui é 'legado' só como rede de segurança para quem monta
 // `<Header />` isolado sem passar a prop (testes existentes, que nunca
 // conheceram o modo Institucional) — preserva zero regressão.
-const Header = ({ brandingMode = 'legado' }) => {
-  const { preferences } = usePreferences();
+const Header = ({ brandingMode = 'legado', isMobile = false, onOpenMobileMenu }) => {
+  const { preferences, companyIdentity } = usePreferences();
   const institucional = brandingMode === 'institucional';
   // HDR-STATUS (2026-08-01) — contadores de itens críticos para os botões de
   // Saúde do Sistema / Alertas do Header (ver useHeaderStatusCounts.js).
@@ -207,6 +213,86 @@ const Header = ({ brandingMode = 'legado' }) => {
   const finalTextFaint = institucional ? SYSTEM_THEME.header.roleColor : textFaint;
   const finalUserBg = institucional ? SYSTEM_THEME.header.avatarBg : userBg;
   const finalProfileTextSecondary = institucional ? '#FFFFFF' : profileTextSecondary;
+
+  if (isMobile) {
+    const mobileBrandName = companyIdentity?.name || COMPANY_NAME;
+    return (
+      <header
+        className={`relative z-40 shrink-0 ${finalHeaderClass}`}
+        style={{
+          ...finalHeaderStyle,
+          paddingTop: 'env(safe-area-inset-top)',
+        }}
+        data-testid="mobile-header"
+      >
+        <div ref={search.containerRef} className="relative flex items-center justify-between h-14 gap-2 px-3">
+          {search.isOpen ? (
+            <div className="relative flex-1 min-w-0 flex items-center">
+              <GlobalSearchBar
+                query={search.query}
+                onChange={search.setQuery}
+                onKeyDown={search.handleInputKeyDown}
+                inputRef={search.inputRef}
+                onClose={search.close}
+              />
+              <GlobalSearchResultsPanel
+                query={search.query}
+                groups={search.groups}
+                loading={search.loading}
+                error={search.error}
+                activeFlatIndex={search.activeFlatIndex}
+                flatItems={search.flatItems}
+                onSelectItem={search.selectItem}
+                onHoverItem={search.setActiveFlatIndex}
+                onToggleFavorite={search.toggleFavoriteItem}
+                isFavoriteItem={search.isFavoriteItem}
+              />
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <button
+                  type="button"
+                  onClick={onOpenMobileMenu}
+                  aria-label="Abrir menu"
+                  data-testid="mobile-header-menu-button"
+                  className="flex h-11 w-11 -ml-1.5 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 active:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <img
+                  src={logoSalutisHeader}
+                  alt={PLATFORM_NAME}
+                  className="h-7 w-7 rounded object-contain shrink-0 bg-white/95 p-0.5"
+                />
+                <span className="truncate text-sm font-semibold tracking-tight text-white">
+                  {mobileBrandName}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0">
+                {institucional && (
+                  <>
+                    <HeaderGlobalSearchTrigger onClick={search.toggle} isOpen={search.isOpen} />
+                    <HeaderAlertStatus count={alertasCriticos} />
+                  </>
+                )}
+                <div className="ml-0.5">
+                  <UserPopover
+                    textSecondary={finalProfileTextSecondary}
+                    textFaint={finalTextFaint}
+                    userBg={finalUserBg}
+                    institucional={institucional}
+                    compact
+                  />
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className={`relative z-40 ${finalHeaderClass}`} style={finalHeaderStyle}>

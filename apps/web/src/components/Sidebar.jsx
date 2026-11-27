@@ -2,19 +2,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { PLATFORM_NAME, PLATFORM_SUBTITLE, PLATFORM_VERSION } from '@/lib/branding';
 import { Link, useLocation } from 'react-router-dom';
-import {
-  LayoutDashboard, Users, UserCheck, Calendar, CreditCard, DollarSign, Bell, FileText,
-  Wallet, Receipt, History, ShieldCheck, Settings, Palette, Landmark, ClipboardList,
-  ClipboardPlus, ClipboardCheck, Briefcase, Activity, BarChart2, BarChart3, ChevronRight, TrendingUp,
-  UserCog, HardDrive, FolderOpen, Stethoscope, CalendarCheck, FilePlus2, Layers, Users2, FileSignature, Library,
-  Paperclip, Sparkles, Files,
-  // ACADEMIA-001 — ícones do grupo "Academia" (menuConfig.js).
-  GraduationCap, Award,
-} from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { podeAcessar, ROLES } from '@/lib/roles';
 import { MENU_GROUPS } from '@/lib/menuConfig';
+import { buildVisibleMenuGroups } from '@/lib/menuNavigation';
+import { MENU_ICON_MAP, resolveMenuIcon } from '@/lib/menuIcons';
 import { useBadgeContext } from '@/contexts/BadgeContext';
 import logoSalutis from '@/assets/logo-salutis.png';
 // Ajuste 2026-08-02 (a pedido do usuário — "pintar a cruz dentro do logo de
@@ -65,16 +59,9 @@ import { INSTITUTIONAL_THEME } from '@/lib/designTokens';
 // `import/no-duplicates` (não falha `npm run lint --quiet`, que só reporta erros).
 import { SYSTEM_THEME } from '@/lib/designTokens';
 
-// ── Resolução de ícones por string ────────────────────────────────────────────
-const ICON_MAP = {
-  LayoutDashboard, Users, UserCheck, Calendar, CreditCard, DollarSign, Bell, FileText,
-  Wallet, Receipt, History, Settings, Palette, Landmark, ClipboardList, ClipboardPlus,
-  ClipboardCheck, Briefcase, Activity, BarChart2, BarChart3, ChevronRight, TrendingUp,
-  UserCog, HardDrive, FolderOpen, Stethoscope, CalendarCheck, FilePlus2, Layers, Users2, FileSignature, Library,
-  Paperclip, Sparkles, Files,
-  GraduationCap, Award,
-};
-const resolveIcon = (name) => ICON_MAP[name] ?? FileText;
+// ── Resolução de ícones por string (compartilhada com navegação mobile) ──────
+const ICON_MAP = MENU_ICON_MAP;
+const resolveIcon = resolveMenuIcon;
 
 // ── Cabeçalho da Sidebar — tipografia configurável (Etapa 4, 2026-07-24) ────
 // Mapas de preset → valor CSS real. Om mesmo padrão de RADIUS_OPTIONS/
@@ -507,37 +494,10 @@ const Sidebar = ({ brandingMode = 'legado', collapsed = false, onToggleCollapsed
   // ── Grupos visíveis filtrados por role ─────────────────────────────────────
   // podeAcessar() já trata 'admin' (acesso total) e role vazio (nega).
   // Não é necessário verificar admin ou role vazio antes de chamar podeAcessar.
-  const visibleGroups = useMemo(() => {
-    return MENU_GROUPS
-      .map(group => {
-        const items = group.items
-          .filter(item => podeAcessar(role, item.path))
-          // SDP-CLEANUP-001 (2026-08-02) — ETAPA 2/3: oculta um item quando
-          // `hiddenWhenAlsoHas` aponta para outra rota que o papel também
-          // acessa (hoje só "Publicações" → "/document-studio", ver
-          // comentário em `lib/menuConfig.js`). Puramente de apresentação —
-          // não altera `podeAcessar`/RBAC nem a rota em si, que continua
-          // acessível por link direto para quem tem permissão.
-          .filter(item => !(item.hiddenWhenAlsoHas && podeAcessar(role, item.hiddenWhenAlsoHas)))
-          .map(item => {
-            // Aplicar roleVariants (ex: Configurações → Personalizar para coordenação)
-            const variant = item.roleVariants?.[role];
-            return variant ? { ...item, ...variant } : item;
-          });
-        const itemsOrdenados = (Array.isArray(menuOrder) && menuOrder.length > 0)
-          ? [...items].sort((a, b) => {
-              const ia = menuOrder.indexOf(a.path);
-              const ib = menuOrder.indexOf(b.path);
-              if (ia === -1 && ib === -1) return 0; // preserva ordem original (sort estável)
-              if (ia === -1) return 1;  // item não personalizado vai para o fim
-              if (ib === -1) return -1;
-              return ia - ib;
-            })
-          : items;
-        return { ...group, items: itemsOrdenados };
-      })
-      .filter(g => g.items.length > 0);
-  }, [role, menuOrder]);
+  const visibleGroups = useMemo(
+    () => buildVisibleMenuGroups({ groups: MENU_GROUPS, role, menuOrder, canAccess: podeAcessar }),
+    [role, menuOrder],
+  );
 
   // ── Estado de abertura dos grupos — persiste no contexto de preferências ──
   const savedGroups  = preferences.sidebar.groups || {};

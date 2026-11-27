@@ -13,6 +13,7 @@ import { CAPTCHA_PROVIDER } from '@/config/security';
 import { captchaService } from '@/services/security/captchaService';
 import { classifyLoginError } from '@/pages/loginErrorMessage';
 import { useAuth } from '@/contexts/AuthContext';
+import { useMobileDetection } from '@/hooks/useMobileDetection';
 import { PLATFORM_NAME, COMPANY_NAME } from '@/lib/branding';
 import { getOrganizationSettings } from '@/services/settingsService';
 // DS-021 (2026-08-01, AppShell Institucional): o teal usado no foco do
@@ -282,6 +283,7 @@ const LoginPage = () => {
   const captchaOk = isE2E ? true : !!captchaToken;
 
   const { login, isAuthenticated } = useAuth();
+  const { isMobile } = useMobileDetection();
   const navigate  = useNavigate();
   const location  = useLocation();
 
@@ -361,6 +363,41 @@ const LoginPage = () => {
     }
   };
 
+  const pageStyle = isMobile
+    ? {
+        ...S.page,
+        height: 'auto',
+        minHeight: '100dvh',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+        backgroundPosition: 'center center',
+        padding: 'calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))',
+      }
+    : S.page;
+
+  const overlayStyle = isMobile
+    ? {
+        ...S.overlay,
+        background: `linear-gradient(to bottom, ${hexToRgba(COLORS.surface, 0.72)} 0%, ${hexToRgba(COLORS.surface, 0.88)} 55%, ${hexToRgba(COLORS.surface, 0.94)} 100%)`,
+      }
+    : S.overlay;
+
+  const logoWrapStyle = isMobile
+    ? { ...S.logoWrap, marginTop: '0', marginBottom: '12px', transform: 'none' }
+    : S.logoWrap;
+
+  const cardStyle = isMobile
+    ? { ...S.card, padding: '22px 20px 18px', borderRadius: '18px', transform: 'none' }
+    : S.card;
+
+  const footerStyle = isMobile
+    ? { ...S.footer, marginTop: '16px', transform: 'none' }
+    : S.footer;
+
+  const eyeBtnStyle = isMobile
+    ? { ...S.eyeBtn, right: '2px', width: '44px', height: '44px', justifyContent: 'center' }
+    : S.eyeBtn;
+
   return (
     <>
       <Helmet>
@@ -369,14 +406,14 @@ const LoginPage = () => {
 
       <style>{ANIMATIONS}</style>
 
-      <div style={S.page}>
-        <div style={S.overlay} aria-hidden="true" />
+      <div style={pageStyle} data-testid="login-page" data-mobile-layout={isMobile ? 'true' : 'false'}>
+        <div style={overlayStyle} aria-hidden="true" />
 
         <div style={S.container}>
 
-          <LoginBrand className="lp-logo" style={S.logoWrap} />
+          <LoginBrand className="lp-logo" style={logoWrapStyle} />
 
-          <div className="lp-card" style={S.card}>
+          <div className="lp-card" style={cardStyle}>
             <form onSubmit={handleSubmit} style={S.form}>
 
               {/* E-mail */}
@@ -390,7 +427,7 @@ const LoginPage = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="seu@email.com"
-                    className="lp-input h-12 pl-10"
+                    className={`lp-input h-12 pl-10 ${isMobile ? 'text-base' : ''}`}
                     required
                     autoComplete="email"
                     data-testid="login-email-input"
@@ -409,7 +446,7 @@ const LoginPage = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="lp-input h-12 pl-10 pr-10"
+                    className={`lp-input h-12 pl-10 ${isMobile ? 'pr-12 text-base' : 'pr-10'}`}
                     required
                     autoComplete="current-password"
                     data-testid="login-password-input"
@@ -417,7 +454,7 @@ const LoginPage = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(v => !v)}
-                    style={S.eyeBtn}
+                    style={eyeBtnStyle}
                     tabIndex={-1}
                     aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                   >
@@ -432,13 +469,15 @@ const LoginPage = () => {
                   Em E2E o componente nem é montado: nada de Turnstile na
                   árvore, nada para o Playwright esperar resolver. */}
               {!isE2E && (
-                <SecurityChallenge
-                  key={challengeKey}
-                  onSuccess={(token) => setCaptchaToken(token)}
-                  onError={() => setCaptchaToken(null)}
-                  onExpire={() => setCaptchaToken(null)}
-                  theme="light"
-                />
+                <div className={isMobile ? 'flex justify-center overflow-x-auto' : undefined}>
+                  <SecurityChallenge
+                    key={challengeKey}
+                    onSuccess={(token) => setCaptchaToken(token)}
+                    onError={() => setCaptchaToken(null)}
+                    onExpire={() => setCaptchaToken(null)}
+                    theme="light"
+                  />
+                </div>
               )}
 
               {/* Erro de autenticação */}
@@ -479,11 +518,23 @@ const LoginPage = () => {
             </form>
           </div>
 
-          <div className="lp-foot" style={S.footer}>
+          <div className="lp-foot" style={footerStyle}>
             <p style={S.footerClient}>
               2026 · Licenciado para{' '}
               <strong style={S.footerClientName}>{displayOrgName}&#174;</strong>
             </p>
+            <a
+              href="/"
+              style={{
+                fontSize: '12px',
+                color: COLORS.primary,
+                textDecoration: 'none',
+                marginTop: '4px',
+                fontWeight: 500,
+              }}
+            >
+              ← Voltar para a página inicial
+            </a>
           </div>
 
         </div>

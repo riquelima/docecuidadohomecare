@@ -297,7 +297,8 @@ const CalendarioMensal = ({ onEdit, onAdd, onGerar, hideFinanceiro = false }) =>
           </div>
         </div>
       ) : (
-      <div className="rounded-ds-card border border-ds-card-border overflow-hidden">
+      <div className="rounded-ds-card border border-ds-card-border overflow-x-auto">
+        <div className="min-w-[700px]">
         <div className="grid grid-cols-7 bg-muted/50">
           {DIAS_SEMANA.map(d => (
             <div key={d} className="border-r last:border-r-0 border-b px-2 py-2 text-center text-xs font-semibold text-muted-foreground">
@@ -390,6 +391,7 @@ const CalendarioMensal = ({ onEdit, onAdd, onGerar, hideFinanceiro = false }) =>
               );
             })
           )}
+        </div>
         </div>
       </div>
       )}

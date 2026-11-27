@@ -202,7 +202,7 @@ const PageLayout = ({
   return (
     <>
       {portalDeAcoes}
-      <div className={cn('px-6 pt-4 pb-6', printSafe && 'print:p-0')}>
+      <div className={cn('px-4 sm:px-6 pt-3 sm:pt-4 pb-6', printSafe && 'print:p-0')}>
         {(filtros || indicadores) && (
           <div className={cn('mt-2 space-y-4', printSafe && 'print:mt-0')}>
             {indicadores}
@@ -210,7 +210,7 @@ const PageLayout = ({
           </div>
         )}
 
-        <div className={cn('mt-6', printSafe && 'print:mt-0')}>{children}</div>
+        <div className={cn('mt-4 sm:mt-6', printSafe && 'print:mt-0')}>{children}</div>
 
         {footer && <div className={cn('mt-6', printSafe && 'print:mt-0')}>{footer}</div>}
       </div>

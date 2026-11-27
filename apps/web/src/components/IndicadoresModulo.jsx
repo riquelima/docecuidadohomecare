@@ -42,7 +42,7 @@ import { IndicatorCard } from '@/components/ui/indicator-card';
  */
 export const IndicadoresModulo = React.memo(({ indicadores = [], className = '', compact = false, filtroAtivo, onSelecionarFiltro, onLimparFiltros }) => (
   <div className={compact
-    ? `grid grid-flow-col auto-cols-fr gap-2 ${className}`
+    ? `grid grid-cols-2 sm:grid-cols-3 lg:grid-flow-col lg:auto-cols-fr gap-2 ${className}`
     : `grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${className}`
   }>
     {indicadores.map(ind => {

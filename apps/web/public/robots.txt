@@ -1,0 +1,5 @@
+# Salutis Care OS — site institucional
+User-agent: *
+Allow: /
+
+Sitemap: https://salutiscareos.com.br/sitemap.xml

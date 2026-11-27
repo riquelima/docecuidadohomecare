@@ -309,7 +309,7 @@ export default function DocumentStudioPage() {
       headerActions={headerActionsNode}
       fillHeight
     >
-    <div className="flex flex-col h-full gap-4 p-4">
+    <div className="flex flex-col lg:h-full gap-4 p-4">
       {erro && (
         <Alert tone="critical">
           <AlertTriangle className="h-4 w-4" />
@@ -347,9 +347,9 @@ export default function DocumentStudioPage() {
           />
         </div>
       ) : (
-      <div className="grid grid-cols-12 gap-4 flex-1 min-h-0">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
         {/* Coluna 1 — lista de templates */}
-        <div className="col-span-3 flex flex-col gap-2 min-h-0">
+        <div className="lg:col-span-3 flex flex-col gap-2 min-h-0 max-h-[45vh] lg:max-h-none">
           {/* 2026-07-30 (a pedido do usuário — screenshot da tela "Modelos"):
               trocado de `Input` (type="text") pro preset `SearchInput`
               (type="search") já existente no DS — é o `type="search"` que dá
@@ -388,7 +388,7 @@ export default function DocumentStudioPage() {
         </div>
 
         {/* Coluna 2 — detalhe + geração */}
-        <div className="col-span-4 flex flex-col gap-3 min-h-0 overflow-y-auto border rounded-md p-3">
+        <div className="lg:col-span-4 flex flex-col gap-3 min-h-0 overflow-y-auto border rounded-md p-3">
           {!selecionado ? (
             <div className="text-sm text-muted-foreground">Selecione um modelo à esquerda.</div>
           ) : (
@@ -484,7 +484,7 @@ export default function DocumentStudioPage() {
         </div>
 
         {/* Coluna 3 — preview */}
-        <div className="col-span-5 border rounded-md overflow-hidden min-h-0">
+        <div className="lg:col-span-5 border rounded-md overflow-hidden min-h-[420px] lg:min-h-0">
           {resultado?.html ? (
             <iframe title="Preview do documento gerado" srcDoc={resultado.html} className="w-full h-full bg-white" />
           ) : (

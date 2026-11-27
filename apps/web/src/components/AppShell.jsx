@@ -5,6 +5,9 @@ import PageHeader from '@/components/PageHeader';
 import HelpPanel from '@/components/HelpPanel';
 import AppFooter from '@/components/layout/AppFooter';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import MobileNavDrawer from '@/components/mobile/MobileNavDrawer';
+import MobileBottomNav from '@/components/mobile/MobileBottomNav';
+import { useMobileDetection } from '@/hooks/useMobileDetection';
 import { usePreferences } from '@/contexts/PreferencesContext';
 import { SYSTEM_THEME } from '@/lib/designTokens';
 
@@ -100,6 +103,13 @@ const SIDEBAR_AUTO_COLLAPSE_BREAKPOINT_PX = 1024;
  */
 export default function AppShell({ focusMode, children }) {
   const { preferences } = usePreferences();
+  const { isMobile } = useMobileDetection();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobile) setMobileMenuOpen(false);
+  }, [isMobile]);
+
   // SDP-PO-013 rodada 20 (decisão do PO): o tema LEGADO foi eliminado — o
   // chrome é sempre a identidade Institucional (valores antigos de
   // theme.brandingMode persistidos em preferências são ignorados).
@@ -155,7 +165,7 @@ export default function AppShell({ focusMode, children }) {
   const { fileteDescidaPx, fileteArcoPx, fileteLarguraPx, fileteFadeHorizontalPercent } = SYSTEM_THEME.intersection;
 
   return (
-    <div className={`flex h-screen overflow-hidden bg-background ${institucional ? 'relative' : ''}`}>
+    <div className={`dc-app-shell flex h-screen overflow-hidden bg-background ${institucional ? 'relative' : ''}`}>
       {institucional && (
         <>
           {/* Plano do chrome — único dono do gradiente institucional (README,
@@ -165,54 +175,58 @@ export default function AppShell({ focusMode, children }) {
             className="absolute inset-x-0 top-0 pointer-events-none"
             style={{ height: SYSTEM_THEME.sizeChromePx, background: 'var(--ds-gradient-chrome)', zIndex: 0 }}
           />
-          {/* Filete vertical — 36px, transparente → teal-500 */}
-          <div
-            aria-hidden="true"
-            className="absolute pointer-events-none"
-            style={{
-              left: fileteX,
-              top: 0,
-              width: fileteLarguraPx,
-              height: fileteDescidaPx,
-              background: 'linear-gradient(to bottom, transparent, var(--ds-color-teal-500))',
-              zIndex: 2,
-            }}
-          />
-          {/* Arco de 20px — "quarter circle": borda colorida só em left+bottom,
-              raio só nesse canto (bate exatamente com (238,36)→(258,56)). */}
-          <div
-            aria-hidden="true"
-            className="absolute pointer-events-none"
-            style={{
-              left: fileteX,
-              top: fileteDescidaPx,
-              width: fileteArcoPx,
-              height: fileteArcoPx,
-              borderLeft: `${fileteLarguraPx}px solid var(--ds-color-teal-500)`,
-              borderBottom: `${fileteLarguraPx}px solid var(--ds-color-teal-500)`,
-              borderTop: `${fileteLarguraPx}px solid transparent`,
-              borderRight: `${fileteLarguraPx}px solid transparent`,
-              borderBottomLeftRadius: SYSTEM_THEME.radiusShellPx,
-              zIndex: 2,
-            }}
-          />
-          {/* Linha horizontal — a partir do fim do arco, esvai a 45% do percurso */}
-          <div
-            aria-hidden="true"
-            className="absolute pointer-events-none"
-            style={{
-              left: fileteX + fileteArcoPx,
-              right: 0,
-              top: SYSTEM_THEME.sizeChromePx - fileteLarguraPx,
-              height: fileteLarguraPx,
-              background: `linear-gradient(to right, var(--ds-color-teal-500) 0%, transparent ${fileteFadeHorizontalPercent}%)`,
-              zIndex: 2,
-            }}
-          />
+          {!isMobile && (
+            <>
+              {/* Filete vertical — 36px, transparente → teal-500 */}
+              <div
+                aria-hidden="true"
+                className="absolute pointer-events-none"
+                style={{
+                  left: fileteX,
+                  top: 0,
+                  width: fileteLarguraPx,
+                  height: fileteDescidaPx,
+                  background: 'linear-gradient(to bottom, transparent, var(--ds-color-teal-500))',
+                  zIndex: 2,
+                }}
+              />
+              {/* Arco de 20px — "quarter circle": borda colorida só em left+bottom,
+                  raio só nesse canto (bate exatamente com (238,36)→(258,56)). */}
+              <div
+                aria-hidden="true"
+                className="absolute pointer-events-none"
+                style={{
+                  left: fileteX,
+                  top: fileteDescidaPx,
+                  width: fileteArcoPx,
+                  height: fileteArcoPx,
+                  borderLeft: `${fileteLarguraPx}px solid var(--ds-color-teal-500)`,
+                  borderBottom: `${fileteLarguraPx}px solid var(--ds-color-teal-500)`,
+                  borderTop: `${fileteLarguraPx}px solid transparent`,
+                  borderRight: `${fileteLarguraPx}px solid transparent`,
+                  borderBottomLeftRadius: SYSTEM_THEME.radiusShellPx,
+                  zIndex: 2,
+                }}
+              />
+              {/* Linha horizontal — a partir do fim do arco, esvai a 45% do percurso */}
+              <div
+                aria-hidden="true"
+                className="absolute pointer-events-none"
+                style={{
+                  left: fileteX + fileteArcoPx,
+                  right: 0,
+                  top: SYSTEM_THEME.sizeChromePx - fileteLarguraPx,
+                  height: fileteLarguraPx,
+                  background: `linear-gradient(to right, var(--ds-color-teal-500) 0%, transparent ${fileteFadeHorizontalPercent}%)`,
+                  zIndex: 2,
+                }}
+              />
+            </>
+          )}
         </>
       )}
 
-      {!focusMode && (
+      {!focusMode && !isMobile && (
         <Sidebar
           brandingMode={brandingMode}
           collapsed={institucional ? collapsedEffective : false}
@@ -226,18 +240,24 @@ export default function AppShell({ focusMode, children }) {
         />
       )}
       <div
-        className={`flex flex-1 flex-col overflow-hidden ${institucional ? 'relative' : ''}`}
+        className={`flex flex-1 min-w-0 flex-col overflow-hidden ${institucional ? 'relative' : ''}`}
         style={institucional ? { zIndex: 1 } : undefined}
       >
-        {!focusMode && <Header brandingMode={brandingMode} />}
+        {!focusMode && (
+          <Header
+            brandingMode={brandingMode}
+            isMobile={isMobile}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          />
+        )}
         {/* PageHeader: montado 1x por sessão — nunca remontado durante navegação.
             Recebe dados via PageHeaderContext (usePageHeader em cada página).
             Elimina artefato de composição GPU do sticky header por-página.
             BUG-StickyRemount — auditoria 2026-07-10. */}
         {!focusMode && <PageHeader />}
         <main
-          className={`flex-1 overflow-y-auto ${institucional ? 'bg-ds-bg-content' : ''}`}
-          style={institucional ? {
+          className={`flex-1 overflow-y-auto overscroll-contain ${institucional ? 'bg-ds-bg-content' : ''}`}
+          style={institucional && !isMobile ? {
             borderTopLeftRadius: SYSTEM_THEME.radiusShellPx,
             boxShadow: SYSTEM_THEME.intersection.surfaceInsetShadow,
           } : undefined}
@@ -248,28 +268,24 @@ export default function AppShell({ focusMode, children }) {
             {children}
           </ErrorBoundary>
         </main>
-        {/* UX-FOOTER-001 (2026-08-01) — Rodapé Institucional Global. Filho de
-            flex desta MESMA coluna (Header/PageHeader/main/Footer), depois de
-            `main` (que é `flex-1`): a altura do Footer é automaticamente
-            descontada da área disponível para `main` por construção do flex,
-            sem precisar calcular padding-bottom manualmente em lugar nenhum
-            — "reservar espaço inferior" e "nunca sobrepor conteúdo" (pedido
-            da wave) são consequência da própria árvore, não de um número
-            mágico. `shrink-0` (dentro de `AppFooter.classes.js`) garante que
-            o Footer nunca é espremido quando o conteúdo de `main` é maior
-            que a viewport.
-            Só no modo Institucional — mesmo critério do plano/filete/arco
-            acima: é a identidade visual do chrome atual (gradiente
-            `--ds-gradient-chrome`); o modo Legado tem paleta livre definida
-            pelo admin no Theme Editor, e um rodapé com gradiente fixo do
-            chrome institucional quebraria contra qualquer tema legado
-            (regressão visual real, não um "detalhe pequeno"). Documentado no
-            relatório final da wave como decisão autônoma.
-            `!focusMode` — mesmo critério de Header/PageHeader/Sidebar acima:
-            o Footer é chrome, não conteúdo; foco total esconde todo chrome. */}
-        {!focusMode && institucional && <AppFooter />}
+        {/* UX-FOOTER-001 (2026-08-01) — Rodapé Institucional Global no desktop;
+            no mobile cede lugar à barra inferior de navegação (thumb-zone). */}
+        {!focusMode && institucional && !isMobile && <AppFooter />}
+        {!focusMode && isMobile && (
+          <MobileBottomNav
+            isMenuOpen={mobileMenuOpen}
+            onOpenMenu={() => setMobileMenuOpen(true)}
+          />
+        )}
         <HelpPanel />
       </div>
+
+      {!focusMode && isMobile && (
+        <MobileNavDrawer
+          isOpen={mobileMenuOpen}
+          onClose={() => setMobileMenuOpen(false)}
+        />
+      )}
     </div>
   );
 }

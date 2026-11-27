@@ -2,7 +2,7 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { createLogger, defineConfig, loadEnv } from 'vite';
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 const allDeps = Object.keys(pkg.dependencies || {});
@@ -54,6 +54,46 @@ const testEnvironmentIsolationPlugin = {
 
 
 
+// Serve a homepage institucional (`public/home.html`) exatamente em `/` tanto
+// em desenvolvimento (`vite`) quanto em `vite preview`, espelhando o rewrite
+// de produção em `vercel.json`. Todas as demais rotas (`/login`, `/dashboard`,
+// `/leads`, `/pacientes`, etc.) continuam caindo no SPA React (`index.html`).
+const salutisHomepagePlugin = {
+	name: 'salutis:homepage-root',
+	configureServer(server) {
+		const homePath = path.resolve(__dirname, 'public/home.html');
+		server.middlewares.use((req, res, next) => {
+			const method = req.method || 'GET';
+			if (method !== 'GET' && method !== 'HEAD') return next();
+			const pathname = (req.url || '').split('?')[0];
+			if (pathname !== '/' || !existsSync(homePath)) return next();
+			res.statusCode = 200;
+			res.setHeader('Content-Type', 'text/html; charset=utf-8');
+			if (method === 'HEAD') {
+				res.end();
+				return;
+			}
+			res.end(readFileSync(homePath, 'utf-8'));
+		});
+	},
+	configurePreviewServer(server) {
+		const homePath = path.resolve(__dirname, '../../dist/apps/web/home.html');
+		server.middlewares.use((req, res, next) => {
+			const method = req.method || 'GET';
+			if (method !== 'GET' && method !== 'HEAD') return next();
+			const pathname = (req.url || '').split('?')[0];
+			if (pathname !== '/' || !existsSync(homePath)) return next();
+			res.statusCode = 200;
+			res.setHeader('Content-Type', 'text/html; charset=utf-8');
+			if (method === 'HEAD') {
+				res.end();
+				return;
+			}
+			res.end(readFileSync(homePath, 'utf-8'));
+		});
+	},
+};
+
 const logger = createLogger()
 const loggerError = logger.error
 
@@ -77,6 +117,7 @@ export default defineConfig({
 	},
 	customLogger: logger,
 	plugins: [
+		salutisHomepagePlugin,
 		testEnvironmentIsolationPlugin,
 		react(),
 	],

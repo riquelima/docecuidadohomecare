@@ -59,17 +59,19 @@ const PageHeader = () => {
   // não chama usePageHeader).
   if (!title) return null;
 
+  const responsiveTitleSize = titleSize === 'text-2xl' ? 'text-xl sm:text-2xl' : titleSize;
+
   return (
-    <div className="bg-background px-6 pt-5 pb-3">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-background px-4 sm:px-6 pt-3 sm:pt-5 pb-2.5 sm:pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div className="flex-1 min-w-0">
-          <h1 className={`${titleSize} font-bold text-foreground tracking-tight flex items-center gap-2`}>
-            {Icon && <Icon className="h-7 w-7" />}
-            {title}
+          <h1 className={`${responsiveTitleSize} font-bold text-foreground tracking-tight flex items-center flex-wrap gap-2`}>
+            {Icon && <Icon className="h-6 w-6 sm:h-7 sm:w-7 shrink-0" />}
+            <span className="min-w-0 break-words">{title}</span>
             <HelpTitleButton />
           </h1>
           {subtitle && (
-            <p className="mt-1 text-muted-foreground">{subtitle}</p>
+            <p className="mt-1 text-sm sm:text-base text-muted-foreground">{subtitle}</p>
           )}
           {fluxo && (
             <p className="mt-1 text-xs text-muted-foreground">{fluxo}</p>
@@ -83,7 +85,7 @@ const PageHeader = () => {
             antes — sem ações, o elemento sai do fluxo flex e não consome o
             `gap-4` do container, exatamente como quando o antigo bloco
             condicional não era renderizado. */}
-        <div ref={registrarSlotDeAcoes} className="shrink-0 empty:hidden" data-slot="page-header-actions" />
+        <div ref={registrarSlotDeAcoes} className="shrink-0 empty:hidden flex flex-wrap items-center gap-2" data-slot="page-header-actions" />
       </div>
     </div>
   );

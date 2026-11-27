@@ -236,9 +236,7 @@ export function useGlobalSearch() {
 
   const isFavoriteItem = useCallback((item) => isFavorite(item), []);
 
-  // Atalho global Ctrl+K/Cmd+K (abre de qualquer lugar do app) + Escape
-  // (fecha). Escutado em `window` — funciona mesmo com o foco fora do campo
-  // de busca (requisito: "Ctrl+K ... de qualquer lugar").
+  // Atalho global Ctrl+K/Cmd+K e evento dc_open_global_search (drawer mobile).
   useEffect(() => {
     const onKeyDown = (event) => {
       const isTogglePressed = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
@@ -252,8 +250,13 @@ export function useGlobalSearch() {
         close();
       }
     };
+    const onOpenEvent = () => open();
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('dc_open_global_search', onOpenEvent);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('dc_open_global_search', onOpenEvent);
+    };
   }, [isOpen, open, close]);
 
   // Clique fora fecha a busca e restaura o Smart Header.

@@ -297,7 +297,8 @@ const ContratosPage = () => {
             {Array(6).fill(0).map((_, i) => <Skeleton delay={0} key={i} className="h-28 w-full" />)}
           </div>
         ) : visao === 'kanban' ? (
-          <div className="grid grid-flow-col auto-cols-fr gap-2 pb-4">
+          <div className="overflow-x-auto -mx-1 px-1 pb-2">
+          <div className="grid grid-flow-col auto-cols-[minmax(240px,1fr)] lg:auto-cols-fr gap-2 pb-2 min-w-max lg:min-w-0">
             {Object.entries(STATUS_CONTRATO).map(([codigo, nome]) => {
               const itens = data.filter(c => c.status === codigo);
               return (
@@ -330,6 +331,7 @@ const ContratosPage = () => {
                 </KanbanColumn>
               );
             })}
+          </div>
           </div>
         ) : (
           // DS-018: wrapper padronizado nos tokens do DS Card. `bare`

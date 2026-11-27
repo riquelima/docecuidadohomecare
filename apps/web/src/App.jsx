@@ -20,6 +20,7 @@ import TituloDaJanela from '@/components/TituloDaJanela.jsx';
 // montada em nenhuma <Route> abaixo) foi removida — código morto saturado
 // de branding antigo "Doce Cuidado Home Care"/"DC", zero rota/link real.
 import LoginPage from '@/pages/LoginPage';
+import { useMobileDetection } from '@/hooks/useMobileDetection';
 // SPRINT-PERF-001 (02/08/2026): TODAS as páginas roteadas abaixo (tudo que
 // só existe DENTRO de /*, pós-login) passaram de `import` estático para
 // `React.lazy()`. Antes, o bundle principal (index-*.js) carregava o
@@ -151,8 +152,19 @@ import('@/services/financialService').then(({ fe }) => fe.registrarConsumidores(
 // de invalidação do cache do Dashboard (idempotente — guard em dashboardService.js)
 import('@/services/dashboardService').then(({ registrarConsumidorDashboard }) => registrarConsumidorDashboard()).catch(() => {});
 
+// Caso alguma navegação client-side do SPA aponte para `/`, delega o carregamento
+// completo ao servidor (Vite em dev / Vercel em produção), que entrega a
+// homepage institucional (`home.html`) na URL raiz `/`.
+function HomepageRedirect() {
+  useEffect(() => {
+    window.location.replace('/');
+  }, []);
+  return null;
+}
+
 function App() {
   const [focusMode, setFocusMode] = useState(false);
+  const { isMobile } = useMobileDetection();
 
   useEffect(() => {
     const handler = (e) => setFocusMode(e.detail);
@@ -166,13 +178,13 @@ function App() {
     <AuthProvider>
       <Router>
         <ScrollToTop />
-        <Toaster position="top-right" richColors />
+        <Toaster position={isMobile ? 'top-center' : 'top-right'} richColors />
         {/* Fase A (ajuste pós-aprovação) — docs/architecture/JORNADA_PACIENTE.md:
             host único dos Wizards de Paciente, acionável de qualquer lugar via
             `abrirConfiguracaoOperacional(paciente)` (lib/pacienteWizards). */}
         <PacienteWizardsHost />
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/" element={<HomepageRedirect />} />
           <Route path="/login" element={<LoginPage />} />
 
           <Route

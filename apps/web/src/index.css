@@ -623,3 +623,55 @@ html[data-app-env="test"] body { box-sizing: border-box; height: 100%; padding-t
 .texto-secundario-academia {
   color: hsl(var(--academia-texto-secundario));
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * MOBILE ADAPTATION — regras globais aplicadas somente quando o dispositivo é
+ * detectado como mobile (`[data-device="mobile"]`, sincronizado por
+ * `useMobileDetection`) ou em viewports < 768px. Zero efeito no desktop.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+html[data-device="mobile"] {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-device="mobile"] body {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+@supports (height: 100dvh) {
+  html[data-device="mobile"] .dc-app-shell {
+    height: 100dvh;
+  }
+}
+
+html[data-device="mobile"] button,
+html[data-device="mobile"] a,
+html[data-device="mobile"] [role="button"],
+html[data-device="mobile"] [role="tab"] {
+  touch-action: manipulation;
+}
+
+/* Evita auto-zoom indesejado do Safari iOS ao focar campos de formulário */
+html[data-device="mobile"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-device="mobile"] select,
+html[data-device="mobile"] textarea {
+  font-size: 16px;
+}
+
+/* Garante que modais e painéis nunca estourem a largura da tela mobile */
+html[data-device="mobile"] [role="dialog"]:not([data-testid="mobile-nav-drawer"]):not([data-testid="help-panel"]) {
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1.5rem);
+}
+
+/* Scroll horizontal suave com inércia em tabelas, kanbans e calendários */
+html[data-device="mobile"] .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  html[data-device="mobile"] .mobile-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

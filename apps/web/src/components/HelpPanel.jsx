@@ -419,9 +419,12 @@ const HelpPanel = () => {
         role="dialog"
         aria-modal="true"
         aria-label="Painel de ajuda contextual"
+        data-testid="help-panel"
         className="fixed top-0 right-0 bottom-0 z-50 flex flex-col bg-background border-l border-border shadow-2xl"
         style={{
-          width: '400px',
+          width: 'min(400px, 100vw)',
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
           transform: isOpen ? 'translateX(0)' : 'translateX(100%)',
           transition: 'transform 0.25s ease',
         }}
