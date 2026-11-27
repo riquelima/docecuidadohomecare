@@ -32,10 +32,10 @@
   "services": [
     {
       "id": "pocketbase",
-      "name": "PocketBase",
-      "description": "Backend + banco de dados da instancia de DESENVOLVIMENTO (apps/pocketbase/pb_data). Mesmo binario, mesmos argumentos do script npm `dev --prefix apps/pocketbase`.",
+      "name": "PocketBase (legado)",
+      "description": "Desativado — banco oficial migrado para Supabase.",
       "type": "infrastructure",
-      "enabled": true,
+      "enabled": false,
       "startupOrder": 1,
       "dependsOn": [],
       "workingDirectory": "apps/pocketbase",
@@ -62,30 +62,16 @@
         "url": "http://127.0.0.1:8091/api/health"
       },
       "openUrl": "http://127.0.0.1:8091/_/",
-      "logFile": "pocketbase.log",
-      "configuracao": {
-        "arquivo": "apps/pocketbase/.env",
-        "obrigatorias": [
-          "PB_ENCRYPTION_KEY"
-        ],
-        "recomendadas": [
-          "PB_SUPERUSER_EMAIL",
-          "PB_SUPERUSER_PASSWORD",
-          "TURNSTILE_SECRET_KEY"
-        ],
-        "observacao": "PB_SUPERUSER_EMAIL/PASSWORD so sao exigidas no PRIMEIRO boot, com pb_data vazio: sem elas a migration create_superuser falha e o PocketBase encerra com exit 0 (falha silenciosa). Num banco ja existente sao dispensaveis. Sem TURNSTILE_SECRET_KEY o endpoint /api/captcha/validate recusa toda validacao (fail-closed) e o login nao conclui quando o provedor e turnstile."
-      }
+      "logFile": "pocketbase.log"
     },
     {
       "id": "web",
       "name": "Salutis Web",
-      "description": "Frontend React/Vite do ERP (mesmo comando do script npm `dev --prefix apps/web`: vite --host 127.0.0.1 --port 3001).",
+      "description": "Frontend React/Vite do ERP conectado ao Supabase (vite --host 127.0.0.1 --port 3001).",
       "type": "frontend",
       "enabled": true,
       "startupOrder": 2,
-      "dependsOn": [
-        "pocketbase"
-      ],
+      "dependsOn": [],
       "workingDirectory": "apps/web",
       "requires": [
         "apps/web/package.json"
@@ -115,25 +101,24 @@
       "configuracao": {
         "arquivo": "apps/web/.env",
         "obrigatorias": [
-          "VITE_POCKETBASE_URL",
+          "VITE_SUPABASE_URL",
+          "VITE_SUPABASE_PUBLISHABLE_KEY",
           "VITE_CAPTCHA_PROVIDER"
         ],
         "recomendadas": [
           "VITE_TURNSTILE_SITE_KEY"
         ],
-        "observacao": "Com VITE_CAPTCHA_PROVIDER=turnstile e VITE_TURNSTILE_SITE_KEY vazia, o widget de captcha nao monta e o botao Entrar fica permanentemente desabilitado. Em desenvolvimento use VITE_CAPTCHA_PROVIDER=dummy (provedor previsto pelo projeto)."
+        "observacao": "Com VITE_CAPTCHA_PROVIDER=turnstile e VITE_TURNSTILE_SITE_KEY vazia, o widget de captcha nao monta e o botao Entrar fica permanentemente desabilitado. Em desenvolvimento use VITE_CAPTCHA_PROVIDER=dummy."
       }
     },
     {
       "id": "isa",
       "name": "ISA",
-      "description": "Runtime conversacional da ISA (isaRealApiBootstrap.mjs). Carrega ICRM/ICON/IPAD/IESC/IOPS NO MESMO processo — nao existe um processo por agente de dominio. Presente apenas nos checkouts que contem apps/agent-runtime.",
+      "description": "Runtime conversacional da ISA (isaRealApiBootstrap.mjs) conectado ao Supabase.",
       "type": "agent-runtime",
       "enabled": true,
       "startupOrder": 3,
-      "dependsOn": [
-        "pocketbase"
-      ],
+      "dependsOn": [],
       "workingDirectory": "apps/agent-runtime",
       "requires": [
         "apps/agent-runtime/isaRealApiBootstrap.mjs",
@@ -160,26 +145,25 @@
       "configuracao": {
         "arquivo": "apps/agent-runtime/.env",
         "obrigatorias": [
-          "POCKETBASE_URL",
+          "SUPABASE_URL",
+          "SUPABASE_PUBLISHABLE_KEY",
           "AGENT_ISA_TECH_EMAIL",
           "AGENT_ISA_TECH_PASSWORD"
         ],
         "recomendadas": [
           "ISA_NLU_ANTHROPIC_API_KEY"
         ],
-        "observacao": "POCKETBASE_URL precisa ser loopback (guarda do proprio bootstrap). Sem a chave da Anthropic a ISA cai no fallback lexico deterministico — sobe, mas sem NLU real."
+        "observacao": "Sem a chave da Anthropic a ISA cai no fallback lexico deterministico — sobe, mas sem NLU real."
       }
     },
     {
       "id": "iops-worker",
       "name": "IOPS (worker de fila)",
-      "description": "Loop residente do agente IOPS (apps/agent-runtime/src/index.js): consome a fila de cobertura de plantoes e expoe metricas em 9301. Processo separado da ISA por desenho pre-existente.",
+      "description": "Loop residente do agente IOPS (apps/agent-runtime/src/index.js): consome a fila de cobertura de plantoes no Supabase e expoe metricas em 9301.",
       "type": "agent-runtime",
       "enabled": false,
       "startupOrder": 4,
-      "dependsOn": [
-        "pocketbase"
-      ],
+      "dependsOn": [],
       "workingDirectory": "apps/agent-runtime",
       "requires": [
         "apps/agent-runtime/src/index.js",

@@ -122,9 +122,9 @@ async function main() {
   // docs/ai/ISA-GOVERNED-WRITE.md e o cabecalho deste arquivo), nao
   // isolamento de banco nem ausencia de escrita (CORRECAO DE REGISTRO,
   // Missao 046B — ver bloco de guardas de seguranca acima).
-  const pocketbaseUrlConfigurado = process.env.POCKETBASE_URL || '(POCKETBASE_URL nao definido)';
-  linha('Subindo ambiente REAL do piloto — conecta no PocketBase REAL (dados reais).');
-  linha(`  POCKETBASE_URL=${pocketbaseUrlConfigurado}`);
+  const supabaseUrlConfigurado = process.env.SUPABASE_URL || '(SUPABASE_URL nao definido)';
+  linha('Subindo ambiente REAL do piloto — conecta no Supabase oficial.');
+  linha(`  SUPABASE_URL=${supabaseUrlConfigurado}`);
   linha('  Capabilities de escrita LIMITADAS e GOVERNADAS (aprovacao/policy/idempotencia) sao expostas por este CLI — operacoes criticas continuam protegidas (ver docs/ai/ISA-GOVERNED-WRITE.md e docs/ai/PILOT-ENVIRONMENT.md).');
   // usarResolucaoContextual (ISA-058, Frente B): mesmo padrao aditivo
   // ja aplicado em isaRealApiBootstrap.mjs -- este CLI e quem de fato

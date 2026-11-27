@@ -23,8 +23,11 @@ export const NOME_VAR_EMAIL = 'AGENT_ISA_TECH_EMAIL';
 export const NOME_VAR_PASSWORD = 'AGENT_ISA_TECH_PASSWORD';
 
 export function configurarClienteSessaoIsaSeDisponivel(source = process.env) {
-  const obrigatorias = ['POCKETBASE_URL', NOME_VAR_EMAIL, NOME_VAR_PASSWORD];
+  const obrigatorias = ['SUPABASE_URL', NOME_VAR_EMAIL, NOME_VAR_PASSWORD];
   const faltando = obrigatorias.filter((k) => !source[k]);
+  if (!source.SUPABASE_PUBLISHABLE_KEY && !source.SUPABASE_ANON_KEY) {
+    faltando.push('SUPABASE_PUBLISHABLE_KEY');
+  }
   if (faltando.length > 0) {
     return { configurado: false, motivo: `variaveis ausentes: ${faltando.join(', ')}` };
   }

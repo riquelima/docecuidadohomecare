@@ -21,29 +21,16 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const init = async () => {
+      try {
+        await pb.collection('users').authRefresh({ $autoCancel: false });
+      } catch (e) {
+        pb.authStore.clear();
+        setCurrentUser(null);
+        setInitialLoading(false);
+        return;
+      }
       if (pb.authStore.isValid && pb.authStore.model?.id) {
-        // GL-002-R1 (GL002-SEC-002): VALIDAÇÃO DA SESSÃO NO SERVIDOR.
-        // `pb.authStore.isValid` só verifica a expiração LOCAL do JWT — um
-        // token com assinatura adulterada ou revogado no servidor (mas ainda
-        // dentro do `exp`) passa nesse teste. Sem validar no servidor, o
-        // `fetchFullUser` abaixo falhava silenciosamente (o servidor filtra o
-        // registro → 404) e caíamos no fallback `pb.authStore.model` (o model
-        // OBSOLETO do localStorage): o usuário parecia logado e todas as telas
-        // exibiam zeros ("200 []" do PocketBase parecendo "sem dados").
-        // `authRefresh()` força a validação no servidor; se falhar (401),
-        // limpamos a sessão e o usuário é levado ao login — que é o correto.
-        try {
-          await pb.collection('users').authRefresh({ $autoCancel: false });
-        } catch (e) {
-          pb.authStore.clear();
-          setCurrentUser(null);
-          setInitialLoading(false);
-          return;
-        }
-        // Busca o registro completo para garantir que o role está carregado
         const full = await fetchFullUser(pb.authStore.model.id);
-        // Se nem após um authRefresh bem-sucedido conseguimos ler o próprio
-        // usuário, a sessão não é confiável — não usar model obsoleto.
         if (!full) {
           pb.authStore.clear();
           setCurrentUser(null);

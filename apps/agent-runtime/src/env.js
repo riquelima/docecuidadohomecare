@@ -1,9 +1,11 @@
-// env.js - carregamento e validacao de configuracao do Agent Runtime.
-// Falha alto (throw) se qualquer variavel obrigatoria estiver ausente -
-// nunca assume um default silencioso para credenciais.
+// env.js - carregamento e validacao de configuracao do Agent Runtime (Supabase).
 export function loadEnv(source = process.env) {
-  const required = ['POCKETBASE_URL', 'AGENT_IOPS_TECH_EMAIL', 'AGENT_IOPS_TECH_PASSWORD'];
+  const supabaseUrl = source.SUPABASE_URL;
+  const supabaseKey = source.SUPABASE_PUBLISHABLE_KEY || source.SUPABASE_ANON_KEY;
+  const required = ['AGENT_IOPS_TECH_EMAIL', 'AGENT_IOPS_TECH_PASSWORD'];
   const missing = required.filter((k) => !source[k]);
+  if (!supabaseUrl) missing.unshift('SUPABASE_URL');
+  if (!supabaseKey) missing.unshift('SUPABASE_PUBLISHABLE_KEY');
   if (missing.length) {
     throw new Error(
       `[agent-runtime] Variaveis de ambiente obrigatorias ausentes: ${missing.join(', ')}. ` +
@@ -11,7 +13,8 @@ export function loadEnv(source = process.env) {
     );
   }
   return {
-    pocketbaseUrl: source.POCKETBASE_URL,
+    supabaseUrl,
+    supabaseKey,
     techEmail: source.AGENT_IOPS_TECH_EMAIL,
     techPassword: source.AGENT_IOPS_TECH_PASSWORD,
     pollIntervalMs: Number(source.AGENT_POLL_INTERVAL_MS) || 5000,
@@ -20,14 +23,13 @@ export function loadEnv(source = process.env) {
   };
 }
 
-// loadEnvPara — Missao 006. Generalizacao ADITIVA de `loadEnv()` (acima,
-// preservada sem nenhuma alteracao — continua a validacao exata do IOPS,
-// Missao 004) para qualquer agente com sua propria conta tecnica em
-// `agentes_tecnicos` (ex.: IESC). Mesma logica de validacao, apenas
-// parametrizada pelos nomes das variaveis de email/senha.
 export function loadEnvPara({ techEmailVar, techPasswordVar }, source = process.env) {
-  const required = ['POCKETBASE_URL', techEmailVar, techPasswordVar];
+  const supabaseUrl = source.SUPABASE_URL;
+  const supabaseKey = source.SUPABASE_PUBLISHABLE_KEY || source.SUPABASE_ANON_KEY;
+  const required = [techEmailVar, techPasswordVar];
   const missing = required.filter((k) => !source[k]);
+  if (!supabaseUrl) missing.unshift('SUPABASE_URL');
+  if (!supabaseKey) missing.unshift('SUPABASE_PUBLISHABLE_KEY');
   if (missing.length) {
     throw new Error(
       `[agent-runtime] Variaveis de ambiente obrigatorias ausentes: ${missing.join(', ')}. ` +
@@ -35,7 +37,8 @@ export function loadEnvPara({ techEmailVar, techPasswordVar }, source = process.
     );
   }
   return {
-    pocketbaseUrl: source.POCKETBASE_URL,
+    supabaseUrl,
+    supabaseKey,
     techEmail: source[techEmailVar],
     techPassword: source[techPasswordVar],
     pollIntervalMs: Number(source.AGENT_POLL_INTERVAL_MS) || 5000,

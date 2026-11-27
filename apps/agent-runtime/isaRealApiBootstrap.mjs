@@ -70,21 +70,21 @@ import { criarIdempotencyStorePocketBase } from './src/isa/pocketbaseIdempotency
 
 export const RESUMO_BOOTSTRAP = { agentesOk: [], agentesFalha: [] };
 
-function urlEhLoopback(url) {
+function urlSupabaseValida(url) {
   try {
-    const { hostname } = new URL(url);
-    return hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '::1';
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost';
   } catch {
     return false;
   }
 }
 
 export async function bootstrapRealApi({ apiPort = 8095, apiHost = '127.0.0.1', usarResolucaoContextual = false } = {}) {
-  const pocketbaseUrl = process.env.POCKETBASE_URL || '';
-  if (!urlEhLoopback(pocketbaseUrl)) {
+  const supabaseUrl = process.env.SUPABASE_URL || '';
+  if (!urlSupabaseValida(supabaseUrl)) {
     throw new Error(
-      `[isa-real-pilot] GUARDA DE SEGURANCA: POCKETBASE_URL nao e loopback (127.0.0.1/localhost). ` +
-      `Recusando iniciar — este bootstrap nunca aponta para um host de rede externo/producao publica.`
+      `[isa-real-pilot] GUARDA DE SEGURANCA: SUPABASE_URL invalida (${supabaseUrl || 'vazia'}). ` +
+      `Configure SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY em apps/agent-runtime/.env.`
     );
   }
 

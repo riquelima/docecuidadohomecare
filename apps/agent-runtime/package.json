@@ -10,7 +10,8 @@
     "pilot:cli": "node --env-file-if-exists=.env --import ./src/registerLoader.mjs isaRealPilotCli.mjs"
   },
   "dependencies": {
-    "pocketbase": "^0.25.2",
-    "agent-os-core": "*"
+    "@supabase/supabase-js": "^2.119.2",
+    "agent-os-core": "*",
+    "pocketbase": "^0.25.2"
   }
 }

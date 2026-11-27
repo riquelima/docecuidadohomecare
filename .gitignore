@@ -54,3 +54,6 @@ apps/pocketbase-homolog/homolog.pid
 
 # Pasta criada pelo app Claude Desktop ao entregar arquivos nesta pasta
 /Claude outputs/
+
+# Supabase CLI local temp state
+supabase/.temp/

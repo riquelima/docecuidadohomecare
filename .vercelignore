@@ -1,0 +1,25 @@
+# Binários e dados locais do PocketBase legado
+apps/pocketbase/pocketbase
+apps/pocketbase/pocketbase.exe
+apps/pocketbase/pb_data/
+apps/pocketbase/pb_data_*/
+apps/pocketbase-homolog/
+
+# Launcher local e logs
+.salutis-launcher/
+*.log
+
+# Arquivos locais de ambiente (configurar variáveis no painel da Vercel)
+.env
+.env.*
+!.env.example
+!*/.env.example
+!**/.env.example
+
+# Documentação pesada e saídas auxiliares não usadas no build web
+docs/
+output/
+tmp/
+_xfer/
+dist/
+node_modules/
