@@ -23,7 +23,7 @@ const TurnstileProvider = ({ onSuccess, onError, onExpire, theme = 'light' }) =>
     if (widgetIdRef.current !== null) return;
     if (!window.turnstile?.render) return;
     if (!TURNSTILE_SITE_KEY) {
-      console.warn('[TurnstileProvider] VITE_TURNSTILE_SITE_KEY não configurada. Defina a variável no .env e reinicie o servidor.');
+      console.warn('[TurnstileProvider] TURNSTILE_SITE_KEY não configurada. Defina a variável no ambiente e reinicie o servidor.');
       return;
     }
 

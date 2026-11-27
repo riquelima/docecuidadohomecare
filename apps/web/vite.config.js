@@ -18,12 +18,12 @@ const allDeps = Object.keys(pkg.dependencies || {});
 function exigirCaptchaRealEmProducao() {
 	if (process.env.SALUTIS_AMBIENTE !== 'producao') return;
 
-	const env = { ...loadEnv('production', process.cwd(), 'VITE_'), ...process.env };
+	const env = { ...loadEnv('production', process.cwd(), ['VITE_', 'TURNSTILE_SITE_KEY']), ...process.env };
 	const provedor = env.VITE_CAPTCHA_PROVIDER || 'turnstile';
-	const siteKey = (env.VITE_TURNSTILE_SITE_KEY || '').trim();
+	const siteKey = (env.TURNSTILE_SITE_KEY || env.VITE_TURNSTILE_SITE_KEY || '').trim();
 	const problemas = [];
 	if (provedor !== 'turnstile') problemas.push(`VITE_CAPTCHA_PROVIDER="${provedor}" (esperado "turnstile")`);
-	if (!siteKey) problemas.push('VITE_TURNSTILE_SITE_KEY vazia');
+	if (!siteKey) problemas.push('TURNSTILE_SITE_KEY (ou VITE_TURNSTILE_SITE_KEY) vazia');
 
 	if (problemas.length) {
 		throw new Error(
@@ -70,6 +70,7 @@ logger.error = (msg, options) => {
 const OPTIMIZE_EXCLUDE = ['@tiptap/pm'];
 
 export default defineConfig({
+	envPrefix: ['VITE_', 'TURNSTILE_SITE_KEY'],
 	optimizeDeps: {
 		include: allDeps.filter(dep => !OPTIMIZE_EXCLUDE.includes(dep)),
 		exclude: OPTIMIZE_EXCLUDE,

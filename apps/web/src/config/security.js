@@ -16,4 +16,6 @@ export const CAPTCHA_PROVIDER =
   import.meta.env.VITE_CAPTCHA_PROVIDER || 'turnstile';
 
 export const TURNSTILE_SITE_KEY =
-  import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
+  import.meta.env.TURNSTILE_SITE_KEY ||
+  import.meta.env.VITE_TURNSTILE_SITE_KEY ||
+  '';
