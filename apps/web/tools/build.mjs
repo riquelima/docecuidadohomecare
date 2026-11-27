@@ -44,7 +44,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, statSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, statSync, readdirSync, rmSync, renameSync, utimesSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -218,6 +218,30 @@ const buildVite = () => {
   if (r.status !== 0) abortar(`vite build terminou com exit code ${r.status}.`);
 };
 
+// ─── Etapa 2.5: promover a homepage institucional para a raiz (`index.html`)
+// e mover o entry point do SPA React para `app.html`.
+// Na Vercel, arquivos estáticos (`index.html`) têm precedência sobre `rewrites`:
+// assim `GET /` entrega a homepage estática direto do CDN sem rewrite nem
+// redirect JS, enquanto `/login`, `/dashboard`, `/leads`, etc. são reescritos
+// para `/app.html` (ver `vercel.json`).
+const promoverHomepageNaRaiz = () => {
+  const spaDist = path.join(OUT_DIR_ABS, 'index.html');
+  const homeDist = path.join(OUT_DIR_ABS, 'home.html');
+  const appDist = path.join(OUT_DIR_ABS, 'app.html');
+
+  if (!existsSync(homeDist)) {
+    log('home.html não encontrado em OUT_DIR — mantendo index.html como SPA.');
+    return;
+  }
+
+  renameSync(spaDist, appDist);
+  renameSync(homeDist, spaDist);
+  const agora = new Date();
+  utimesSync(spaDist, agora, agora);
+  utimesSync(appDist, agora, agora);
+  log('homepage promovida para index.html e SPA movido para app.html.');
+};
+
 // ─── Etapa 3: verificação do artefato (a regra que faltava)
 const verificarArtefato = (inicioMs) => {
   if (!existsSync(OUT_DIR_ABS)) {
@@ -241,6 +265,11 @@ const verificarArtefato = (inicioMs) => {
     );
   }
 
+  const appHtml = path.join(OUT_DIR_ABS, 'app.html');
+  if (!existsSync(appHtml) || statSync(appHtml).size === 0) {
+    abortar(`app.html (SPA React) não foi gerado corretamente em ${OUT_DIR_ABS}`);
+  }
+
   const assetsDir = path.join(OUT_DIR_ABS, 'assets');
   if (!existsSync(assetsDir)) {
     abortar(`diretório de assets não foi gerado em ${OUT_DIR_ABS}`);
@@ -259,7 +288,8 @@ const verificarArtefato = (inicioMs) => {
   }
 
   log(`artefato verificado em ${OUT_DIR_ABS}`);
-  log(`  index.html ....... ${stIndex.size} bytes`);
+  log(`  index.html ....... ${stIndex.size} bytes (homepage)`);
+  log(`  app.html ......... ${statSync(appHtml).size} bytes (SPA React)`);
   log(`  assets/ .......... ${assets.length} arquivos (${jsRecentes.length} .js escritos agora)`);
 };
 
@@ -269,5 +299,6 @@ log(`iniciando build do frontend (saída: ${OUT_DIR_ABS})`);
 limparOutDirAnterior();
 gerarLlms();
 buildVite();
+promoverHomepageNaRaiz();
 verificarArtefato(inicioMs);
 log('build concluído e artefato validado.');

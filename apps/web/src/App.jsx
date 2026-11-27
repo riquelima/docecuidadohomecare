@@ -152,16 +152,6 @@ import('@/services/financialService').then(({ fe }) => fe.registrarConsumidores(
 // de invalidação do cache do Dashboard (idempotente — guard em dashboardService.js)
 import('@/services/dashboardService').then(({ registrarConsumidorDashboard }) => registrarConsumidorDashboard()).catch(() => {});
 
-// Caso alguma navegação client-side do SPA aponte para `/`, delega o carregamento
-// completo ao servidor (Vite em dev / Vercel em produção), que entrega a
-// homepage institucional (`home.html`) na URL raiz `/`.
-function HomepageRedirect() {
-  useEffect(() => {
-    window.location.replace('/');
-  }, []);
-  return null;
-}
-
 function App() {
   const [focusMode, setFocusMode] = useState(false);
   const { isMobile } = useMobileDetection();
@@ -184,7 +174,7 @@ function App() {
             `abrirConfiguracaoOperacional(paciente)` (lib/pacienteWizards). */}
         <PacienteWizardsHost />
         <Routes>
-          <Route path="/" element={<HomepageRedirect />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
 
           <Route

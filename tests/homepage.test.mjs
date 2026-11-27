@@ -32,17 +32,22 @@ test('homepage institucional existe em public/home.html com ativos em /site/ e l
   }
 });
 
-test('vercel.json serve /home.html na raiz e /index.html nas rotas do sistema (/login, /dashboard, etc.)', () => {
+test('vercel.json preserva / (index.html = homepage) e envia rotas SPA (/login, /dashboard, etc.) para /app.html', () => {
   const vercel = JSON.parse(readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8'));
   const rewrites = vercel.rewrites || [];
 
-  assert.equal(rewrites[0]?.source, '/', 'Primeiro rewrite deve mapear /');
-  assert.equal(rewrites[0]?.destination, '/home.html', 'Raiz / deve entregar /home.html');
-
-  const spaFallback = rewrites.find((r) => r.destination === '/index.html');
-  assert.ok(spaFallback, 'Fallback SPA para /index.html ausente');
+  const spaFallback = rewrites.find((r) => r.destination === '/app.html');
+  assert.ok(spaFallback, 'Fallback SPA para /app.html ausente');
+  assert.ok(spaFallback.source.endsWith('.+)'), 'Fallback SPA deve usar .+ para nunca capturar a raiz /');
   assert.ok(spaFallback.source.includes('site/'), 'Fallback SPA não deve capturar /site/');
-  assert.ok(spaFallback.source.includes('home\\.html'), 'Fallback SPA não deve capturar /home.html');
+  assert.ok(spaFallback.source.includes('app\\.html'), 'Fallback SPA não deve capturar /app.html');
   assert.ok(spaFallback.source.includes('robots\\.txt'), 'Fallback SPA não deve capturar /robots.txt');
   assert.ok(spaFallback.source.includes('sitemap\\.xml'), 'Fallback SPA não deve capturar /sitemap.xml');
+
+  const appJsx = readFileSync(path.join(RAIZ, 'apps/web/src/App.jsx'), 'utf8');
+  assert.equal(
+    appJsx.includes("window.location.replace('/')"),
+    false,
+    'App.jsx não pode recarregar / em loop',
+  );
 });

@@ -6,12 +6,8 @@
   "outputDirectory": "dist/apps/web",
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/home.html"
-    },
-    {
-      "source": "/((?!assets/|site/|branding/|academia/|home\\.html|robots\\.txt|sitemap\\.xml|favicon\\.ico|favicon-256\\.png|llms\\.txt).*)",
-      "destination": "/index.html"
+      "source": "/((?!assets/|site/|branding/|academia/|app\\.html|index\\.html|robots\\.txt|sitemap\\.xml|favicon\\.ico|favicon-256\\.png|llms\\.txt).+)",
+      "destination": "/app.html"
     }
   ],
   "headers": [

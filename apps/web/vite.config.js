@@ -77,19 +77,22 @@ const salutisHomepagePlugin = {
 		});
 	},
 	configurePreviewServer(server) {
-		const homePath = path.resolve(__dirname, '../../dist/apps/web/home.html');
+		const outDir = path.resolve(__dirname, '../../dist/apps/web');
+		const appPath = path.join(outDir, 'app.html');
 		server.middlewares.use((req, res, next) => {
 			const method = req.method || 'GET';
 			if (method !== 'GET' && method !== 'HEAD') return next();
 			const pathname = (req.url || '').split('?')[0];
-			if (pathname !== '/' || !existsSync(homePath)) return next();
+			if (pathname === '/' || pathname === '/index.html') return next();
+			const staticCandidate = path.join(outDir, pathname.replace(/^\/+/, ''));
+			if (existsSync(staticCandidate) || !existsSync(appPath)) return next();
 			res.statusCode = 200;
 			res.setHeader('Content-Type', 'text/html; charset=utf-8');
 			if (method === 'HEAD') {
 				res.end();
 				return;
 			}
-			res.end(readFileSync(homePath, 'utf-8'));
+			res.end(readFileSync(appPath, 'utf-8'));
 		});
 	},
 };
