@@ -1,5 +1,19 @@
 # Salutis Care OS — site institucional
 User-agent: *
 Allow: /
+Allow: /site/
+Allow: /favicon.ico
+Allow: /robots.txt
+Allow: /sitemap.xml
+Disallow: /dashboard
+Disallow: /pacientes
+Disallow: /escala
+Disallow: /financeiro
+Disallow: /configuracoes
+Disallow: /saude-sistema
+Disallow: /prontuarios
+Disallow: /document-studio
+Disallow: /document-center
+Disallow: /app.html
 
 Sitemap: https://salutiscareos.com.br/sitemap.xml

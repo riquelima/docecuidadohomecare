@@ -1,0 +1,54 @@
+flowchart LR
+    classDef top fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1
+    classDef bot fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#6d28d9
+    classDef lead fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#b45309
+    classDef closing fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d
+    classDef loop fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#9d174d
+
+    subgraph CANAIS [1. Atração & Tráfego]
+        ADS[Meta Ads: Facebook & Instagram]
+        GOOGLE[Google Ads: Busca de Alta Intenção]
+        SOCIAL[Postagens Automáticas & Flyers de Dicas de Saúde]
+    end
+    class ADS,GOOGLE,SOCIAL top
+
+    subgraph TRIAGEM [2. Atendimento Inteligente 24/7]
+        WPP_IA[Agente de IA no WhatsApp]
+        QUALIF{Qualificação Automática}
+        WPP_IA --> QUALIF
+        QUALIF -->|Grau de Dependência| PERFIL[Coleta de Idade, Mobilidade e Necessidades]
+        QUALIF -->|Região| REGIAO[Validação de Cobertura de Atendimento]
+    end
+    class WPP_IA,QUALIF,PERFIL,REGIAO bot
+
+    subgraph NEGOCIO [3. Proposta & Avaliação]
+        ESTUDO[Geração Automática do Estudo de Cenários]
+        AGEND[Agendamento Automático da Avaliação Clínica Presencial]
+        CONTRATO[Envio de Proposta e Contrato com Assinatura Digital]
+    end
+    class ESTUDO,AGEND,CONTRATO lead
+
+    subgraph CONVERSAO [4. Paciente Ativo]
+        CLIENTE[Onboarding do Paciente no Salutis Care OS]
+        FATUR[Ativação de Cobrança Recorrente]
+    end
+    class CLIENTE,FATUR closing
+
+    subgraph RETENCAO [5. Inteligência de Dados & Recorrência]
+        PIXEL[Feedback para Meta Pixel / Facebook Analytics]
+        METRICA[Otimização de CAC e Criativos com Mais Engajamento]
+    end
+    class PIXEL,METRICA loop
+
+    ADS --> WPP_IA
+    GOOGLE --> WPP_IA
+    SOCIAL --> WPP_IA
+    PERFIL --> ESTUDO
+    REGIAO --> ESTUDO
+    ESTUDO --> AGEND
+    AGEND --> CONTRATO
+    CONTRATO --> CLIENTE
+    CLIENTE --> FATUR
+    CLIENTE -. Dados de Conversão .-> PIXEL
+    PIXEL --> METRICA
+    METRICA -. Retroalimenta Novos Anúncios .-> ADS

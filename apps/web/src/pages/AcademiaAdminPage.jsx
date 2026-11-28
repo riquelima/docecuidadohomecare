@@ -1156,7 +1156,7 @@ const AcademiaAdminPage = () => {
                               <a
                                 href={academiaSvc.assets.urlDoAsset(asset)}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs texto-secundario-academia underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                               >
                                 <ExternalLink size={12} aria-hidden="true" />

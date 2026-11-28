@@ -1,0 +1,49 @@
+flowchart TD
+    classDef trigger fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
+    classDef auto fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef alert fill:#fee2e2,stroke:#ef4444,stroke-width:2px,color:#991b1b
+    classDef success fill:#dcfce7,stroke:#22c55e,stroke-width:2px,color:#166534
+
+    subgraph G1 [1. Gestão Ativa de Escalas e Plantões]
+        T_ESC[24h antes do Plantão] --> A_CONF[Disparo Automático no WhatsApp para Cuidadora]
+        A_CONF --> D_CONF{Cuidadora Confirmou?}
+        D_CONF -- Sim --> OK_ESC[Plantão Confirmado no Sistema]
+        D_CONF -- Não / Sem resposta --> AL_RISCO[Alerta Vermelho: Risco de Furo de Escala]
+        AL_RISCO --> A_RESERVA[Disparo Automático para Cuidadoras Suplentes Disponíveis]
+    end
+    class T_ESC trigger
+    class A_CONF,OK_ESC,A_RESERVA auto
+    class D_CONF,AL_RISCO alert
+
+    subgraph G2 [2. Execução do Plantão e Cuidado ao Paciente]
+        T_HORA[Horário de Início do Plantão] --> CHK_GEO{Check-in via GPS na Casa do Paciente?}
+        CHK_GEO -- Realizado --> EV_START[Início da Assistência Registrado]
+        CHK_GEO -- Atraso > 15min --> NOTIF_COORD[Alerta Imediato para Coordenadora de Enfermagem]
+        EV_START --> SINAIS[Registro de Sinais Vitais no App]
+        SINAIS --> CRIT{Sinais Fora da Normalidade?}
+        CRIT -- Sim --> AL_MED[Disparo de Protocolo de Urgência para Médico/Enfermeiro]
+        CRIT -- Não --> OK_ROT[Registro Regular no Prontuário]
+    end
+    class T_HORA trigger
+    class EV_START,SINAIS,OK_ROT auto
+    class CHK_GEO,CRIT,NOTIF_COORD,AL_MED alert
+
+    subgraph G3 [3. Pós-Plantão e Fidelização da Família]
+        T_END[Término do Plantão & Check-out] --> GERA_RESUMO[Geração Automática do Boletim Assistencial]
+        GERA_RESUMO --> WPP_FAM[Envio Automático do Resumo para o WhatsApp do Familiar]
+        WPP_FAM --> SATISF[Envio de Pesquisa Rápida de Satisfação NPS]
+    end
+    class T_END trigger
+    class GERA_RESUMO,WPP_FAM,SATISF success
+
+    subgraph G4 [4. Fechamento Operacional e Financeiro]
+        FECH_COMP[Fechamento da Competência / Quinzena] --> CALC_AUTO[Cálculo Automático: Horas Reais vs Previstas]
+        CALC_AUTO --> ESPELHO[Geração do Espelho de Pagamento da Cuidadora]
+        CALC_AUTO --> FATUR_FAM[Geração da Fatura / Boleto / PIX para a Família]
+    end
+    class FECH_COMP trigger
+    class CALC_AUTO,ESPELHO,FATUR_FAM auto
+
+    OK_ESC --> G2
+    OK_ROT --> G3
+    G3 --> G4

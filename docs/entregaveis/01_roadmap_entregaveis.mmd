@@ -1,0 +1,49 @@
+flowchart TD
+    classDef e1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1
+    classDef e2 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#b45309
+    classDef e3 fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#6d28d9
+    classDef e4 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#15803d
+    classDef e5 fill:#ffe4e6,stroke:#e11d48,stroke-width:2px,color:#be123c
+    classDef milestone fill:#f8fafc,stroke:#475569,stroke-width:2px,stroke-dasharray: 5 5,color:#334155
+
+    subgraph E1 [ENTREGÁVEL 1: Estabilização, Infraestrutura e Segurança - R$ 500]
+        D1[Deploy em Produção] --> B1[Correção de Bugs Iniciais]
+        B1 --> M1[Primeira Adaptação Mobile]
+        M1 --> T1[Testes de Estresse & Sanity Tests]
+        T1 --> S1[Auditoria de Segurança & Vulnerabilidades]
+    end
+    class E1,D1,B1,M1,T1,S1 e1
+
+    subgraph E2 [ENTREGÁVEL 2: Automações do Sistema Operacional]
+        A1[Mapeamento dos Gargalos de Home Care] --> A2[Automação de Escalas & Furo de Plantão]
+        A2 --> A3[Check-in/Check-out Georreferenciado]
+        A3 --> A4[Disparo de Boletim Diário para Famílias]
+        A4 --> A5[Fechamento de Plantões e Folha das Cuidadoras]
+    end
+    class E2,A1,A2,A3,A4,A5 e2
+
+    subgraph E3 [ENTREGÁVEL 3: Integração de APIs Externas]
+        I1[Gateway de Pagamento: PIX / Boleto / Recorrência]
+        I2[API Oficial de WhatsApp: Mensageria & Alertas]
+        I3[Assinatura Eletrônica de Contratos & PAD]
+        I1 --- I2 --- I3
+    end
+    class E3,I1,I2,I3 e3
+
+    subgraph E4 [ENTREGÁVEL 4: Bateria de Testes Finais e Refino Mobile]
+        F1[Testes E2E de Ponta a Ponta] --> F2[Otimização UX Mobile Cuidadoras & Família]
+        F2 --> F3[Testes de Regressão & Homologação Final]
+    end
+    class E4,F1,F2,F3 e4
+
+    subgraph E5 [ENTREGÁVEL 5: Máquina de Marketing, Atendimento & Vendas]
+        MK1[Anúncios Segmentados Meta Ads / Google] --> MK2[Agente de Triagem com IA no WhatsApp]
+        MK2 --> MK3[Automação de Postagens & Conteúdo Educativo]
+        MK3 --> MK4[Analytics & Otimização do Custo por Paciente]
+    end
+    class E5,MK1,MK2,MK3,MK4 e5
+
+    S1 --> E2
+    A5 --> E3
+    E3 --> E4
+    E4 --> E5
