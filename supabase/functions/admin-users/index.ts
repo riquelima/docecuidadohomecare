@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
 
     if (action === "create") {
       if (!isAdmin) return json(403, { message: "Apenas administradores podem criar usuários." });
-      const { email, password, name, role = "visualizacao", verified = true, emailVisibility = true } = body.payload || {};
+      const { email, password, name, role = "visualizacao", verified = true, emailVisibility = true, cpf = "", cargo = "", celular = "" } = body.payload || {};
       if (!email || !password) return json(400, { message: "E-mail e senha são obrigatórios." });
 
       const { data: createdAuth, error: cErr } = await adminClient.auth.admin.createUser({
@@ -67,6 +67,9 @@ Deno.serve(async (req) => {
           email,
           name: name || "",
           role,
+          cpf: cpf || "",
+          cargo: cargo || "",
+          celular: celular || "",
           verified: verified !== false,
           emailVisibility: emailVisibility !== false,
         })

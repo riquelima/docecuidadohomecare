@@ -67,22 +67,28 @@ export const CATEGORY_ORDER = ['comercial', 'operacional', 'financeiro', 'geral'
 
 // ── Helpers internos ─────────────────────────────────────────────────────────
 
-/** Executa um check e retorna null em caso de qualquer erro (sem crashar o runner). */
+/** Executa um check; em caso de falha de consulta/banco, reporta um achado explícito em vez de falhar em silêncio. */
 const safeCheck = async (checkFn) => {
   try {
     return await checkFn();
   } catch (e) {
-    console.warn('[systemHealth] check falhou (ignorando):', checkFn.name, e?.message);
-    return null;
+    console.warn('[systemHealth] check falhou:', checkFn.name, e?.message);
+    return {
+      id: `erro_check_${checkFn.name}`,
+      severity: 'medio',
+      category: 'geral',
+      title: `Verificação indisponível (${checkFn.name})`,
+      description: `Não foi possível concluir a verificação automática: ${e?.message || 'falha de consulta'}.`,
+      route: '/saude-sistema',
+      routeLabel: 'Recarregar',
+      count: 1,
+      items: [{ label: checkFn.name, detail: e?.message || 'Erro de consulta' }],
+    };
   }
 };
 
-/** Executa uma query PocketBase e retorna [] em caso de erro. */
-// A0.1 P-003: todos os getFullList convertidos para getList(1,500) para evitar carregamento irrestrito
-const safeFetch = async (fn) => {
-  try { return await fn(); }
-  catch { return []; }
-};
+/** Executa uma query PocketBase e retorna [] somente se não houver registros (propaga erro técnico ao safeCheck). */
+const safeFetch = async (fn) => await fn();
 
 // GL-002-R1 (GL002-SAU-003/004) — pagina TODAS as páginas de uma coleção.
 // Vários checks COMPARAM conjuntos (contratos vigentes × configs ativas,
@@ -110,7 +116,7 @@ const checkPropostasAprovadas = async () => {
   const items = await safeFetch(() =>
     _fetchAllPages('propostas', {
       filter: 'status = "aprovada"',
-      fields: 'id,numero,paciente,data_emissao',
+      fields: 'id,numero_proposta,paciente,data_emissao',
       sort: '-data_emissao',
       $autoCancel: false,
     })
@@ -126,7 +132,7 @@ const checkPropostasAprovadas = async () => {
     routeLabel: 'Ver Propostas',
     count: items.length,
     items: items.slice(0, 30).map(p => ({
-      label: p.numero || `Proposta ${p.id.slice(0, 8)}`,
+      label: p.numero_proposta || `Proposta ${p.id.slice(0, 8)}`,
       detail: p.paciente || 'Sem nome do cliente',
     })),
   };
@@ -137,7 +143,7 @@ const checkPropostasConvertidasSemPaciente = async () => {
   const items = await safeFetch(() =>
     _fetchAllPages('propostas', {
       filter: 'status = "convertida" && paciente_id = ""',
-      fields: 'id,numero,paciente',
+      fields: 'id,numero_proposta,paciente',
       $autoCancel: false,
     })
   );
@@ -152,7 +158,7 @@ const checkPropostasConvertidasSemPaciente = async () => {
     routeLabel: 'Verificar Propostas',
     count: items.length,
     items: items.map(p => ({
-      label: p.numero || `Proposta ${p.id.slice(0, 8)}`,
+      label: p.numero_proposta || `Proposta ${p.id.slice(0, 8)}`,
       detail: p.paciente || 'Sem nome',
     })),
   };
@@ -163,7 +169,7 @@ const checkPropostasConvertidasSemContrato = async () => {
   const items = await safeFetch(() =>
     _fetchAllPages('propostas', {
       filter: 'status = "convertida" && contrato_id = ""',
-      fields: 'id,numero,paciente',
+      fields: 'id,numero_proposta,paciente',
       $autoCancel: false,
     })
   );
@@ -178,7 +184,7 @@ const checkPropostasConvertidasSemContrato = async () => {
     routeLabel: 'Verificar Propostas',
     count: items.length,
     items: items.map(p => ({
-      label: p.numero || `Proposta ${p.id.slice(0, 8)}`,
+      label: p.numero_proposta || `Proposta ${p.id.slice(0, 8)}`,
       detail: p.paciente || 'Sem nome',
     })),
   };
@@ -189,7 +195,7 @@ const checkPropostasConvertidasSemPlano = async () => {
   const items = await safeFetch(() =>
     _fetchAllPages('propostas', {
       filter: 'status = "convertida" && plano_assistencial_id = ""',
-      fields: 'id,numero,paciente',
+      fields: 'id,numero_proposta,paciente',
       $autoCancel: false,
     })
   );
@@ -204,7 +210,7 @@ const checkPropostasConvertidasSemPlano = async () => {
     routeLabel: 'Ver Planos Assistenciais',
     count: items.length,
     items: items.map(p => ({
-      label: p.numero || `Proposta ${p.id.slice(0, 8)}`,
+      label: p.numero_proposta || `Proposta ${p.id.slice(0, 8)}`,
       detail: p.paciente || 'Sem nome',
     })),
   };

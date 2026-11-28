@@ -75,43 +75,66 @@ function _ratearPeriodoNosAtendimentos(total, atendimentos) {
  * relatado em TASK-FIN-021). Afeta apenas o caminho de fallback — a
  * esmagadora maioria dos atendimentos já tem snapshot.
  */
-function _valorFaturamentoAtendimento(atendimento, pacientesFatPorId) {
-  if (atendimento.faturamento != null && atendimento.faturamento > 0) {
-    return { valor: atendimento.faturamento, origem: 'snapshot' };
+function _resolverPacienteFatNaData(pacienteId, dataStr, contexto = {}) {
+  const { pacientesFatPorId = new Map(), historicoComercialPorPaciente = new Map() } = contexto;
+  const versoes = historicoComercialPorPaciente?.get?.(pacienteId);
+  if (Array.isArray(versoes) && versoes.length > 0 && dataStr) {
+    const candidatos = versoes.filter(v => {
+      if (v.ativo === false) return false;
+      const ini = v.vigencia_inicio ? String(v.vigencia_inicio).slice(0, 10) : null;
+      const fim = v.vigencia_fim ? String(v.vigencia_fim).slice(0, 10) : null;
+      if (ini && ini > dataStr) return false;
+      if (fim && fim < dataStr) return false;
+      return true;
+    });
+    if (candidatos.length > 0) return candidatos[candidatos.length - 1];
   }
+  return pacientesFatPorId?.get(pacienteId) || null;
+}
 
-  const pacienteFat = pacientesFatPorId?.get(atendimento.paciente_id);
-  if (!pacienteFat) {
-    return { valor: 0, origem: 'indisponivel' };
-  }
-
+function _valorFaturamentoAtendimento(atendimento, contexto = {}) {
   const dataStr = String(atendimento.data).slice(0, 10);
-  const dateObj = new Date(`${dataStr}T12:00:00`);
+  const pacienteFat = _resolverPacienteFatNaData(atendimento.paciente_id, dataStr, contexto);
   const temDiurno  = !!atendimento.cuidadora_diurno_id;
   const temNoturno = !!atendimento.cuidadora_noturno_id;
 
-  const valor = faturamentoDiarioPaciente(pacienteFat, dateObj, {
+  let esperadoUnitario = null;
+  if (pacienteFat && !ehFaturamentoFixoPorPeriodo(pacienteFat)) {
+    const dateObj = new Date(`${dataStr}T12:00:00`);
+    esperadoUnitario = faturamentoDiarioPaciente(pacienteFat, dateObj, {
+      temDiurno,
+      temNoturno,
+      is24x24: temDiurno && temNoturno,
+    });
+  }
+
+  if (atendimento.faturamento != null && atendimento.faturamento > 0) {
+    const snap = atendimento.faturamento;
+    const divergencia = (esperadoUnitario != null && esperadoUnitario > 0 && Math.abs(snap - esperadoUnitario) > 0.01)
+      ? { snapshot: _round2(snap), esperado: _round2(esperadoUnitario), diferenca: _round2(snap - esperadoUnitario) }
+      : null;
+    if (divergencia && contexto.usarUnitarioEmDivergencia) {
+      return { valor: esperadoUnitario, origem: 'unitario_divergencia_corrigida', divergencia };
+    }
+    return { valor: snap, origem: 'snapshot', divergencia };
+  }
+
+  if (!pacienteFat) {
+    return { valor: 0, origem: 'indisponivel', divergencia: null };
+  }
+
+  const dateObj = new Date(`${dataStr}T12:00:00`);
+  const valor = esperadoUnitario ?? faturamentoDiarioPaciente(pacienteFat, dateObj, {
     temDiurno,
     temNoturno,
     is24x24: temDiurno && temNoturno,
   });
 
-  // GL-002-R1 (GL002-FIN-002) — R$ 0 NÃO SILENCIOSO. Um turno EFETIVAMENTE
-  // coberto (tem cuidadora) que recalcula para 0 é sempre uma lacuna de
-  // configuração (ex.: modalidade `por_hora` sem `valor_hora`, `por_diaria`
-  // sem `valor_diario`) — nunca um zero legítimo. Marca a origem como
-  // `valor_indisponivel` para que o problema fique VISÍVEL no snapshot/
-  // detalhes (e reconciliável), em vez de virar um recebimento R$ 0,00
-  // silencioso. NÃO inventa valor (§5): o valor continua 0; quem decide entre
-  // "excluir" e "faturar 0 e sinalizar" é regra de negócio (preservado o
-  // comportamento de faturar 0, agora sinalizado; a Saúde do Sistema também
-  // detecta via o check `recebimentos_valor_zero`). Turno SEM cuidadora que
-  // dá 0 é legítimo (nada trabalhado) — não é sinalizado.
   if ((valor === 0 || valor == null) && (temDiurno || temNoturno)) {
-    return { valor: 0, origem: 'valor_indisponivel' };
+    return { valor: 0, origem: 'valor_indisponivel', divergencia: null };
   }
 
-  return { valor, origem: 'recalculado' };
+  return { valor, origem: 'recalculado', divergencia: null };
 }
 
 /**
@@ -186,10 +209,20 @@ export function apurarPaciente(pacienteId, atendimentosDoPaciente = [], contexto
   // config resolvida: acumulação por atendimento, snapshot-first — inalterado.
   let totalBruto = 0;
   const detalhes = [];
+  const divergencias = [];
   for (const atendimento of atendimentosDoPaciente) {
-    const { valor, origem } = _valorFaturamentoAtendimento(atendimento, pacientesFatPorId);
+    const { valor, origem, divergencia } = _valorFaturamentoAtendimento(atendimento, contexto);
     totalBruto += valor;
-    detalhes.push({ atendimentoId: atendimento.id, data: atendimento.data, valor: _round2(valor), origem });
+    detalhes.push({
+      atendimentoId: atendimento.id,
+      data: atendimento.data,
+      valor: _round2(valor),
+      origem,
+      ...(divergencia ? { divergencia } : {}),
+    });
+    if (divergencia) {
+      divergencias.push({ atendimentoId: atendimento.id, data: atendimento.data, ...divergencia });
+    }
   }
 
   return {
@@ -201,6 +234,7 @@ export function apurarPaciente(pacienteId, atendimentosDoPaciente = [], contexto
     contratoId: _contratuais?.contratoId || null,
     dataVencimento: _contratuais?.dataVencimento || null,
     detalhes,
+    ...(divergencias.length > 0 ? { divergencias } : {}),
   };
 }
 
@@ -213,32 +247,18 @@ export function apurarPaciente(pacienteId, atendimentosDoPaciente = [], contexto
  * @param {{ vinculos?: object[], cuidadorasPorId?: Map }} [contexto]
  */
 export function apurarProfissional(profissionalId, atendimentosDoProfissional = [], contexto = {}) {
-  const { vinculos = [], cuidadorasPorId = new Map() } = contexto;
+  const { vinculos = [], cuidadorasPorId = new Map(), regraPagamento24x24 = 'um_turno' } = contexto;
+  const cuidadoraRef = cuidadorasPorId.get(profissionalId);
+  const nomeRef = String(cuidadoraRef?.nome || '').toUpperCase();
+  const ehADefinir = nomeRef.includes('A DEFINIR');
 
-  // AUDITORIA PÓS-CORREÇÕES (19/08/2026) — achado técnico objetivo, corrigido
-  // autonomamente: regra de negócio já existente e não-negociável do projeto
-  // ("um plantão real = Cuidadora + Data + Turno"; financeiro não pode gerar
-  // pagamento duplicado) não estava sendo aplicada aqui. Se dois atendimentos
-  // ELEGÍVEIS (ex.: um registro por paciente) compartilham a mesma Cuidadora
-  // + Data + Turno — o mesmo plantão físico real, só que gravado em mais de
-  // um documento `atendimentos` — este loop somava o custo do turno uma vez
-  // POR ATENDIMENTO, pagando o mesmo plantão mais de uma vez. Reproduzido em
-  // auditoria: 2 atendimentos (pacientes distintos), mesma cuidadora/data/
-  // turno → total pago dobrava. Correção: o custo do turno só entra em
-  // `total` na PRIMEIRA vez que a chave (data+turno) aparece para este
-  // profissional; ocorrências seguintes da mesma chave continuam listadas em
-  // `detalhes` (auditoria/rastreabilidade — nenhum atendimento desaparece),
-  // marcadas `duplicadoPlantao: true`, mas não somadas de novo. `detalhes`/
-  // `quantidadeTurnos` permanecem com a contagem bruta de atendimentos (não
-  // de plantões) — nenhum consumidor externo usa esses dois campos para
-  // cálculo monetário (apenas `total` alimenta `saldo_pagar` em
-  // competenciaGeracaoFinanceira/montarPagamentos); só `total` precisava da
-  // deduplicação por plantão.
   const plantoesPagosPorChave = new Set(); // chave: `${data}::${turno}`
 
   let total = 0;
   const detalhes = [];
+  const alertas = [];
   for (const atendimento of atendimentosDoProfissional) {
+    const mesmoNoDia = atendimento.cuidadora_diurno_id === profissionalId && atendimento.cuidadora_noturno_id === profissionalId;
     const turnos = [];
     if (atendimento.cuidadora_diurno_id === profissionalId)  turnos.push('diurno');
     if (atendimento.cuidadora_noturno_id === profissionalId) turnos.push('noturno');
@@ -247,32 +267,53 @@ export function apurarProfissional(profissionalId, atendimentosDoProfissional = 
       const { valor, origem } = _valorCustoTurno(atendimento, turno, profissionalId, vinculos, cuidadorasPorId);
       const dataStr = String(atendimento.data).slice(0, 10);
       const chavePlantao = `${dataStr}::${turno}`;
-      const duplicadoPlantao = plantoesPagosPorChave.has(chavePlantao);
+      const duplicadoCompartilhado = plantoesPagosPorChave.has(chavePlantao);
+
+      // Correção 09 / BUG-E2E-016: mesma cuidadora cobrindo D+N no mesmo dia recebe 1 turno
+      // (a menos que haja snapshot explícito de valor_pago_noturno ou regraPagamento24x24='dois_turnos')
+      const ocultado24x24 =
+        mesmoNoDia &&
+        turno === 'noturno' &&
+        regraPagamento24x24 !== 'dois_turnos' &&
+        !(Number(atendimento.valor_pago_noturno) > 0);
+
+      const duplicadoPlantao = duplicadoCompartilhado || ocultado24x24;
 
       if (!duplicadoPlantao) {
         plantoesPagosPorChave.add(chavePlantao);
         total += valor;
       }
 
+      if (ehADefinir || valor === 0) {
+        alertas.push({
+          codigo: ehADefinir ? 'CUIDADORA_A_DEFINIR' : 'CUSTO_ZERO',
+          atendimentoId: atendimento.id,
+          data: atendimento.data,
+          turno,
+          mensagem: ehADefinir
+            ? 'Plantão atribuído a cuidadora "A DEFINIR" (custo R$ 0 — margem 100% aparente).'
+            : 'Plantão com custo calculado R$ 0.',
+        });
+      }
+
       detalhes.push({
         atendimentoId: atendimento.id,
         data: atendimento.data,
         turno,
-        valor: _round2(valor),
-        origem,
+        valor: ocultado24x24 ? 0 : _round2(valor),
+        origem: ocultado24x24 ? 'correcao_09_24x24' : origem,
         ...(duplicadoPlantao ? { duplicadoPlantao: true } : {}),
       });
     }
   }
 
-  const cuidadora = cuidadorasPorId.get(profissionalId);
-
   return {
     profissionalId,
-    nome: cuidadora?.nome || null,
+    nome: cuidadoraRef?.nome || null,
     quantidadeTurnos: detalhes.length,
     total: _round2(total),
     detalhes,
+    ...(alertas.length > 0 ? { alertas } : {}),
   };
 }
 
@@ -314,38 +355,61 @@ export function gerarResumo(competencia, atendimentosElegiveis = [], extras = {}
  *   indicadores: {quantidadeAtendimentos:number, quantidadePacientes:number, quantidadeProfissionais:number},
  * }}
  */
+function _deduplicarPorPacienteData(atendimentos = []) {
+  const vistos = new Set();
+  const unicos = [];
+  const duplicidadesIgnoradas = [];
+  for (const a of atendimentos) {
+    if (!a) continue;
+    const pac = a.paciente_id || '';
+    const dt = a.data ? String(a.data).slice(0, 10) : '';
+    if (pac && dt) {
+      const chave = `${pac}::${dt}`;
+      if (vistos.has(chave)) {
+        duplicidadesIgnoradas.push({ atendimentoId: a.id, pacienteId: pac, data: dt });
+        continue;
+      }
+      vistos.add(chave);
+    }
+    unicos.push(a);
+  }
+  return { unicos, duplicidadesIgnoradas };
+}
+
 export function apurarCompetencia(competencia, atendimentosElegiveis = [], contexto = {}) {
+  const { unicos: atendimentosUnicos, duplicidadesIgnoradas } = _deduplicarPorPacienteData(atendimentosElegiveis);
+
   if (competencia?.tipo === TIPOS_COMPETENCIA.FATURAMENTO) {
     const porPaciente = new Map();
-    for (const a of atendimentosElegiveis) {
+    for (const a of atendimentosUnicos) {
       const lista = porPaciente.get(a.paciente_id) || [];
       lista.push(a);
       porPaciente.set(a.paciente_id, lista);
     }
-    // GL-002-R1: injeta o período da Competência no contexto para que
-    // `apurarPaciente` possa aplicar o total FIXO por período (P0 GL002-FIN-001).
     const contextoFaturamento = {
       ...contexto,
       periodo: { inicio: competencia?.data_inicio, fim: competencia?.data_fim },
     };
     const pacientes = [...porPaciente.entries()].map(([pacienteId, ats]) => apurarPaciente(pacienteId, ats, contextoFaturamento));
     const totalBruto = _round2(pacientes.reduce((soma, p) => soma + p.totalBruto, 0));
-    // Fase 3 (TASK-FIN-022): sem impostos/deduções ainda — líquido = bruto.
-    // Dedução de impostos/taxas é responsabilidade de uma fase futura
-    // (fora deste escopo: esta Sprint não fecha nem gera fatura).
     const totalLiquido = totalBruto;
+    const alertas = pacientes.flatMap(p => (p.divergencias || []).map(d => ({ codigo: 'DIVERGENCIA_PRECO_UNITARIO', pacienteId: p.pacienteId, ...d })));
 
     return {
       competencia,
       faturamento: { pacientes, totalBruto, totalLiquido },
       pagamento: null,
-      indicadores: gerarResumo(competencia, atendimentosElegiveis, { pacientes }),
+      indicadores: {
+        ...gerarResumo(competencia, atendimentosUnicos, { pacientes }),
+        ...(duplicidadesIgnoradas.length > 0 ? { duplicidadesIgnoradas } : {}),
+        ...(alertas.length > 0 ? { alertas } : {}),
+      },
     };
   }
 
   if (competencia?.tipo === TIPOS_COMPETENCIA.PAGAMENTO) {
     const porProfissional = new Map();
-    for (const a of atendimentosElegiveis) {
+    for (const a of atendimentosUnicos) {
       if (a.cuidadora_diurno_id) {
         const lista = porProfissional.get(a.cuidadora_diurno_id) || [];
         lista.push(a);
@@ -355,19 +419,21 @@ export function apurarCompetencia(competencia, atendimentosElegiveis = [], conte
         const lista = porProfissional.get(a.cuidadora_noturno_id) || [];
         lista.push(a);
         porProfissional.set(a.cuidadora_noturno_id, lista);
-      } else if (a.cuidadora_noturno_id && a.cuidadora_noturno_id === a.cuidadora_diurno_id) {
-        // mesma cuidadora nos dois turnos do mesmo atendimento — já está na
-        // lista pela entrada diurna; apurarProfissional soma os dois turnos.
       }
     }
     const profissionais = [...porProfissional.entries()].map(([profissionalId, ats]) => apurarProfissional(profissionalId, ats, contexto));
     const total = _round2(profissionais.reduce((soma, p) => soma + p.total, 0));
+    const alertas = profissionais.flatMap(p => (p.alertas || []).map(al => ({ profissionalId: p.profissionalId, ...al })));
 
     return {
       competencia,
       faturamento: null,
       pagamento: { profissionais, total },
-      indicadores: gerarResumo(competencia, atendimentosElegiveis, { profissionais }),
+      indicadores: {
+        ...gerarResumo(competencia, atendimentosUnicos, { profissionais }),
+        ...(duplicidadesIgnoradas.length > 0 ? { duplicidadesIgnoradas } : {}),
+        ...(alertas.length > 0 ? { alertas } : {}),
+      },
     };
   }
 
@@ -375,6 +441,6 @@ export function apurarCompetencia(competencia, atendimentosElegiveis = [], conte
     competencia,
     faturamento: null,
     pagamento: null,
-    indicadores: gerarResumo(competencia, atendimentosElegiveis, {}),
+    indicadores: gerarResumo(competencia, atendimentosUnicos, {}),
   };
 }

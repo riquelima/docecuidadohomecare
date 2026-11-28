@@ -55,7 +55,7 @@ import { cn } from '@/lib/utils';
  * "SEGMENTED CONTROLS").
  */
 
-const toArray = (slot) => (slot == null ? [] : Array.isArray(slot) ? slot : [slot]);
+const toArray = (slot) => (slot == null ? [] : React.Children.toArray(slot));
 
 export const PrimaryActionButton = React.forwardRef(
   ({ icon: Icon, children, className, ...props }, ref) => (

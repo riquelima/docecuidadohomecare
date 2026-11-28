@@ -22,9 +22,63 @@ import { verificarExcecaoPaciente } from './validator';
 // fallback) nem pelo arredondamento final. Import circular com escalaShared.js
 // (que importa `gerarGradeSemanal` deste arquivo) é seguro aqui: ambos os usos
 // cruzados só ocorrem dentro de corpos de função, nunca no escopo do módulo.
-import { faturamentoDiarioPaciente } from '../escalaShared';
+import { faturamentoDiarioPaciente, ehFaturamentoFixoPorPeriodo, faturamentoFixoNoPeriodo } from '../escalaShared';
 
 const WEEKDAY_KEYS = ['dom','seg','ter','qua','qui','sex','sab'];
+
+function _normalizarDatasAvulsas(paciente, escala) {
+  const raw = escala?.datas_avulsas || paciente?.datas_avulsas;
+  if (!raw) return null;
+  const arr = Array.isArray(raw) ? raw : (() => { try { return JSON.parse(raw); } catch { return []; } })();
+  return new Set(arr.map(d => String(d).slice(0, 10)).filter(Boolean));
+}
+
+function _devePularDiaRegime({ paciente, escala, dataStr, current, anchorStart, datasAvulsasSet }) {
+  const codigo = paciente?.tipo_atendimento || '';
+  if (codigo === 'avulsos') {
+    return !datasAvulsasSet || !datasAvulsasSet.has(dataStr);
+  }
+  if ((codigo === '12x36_diurno' || codigo === '12x36_noturno' || escala?.alternar_dias_12x36) && !_lerGradePersonalizada(paciente)) {
+    const diffDays = Math.round((current.getTime() - anchorStart.getTime()) / 86_400_000);
+    return (diffDays % 2) !== 0;
+  }
+  return false;
+}
+
+function _reconciliarFaturamentoFixoPayloads(payloads, paciente, startDate, endDate, margemBruta) {
+  if (!payloads.length || !ehFaturamentoFixoPorPeriodo(paciente)) return;
+  const porMes = new Map();
+  payloads.forEach(p => {
+    const mes = String(p.data).slice(0, 7);
+    if (!porMes.has(mes)) porMes.set(mes, []);
+    porMes.get(mes).push(p);
+  });
+
+  for (const [mes, grupo] of porMes.entries()) {
+    const [anoStr, mesStr] = mes.split('-');
+    const ultimoDiaMes = new Date(Number(anoStr), Number(mesStr), 0).getDate();
+    const mesInicio = `${mes}-01`;
+    const mesFim = `${mes}-${String(ultimoDiaMes).padStart(2, '0')}`;
+    const pIni = startDate > mesInicio ? startDate : mesInicio;
+    const pFim = endDate < mesFim ? endDate : mesFim;
+    const alvo = faturamentoFixoNoPeriodo(paciente, pIni, pFim);
+    if (alvo == null || alvo <= 0) continue;
+
+    const totalCent = Math.round(alvo * 100);
+    const n = grupo.length;
+    const baseCent = Math.trunc(totalCent / n);
+    const resto = totalCent - baseCent * n;
+    grupo.forEach((p, idx) => {
+      const novoFat = (baseCent + (idx < resto ? 1 : 0)) / 100;
+      p.faturamento = novoFat;
+      if (typeof margemBruta === 'function') {
+        p.lucro = Math.round((margemBruta(novoFat, p.custo_total || 0)?.valor ?? 0) * 100) / 100;
+      } else {
+        p.lucro = Math.round((novoFat - (p.custo_total || 0)) * 100) / 100;
+      }
+    });
+  }
+}
 
 // ── Tipos de modo 24x24 ───────────────────────────────────────────────────────
 // O modo 24x24 usa um slot "diurno" para representar cobertura de 24h por uma
@@ -199,6 +253,8 @@ export function gerarPayloadsAtendimento({
   let contadorNoturno = 0;
 
   let current = new Date(startDate + 'T12:00:00');
+  const anchorStart = new Date((escala?.data_inicio_12x36 || startDate).slice(0, 10) + 'T12:00:00');
+  const datasAvulsasSet = _normalizarDatasAvulsas(paciente, escala);
   const fim   = new Date(endDate   + 'T12:00:00');
 
   // Mapa local de semana ISO → número (getISOWeek simplificado)
@@ -214,10 +270,16 @@ export function gerarPayloadsAtendimento({
     const weekday = WEEKDAY_KEYS[current.getDay()];
     const dataStr = current.toISOString().slice(0, 10);
 
+    if (_devePularDiaRegime({ paciente, escala, dataStr, current, anchorStart, datasAvulsasSet })) {
+      current = _addDay(current);
+      continue;
+    }
+
     // Grade deste dia específico
     const escalaGrade = escala || {};
-    const isDiurnoHoje  = _verificarTurnoHoje(escalaGrade, weekday, 'diurno');
-    const isNoturnoHoje = _verificarTurnoHoje(escalaGrade, weekday, 'noturno');
+    const isAvulsoDia = paciente?.tipo_atendimento === 'avulsos' && datasAvulsasSet?.has(dataStr);
+    const isDiurnoHoje  = _verificarTurnoHoje(escalaGrade, weekday, 'diurno', isAvulsoDia);
+    const isNoturnoHoje = _verificarTurnoHoje(escalaGrade, weekday, 'noturno', isAvulsoDia);
 
     if (!isDiurnoHoje && !isNoturnoHoje) {
       current = _addDay(current);
@@ -281,11 +343,16 @@ export function gerarPayloadsAtendimento({
       // Turno diurno
       if (isDiurnoHoje) {
         let cuidadoraId = null;
-        if (escalaGrade.diurno_modo === 'rotativo' && (escalaGrade.diurno_cuidadoras || []).length > 0) {
+        const diffDia12 = Math.round((current.getTime() - anchorStart.getTime()) / 86_400_000);
+        const ehDiaImparComplementar = escalaGrade.modo_complementar_12x36 && (diffDia12 % 2 === 1);
+        if (ehDiaImparComplementar) {
+          cuidadoraId = (escalaGrade.diurno_mapa_par || {})[weekday] || (escalaGrade.diurno_cuidadoras || [])[1] || (escalaGrade.diurno_mapa || {})[weekday] || null;
+        } else if (escalaGrade.diurno_modo === 'rotativo' && (escalaGrade.diurno_cuidadoras || []).length > 0) {
           cuidadoraId = escalaGrade.diurno_cuidadoras[contadorDiurno % escalaGrade.diurno_cuidadoras.length];
           contadorDiurno++;
         } else if (escalaGrade.diurno_modo === 'fixo') {
-          cuidadoraId = (escalaGrade.diurno_mapa || {})[weekday] || null;
+          cuidadoraId = (escalaGrade.diurno_mapa || {})[weekday]
+            || (isAvulsoDia ? ((escalaGrade.diurno_cuidadoras || [])[0] || Object.values(escalaGrade.diurno_mapa || {}).find(Boolean)) : null);
         }
         if (cuidadoraId) {
           payload.cuidadora_diurno_id = cuidadoraId;
@@ -298,11 +365,16 @@ export function gerarPayloadsAtendimento({
       // Turno noturno
       if (isNoturnoHoje) {
         let cuidadoraId = null;
-        if (escalaGrade.noturno_modo === 'rotativo' && (escalaGrade.noturno_cuidadoras || []).length > 0) {
+        const diffDia12 = Math.round((current.getTime() - anchorStart.getTime()) / 86_400_000);
+        const ehDiaImparComplementar = escalaGrade.modo_complementar_12x36 && (diffDia12 % 2 === 1);
+        if (ehDiaImparComplementar) {
+          cuidadoraId = (escalaGrade.noturno_mapa_par || {})[weekday] || (escalaGrade.noturno_cuidadoras || [])[1] || (escalaGrade.noturno_mapa || {})[weekday] || null;
+        } else if (escalaGrade.noturno_modo === 'rotativo' && (escalaGrade.noturno_cuidadoras || []).length > 0) {
           cuidadoraId = escalaGrade.noturno_cuidadoras[contadorNoturno % escalaGrade.noturno_cuidadoras.length];
           contadorNoturno++;
         } else if (escalaGrade.noturno_modo === 'fixo') {
-          cuidadoraId = (escalaGrade.noturno_mapa || {})[weekday] || null;
+          cuidadoraId = (escalaGrade.noturno_mapa || {})[weekday]
+            || (isAvulsoDia ? ((escalaGrade.noturno_cuidadoras || [])[0] || Object.values(escalaGrade.noturno_mapa || {}).find(Boolean)) : null);
         }
         if (cuidadoraId) {
           payload.cuidadora_noturno_id = cuidadoraId;
@@ -381,6 +453,8 @@ export function gerarPayloadsAtendimento({
     current = _addDay(current);
   }
 
+  _reconciliarFaturamentoFixoPayloads(payloads, paciente, startDate, endDate);
+
   return { payloads, gerados, pulados, conflitos, erros };
 }
 
@@ -388,13 +462,18 @@ function _addDay(d) {
   return new Date(d.getTime() + 86_400_000);
 }
 
-function _verificarTurnoHoje(escala, weekday, turno) {
+function _verificarTurnoHoje(escala, weekday, turno, isAvulsoDia = false) {
   // Verifica se há turno configurado para esse dia
   const modo = turno === 'diurno' ? escala.diurno_modo : escala.noturno_modo;
   if (!modo || modo === 'nenhum') return false;
   if (modo === 'fixo') {
     const mapa = turno === 'diurno' ? (escala.diurno_mapa || {}) : (escala.noturno_mapa || {});
-    return !!(mapa[weekday]);
+    if (mapa[weekday]) return true;
+    if (isAvulsoDia) {
+      const lista = turno === 'diurno' ? (escala.diurno_cuidadoras || []) : (escala.noturno_cuidadoras || []);
+      return lista.length > 0 || Object.values(mapa).some(Boolean);
+    }
+    return false;
   }
   if (modo === 'rotativo') {
     const lista = turno === 'diurno' ? (escala.diurno_cuidadoras || []) : (escala.noturno_cuidadoras || []);
@@ -528,11 +607,17 @@ export function gerarPayloadsAtendimentoPorAlocacoes({
   };
 
   let current = new Date(startDate + 'T12:00:00');
+  const anchorStartA = new Date(startDate + 'T12:00:00');
+  const datasAvulsasA = _normalizarDatasAvulsas(paciente, null);
   const fim   = new Date(endDate   + 'T12:00:00');
 
   while (current <= fim) {
     const weekday = WEEKDAY_KEYS[current.getDay()];
     const dataStr = current.toISOString().slice(0, 10);
+    if (_devePularDiaRegime({ paciente, escala: null, dataStr, current, anchorStart: anchorStartA, datasAvulsasSet: datasAvulsasA })) {
+      current = _addDay(current);
+      continue;
+    }
     const turnos  = grade[weekday] ?? [];
 
     if (turnos.length === 0) { current = _addDay(current); continue; }
@@ -655,6 +740,8 @@ export function gerarPayloadsAtendimentoPorAlocacoes({
 
     current = _addDay(current);
   }
+
+  _reconciliarFaturamentoFixoPayloads(payloads, paciente, startDate, endDate);
 
   return { payloads, gerados, pulados, conflitos, erros };
 }
@@ -785,6 +872,8 @@ export function gerarPayloadsAtendimentoPorPlano({
     gerados++;
     current = _addDay(current);
   }
+
+  _reconciliarFaturamentoFixoPayloads(payloads, paciente, startDate, endDate);
 
   return { payloads, gerados, pulados, conflitos, erros };
 }

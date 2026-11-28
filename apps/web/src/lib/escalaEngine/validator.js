@@ -477,6 +477,24 @@ export function validarEscalaPadrao(escala, cuidadorasMap = {}) {
     }));
   }
 
+  // ── B005: Alerta não-bloqueante de sobrecarga quando 1 profissional cobre 24x24 contínuo ──
+  if (escala.diurno_modo === '24x24' && (escala.diurno_cuidadoras || []).length === 1) {
+    avisos.push(criarAviso('ESC027', {
+      turno: '24x24',
+      cuidadora_id: escala.diurno_cuidadoras[0],
+    }));
+  } else if (escala.diurno_modo === 'fixo' && escala.noturno_modo === 'fixo') {
+    const idsD = Object.values(escala.diurno_mapa || {}).filter(Boolean);
+    const idsN = Object.values(escala.noturno_mapa || {}).filter(Boolean);
+    const uniq = new Set([...idsD, ...idsN]);
+    if (uniq.size === 1 && idsD.length >= 5 && idsN.length >= 5) {
+      avisos.push(criarAviso('ESC027', {
+        turno: '24h_fixo',
+        cuidadora_id: [...uniq][0],
+      }));
+    }
+  }
+
   // ── Cuidadoras existentes ──
   const todosIds = new Set([
     ...(escala.diurno_cuidadoras || []),

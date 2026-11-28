@@ -272,26 +272,25 @@ const AbaUsuarios = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div className="rounded-ds-card border border-ds-card-border bg-ds-card-bg p-4 flex-1 mr-4">
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-start gap-4">
+        <div className="rounded-ds-card border border-ds-card-border bg-ds-card-bg p-4 flex-1 min-w-0 w-full">
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Perfis de Acesso</p>
           {/* Legenda derivada de ROLE_DESCRIPTIONS em permissions.js */}
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-sm">
             {Object.entries(ROLES).map(([roleKey, roleLabel]) => (
-              <div key={roleKey} className="flex items-start gap-2">
+              <div key={roleKey} className="flex flex-wrap sm:flex-nowrap items-start gap-2 min-w-0">
                 <Tag category={ROLE_TAGS[roleKey] ?? 1} className="mt-0.5 shrink-0 gap-1">
                   <ShieldCheck className="h-3 w-3" />{roleLabel}
                 </Tag>
-                <p className="text-xs text-muted-foreground">{ROLE_DESCRIPTIONS[roleKey] ?? '—'}</p>
+                <p className="text-xs text-muted-foreground break-words min-w-0 flex-1">{ROLE_DESCRIPTIONS[roleKey] ?? '—'}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-2 shrink-0">
-          <Button variant="primary" onClick={() => { setSelected(null); setFormOpen(true); }}>
+        <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+          <Button variant="primary" onClick={() => { setSelected(null); setFormOpen(true); }} className="w-full sm:w-auto">
             <Plus className="h-4 w-4" /> Novo Usuário
           </Button>
-
         </div>
       </div>
 

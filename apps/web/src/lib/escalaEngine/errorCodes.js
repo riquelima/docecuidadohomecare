@@ -214,6 +214,13 @@ export const CODIGOS_ERRO = {
     severidade: 'aviso',
     sugestao:  'Considere adicionar mais um profissional ao rodízio para viabilizar a alternância do modo "Rotativo 12x36", ou mude para o modo "Fixo" se a intenção é mesmo ter só 1 profissional neste turno.',
   },
+  ESC027: {
+    codigo:    'ESC027',
+    titulo:    'Sobrecarga 24h contínua com 1 profissional',
+    descricao: 'A escala está configurada com apenas 1 profissional cobrindo plantões de 24 horas seguidas todos os dias, sem alternância.',
+    severidade: 'aviso',
+    sugestao:  'Adicione ao menos mais uma cuidadora para alternar o regime 24x24 e evitar sobrecarga.',
+  },
 
   // ── Período de Geração ──────────────────────────────────────────────────────
   ESC024: {

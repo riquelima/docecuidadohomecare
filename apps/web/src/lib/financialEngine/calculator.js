@@ -38,11 +38,31 @@ export const calcCustoTotalAtendimentos = (atendimentos = []) =>
  * @param {number} diasMes
  * @returns {{ valorReceber: number, descricao: string, observacoes: FinancialObservacao[] }}
  */
+function _deduplicarAtendimentosPorPacienteData(atendimentos = []) {
+  const vistos = new Set();
+  const unicos = [];
+  for (const a of atendimentos || []) {
+    if (!a || a.estado === 'cancelado') continue;
+    const pacKey = a.paciente_id || '_';
+    const dataKey = a.data ? String(a.data).slice(0, 10) : '';
+    if (dataKey) {
+      const chave = `${pacKey}::${dataKey}`;
+      if (vistos.has(chave)) continue;
+      vistos.add(chave);
+    }
+    unicos.push(a);
+  }
+  return unicos;
+}
+
 export const calcValorReceber = (paciente, atendimentosPaciente = [], diasMes = 30) => {
   const observacoes = [];
   const tc = paciente?.tipo_cobranca || paciente?.forma_cobranca;
 
-  const realizados = atendimentosPaciente.filter(
+  // C024: nunca duplicar faturamento caso haja registros repetidos na mesma (paciente_id, data)
+  const atendimentosUnicos = _deduplicarAtendimentosPorPacienteData(atendimentosPaciente);
+
+  const realizados = atendimentosUnicos.filter(
     a => a.cuidadora_diurno_id || a.cuidadora_noturno_id
   ).length;
 
@@ -68,11 +88,10 @@ export const calcValorReceber = (paciente, atendimentosPaciente = [], diasMes = 
   };
 
   if (tc === 'por_plantao') {
-    // FIN-012
-    const diurnos  = atendimentosPaciente.filter(a => a.cuidadora_diurno_id).length;
-    const noturnos = atendimentosPaciente.filter(
-      a => a.cuidadora_noturno_id && a.cuidadora_noturno_id !== a.cuidadora_diurno_id
-    ).length;
+    // FIN-012 — receita cobrada por cada turno coberto ao paciente, mesmo quando
+    // a mesma cuidadora cobre diurno + noturno em regime 24h (parity com escalaShared/competenciaApuracao)
+    const diurnos  = atendimentosUnicos.filter(a => a.cuidadora_diurno_id).length;
+    const noturnos = atendimentosUnicos.filter(a => a.cuidadora_noturno_id).length;
     valorReceber =
       diurnos  * toNum(paciente.valor_plantao_diurno) +
       noturnos * toNum(paciente.valor_plantao_noturno);
@@ -130,8 +149,8 @@ export const calcValorReceber = (paciente, atendimentosPaciente = [], diasMes = 
 
   } else {
     // Fallback
-    valorReceber = atendimentosPaciente.reduce((s, a) => s + toNum(a.faturamento), 0);
-    descricao = `${atendimentosPaciente.length} atendimento(s) (fallback)`;
+    valorReceber = atendimentosUnicos.reduce((s, a) => s + toNum(a.faturamento), 0);
+    descricao = `${atendimentosUnicos.length} atendimento(s) (fallback)`;
     if (tc) {
       observacoes.push(criarObservacao(CODIGOS_FE.FE003, `Tipo de cobrança desconhecido: "${tc}"`));
     } else {
@@ -236,6 +255,11 @@ export function resolverCustoPlantaoDetalhado({ vinculo, cuidadora, turno = 'diu
   const doVinculo = custoDoVinculo(vinculo, turno);
   if (doVinculo != null) {
     return resultadoSucesso('resolverCustoPlantaoDetalhado', doVinculo, { origem: 'vinculo', vinculo });
+  }
+  const valorTurnoCadastro = turno === 'noturno' ? cuidadora?.valor_noturno : cuidadora?.valor_diurno;
+  if (valorTurnoCadastro != null && valorTurnoCadastro !== '' && Number(valorTurnoCadastro) > 0) {
+    const encargos = toNum(cuidadora?.percentual_encargos);
+    return resultadoSucesso('resolverCustoPlantaoDetalhado', Number(valorTurnoCadastro) * (1 + encargos / 100), { origem: 'cadastro_turno' });
   }
   const doCadastro = calcCustoCuidadora(cuidadora);
   if (doCadastro > 0) {

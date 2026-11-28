@@ -578,6 +578,11 @@ export function createSupabasePbAdapter({
 
       async subscribe(topic, callback) {
         const key = `${name}::${topic}`;
+        const prev = realtimeChannels.get(key);
+        if (prev) {
+          realtimeChannels.delete(key);
+          await supabase.removeChannel(prev).catch(() => {});
+        }
         const pgOpts = {
           event: '*',
           schema: 'public',

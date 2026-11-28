@@ -99,7 +99,11 @@ async function _carregarDoBanco() {
 
   } catch (err) {
     _pbDisponivel = false;
-    logErro('_carregarDoBanco', err, { colecao: COLECAO_PB });
+    if (err?.status === 404 || err?.status === 400) {
+      logAviso('Tabela regras_negocio indisponível no banco; mantendo fallback local.', { status: err?.status });
+    } else {
+      logErro('_carregarDoBanco', err, { colecao: COLECAO_PB });
+    }
     return null;
   }
 }

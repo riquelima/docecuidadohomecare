@@ -345,7 +345,7 @@ class FinancialEngine {
       }
       const page = await pb.collection('recebimentos_clientes').getList(1, 500, {
         filter: `paciente_id="${pid}" && status!="recebido"`,
-        fields: 'id,saldo_receber,valor_faturado,valor_recebido,status,mes',
+        fields: 'id,saldo_receber,valor_receber,total_recebido,status,mes',
         $autoCancel: false,
       });
       const saldoPendente = page.items.reduce((sum, r) => sum + toNum(r.saldo_receber), 0);

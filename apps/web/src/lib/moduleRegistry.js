@@ -221,7 +221,7 @@ export const MODULE_REGISTRY = [
   // true` preserva o comportamento que `BackupPage.jsx` já tinha para os
   // grupos "Motor de Escalas" e "Regras de Negócio".
   { key: 'regras_escala',              label: 'Regras de Escala (Motor)',                    desc: 'Catálogo de regras do Motor de Escalas.',                                                   reset: false, backup: true, export: false, grupo: 'Motores e Catálogos' },
-  { key: 'regras_negocio',             label: 'Regras de Negócio (BRE)',                     desc: 'Catálogo de regras do Motor de Regras de Negócio.',                                         reset: false, backup: true, export: false, grupo: 'Motores e Catálogos' },
+  { key: 'regras_negocio',             label: 'Regras de Negócio (BRE)',                     desc: 'Catálogo de regras do Motor de Regras de Negócio.',                                         reset: false, backup: false, export: false, grupo: 'Motores e Catálogos' },
   { key: 'estudos_comerciais_simulacoes', label: 'Simulações de Estudos Comerciais',         desc: 'Cenários de simulação vinculados a cada Estudo Comercial.',                                 reset: true, backup: true, export: true, grupo: 'Comercial' },
   { key: 'competencia_snapshots',      label: 'Snapshots de Competências',                   desc: 'Versões congeladas geradas durante a apuração de cada Competência.',                        reset: true, backup: true, export: true, grupo: 'Financeiro' },
   // SDP-CLEANUP-001 (2026-08-02) — ETAPA 5/7: rótulo renomeado de "Templates

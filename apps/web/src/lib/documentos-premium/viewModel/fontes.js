@@ -49,7 +49,7 @@ async function carregarItens(propostaId) {
   const { default: pb } = await import('@/lib/pocketbaseClient');
   try {
     return await pb.collection('proposta_itens').getFullList({
-      filter: `proposta = "${propostaId}"`,
+      filter: `proposta_id = "${propostaId}"`,
       sort: 'created',
       $autoCancel: false,
     });

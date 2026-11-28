@@ -218,7 +218,7 @@ const CoberturaView = () => {
                 </span>
                 {c.label}
               </div>
-              <p className="text-lg font-bold text-ds-kpi-value">{loading ? <Skeleton delay={0} className="h-5 w-8" /> : (totais[k] || 0)}</p>
+              <span className="block text-lg font-bold text-ds-kpi-value">{loading ? <Skeleton delay={0} className="h-5 w-8" /> : (totais[k] || 0)}</span>
             </button>
           );
         })}

@@ -1694,8 +1694,12 @@ const _handlers = {
         const outroCuidId  = turno === 'diurno' ? cuidNoturnoIdFinal : cuidDiurnoIdFinal;
         if (outroCuidId && outroCuidId !== candidataId) {
           const outraCuidadora = await pb.collection('cuidadoras').getOne(outroCuidId, { $autoCancel: false }).catch(() => null);
-          if (outraCuidadora) {
-            custoTotalFinal += resolverCustoPlantao({ vinculo: null, cuidadora: outraCuidadora, turno: outroTurno }) || 0;
+          const outroVinc = await pb.collection('profissional_clientes').getFirstListItem(
+            `profissional_id="${outroCuidId}" && paciente_id="${ctx.pacienteId}" && ativo=true`,
+            { $autoCancel: false }
+          ).catch(() => null);
+          if (outraCuidadora || outroVinc) {
+            custoTotalFinal += resolverCustoPlantao({ vinculo: outroVinc, cuidadora: outraCuidadora, turno: outroTurno }) || 0;
           }
         }
         custoTotalFinal = Math.round(custoTotalFinal * 100) / 100;
@@ -2120,7 +2124,7 @@ const _handlers = {
         data_reajuste:  ctx.dataReajuste,
         valor_anterior: valorAnterior,
         valor_novo:     parseFloat(ctx.novoValor),
-        observacao:     ctx.metadata?.observacao || '',
+        observacoes:    ctx.metadata?.observacao || '',
       }, { $autoCancel: false });
       // `valorAnterior` é mesclado no ctx da PRÓXIMA etapa
       // (atualizarValorDiarioPaciente) pelo merge automático de
@@ -2473,29 +2477,20 @@ const _handlers = {
       // estado anterior não impede o encerramento em si (fica só sem
       // rollback fiel — cai no fallback 'vigente'/null).
       const anterior = await pb.collection('contratos')
-        .getOne(cid, { fields: 'id,status,data_fim', $autoCancel: false })
+        .getOne(cid, { fields: 'id,status,observacoes', $autoCancel: false })
         .catch(() => null);
-      // GAP-SCHEMA-002 (C25) — REGISTRADO, NÃO CORRIGIDO: decisão semântica.
-      //
-      // `contratos` NÃO tem o campo `data_fim` (39 campos, medidos contra o
-      // banco real no C25). O PocketBase aceita campo desconhecido em silêncio,
-      // então **a data de encerramento do contrato nunca foi persistida** — em
-      // alta, óbito e cancelamento de contrato. O `status: 'encerrado'` grava;
-      // a data desaparece. O `getOne` acima também pede `data_fim` e sempre
-      // recebe `undefined`, o que torna o rollback parcialmente cego.
-      //
-      // Existe um campo oficial de fim: `vigencia_fim`. Não foi repontado aqui
-      // de propósito: `vigencia_fim` é o fim CONTRATADO, e sobrescrevê-lo no
-      // encerramento antecipado trocaria o prazo previsto pelo prazo real,
-      // perdendo o original. Isso é decisão de produto sobre o que o contrato
-      // deve registrar, não conserto mecânico — o mandato proíbe inventar.
+      const dataEncerramento = new Date().toISOString().slice(0, 10);
+      const obsAtual = String(anterior?.observacoes || '').trim();
+      const obsComData = obsAtual.includes(`Encerrado em ${dataEncerramento}`)
+        ? obsAtual
+        : [obsAtual, `Encerrado em ${dataEncerramento}`].filter(Boolean).join(' | ');
       await pb.collection('contratos').update(cid, {
-        status:   'encerrado',
-        data_fim: new Date().toISOString().slice(0, 10),
+        status:      'encerrado',
+        observacoes: obsComData,
       }, { $autoCancel: false });
       return resultadoSucesso({
         contratoEncerrado: cid,
-        _contratoAnteriorEncerramento: anterior ? { status: anterior.status, data_fim: anterior.data_fim } : null,
+        _contratoAnteriorEncerramento: anterior ? { status: anterior.status, observacoes: anterior.observacoes ?? '' } : null,
       });
     } catch (e) {
       return resultadoAviso({}, WF_WARNING_CODES.WFW002, `Encerrar contrato: ${e.message}`);
@@ -2535,8 +2530,8 @@ const _handlers = {
       const anterior = ctx._rollbackDados?._contratoAnteriorEncerramento;
       const pb = await _pbClient(ctx);
       await pb.collection('contratos').update(cid, {
-        status:   anterior?.status || 'vigente',
-        data_fim: anterior?.data_fim ?? null,
+        status:      anterior?.status || 'vigente',
+        ...(anterior?.observacoes !== undefined ? { observacoes: anterior.observacoes } : {}),
       }, { $autoCancel: false });
       return resultadoSucesso({});
     } catch (e) {
@@ -3416,8 +3411,8 @@ const _handlers = {
       // (BUG-E2E-008) já corrigida em GerarDocumentoWizard.jsx/
       // GerarDocumentoModal.jsx/systemHealthService.js.
       await pb.collection('contratos').update(cid, {
-        status:   'vigente',
-        data_fim: ctx.novaDataFim || null,
+        status:       'vigente',
+        vigencia_fim: ctx.novaDataFim || null,
         ...(ctx.observacoes ? { observacoes: ctx.observacoes } : {}),
       }, { $autoCancel: false });
       return resultadoSucesso({ contratoRenovado: cid, novaDataFim: ctx.novaDataFim });
@@ -4405,8 +4400,6 @@ const _handlers = {
         status: 'vigente',
         workflow_id: ctx.workflowId || 'ATIVACAO_CONTRATO',
         origem_execucao: 'workflow',
-        executado_por: ctx.operadorId || 'sistema',
-        executado_em: new Date().toISOString(),
       }, { $autoCancel: false });
       const contrato = await pb.collection('contratos').getOne(contratoId, { $autoCancel: false });
       let estudo = null;
@@ -4468,8 +4461,6 @@ const _handlers = {
         status: statusAnterior,
         workflow_id: null,
         origem_execucao: null,
-        executado_por: null,
-        executado_em: null,
       }, { $autoCancel: false });
       return resultadoSucesso({ rollback: 'contrato_status_restaurado', contratoId, statusAnterior });
     } catch (e) {
