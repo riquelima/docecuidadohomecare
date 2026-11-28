@@ -112,7 +112,7 @@ test('A046-A054: plantões avulsos geram somente nas datas informadas', () => {
   assert.equal(r.payloads.reduce((s, p) => s + p.custo_total, 0), 108);
 });
 
-test('B002-B005: mesma cuidadora D+N cobra 2 turnos e apuração paga 1 turno por padrão Salutis + alerta ESC027', () => {
+test('B002-B005: mesma cuidadora D+N cobra 2 turnos e apuração paga por turno (padrão 2 turnos / opt-in 1 turno) + alerta ESC027', () => {
   const pac = { id: 'p24', tipo_atendimento: '24_horas', tipo_cobranca: 'por_plantao', valor_plantao_diurno: 22, valor_plantao_noturno: 22 };
   const vinculos = [{ id: 'v1', profissional_id: 'cA', paciente_id: 'p24', ativo: true, valor_diurno: 13, valor_noturno: 14, valor_plantao: 13 }];
   const escala = { diurno_modo: '24x24', noturno_modo: '24x24', diurno_cuidadoras: ['cA'], noturno_cuidadoras: ['cA'] };
@@ -137,10 +137,10 @@ test('B002-B005: mesma cuidadora D+N cobra 2 turnos e apuração paga 1 turno po
     cuidadorasPorId: new Map([['cA', cuidadorasMap.cA]]),
     vinculos,
   };
-  const apSalutis = apurarCompetencia({ id: 'cpS', tipo: 'pagamento', data_inicio: '2026-01-01', data_fim: '2026-01-31' }, atends, ctx);
-  assert.equal(apSalutis.pagamento.total, 403);
-  const apPlanilha = apurarCompetencia({ id: 'cpP', tipo: 'pagamento', data_inicio: '2026-01-01', data_fim: '2026-01-31' }, atends, { ...ctx, regraPagamento24x24: 'dois_turnos' });
-  assert.equal(apPlanilha.pagamento.total, 837);
+  const apPorTurno = apurarCompetencia({ id: 'cpP', tipo: 'pagamento', data_inicio: '2026-01-01', data_fim: '2026-01-31' }, atends, ctx);
+  assert.equal(apPorTurno.pagamento.total, 837);
+  const apUmTurno = apurarCompetencia({ id: 'cpS', tipo: 'pagamento', data_inicio: '2026-01-01', data_fim: '2026-01-31' }, atends, { ...ctx, regraPagamento24x24: 'um_turno' });
+  assert.equal(apUmTurno.pagamento.total, 403);
 });
 
 test('C017/C024/C025/C027/D005-D007: vigência de reajuste, deduplicação, divergência e mensalidade exata', () => {

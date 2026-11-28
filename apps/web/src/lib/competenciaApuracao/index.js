@@ -247,7 +247,7 @@ export function apurarPaciente(pacienteId, atendimentosDoPaciente = [], contexto
  * @param {{ vinculos?: object[], cuidadorasPorId?: Map }} [contexto]
  */
 export function apurarProfissional(profissionalId, atendimentosDoProfissional = [], contexto = {}) {
-  const { vinculos = [], cuidadorasPorId = new Map(), regraPagamento24x24 = 'um_turno' } = contexto;
+  const { vinculos = [], cuidadorasPorId = new Map(), regraPagamento24x24 = 'dois_turnos' } = contexto;
   const cuidadoraRef = cuidadorasPorId.get(profissionalId);
   const nomeRef = String(cuidadoraRef?.nome || '').toUpperCase();
   const ehADefinir = nomeRef.includes('A DEFINIR');
@@ -269,12 +269,13 @@ export function apurarProfissional(profissionalId, atendimentosDoProfissional = 
       const chavePlantao = `${dataStr}::${turno}`;
       const duplicadoCompartilhado = plantoesPagosPorChave.has(chavePlantao);
 
-      // Correção 09 / BUG-E2E-016: mesma cuidadora cobrindo D+N no mesmo dia recebe 1 turno
-      // (a menos que haja snapshot explícito de valor_pago_noturno ou regraPagamento24x24='dois_turnos')
+      // Pagamento por turno: turnos variam de valor e carga horária (6h, 8h, 10h, 12h e 24h).
+      // Cada turno trabalhado gera remuneração por seu respectivo valor.
+      // Suporte a opt-in legado 'um_turno' quando expressamente configurado.
       const ocultado24x24 =
         mesmoNoDia &&
         turno === 'noturno' &&
-        regraPagamento24x24 !== 'dois_turnos' &&
+        regraPagamento24x24 === 'um_turno' &&
         !(Number(atendimento.valor_pago_noturno) > 0);
 
       const duplicadoPlantao = duplicadoCompartilhado || ocultado24x24;

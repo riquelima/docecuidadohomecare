@@ -391,19 +391,10 @@ export function gerarPayloadsAtendimento({
     const temNoturno = !!payload.cuidadora_noturno_id && !is24x24Fat;
     const fat = faturamentoDiario(paciente, current, { temDiurno, temNoturno, is24x24: is24x24Fat });
 
-    // BUG-E2E-016 (CORREÇÃO 09, 18/08/2026): quando a mesma cuidadora cobre
-    // diurno E noturno no mesmo dia (atalho "Escala 24x24" — ramo acima — OU
-    // coincidência de escala fixa apontando a mesma pessoa nos dois mapas),
-    // os dois ramos acima somam `custoTurno(diurno) + custoTurno(noturno)`
-    // sem saber que resolvem para a MESMA cuidadora — é um único plantão de
-    // 24h, não dois pagamentos. `custoTurno`/`resolverCustoPlantao` caem no
-    // mesmo `valor_plantao` do vínculo/cadastro quando não há valor_diurno/
-    // valor_noturno específico, então a soma dobra o valor pago. Corrigido
-    // reaproveitando `is24x24Fat` (já calculado acima para o faturamento) —
-    // mesmo critério já usado em `persistirSubstituicao`
-    // (workflowExecutor.js, BUGFIX-003): só soma o "outro turno" quando é
-    // outra cuidadora.
-    if (is24x24Fat) {
+    // Pagamento por turno: turnos variam de valor e carga horária (6h, 8h, 10h, 12h e 24h).
+    // Cada turno realizado diurno ou noturno é remunerado pelo seu respectivo custo.
+    // Caso a escala configure explicitamente regra_pagamento_24x24 === 'um_turno', remunera apenas 1 turno.
+    if (is24x24Fat && escalaGrade?.regra_pagamento_24x24 === 'um_turno') {
       custoTotal = custoTurno(payload.cuidadora_diurno_id, 'diurno');
     }
 
