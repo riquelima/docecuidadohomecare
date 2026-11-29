@@ -4,7 +4,7 @@ import { useEffect } from 'react';
  * DummyProvider — Provedor nulo para desenvolvimento e testes automatizados.
  *
  * Auto-aprova o desafio após 300ms com um token sintético.
- * Nunca utilize em produção (VITE_CAPTCHA_PROVIDER !== 'dummy').
+ * Nunca utilize em produção (CAPTCHA_PROVIDER !== 'dummy').
  */
 const DummyProvider = ({ onSuccess }) => {
   useEffect(() => {

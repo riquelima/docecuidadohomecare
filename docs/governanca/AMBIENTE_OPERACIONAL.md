@@ -35,7 +35,7 @@ Nenhum `.env` real é versionado. Copie de `.env.example` e preencha.
 |---|---|
 | `.env` (raiz) | `PB_URL`, `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD` — usados por `scripts/pb.mjs` |
 | `apps/pocketbase/.env` | `PB_ENCRYPTION_KEY`, `TURNSTILE_SECRET_KEY`, as seis `AGENT_*_TECH_PASSWORD`, e a configuração de e-mail/template (`BUILDER_MAILER_*`, `TEMPLATE_*`) |
-| `apps/web/.env` | `VITE_POCKETBASE_URL`, `VITE_CAPTCHA_PROVIDER`, `VITE_TURNSTILE_SITE_KEY` |
+| `apps/web/.env` | `VITE_POCKETBASE_URL`, `CAPTCHA_PROVIDER`, `TURNSTILE_SITE_KEY` |
 | `apps/agent-runtime/.env` | configuração do runtime dos agentes |
 | `apps/pocketbase-homolog/.env` | chave da instância de homologação |
 
@@ -71,7 +71,7 @@ ele opera o checkout de onde foi lançado, que pode não ser o oficial.
 
 ## Entrar no sistema
 
-`VITE_CAPTCHA_PROVIDER` decide o desafio de segurança da tela de login:
+`CAPTCHA_PROVIDER` decide o desafio de segurança da tela de login:
 
 | valor | efeito |
 |---|---|
@@ -90,7 +90,7 @@ iframe de desafio, botão desabilitado — e foi exatamente assim que esta seç�
 chegou a afirmar, errado, que o login estava bloqueado. Antes de concluir que
 o widget não monta, espere.
 
-Para automação, `VITE_CAPTCHA_PROVIDER=dummy` é a saída própria do projeto:
+Para automação, `CAPTCHA_PROVIDER=dummy` é a saída própria do projeto:
 aprova sozinho e o front nem chama `/api/captcha/validate`. É o que serve para
 validar os fluxos autenticados sem contornar o desafio real. Nunca em produção.
 

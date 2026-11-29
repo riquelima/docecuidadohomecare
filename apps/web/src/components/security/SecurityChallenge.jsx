@@ -18,7 +18,7 @@ export const CHALLENGE_STATUS = {
  * Para adicionar um novo provedor:
  *   1. Crie SeuProvider.jsx em src/components/security/
  *   2. Importe e registre aqui
- *   3. Defina VITE_CAPTCHA_PROVIDER=seu-provedor no .env
+ *   3. Defina CAPTCHA_PROVIDER=seu-provedor no .env
  */
 const PROVIDERS = {
   turnstile: TurnstileProvider,
@@ -29,7 +29,7 @@ const PROVIDERS = {
  * SecurityChallenge — Componente de desafio de segurança desacoplado de fornecedor.
  *
  * A tela de Login não conhece Cloudflare, Google, nem qualquer outro provedor.
- * O provedor ativo é determinado exclusivamente por VITE_CAPTCHA_PROVIDER no .env.
+ * O provedor ativo é determinado exclusivamente por CAPTCHA_PROVIDER no .env.
  *
  * Uso:
  *   <SecurityChallenge

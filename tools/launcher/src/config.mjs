@@ -158,7 +158,7 @@ function normalizeService(raw, defaults) {
     // Launcher so verifica se o NOME existe e tem valor — nunca le, nunca
     // guarda e nunca imprime o valor. Existe porque um servico pode subir,
     // passar no health check e ainda assim estar inutilizavel: foi o caso
-    // real do login travado por falta de VITE_CAPTCHA_PROVIDER.
+    // real do login travado por falta de CAPTCHA_PROVIDER.
     configuracao: raw.configuracao
       ? {
         arquivo: resolveInsideRoot(raw.configuracao.arquivo, `${label}: configuracao.arquivo`),

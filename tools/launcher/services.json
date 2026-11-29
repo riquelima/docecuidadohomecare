@@ -103,12 +103,12 @@
         "obrigatorias": [
           "VITE_SUPABASE_URL",
           "VITE_SUPABASE_PUBLISHABLE_KEY",
-          "VITE_CAPTCHA_PROVIDER"
+          "CAPTCHA_PROVIDER"
         ],
         "recomendadas": [
-          "VITE_TURNSTILE_SITE_KEY"
+          "TURNSTILE_SITE_KEY"
         ],
-        "observacao": "Com VITE_CAPTCHA_PROVIDER=turnstile e VITE_TURNSTILE_SITE_KEY vazia, o widget de captcha nao monta e o botao Entrar fica permanentemente desabilitado. Em desenvolvimento use VITE_CAPTCHA_PROVIDER=dummy."
+        "observacao": "Com CAPTCHA_PROVIDER=turnstile e TURNSTILE_SITE_KEY vazia, o widget de captcha nao monta e o botao Entrar fica permanentemente desabilitado. Em desenvolvimento use CAPTCHA_PROVIDER=dummy."
       }
     },
     {

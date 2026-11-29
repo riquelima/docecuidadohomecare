@@ -52,12 +52,12 @@ const hexToRgba = (hex, alpha) => {
  *   - `import.meta.env.VITE_E2E === 'true'` — flag explícita injetada pelo
  *     `webServer.env` do playwright.config.ts;
  *   - `CAPTCHA_PROVIDER === 'dummy'`        — provedor de desenvolvimento já
- *     selecionado via VITE_CAPTCHA_PROVIDER (mantém compatibilidade com o
+ *     selecionado via CAPTCHA_PROVIDER (mantém compatibilidade com o
  *     DummyProvider existente, usado fora do E2E também).
  *
  * IMPORTANTE: isto NÃO remove o Turnstile do sistema. Em produção nenhuma
  * das três condições é verdadeira (MODE é 'production', VITE_E2E não é
- * definida, e VITE_CAPTCHA_PROVIDER continua 'turnstile' via apps/web/.env)
+ * definida, e CAPTCHA_PROVIDER continua 'turnstile' via apps/web/.env)
  * — o fluxo real de captcha continua exatamente como está.
  */
 const isE2E =
@@ -464,7 +464,7 @@ const LoginPage = () => {
                 </div>
               </div>
 
-              {/* Desafio de segurança — provedor definido por VITE_CAPTCHA_PROVIDER.
+              {/* Desafio de segurança — provedor definido por CAPTCHA_PROVIDER.
                   Em E2E o componente nem é montado: nada de Turnstile na
                   árvore, nada para o Playwright esperar resolver. */}
               {!isE2E && (
