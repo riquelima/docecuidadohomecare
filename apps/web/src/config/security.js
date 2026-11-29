@@ -15,11 +15,11 @@
 export const CAPTCHA_PROVIDER =
   import.meta.env.VITE_CAPTCHA_PROVIDER || 'turnstile';
 
-const DEFAULT_TURNSTILE_KEY = import.meta.env.PROD
-  ? '0x4AAAAAAGWNzhHjGKYV8SX73BYCCgP2st8'
-  : '1x00000000000000000000AA';
-
+// A site key e publica e vem do ambiente. Nenhum valor padrao fica aqui:
+// a secret key nunca entra no bundle, e uma site key embutida no codigo
+// sobrevive a rotacao no Cloudflare. Sem a variavel, o widget nao monta e
+// o build de producao e barrado por exigirCaptchaRealEmProducao().
 export const TURNSTILE_SITE_KEY =
   import.meta.env.TURNSTILE_SITE_KEY ||
   import.meta.env.VITE_TURNSTILE_SITE_KEY ||
-  DEFAULT_TURNSTILE_KEY;
+  '';
