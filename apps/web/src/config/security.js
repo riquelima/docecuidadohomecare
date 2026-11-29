@@ -15,7 +15,11 @@
 export const CAPTCHA_PROVIDER =
   import.meta.env.VITE_CAPTCHA_PROVIDER || 'turnstile';
 
+const DEFAULT_TURNSTILE_KEY = import.meta.env.PROD
+  ? '0x4AAAAAAGWNzhHjGKYV8SX73BYCCgP2st8'
+  : '1x00000000000000000000AA';
+
 export const TURNSTILE_SITE_KEY =
   import.meta.env.TURNSTILE_SITE_KEY ||
   import.meta.env.VITE_TURNSTILE_SITE_KEY ||
-  '';
+  DEFAULT_TURNSTILE_KEY;

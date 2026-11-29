@@ -62,8 +62,7 @@ const hexToRgba = (hex, alpha) => {
  */
 const isE2E =
   import.meta.env.MODE === 'test' ||
-  import.meta.env.VITE_E2E === 'true' ||
-  CAPTCHA_PROVIDER === 'dummy';
+  import.meta.env.VITE_E2E === 'true';
 
 /* ─── CSS: animações + focus + hover ────────────────────────────────────────── */
 // DS-021: os 4 pontos de glow institucional abaixo (borda de foco + 3

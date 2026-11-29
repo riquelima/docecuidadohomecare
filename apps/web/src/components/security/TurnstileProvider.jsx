@@ -65,7 +65,7 @@ const TurnstileProvider = ({ onSuccess, onError, onExpire, theme = 'light' }) =>
     };
   }, []);
 
-  return <div ref={containerRef} />;
+  return <div ref={containerRef} style={{ minHeight: '65px', display: 'flex', justifyContent: 'center' }} />;
 };
 
 export default TurnstileProvider;

@@ -425,6 +425,7 @@ SET search_path = public
 AS $$
 DECLARE
   modelo record;
+  tem_modelo boolean := false;
   u_role text;
   u_label text;
   por_preenchido boolean;
@@ -437,12 +438,14 @@ BEGIN
     IF NOT FOUND THEN
       RAISE EXCEPTION 'objetivo_atendimento_id não corresponde a um modelo de objetivo existente.' USING ERRCODE = 'P0001';
     END IF;
+    tem_modelo := true;
     NEW.objetivo_atendimento_versao := modelo.versao;
   ELSE
+    tem_modelo := false;
     NEW.objetivo_atendimento_versao := NULL;
   END IF;
 
-  IF NOT FOUND OR modelo.tipo_conteudo <> 'complemento_estruturado' THEN
+  IF NOT tem_modelo OR modelo.tipo_conteudo <> 'complemento_estruturado' THEN
     NEW.objetivo_atendimento_complemento := '';
     NEW.objetivo_atendimento_complemento_validado_por := '';
     NEW.objetivo_atendimento_complemento_validado_em := NULL;
@@ -450,11 +453,11 @@ BEGIN
 
   IF TG_OP = 'UPDATE' THEN
     precisa_limpar :=
-      (NOT FOUND OR modelo.tipo_conteudo <> 'complemento_estruturado')
+      (NOT tem_modelo OR modelo.tipo_conteudo <> 'complemento_estruturado')
       OR (COALESCE(NEW.paciente_nome, '') IS DISTINCT FROM COALESCE(OLD.paciente_nome, ''))
       OR (COALESCE(NEW.objetivo_atendimento_id, '') IS DISTINCT FROM COALESCE(OLD.objetivo_atendimento_id, ''))
       OR (COALESCE(NEW.objetivo_atendimento_complemento, '') IS DISTINCT FROM COALESCE(OLD.objetivo_atendimento_complemento, ''))
-      OR (FOUND AND COALESCE(NEW.objetivo_atendimento_id, '') = COALESCE(OLD.objetivo_atendimento_id, '') AND COALESCE(modelo.versao, 0) <> COALESCE(OLD.objetivo_atendimento_versao, 0));
+      OR (tem_modelo AND COALESCE(NEW.objetivo_atendimento_id, '') = COALESCE(OLD.objetivo_atendimento_id, '') AND COALESCE(modelo.versao, 0) <> COALESCE(OLD.objetivo_atendimento_versao, 0));
 
     IF precisa_limpar THEN
       NEW.objetivo_atendimento_complemento_validado_por := '';
@@ -485,7 +488,7 @@ BEGIN
       RAISE EXCEPTION 'Validação comercial do Objetivo do Atendimento permitida apenas aos perfis Comercial ou Administrador.'
         USING ERRCODE = '42501';
     END IF;
-    IF NOT FOUND OR modelo.tipo_conteudo <> 'complemento_estruturado' THEN
+    IF NOT tem_modelo OR modelo.tipo_conteudo <> 'complemento_estruturado' THEN
       RAISE EXCEPTION 'Validação comercial só é aplicável ao objetivo "Outro objetivo" (complemento estruturado).'
         USING ERRCODE = 'P0001';
     END IF;
