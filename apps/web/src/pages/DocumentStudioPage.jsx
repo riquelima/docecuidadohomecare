@@ -62,6 +62,7 @@
  * aqui são evolução funcional, não migração.
  */
 import React, { useEffect, useState, useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { Button, Badge, SearchInput, Textarea, Checkbox, Alert, AlertTitle, AlertDescription, ExportButton } from '@/design-system';
 import { SecondaryActionButton, PrimaryActionButton } from '@/components/ui/action-bar';
@@ -302,7 +303,12 @@ export default function DocumentStudioPage() {
     // fillHeight, PageLayout só registra o header (mesmo mecanismo oficial)
     // e devolve `children` intacto — o <div> abaixo é byte a byte o mesmo
     // que já existia como raiz desta página antes da migração.
-    <PageLayout
+    <>
+      <Helmet>
+        <title>Modelos</title>
+      </Helmet>
+
+      <PageLayout
       title="Modelos"
       icon={FileText}
       subtitle={cap.gerenciar ? 'Crie e gerencie modelos de documentos.' : 'Consulte modelos de documentos e gere um preview.'}
@@ -514,5 +520,6 @@ export default function DocumentStudioPage() {
       />
     </div>
     </PageLayout>
+    </>
   );
 }

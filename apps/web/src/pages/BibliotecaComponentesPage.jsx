@@ -19,6 +19,7 @@
  * filtro principal, além do filtro por "Aplicável em".
  */
 import React, { useState, useEffect, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { ActionBar, PrimaryActionButton, SecondaryActionButton } from '@/components/ui/action-bar';
 import { TableToolbar } from '@/components/ui/TableToolbar';
@@ -150,7 +151,12 @@ const BibliotecaComponentesPage = () => {
     // DS-022 FASE 2 (2026-08-03): migrado de usePageHeader() direto para
     // PageLayout — arquitetura oficial única. `p-6` removido (redundante —
     // PageLayout já aplica `px-6 pt-4 pb-6`); `space-y-4` preservado.
-    <PageLayout
+    <>
+      <Helmet>
+        <title>Biblioteca de Componentes</title>
+      </Helmet>
+
+      <PageLayout
       // EPIC-022 Fase 2 (conclusão) — rótulo alinhado ao item de menu
       // "Biblioteca" da Central de Documentos (só nomenclatura/navegação).
       title="Biblioteca"
@@ -302,6 +308,7 @@ const BibliotecaComponentesPage = () => {
       </BaseModal>
     </div>
     </PageLayout>
+    </>
   );
 };
 

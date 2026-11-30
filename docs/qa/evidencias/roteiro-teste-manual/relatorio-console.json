@@ -1,0 +1,189 @@
+{
+  "relatorio": [
+    {
+      "rota": "/dashboard",
+      "rotulo": "Dashboard executivo",
+      "titulo": "Dashboard Executivo - Doce Cuidado Home Care",
+      "h1": "Dashboard Executivo",
+      "caracteres": 4085,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/pacientes",
+      "rotulo": "Assistência — Pacientes",
+      "titulo": "Pacientes - Doce Cuidado Home Care",
+      "h1": "Pacientes",
+      "caracteres": 3266,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/cuidadoras",
+      "rotulo": "Assistência — Profissionais",
+      "titulo": "Profissionais - Doce Cuidado Home Care",
+      "h1": "Profissionais",
+      "caracteres": 3653,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/plano-assistencial",
+      "rotulo": "Assistência — PAD",
+      "titulo": "PAD - Doce Cuidado Home Care",
+      "h1": "PAD - Plano Assistencial Domiciliar",
+      "caracteres": 3230,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/escala",
+      "rotulo": "Assistência — Escala",
+      "titulo": "Escala - Doce Cuidado Home Care",
+      "h1": "Escala",
+      "caracteres": 3997,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/eventos-assistenciais",
+      "rotulo": "Assistência — Reabilitação",
+      "titulo": "Reabilitação - Doce Cuidado Home Care",
+      "h1": "Reabilitação",
+      "caracteres": 3919,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/leads",
+      "rotulo": "Comercial — Leads",
+      "titulo": "Leads - Doce Cuidado Home Care",
+      "h1": "Leads",
+      "caracteres": 2877,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/propostas",
+      "rotulo": "Comercial — Propostas",
+      "titulo": "Propostas - Doce Cuidado Home Care",
+      "h1": "Propostas",
+      "caracteres": 3400,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/contratos",
+      "rotulo": "Comercial — Contratos",
+      "titulo": "Contratos - Doce Cuidado Home Care",
+      "h1": "Contratos",
+      "caracteres": 3040,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/recebimentos",
+      "rotulo": "Financeiro — Recebimentos",
+      "titulo": "Recebimentos - Doce Cuidado Home Care",
+      "h1": "Recebimentos de Clientes",
+      "caracteres": 3269,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/pagamentos",
+      "rotulo": "Financeiro — Pagamentos",
+      "titulo": "Pagamentos - Doce Cuidado Home Care",
+      "h1": "Pagamentos",
+      "caracteres": 3227,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/despesas",
+      "rotulo": "Financeiro — Despesas",
+      "titulo": "Despesas - Doce Cuidado Home Care",
+      "h1": "Despesas Operacionais",
+      "caracteres": 2507,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/fluxo-caixa",
+      "rotulo": "Financeiro — Fluxo de Caixa",
+      "titulo": "Fluxo de Caixa - Doce Cuidado Home Care",
+      "h1": "Fluxo de Caixa",
+      "caracteres": 2829,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/competencias",
+      "rotulo": "Financeiro — Competências",
+      "titulo": "Competências - Doce Cuidado Home Care",
+      "h1": "Competências",
+      "caracteres": 1489,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/documentos-central",
+      "rotulo": "Documentos — Central",
+      "titulo": "Painel — Documentos - Doce Cuidado Home Care",
+      "h1": "Painel",
+      "caracteres": 1413,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/document-studio",
+      "rotulo": "Documentos — Modelos",
+      "titulo": "Doce Cuidado Home Care",
+      "h1": "Modelos",
+      "caracteres": 4610,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/academia",
+      "rotulo": "Gerencial — Academia",
+      "titulo": "Academia - Doce Cuidado Home Care",
+      "h1": "Academia",
+      "caracteres": 4196,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/relatorios",
+      "rotulo": "Gerencial — Relatórios",
+      "titulo": "Relatórios - Doce Cuidado Home Care",
+      "h1": "Emissão de Relatórios",
+      "caracteres": 2669,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/historico",
+      "rotulo": "Gerencial — Histórico",
+      "titulo": "Histórico e Turnover - Doce Cuidado Home Care",
+      "h1": "Histórico e Turnover",
+      "caracteres": 2630,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/alertas",
+      "rotulo": "Gerencial — Alertas",
+      "titulo": "Alertas e Notificações - Doce Cuidado Home Care",
+      "h1": "Central de Alertas",
+      "caracteres": 3027,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/configuracoes",
+      "rotulo": "Administração — Configurações",
+      "titulo": "Configurações - Doce Cuidado Home Care",
+      "h1": "Configurações",
+      "caracteres": 3269,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/saude-sistema",
+      "rotulo": "Administração — Saúde do Sistema",
+      "titulo": "Saúde do Sistema - Doce Cuidado Home Care",
+      "h1": "Saúde do Sistema",
+      "caracteres": 4069,
+      "errosConsole": 0
+    },
+    {
+      "rota": "/pendencias",
+      "rotulo": "Administração — Pendências",
+      "titulo": "Pendências Operacionais - Doce Cuidado Home Care",
+      "h1": "Pendências Operacionais",
+      "caracteres": 4585,
+      "errosConsole": 0
+    }
+  ],
+  "erros": []
+}
